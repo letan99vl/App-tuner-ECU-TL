@@ -1,11 +1,17 @@
-# ECU TL V362 Racing — Mobile
+# ECU TL V362 Racing — Mobile V2
 
-Bản Tuner V362 5MS OUTPUT EXPERIMENTAL, tối ưu màn hình điện thoại, ưu tiên BLE qua Bluefy iOS. Giữ map và protocol ECU TL, không dùng giao thức REDLEO.
+Bản V362 5MS OUTPUT EXPERIMENTAL tối ưu điện thoại Bluefy iOS. Chỉ thay đổi giao diện và thao tác cảm ứng; dùng nguyên protocol ECU TL, không dùng protocol REDLEO.
 
 ## Mở trên iPhone
-1. Bật GitHub Pages: Settings → Pages → Deploy from a branch → main / (root) → Save.
-2. Mở https://letan99vl.github.io/App-tuner-ECU-TL/ trong Bluefy, bật Bluetooth và cấp quyền BLE.
-3. Chọn Kết nối Bluetooth, ECU-TL-V093 (hoặc bridge V089/V086 tương thích).
-4. Đọc map trước khi chỉnh. Cuộn / 2 góc / Quét là ba chế độ chọn ô. A−/A+ thay đổi cỡ ô; Toàn map mở rộng bảng; Công cụ mở bước chỉnh và các thao tác gốc.
+Mở https://letan99vl.github.io/App-tuner-ECU-TL/?v=2 trong Bluefy. Bật Bluetooth, cấp quyền BLE. Đọc đúng trang trước khi chỉnh. Không chạy thử trên đường; tuân thủ các giới hạn BENCH của V362.
 
-Lưu ý: chưa xác minh phần cứng iOS/ECU thật. Chỉ thử bàn với điều kiện an toàn của V362. Không thay đổi firmware. Kiểm thử giao diện Chromium với kích thước 390×844, 360×640, 844×390, 1440×900. Các chế độ desktop gốc giữ nguyên.
+## Map cảm ứng theo Blink-Redleo
+- Chạm góc trên trái, cuộn nếu cần, chạm góc dưới phải để tô vùng. Chạm trong vùng để trở lại một ô; chạm ngược hướng sẽ đặt lại góc đầu.
+- Quét: kéo ngón tay chọn hình chữ nhật; tắt Quét để cuộn tự nhiên.
+- 1 / 0.1 / 0.01 và Unit / % dùng bước chỉnh gốc ECU TL; bước nhỏ hơn độ phân giải của map bị vô hiệu ở chế độ Unit.
+- Cụm bên phải: lưu FRAM, +/−, I (chỉ INJ VE), bàn phím số. Bàn phím chỉ gửi qua hàm RAM LIVE gốc khi nhấn Áp dụng RAM, không gửi mỗi phím số. Nút RAM và Lưu ở trên vẫn dùng luồng V362.
+- LIVE: tự cuộn khi bật; thao tác tay tạm dừng tự cuộn. A1–A4 thay đổi kích thước ô. ⚙ mở công cụ gốc và giới hạn tua. Menu mở các chức năng còn lại.
+- Thông báo thường nằm ở dải dưới map; chạm dải để xem lịch sử. Tiến độ truyền ở dải phía trên, không che map. Các modal lỗi/xác nhận quan trọng giữ nguyên.
+
+## QA
+Chromium cảm ứng 390×650, 360×600, 844×390, desktop 1440×900; thử chọn hai góc, chạm trong vùng, đảo góc, quét bằng CDP touch, vuốt, +/- 0.1, bàn phím nhập/áp dụng offline, toast và tiến độ không chồng map. Dữ liệu mẫu trong kiểm thử, chưa xác minh kết nối Bluefy/iPhone/ECU thật. Không sửa firmware.
