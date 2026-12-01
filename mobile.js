@@ -102,3 +102,19 @@ for(const [source,id,label,theme,title] of specs){
  new MutationObserver(sync).observe(src,{childList:true,subtree:true,characterData:true});sync();
 }
 })();
+
+/* PB4: read only the existing LIVE battery display; never substitute demo or stale data. */
+(function(){
+'use strict';
+const source=document.getElementById('batLive'),out=document.getElementById('tlBatteryValue'),link=document.getElementById('btnConnect');
+if(!source||!out||!link)return;
+function syncBattery(){
+ const fresh=link.classList.contains('is-connected')&&typeof lastLiveReceivedAt==='number'&&lastLiveReceivedAt>0&&Date.now()-lastLiveReceivedAt<=3000;
+ const raw=(source.textContent||'').trim(),m=raw.match(/^(-?\d+(?:[.,]\d+)?)\s*V$/i);
+ const next=fresh&&m?m[1]+' V':'—';
+ if(out.textContent!==next)out.textContent=next;
+}
+new MutationObserver(syncBattery).observe(source,{childList:true,subtree:true,characterData:true});
+new MutationObserver(syncBattery).observe(link,{attributes:true,attributeFilter:['class']});
+syncBattery();setInterval(syncBattery,500);
+})();

@@ -83,3 +83,13 @@
 .tl-mobile .tl-ign{background:#22273b;border-color:#434e72;color:#d8e2ff}
 @media(max-width:360px){.tl-mobile .metric-cards .tl-extra-metric{padding:2px 3px!important;gap:2px}.tl-mobile .metric-cards .tl-extra-metric .metric-label{font-size:8px!important}.tl-mobile .metric-cards .tl-extra-metric .metric-value{font-size:13px!important}}
 @media(orientation:landscape) and (min-width:600px){.tl-mobile .metric-cards{grid-template-columns:repeat(6,minmax(0,1fr))!important}.tl-mobile .metric-cards .tl-extra-metric{min-height:25px!important}.tl-mobile .metric-cards .tl-extra-metric .metric-value{font-size:clamp(13px,2.2vw,17px)!important}}
+
+/* PB4: release badge and compact battery reading next to the BLE connection. */
+.brand-copy b .tl-app-pb{display:inline-block;vertical-align:middle;font-size:9px;line-height:1.2;letter-spacing:0;font-weight:850;padding:2px 4px;border:1px solid #526071;border-radius:4px;background:#202832;color:#e5edf8;white-space:nowrap}
+#tlBatteryChip{display:none}
+.tl-mobile #tlBatteryChip{display:flex;flex:0 0 auto;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-width:51px;min-height:35px;padding:3px 5px;border:1px solid #416074;border-radius:6px;background:#15242d;color:#c4f8dc;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tl-mobile #tlBatteryChip>span{font-size:8px;line-height:1;color:#9fb9c7;font-weight:800;letter-spacing:.2px}
+.tl-mobile #tlBatteryValue{font-size:14px;line-height:1.1;font-weight:850;white-space:nowrap}
+.tl-mobile .topbar>.brand{min-width:0;gap:4px}
+.tl-mobile .topbar-connections{flex-wrap:nowrap;gap:4px;align-items:center}
+@media(max-width:360px){.tl-mobile .topbar>.brand .brand-copy b{font-size:13px}.tl-mobile .brand-copy b .tl-app-pb{font-size:8px;padding:2px 3px}.tl-mobile #tlBatteryChip{min-width:46px;padding:3px}.tl-mobile #tlBatteryValue{font-size:13px}.tl-mobile .topbar-connections>.topbtn:not([hidden]){font-size:10px!important;padding:4px 5px!important}}

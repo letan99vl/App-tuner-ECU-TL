@@ -702,7 +702,7 @@ body.at334-mapview .telemetry,body.at334-mapview .diagnostic-row,body.at334-mapv
 @media(max-height:460px){.splash-scenes.tl-racing-scene{width:min(340px,85vw)}.splash-title{font-size:30px}.splash-progress{margin-top:10px}.splash-skip{margin-top:9px}}
 @media(prefers-reduced-motion:reduce){.splash{display:none}}
 </style>
-  <link rel="stylesheet" href="./mobile.css?v=3">
+  <link rel="stylesheet" href="./mobile.css?v=4">
 </head>
 <body>
   <svg class="svg-sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -838,7 +838,7 @@ body.at334-mapview .telemetry,body.at334-mapview .diagnostic-row,body.at334-mapv
     <header class="topbar">
       <div class="brand" aria-label="ECU TL">
         <div class="brand-icon"><svg viewBox="0 0 170 135"><use href="#logo-rabbit"/></svg></div>
-        <div class="brand-copy"><b>ECU <span>TL</span></b><small>TUNER STUDIO</small></div>
+        <div class="brand-copy"><b>ECU <span>TL</span> <span id="tlAppPB" class="tl-app-pb" title="Phiên bản ứng dụng">PB4</span></b><small>TUNER STUDIO</small></div>
         <span class="brand-separator"></span>
         <span class="build-tag">V092 · <b>ĐỌC MỚI HIỆN</b></span>
         <span id="outputModeTag" class="safe-top-tag" title="Chế độ firmware thực tế">CHƯA KẾT NỐI</span>
@@ -864,6 +864,7 @@ body.at334-mapview .telemetry,body.at334-mapview .diagnostic-row,body.at334-mapv
         <input type="file" id="fileInput" accept=".json,.tqECU,application/json" hidden>
       </nav>
       <div class="topbar-connections" aria-label="Kết nối ECU">
+        <div id="tlBatteryChip" title="Điện áp ắc quy LIVE từ ECU"><span>BAT</span><strong id="tlBatteryValue">—</strong></div>
         <button type="button" id="btnConnect" class="topbtn connect-btn"><span class="status-dot"></span><span id="connectLabel">Kết nối Type-C</span></button>
         <button type="button" id="btnUartBridge" class="topbtn subtle" hidden>USB qua ESP32</button>
         <button type="button" id="btnBluetooth" class="topbtn subtle" hidden>Kết nối Bluetooth</button>
@@ -7700,6 +7701,6 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden&&session){s
 window.tlAfr334Mount(state.active,el('tabContent'));
 })();
 </script>
-  <script src="./mobile.js?v=3"></script>
+  <script src="./mobile.js?v=4"></script>
 </body>
 </html>

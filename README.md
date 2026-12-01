@@ -1,9 +1,9 @@
-# ECU TL V362 Racing — Mobile V3
+# ECU TL V362 Racing — Mobile PB4
 
 Bản V362 5MS OUTPUT EXPERIMENTAL tối ưu điện thoại Bluefy iOS. Chỉ thay đổi giao diện và thao tác cảm ứng; dùng nguyên protocol ECU TL, không dùng protocol REDLEO.
 
 ## Mở trên iPhone
-Mở https://letan99vl.github.io/App-tuner-ECU-TL/?v=3 trong Bluefy. Bật Bluetooth, cấp quyền BLE. Đọc đúng trang trước khi chỉnh. Không chạy thử trên đường; tuân thủ các giới hạn BENCH của V362.
+Mở https://letan99vl.github.io/App-tuner-ECU-TL/ trong Bluefy. Bật Bluetooth, cấp quyền BLE. Đọc đúng trang trước khi chỉnh. Không chạy thử trên đường; tuân thủ các giới hạn BENCH của V362.
 
 ## Map cảm ứng theo Blink-Redleo
 - Chạm góc trên trái, cuộn nếu cần, chạm góc dưới phải để tô vùng. Chạm trong vùng để trở lại một ô; chạm ngược hướng sẽ đặt lại góc đầu.
@@ -18,3 +18,9 @@ Chromium cảm ứng 390×650, 360×600, 844×390, desktop 1440×900; thử ch�
 
 ## Mobile V3
 Hiển thị thêm ECT (°C), thời gian phun sau bù (ms), góc lửa cuối (°) ngay trên map. Hai hàng khi đứng, một hàng khi ngang. Dùng lại dữ liệu LIVE hiện có, không thay đổi firmware, giao thức hoặc thao tác map.
+
+## Mobile PB4
+Số phiên bản app PB4 hiển thị cạnh logo ECU TL. Điện áp BAT hiển thị phía trái nút kết nối/ngắt Bluetooth, lấy từ batLive; hiện — nếu chưa kết nối, mất kết nối hoặc mẫu LIVE quá 3 giây. Giữ đủ sáu thông số LIVE của V3.
+
+## Quy ước phát hành cố định
+Mọi bản cập nhật của ứng dụng đều phát hành tại duy nhất https://letan99vl.github.io/App-tuner-ECU-TL/ (GitHub Pages từ main, thư mục gốc). Không đổi địa chỉ hoặc thêm hậu tố phiên bản vào link người dùng. Mỗi lần phát hành, tăng số PB cạnh logo và tăng tham số phiên bản nội bộ của các tài nguyên CSS/JS để tránh cache cũ. Kiểm thử bản mới trước khi cập nhật main. Người dùng tải lại trang nếu Bluefy đang giữ trang cũ.
