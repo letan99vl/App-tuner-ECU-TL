@@ -1,9 +1,9 @@
-# ECU TL V362 Racing — Mobile V2
+# ECU TL V362 Racing — Mobile V3
 
 Bản V362 5MS OUTPUT EXPERIMENTAL tối ưu điện thoại Bluefy iOS. Chỉ thay đổi giao diện và thao tác cảm ứng; dùng nguyên protocol ECU TL, không dùng protocol REDLEO.
 
 ## Mở trên iPhone
-Mở https://letan99vl.github.io/App-tuner-ECU-TL/?v=2 trong Bluefy. Bật Bluetooth, cấp quyền BLE. Đọc đúng trang trước khi chỉnh. Không chạy thử trên đường; tuân thủ các giới hạn BENCH của V362.
+Mở https://letan99vl.github.io/App-tuner-ECU-TL/?v=3 trong Bluefy. Bật Bluetooth, cấp quyền BLE. Đọc đúng trang trước khi chỉnh. Không chạy thử trên đường; tuân thủ các giới hạn BENCH của V362.
 
 ## Map cảm ứng theo Blink-Redleo
 - Chạm góc trên trái, cuộn nếu cần, chạm góc dưới phải để tô vùng. Chạm trong vùng để trở lại một ô; chạm ngược hướng sẽ đặt lại góc đầu.
@@ -15,3 +15,6 @@ Mở https://letan99vl.github.io/App-tuner-ECU-TL/?v=2 trong Bluefy. Bật Bluet
 
 ## QA
 Chromium cảm ứng 390×650, 360×600, 844×390, desktop 1440×900; thử chọn hai góc, chạm trong vùng, đảo góc, quét bằng CDP touch, vuốt, +/- 0.1, bàn phím nhập/áp dụng offline, toast và tiến độ không chồng map. Dữ liệu mẫu trong kiểm thử, chưa xác minh kết nối Bluefy/iPhone/ECU thật. Không sửa firmware.
+
+## Mobile V3
+Hiển thị thêm ECT (°C), thời gian phun sau bù (ms), góc lửa cuối (°) ngay trên map. Hai hàng khi đứng, một hàng khi ngang. Dùng lại dữ liệu LIVE hiện có, không thay đổi firmware, giao thức hoặc thao tác map.

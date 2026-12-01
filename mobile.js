@@ -85,3 +85,20 @@ new MutationObserver(()=>{requestAnimationFrame(sync)}).observe($m('tabContent')
 if(mq.addEventListener)mq.addEventListener('change',setMobile);else mq.addListener(setMobile);
 setMobile();setZoom();window.addEventListener('orientationchange',()=>setTimeout(()=>{setMobile();sync()},250));setInterval(()=>{sync();followLive()},250);
 })();
+
+/* Mobile V3: mirror existing verified display values (including missing/stale values). */
+(function(){
+'use strict';
+const host=document.querySelector('.metric-cards');
+if(!host||document.getElementById('tlLiveEct'))return;
+const specs=[['ectLive','tlLiveEct','ECT','tl-ect','Nhiet do may (ECT)'],['injLive','tlLiveInj','PHUN','tl-inj','Thoi gian phun sau bu - lenh ECU (ms)'],['ignLive','tlLiveIgn','LUA','tl-ign','Goc danh lua cuoi - lenh ECU (do)']];
+for(const [source,id,label,theme,title] of specs){
+ const src=document.getElementById(source);if(!src)continue;
+ const card=document.createElement('div');card.className='metric-card tl-extra-metric '+theme;card.title=title;
+ const name=document.createElement('span');name.className='metric-label';name.textContent=label==='LUA'?'L\u1eecA':label;
+ const value=document.createElement('strong');value.id=id;value.className='metric-value';value.textContent='—';
+ card.append(name,value);host.append(card);
+ const sync=()=>{if(value.innerHTML!==src.innerHTML)value.innerHTML=src.innerHTML;};
+ new MutationObserver(sync).observe(src,{childList:true,subtree:true,characterData:true});sync();
+}
+})();
