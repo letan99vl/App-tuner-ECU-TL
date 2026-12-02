@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0b0d11">
   <meta name="description" content="ECU TL — giao diện tuner ECU tiếng Việt, phong cách đỏ đen, thử nghiệm trên Chrome.">
-  <title>ECU TL V355R CRANK OUTPUT VR1K2 RUN PUMP2S - COMMISSIONING</title>
+  <title>ECU TL V363 HOT RESTART + CRANK IGNITION SELECT · PB4</title>
 <style>
 :root{color-scheme:dark;--bg:#080a0e;--panel:#12151c;--panel-2:#171b24;--panel-3:#1c202a;--line:#2a303c;--line-soft:#222733;--ink:#f4f5f8;--muted:#8e98a8;--muted-2:#6e788a;--red:#ed3045;--red-bright:#ff5062;--red-soft:#3b1921;--blue:#6da6e2;--amber:#ffc183;--success:#2fd79b;--radius:13px;--shadow:0 16px 70px #00000040}
 *{box-sizing:border-box}html{min-height:100%;height:100%;scroll-behavior:smooth}body{margin:0;min-height:100vh;height:100vh;overflow:hidden;background:var(--bg);color:var(--ink);font-family:Inter,"Segoe UI",Arial,sans-serif;font-size:13px;font-weight:400;line-height:1.5}button,input,select{font:inherit}button{cursor:pointer}.shell{min-height:100vh;height:100vh;display:flex;flex-direction:column}.main{flex:1;min-height:0;display:flex;flex-direction:column}.workspace{flex:1;min-height:0;display:flex;flex-direction:column}.tab-content{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column}button:focus-visible,[tabindex]:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #ff5e6e;outline-offset:2px}button:disabled{cursor:not-allowed;opacity:.45}h1,h2,h3,p{margin:0}b,strong{font-weight:700}.svg-sprite{position:absolute;width:0;height:0;overflow:hidden}::selection{background:#fd4b62;color:#fff}
@@ -1009,7 +1009,7 @@ body.at334-mapview .telemetry,body.at334-mapview .diagnostic-row,body.at334-mapv
       <details style="margin:9px 10px"><summary>720° BENCH — kỹ thuật nâng cao (không cần mở để xuất log)</summary>
       <section class="ecu-log-status" style="border:1px solid #52755e;border-radius:9px;margin:9px 10px;padding:12px;white-space:normal" aria-label="Sequential 720 bench">
         <strong>SWING V309 – AUTO 720° / MAP360 DIRECT (BENCH)</strong>
-        <p>Đề 360° dưới 1.000 RPM. Khi ECU xác nhận vùng chạy, bắt buộc 720° sau khi khóa Swing. Chưa khóa hoặc mất pha: chặn xung mới, không tự chuyển lại 360° khi máy còn quay. CKP yên tối thiểu 1 giây: cho phép đề lại 360°.</p>
+        <p>Đề 360° dưới 1.000 RPM. Khi ECU xác nhận vùng chạy, bắt buộc 720° sau khi khóa Swing. Chưa khóa hoặc mất pha: chặn xung mới, không tự chuyển lại 360° khi máy còn quay. Sau 200 ms không có cạnh CKP hợp lệ và hai ngõ ra đã OFF: tự mở lại CRANK 360°; không cần chờ 1 giây. Không có chân nhận biết nút đề riêng nên đây là suy luận từ CKP im lặng.</p>
         <p>Nhãn nén 1 suy ra từ CKP xe thử, chưa có kiểm chứng vật lý độc lập. Không chạy đường. Map xăng giữ nguyên độ rộng xung, không tự nhân. Không có nút bật/tắt 720°.</p>
         <p><b>Chỉ cần dừng máy, giữ nguồn ECU, bấm XUẤT LOG GỬI AI.</b> ECU tự lưu lịch sử khóa pha, trạng thái chạy 720°, số xung và sự kiện ngắt quyền.</p>
       </section></details>
@@ -2929,7 +2929,7 @@ function countEOIInvalid(p){
 function renderGrid(el,tab){
  if(tab.id==='ignTime'){
    const note=document.createElement('p');note.className='micro-note';
-   note.textContent='CHỈ XEM: thời gian ngậm bobin đã được cố định trong firmware theo RPM, làm tròn 0,1 ms. Không thể chỉnh / ghi từ Tuner. CRANK: 5 ms cố định từ cạnh lên R6; mốc ngậm RUN cao nhất 5,9 ms; 10 ms chỉ là giới hạn ngắt khẩn cấp. CHỈ THỬ VỚI TẢI GIẢ, KHÔNG DÙNG BOBIN THẬT KHI CHƯA KIỂM CHỨNG.';
+   note.textContent='CHỈ XEM: thời gian ngậm bobin đã được cố định trong firmware theo RPM, làm tròn 0,1 ms. Không thể chỉnh / ghi từ Tuner. CRANK V363: Mode 1 nạp cạnh lên R6/nhả cạnh xuống R6 hợp lệ, timeout 6 ms; Mode 2 nạp cạnh lên R6/nhả sau 5 ms (mặc định). Chế độ chỉ áp dụng CRANK 360°, không thay đổi RUN 720°. CHỈ THỬ VỚI TẢI GIẢ, KHÔNG DÙNG BOBIN THẬT KHI CHƯA KIỂM CHỨNG.';
    el.append(note);
    const wrap=document.createElement('div');wrap.className='map-wrap';wrap.id='gridWrap';
    const table=document.createElement('table');table.className='map-table';
@@ -3485,10 +3485,54 @@ function updateIdleMonitor(){
    'Chưa có dữ liệu trực tiếp từ ECU. Hiển thị mục tiêu nguội / nóng trong bản nháp.';
  if(benchUSB.connected&&!/(?:^| )IDLE70=1(?: |$)/.test(benchUSB.buildInfo||''))$('idleLiveNote').textContent+=' · Firmware chưa xác nhận IDLE70; kiểm tra đã nạp BIN V3.3.2 FRAM.';
 }
+function bindCrankIgnMode(root){
+ const select=root.querySelector('#crankIgnMode');
+ const readBtn=root.querySelector('#crankIgnRead');
+ const applyBtn=root.querySelector('#crankIgnApply');
+ const status=root.querySelector('#crankIgnStatus');
+ if(!select||!readBtn||!applyBtn||!status)return;
+ let busy=false;
+ const modeText=mode=>mode===1?'Mode 1 · nạp cạnh lên R6, nhả cạnh xuống R6 hợp lệ; thiếu cạnh xuống thì ngắt bảo vệ tối đa 6 ms.':'Mode 2 · nạp cạnh lên R6, nhả sau 5 ms; đây là mặc định khi khởi động ECU.';
+ async function readMode(){
+   if(!benchUSB.connected){status.textContent='Chưa kết nối ECU. Mode mặc định sau reset là 2.';return;}
+   if(busy)return;busy=true;readBtn.disabled=true;applyBtn.disabled=true;
+   try{
+     const line=await benchUSB.request('CRANKIGN',3500),f=line.trim().split(/\s+/);
+     if(f.length<8||f[0]!=='CRANKIGN'||f[1]!=='1'||!['1','2'].includes(f[2])||f[3]!=='2'||f[4]!=='5000'||f[5]!=='6000'||f[6]!=='200000'||f[7]!=='RAM_ONLY')throw Error('Phản hồi CRANKIGN không hợp lệ: '+line);
+     const mode=Number(f[2]);select.value=String(mode);
+     status.textContent=modeText(mode)+' Cài đặt RAM-only; mất nguồn sẽ trở về mode 2.';
+   }catch(e){status.textContent='Không đọc được chế độ đề: '+e.message;}
+   finally{busy=false;readBtn.disabled=!benchUSB.connected;applyBtn.disabled=!benchUSB.connected;}
+ }
+ async function applyMode(){
+   if(!benchUSB.connected){status.textContent='Hãy kết nối ECU trước.';return;}
+   if(busy)return;
+   const mode=Number(select.value);
+   if(![1,2].includes(mode))return;
+   if(!confirm('Chỉ đổi khi động cơ đã dừng hoàn toàn. ECU yêu cầu CKP yên ít nhất 200 ms. Áp dụng chế độ đánh lửa đề '+mode+'?'))return;
+   busy=true;readBtn.disabled=true;applyBtn.disabled=true;
+   try{
+     const ack=await benchUSB.request('CRANKIGN '+mode,4000);
+     if(ack!==`ACK CRANKIGN ${mode} RAM_ONLY`)throw Error(ack);
+     await readModeAfterApply(mode);
+   }catch(e){status.textContent='Không áp dụng được: '+e.message;}
+   finally{busy=false;readBtn.disabled=!benchUSB.connected;applyBtn.disabled=!benchUSB.connected;}
+ }
+ async function readModeAfterApply(mode){
+   const line=await benchUSB.request('CRANKIGN',3500),f=line.trim().split(/\s+/);
+   if(f.length<8||f[0]!=='CRANKIGN'||f[1]!=='1'||f[2]!==String(mode))throw Error('Đọc xác minh không khớp: '+line);
+   status.textContent='Đã áp dụng và đọc lại xác nhận. '+modeText(mode)+' RAM-only; mất nguồn trở về mode 2.';
+ }
+ readBtn.addEventListener('click',()=>void readMode());
+ applyBtn.addEventListener('click',()=>void applyMode());
+ readBtn.disabled=!benchUSB.connected;applyBtn.disabled=!benchUSB.connected;
+ if(benchUSB.connected)void readMode();
+}
 function renderOptions(el){
  const o=profile().options;const MAPPRESS=[0,12,24,36,48,60,72,84,96,108,120];const AIR=[-14,-7,0,7,14,21,28,35,42,49,56];
  el.innerHTML=`<div class="settings-container"><div class="settings-grid">
- ${createCard('Hiệu chỉnh TPS / chế độ chờ',numberRow('Điện áp TPS nhỏ nhất','options','tpsMin','V',.01)+numberRow('Điện áp TPS lớn nhất','options','tpsMax','V',.01)+numberRow('Phun tối thiểu khi nguội','options','idleInjCold','ms',.01)+numberRow('Phun tối thiểu khi nóng','options','idleInjHot','ms',.01)+numberRow('Stepper (lưu cấu hình, chưa có driver)','options','stepper','mức',1))}
+ ${createCard('Đánh lửa khi đề · CRANK 360°',`<div class="setting-row"><label for="crankIgnMode">Chế độ đánh lửa đề</label><span class="input-pack"><select id="crankIgnMode" class="setting-input"><option value="2" selected>2 · Cạnh lên R6 + 5 ms (mặc định)</option><option value="1">1 · Cạnh lên R6 → cạnh xuống R6</option></select></span></div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button type="button" class="topbtn subtle" id="crankIgnRead">ĐỌC ECU</button><button type="button" class="topbtn" id="crankIgnApply">ÁP DỤNG</button></div><p class="micro-note" id="crankIgnStatus">Mode 2 mặc định: bắt đầu nạp ở cạnh lên R6, nhả sau 5 ms. Chế độ chỉ tác động lúc CRANK 360°, không thay đổi RUN 720°. Cài đặt RAM-only; khởi động lại ECU trở về mode 2. Cần firmware V363 hỗ trợ lệnh CRANKIGN/R6EDGE=1; Tuner không nạp firmware.</p>`)}
+  ${createCard('Hiệu chỉnh TPS / chế độ chờ',numberRow('Điện áp TPS nhỏ nhất','options','tpsMin','V',.01)+numberRow('Điện áp TPS lớn nhất','options','tpsMax','V',.01)+numberRow('Phun tối thiểu khi nguội','options','idleInjCold','ms',.01)+numberRow('Phun tối thiểu khi nóng','options','idleInjHot','ms',.01)+numberRow('Stepper (lưu cấu hình, chưa có driver)','options','stepper','mức',1))}
  ${createCard('Hiệu chỉnh đánh lửa / AFR',numberRow('Độ trễ AFR khi nguội','options','afrDelayCold','giây',1)+numberRow('Độ trễ AFR khi nóng','options','afrDelayHot','giây',1)+numberRow('Nhiệt độ bật quạt (chưa dùng)','options','openFanAt','°C',1))}
  <div class="span-two">${createCard('Cảm biến và các tùy chọn phụ','<div class="settings-check"><span style="color:#60d9b0;font-weight:800">✓</span> MAP chỉ dùng để tính tải; không dùng để nhận biết kỳ 360°/720°</div>'+checkRow('Điều khiển AFR vòng kín (lưu, KHÔNG tác động)','options','closedLoop')+checkRow('Ưu tiên công suất TPS 100% (lưu, chưa dùng)','options','tpsMaxPower')+checkRow('Chế độ không phụ thuộc TPS (lưu, chưa dùng)','options','injNoTPS')+checkRow('Không dùng MAP xác định kỳ (lưu cấu hình)','options','noMapPhase'),'')}</div>
  <div class="span-two">${createCard('Ch\u1ebf \u0111\u1ed9 b\u00f9 theo map - m\u1eb7c \u0111\u1ecbnh T\u1eaeT',
@@ -3502,6 +3546,7 @@ function renderOptions(el){
  <div class="span-two">${createCard('Hiệu chỉnh ngoài theo TPS',vectorTable('Phụ thuộc mức mở bướm ga',TPS,['injAdjust','ignAdjust'],'options',['injAdjust','ignAdjust'],['Tăng/giảm phun (%)','Tăng/giảm góc (%)'],''),'')}</div>
  </div></div>`;
  addFormHandlers(el);
+ bindCrankIgnMode(el);
 }
 // SENSOR_CAL_ONE_POINT_V1: reference-curve shape is assumed; no invented beta/pull-up.
 const sensorCalSpec={
@@ -5365,7 +5410,7 @@ async function exportAllLogsOneClick(){
       const names=['autoMode','runRequired','runLatches','stopRearms','blockedStarts'];
       if(raw){const f=raw.trim().split(/\s+/);
         if(f[0]==='SEQAUTO'&&f[1]==='1'&&f.length===names.length+2&&f.slice(2).every(x=>/^\d+$/.test(x)))
-          data.seq720Auto={...Object.fromEntries(names.map((name,i)=>[name,Number(f[i+2])])),crankBelowRpm:1000,stopSilenceUs:1000000,compressionLabelInferred:1,strokeVerified:false};
+          data.seq720Auto={...Object.fromEntries(names.map((name,i)=>[name,Number(f[i+2])])),crankBelowRpm:1000,stopSilenceUs:200000,compressionLabelInferred:1,strokeVerified:false};
         else data.errors.push({command:'SEQAUTO/PARSE',error:'Invalid automatic sequential status'});
       }
     }
@@ -6041,7 +6086,7 @@ function setUSBState(){
  $('btnSelectMap').disabled=!connected||transferBusy;
  $('btnConnect').disabled=transferBusy||linkConnecting;
  if($('btnLearnTPS'))$('btnLearnTPS').disabled=!connected||transferBusy||isLearningTPS;
- if(connected&&benchUSB.hasEngineRun&&/(?:^| )OUTPUT_EXPERIMENTAL=1(?: |$)/.test(benchUSB.buildInfo||''))changeLiveMode('ECU THỰC · OUTPUT THỬ NGHIỆM','V362 · ĐỀ 5 ms · INJ/IGN/BƠM/QUẠT có đầu ra · CHỈ TẢI GIẢ · '+link);
+  if(connected&&benchUSB.hasEngineRun&&/(?:^| )OUTPUT_EXPERIMENTAL=1(?: |$)/.test(benchUSB.buildInfo||''))changeLiveMode('ECU THỰC · OUTPUT THỬ NGHIỆM',(/(?:^| )R6EDGE=1(?: |$)/.test(benchUSB.buildInfo||'')?'V363 · CRANKIGN MODE '+(/(?:^| )CRANKIGN=2(?: |$)/.test(benchUSB.buildInfo||'')?'2 DEFAULT 5 ms':'SELECTABLE')+' · RESTART 360/200 ms':'V363 · CRANKIGN SELECTABLE')+' · INJ/IGN/BƠM/QUẠT có đầu ra · CHỈ TẢI GIẢ · '+link);
  else if(connected&&benchUSB.hasEngineRun&&/(?:^| )V357L=1(?: |$)/.test(benchUSB.buildInfo||''))changeLiveMode('ECU THỰC · BENCH ONLY','V357L TH80 ADAPTIVE ON · CKP Q2 · CẦN ĐO OSCILLOSCOPE · '+link);
  else if(connected&&benchUSB.hasEngineRun&&/(?:^| )V355R=1(?: |$)/.test(benchUSB.buildInfo||''))changeLiveMode('ECU THỰC · RUN THỬ NGHIỆM','V355R CRANK OUTPUT · TH80 HIGH OFF · VR 1.2k · phun sớm CRANK · PUMP 2s · chưa xác minh góc · '+link);
  else if(connected&&benchUSB.hasEngineRun&&/(?:^| )V354R=1(?: |$)/.test(benchUSB.buildInfo||''))changeLiveMode('ECU THỰC · RUN THỬ NGHIỆM','V354R FAST START TRACE · TH80 HIGH OFF · VR 1.2k · phun/lửa thật · PUMP 2s · chưa xác minh góc · '+link);

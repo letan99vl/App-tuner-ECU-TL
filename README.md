@@ -24,3 +24,13 @@ Số phiên bản app PB4 hiển thị cạnh logo ECU TL. Điện áp BAT hiể
 
 ## Quy ước phát hành cố định
 Mọi bản cập nhật của ứng dụng đều phát hành tại duy nhất https://letan99vl.github.io/App-tuner-ECU-TL/ (GitHub Pages từ main, thư mục gốc). Không đổi địa chỉ hoặc thêm hậu tố phiên bản vào link người dùng. Mỗi lần phát hành, tăng số PB cạnh logo và tăng tham số phiên bản nội bộ của các tài nguyên CSS/JS để tránh cache cũ. Kiểm thử bản mới trước khi cập nhật main. Người dùng tải lại trang nếu Bluefy đang giữ trang cũ.
+
+## PB4 — V363 HOT RESTART + CRANK IGNITION SELECT
+- Giữ giao diện mobile Blink-Redleo, Bluefy BLE, sáu thông số LIVE, nhãn PB4 và điện áp BAT bên trái nút Bluetooth.
+- Tab Tùy chọn có card "Đánh lửa khi đề · CRANK 360°": Mode 1 nạp ở cạnh lên R6, nhả khi có cạnh xuống R6 hợp lệ, timeout bảo vệ 6 ms; Mode 2 nạp ở cạnh lên R6, nhả sau 5 ms (mặc định). Có ĐỌC ECU, ÁP DỤNG RAM-only và đọc lại xác minh; mất nguồn trở về Mode 2.
+- Hot restart: sau 200 ms không có cạnh CKP hợp lệ và hai ngõ ra đã OFF, ECU cho phép CRANK 360° lại. Không có chân nhận biết nút đề riêng; nhận biết dựa trên CKP im lặng.
+- Yêu cầu firmware ECU tương thích có lệnh CRANKIGN và cờ R6EDGE=1 / OUTPUT_EXPERIMENTAL=1. Bản cập nhật này chỉ cập nhật Tuner HTML, không nạp hoặc thay đổi firmware. Nếu ECU chưa hỗ trợ, thao tác ĐỌC ECU sẽ báo lỗi thay vì xác nhận giả.
+- BENCH ONLY, chỉ dùng tải giả. Không thử bobin thật hoặc chạy xe đường khi chưa kiểm chứng bằng oscilloscope và phần cứng phù hợp.
+
+## Link phát hành cố định
+Mọi bản phát hành dùng duy nhất https://letan99vl.github.io/App-tuner-ECU-TL/ . Không đổi URL người dùng; chỉ thay đổi nội dung nhánh main.
