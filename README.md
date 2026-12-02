@@ -34,3 +34,11 @@ Mọi bản cập nhật của ứng dụng đều phát hành tại duy nhất 
 
 ## Link phát hành cố định
 Mọi bản phát hành dùng duy nhất https://letan99vl.github.io/App-tuner-ECU-TL/ . Không đổi URL người dùng; chỉ thay đổi nội dung nhánh main.
+
+## PB5 — Sửa nhập thông số trên điện thoại
+
+- Giữ thanh trên hai hàng trên màn hình hẹp, kể cả khi chiều cao viewport bị giảm; không để nút chen vào logo/BAT/Bluetooth.
+- Đưa RPM mục tiêu của trang bù lửa ga-lăng-ti lên trước phần diễn giải. Bàn phím số trong app giữ tên thông số, giá trị cũ/mới, đơn vị và bước tăng giảm gốc (RPM ±50). Hủy không thay đổi dữ liệu; Xác nhận chuyển đúng một lần qua handler change gốc, vẫn tuân thủ các điều kiện kiểm tra và ghi ECU gốc. Các input máy tính giữ nguyên.
+- Sửa nhóm trang Tùy chọn để đủ 8 card V363; có nhóm Lửa khi đề riêng. Khôi phục cảnh báo CKP yên ít nhất 1 giây cho thao tác đổi CRANKIGN thủ công theo file nguồn V363, tách khỏi ngưỡng hot restart 200 ms.
+- QA Chromium cảm ứng offline: 390×650, 390×360, 360×600, 320×568, 844×390 và desktop 1440×900; thử nhập RPM, ±50, hủy, xác nhận, từ chối ngoài giới hạn, đổi trang hủy bản nháp, map 420 ô, chọn vùng 9 ô và bàn phím map. Chưa xác minh trên iPhone/Bluefy hoặc ECU thật.
+- Duy nhất URL https://letan99vl.github.io/App-tuner-ECU-TL/ ; cache key tài nguyên v=5, số PB5 cạnh logo.

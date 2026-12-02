@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0b0d11">
   <meta name="description" content="ECU TL — giao diện tuner ECU tiếng Việt, phong cách đỏ đen, thử nghiệm trên Chrome.">
-  <title>ECU TL V363 HOT RESTART + CRANK IGNITION SELECT · PB4</title>
+  <title>ECU TL V363 HOT RESTART + CRANK IGNITION SELECT · PB5</title>
 <style>
 :root{color-scheme:dark;--bg:#080a0e;--panel:#12151c;--panel-2:#171b24;--panel-3:#1c202a;--line:#2a303c;--line-soft:#222733;--ink:#f4f5f8;--muted:#8e98a8;--muted-2:#6e788a;--red:#ed3045;--red-bright:#ff5062;--red-soft:#3b1921;--blue:#6da6e2;--amber:#ffc183;--success:#2fd79b;--radius:13px;--shadow:0 16px 70px #00000040}
 *{box-sizing:border-box}html{min-height:100%;height:100%;scroll-behavior:smooth}body{margin:0;min-height:100vh;height:100vh;overflow:hidden;background:var(--bg);color:var(--ink);font-family:Inter,"Segoe UI",Arial,sans-serif;font-size:13px;font-weight:400;line-height:1.5}button,input,select{font:inherit}button{cursor:pointer}.shell{min-height:100vh;height:100vh;display:flex;flex-direction:column}.main{flex:1;min-height:0;display:flex;flex-direction:column}.workspace{flex:1;min-height:0;display:flex;flex-direction:column}.tab-content{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column}button:focus-visible,[tabindex]:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #ff5e6e;outline-offset:2px}button:disabled{cursor:not-allowed;opacity:.45}h1,h2,h3,p{margin:0}b,strong{font-weight:700}.svg-sprite{position:absolute;width:0;height:0;overflow:hidden}::selection{background:#fd4b62;color:#fff}
@@ -702,7 +702,7 @@ body.at334-mapview .telemetry,body.at334-mapview .diagnostic-row,body.at334-mapv
 @media(max-height:460px){.splash-scenes.tl-racing-scene{width:min(340px,85vw)}.splash-title{font-size:30px}.splash-progress{margin-top:10px}.splash-skip{margin-top:9px}}
 @media(prefers-reduced-motion:reduce){.splash{display:none}}
 </style>
-  <link rel="stylesheet" href="./mobile.css?v=4">
+  <link rel="stylesheet" href="./mobile.css?v=5">
 </head>
 <body>
   <svg class="svg-sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -838,7 +838,7 @@ body.at334-mapview .telemetry,body.at334-mapview .diagnostic-row,body.at334-mapv
     <header class="topbar">
       <div class="brand" aria-label="ECU TL">
         <div class="brand-icon"><svg viewBox="0 0 170 135"><use href="#logo-rabbit"/></svg></div>
-        <div class="brand-copy"><b>ECU <span>TL</span> <span id="tlAppPB" class="tl-app-pb" title="Phiên bản ứng dụng">PB4</span></b><small>TUNER STUDIO</small></div>
+        <div class="brand-copy"><b>ECU <span>TL</span> <span id="tlAppPB" class="tl-app-pb" title="Phiên bản ứng dụng">PB5</span></b><small>TUNER STUDIO</small></div>
         <span class="brand-separator"></span>
         <span class="build-tag">V092 · <b>ĐỌC MỚI HIỆN</b></span>
         <span id="outputModeTag" class="safe-top-tag" title="Chế độ firmware thực tế">CHƯA KẾT NỐI</span>
@@ -2819,13 +2819,13 @@ const v059PageState=Object.create(null);
 const v059PagePlan={
  idle:{labels:['Kích hoạt & RPM','Bù góc & Theo dõi'],groups:[[0,1],[2,3,4]],intro:true},
  accel:{labels:['Độ nhạy & Giới hạn','Bảng TPSdot','Ma trận từ → đến','Theo dõi & Nguyên lý'],groups:[[0,1],[2],[3],[4,5]],intro:true},
- options:{labels:['TPS & AFR','Tùy chọn & Bù map','Bù MAP & IAT','Hiệu chỉnh TPS ngoài'],groups:[[0,1],[2,3],[4,5],[6]]},
+ options:{labels:['Lửa khi đề','TPS & AFR','Tùy chọn & Bù map','Bù MAP & IAT','Hiệu chỉnh TPS ngoài'],groups:[[0],[1,2],[3,4],[5,6],[7]]},
  sensors:{labels:['Điện áp thật & Học TPS','Hiệu chuẩn AFR & ECT','Hiệu chuẩn IAT & MAP'],groups:[[0,1],[2,3],[4,5,6]]},
  info:{labels:['Giám sát TLE & an toàn','Giao diện & FRAM','Thông tin & Oxy'],groups:[[0,5],[1,2],[3,4]]}
 };
 function mountSettingsPager(content, tabId){
  const basePlan=v059PagePlan[tabId];if(!basePlan)return;
- const plan=innerHeight>=860&&tabId==='options'?{labels:['Hiệu chỉnh & Tùy chọn','Bảng bù MAP / IAT / TPS'],groups:[[0,1,2,3],[4,5,6]]}:
+ const plan=innerHeight>=860&&tabId==='options'?{labels:['Lửa khi đề','Hiệu chỉnh & Tùy chọn','Bảng bù MAP / IAT / TPS'],groups:[[0],[1,2,3,4],[5,6,7]]}:
    innerHeight>=860&&tabId==='accel'?{labels:['Độ nhạy & Giới hạn','Bảng TPSdot & Ma trận','Theo dõi & Nguyên lý'],groups:[[0,1],[2,3],[4,5]],intro:true}:basePlan;
  const root=content.querySelector('.settings-container');const source=root?.querySelector('.settings-grid');
  if(!root||!source)return;
@@ -3509,7 +3509,7 @@ function bindCrankIgnMode(root){
    if(busy)return;
    const mode=Number(select.value);
    if(![1,2].includes(mode))return;
-   if(!confirm('Chỉ đổi khi động cơ đã dừng hoàn toàn. ECU yêu cầu CKP yên ít nhất 200 ms. Áp dụng chế độ đánh lửa đề '+mode+'?'))return;
+   if(!confirm('Chỉ đổi khi động cơ đã dừng hoàn toàn. ECU yêu cầu CKP yên ít nhất 1 giây. Áp dụng chế độ đánh lửa đề '+mode+'?'))return;
    busy=true;readBtn.disabled=true;applyBtn.disabled=true;
    try{
      const ack=await benchUSB.request('CRANKIGN '+mode,4000);
@@ -7746,6 +7746,6 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden&&session){s
 window.tlAfr334Mount(state.active,el('tabContent'));
 })();
 </script>
-  <script src="./mobile.js?v=4"></script>
+  <script src="./mobile.js?v=5"></script>
 </body>
 </html>

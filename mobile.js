@@ -118,3 +118,64 @@ new MutationObserver(syncBattery).observe(source,{childList:true,subtree:true,ch
 new MutationObserver(syncBattery).observe(link,{attributes:true,attributeFilter:['class']});
 syncBattery();setInterval(syncBattery,500);
 })();
+
+/* PB5: mobile settings keypad. No native keyboard, no mutation until explicit confirmation. */
+(function(){
+'use strict';
+const root=document.documentElement,content=document.getElementById('tabContent');
+if(!content||document.getElementById('tlFormKeypad'))return;
+const selector='.settings-container input[type="number"][data-model]';
+const saved=new WeakMap();let editing=null,draft='',replaceFirst=true;
+const el=(tag,id,text,cls)=>{const n=document.createElement(tag);if(id)n.id=id;if(text)n.textContent=text;if(cls)n.className=cls;return n;};
+const button=(id,text,action)=>{const b=el('button',id,text);b.type='button';b.addEventListener('click',action);return b;};
+const panel=el('section','tlFormKeypad');panel.hidden=true;panel.setAttribute('aria-label','Bàn phím chỉnh thông số');
+const head=el('div','','','tl-form-head'),title=el('span','tlFormLabel'),cancel=button('tlFormCancel','Hủy',()=>close());head.append(title,cancel);
+const values=el('div','','','tl-form-values'),old=el('small','tlFormOld'),value=el('strong','tlFormValue'),unit=el('small','tlFormUnit'),steps=el('div','','','tl-form-step');
+const down=button('tlFormDown','−',()=>bump(-1)),up=button('tlFormUp','+',()=>bump(1));steps.append(down,up);values.append(old,value,unit,steps);
+const grid=el('div','','','tl-form-grid');
+for(const k of ['1','2','3','⌫','4','5','6','C','7','8','9','±','0','.','Xác nhận']){const b=button(k==='Xác nhận'?'tlFormApply':'tlFormKey'+grid.children.length,k,()=>press(k));b.dataset.key=k;grid.append(b);}
+const hint=el('div','tlFormHint');hint.setAttribute('role','status');hint.setAttribute('aria-live','polite');panel.append(head,values,grid,hint);content.after(panel);
+function mobile(){return root.classList.contains('tl-mobile');}
+function current(){const e=editing,i=e?.input;return !!(e&&mobile()&&i.isConnected&&i.getClientRects().length&&!i.disabled&&i.hasAttribute('data-tl-number')&&hasReadTab()&&!nvBulkOperation&&state.profile===e.profile&&state.active===e.tab&&benchUSB._epoch===e.epoch&&benchUSB.connected===e.connected&&i.value===e.before);}
+function labelFor(i){const row=i.closest('.setting-row'),cell=i.closest('td'),tr=cell?.parentElement;return i.getAttribute('aria-label')||row?.querySelector('label')?.textContent?.trim()||(tr?((tr.cells[0]?.textContent||'').trim()+' · '+(i.closest('table')?.tHead?.rows[0]?.cells[cell.cellIndex]?.textContent||'').trim()):i.dataset.key);}
+function close(){if(editing)editing.input.classList.remove('tl-number-active');editing=null;draft='';panel.hidden=true;root.classList.remove('tl-form-kp-open');}
+function prepare(){
+ const on=mobile();
+ for(const i of content.querySelectorAll(selector)){
+   if(on&&!saved.has(i)&&!i.readOnly){saved.set(i,{mode:i.getAttribute('inputmode')});i.readOnly=true;i.setAttribute('inputmode','none');i.setAttribute('data-tl-number','');}
+   else if(!on&&saved.has(i)){const previous=saved.get(i);i.readOnly=false;if(previous.mode===null)i.removeAttribute('inputmode');else i.setAttribute('inputmode',previous.mode);i.removeAttribute('data-tl-number');saved.delete(i);}
+ }
+ if(editing&&!current())close();
+}
+function open(i){
+ if(!mobile()||!i.hasAttribute('data-tl-number')||i.disabled||!i.getClientRects().length||!hasReadTab()||nvBulkOperation)return;
+ if(editing?.input===i){return;}close();i.blur();
+ const lo=i.min!==''?Number(i.min):null,hi=i.max!==''?Number(i.max):null,step=Number(i.step);
+ editing={input:i,before:i.value,profile:state.profile,tab:state.active,epoch:benchUSB._epoch,connected:benchUSB.connected,lo,hi,step:Number.isFinite(step)&&step>0?step:1,unit:i.closest('.input-pack')?.querySelector('.unit')?.textContent?.trim()||'',integer:i.dataset.model==='idle'&&['idleCold','idleHot'].includes(i.dataset.key)||i.dataset.model==='accel'&&i.dataset.key==='fromToPct'};
+ draft=i.value;replaceFirst=true;title.textContent=labelFor(i);old.textContent='Đang: '+(i.value||'—');unit.textContent=editing.unit;
+ down.textContent='−'+editing.step;up.textContent='+'+editing.step;down.setAttribute('aria-label','Giảm '+editing.step);up.setAttribute('aria-label','Tăng '+editing.step);
+ i.classList.add('tl-number-active');panel.hidden=false;root.classList.add('tl-form-kp-open');paint();
+ requestAnimationFrame(()=>{if(editing?.input===i)i.scrollIntoView({block:'nearest',inline:'nearest',behavior:'instant'});});
+}
+function paint(error){if(!editing)return;value.textContent=draft||'—';const e=editing;hint.dataset.error=error?'1':'0';hint.textContent=error||(e.lo!==null||e.hi!==null?'Dải: '+(e.lo??'—')+' – '+(e.hi??'—')+' '+e.unit+' · ':'')+'Chỉ đổi khi xác nhận.';grid.querySelector('[data-key="±"]').disabled=e.lo!==null&&e.lo>=0;grid.querySelector('[data-key="."]').disabled=!!e.integer;}
+function bump(sign){if(!current()){close();return;}let n=Number(draft);if(!Number.isFinite(n)||draft.trim()==='')n=Number(editing.before)||0;n=Number((n+sign*editing.step).toFixed(6));if(editing.lo!==null)n=Math.max(editing.lo,n);if(editing.hi!==null)n=Math.min(editing.hi,n);draft=String(n);replaceFirst=false;paint();}
+function press(k){
+ if(!current()){close();return;}
+ if(k==='Xác nhận'){
+   if(!/^-?(?:\d+(?:\.\d*)?|\.\d+)$/.test(draft)){paint('Nhập số hợp lệ trước khi xác nhận.');return;}
+   const e=editing,n=Number(draft);if(!Number.isFinite(n)||e.integer&&!Number.isInteger(n)){paint('Giá trị không hợp lệ.');return;}
+   if((e.lo!==null&&n<e.lo)||(e.hi!==null&&n>e.hi)){paint('Giá trị ngoài dải cho phép.');return;}
+   const i=e.input,changed=e.before===''||n!==Number(e.before);close();if(!changed)return;
+   i.value=String(n);if(i.value===''){i.value=e.before;toast('Giá trị không hợp lệ.');return;}
+   i.dispatchEvent(new Event('change',{bubbles:true}));return;
+ }
+ if(k==='C'){draft='';replaceFirst=false;}else if(k==='⌫'){draft=draft.slice(0,-1);replaceFirst=false;}else if(k==='±'){if(editing.lo!==null&&editing.lo>=0)return;draft=draft.startsWith('-')?draft.slice(1):'-'+draft;replaceFirst=false;}else if(k==='.'){if(editing.integer)return;if(replaceFirst)draft='';replaceFirst=false;if(!draft.includes('.'))draft+=draft===''||draft==='-'?'0.':'.';}else{if(replaceFirst){draft='';replaceFirst=false;}if(draft.length<14)draft+=k;}
+ paint();
+}
+function target(e){const i=e.target.closest?.(selector);return i&&content.contains(i)&&i.hasAttribute('data-tl-number')?i:null;}
+document.addEventListener('click',e=>{const i=target(e);if(!mobile()||!i)return;e.preventDefault();e.stopPropagation();open(i);},true);
+document.addEventListener('keydown',e=>{if(!mobile())return;const i=target(e);if(i&&(e.key==='Enter'||e.key===' ')){e.preventDefault();e.stopImmediatePropagation();open(i);}else if(editing&&e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();close();}},true);
+new MutationObserver(prepare).observe(content,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden','disabled']});
+new MutationObserver(prepare).observe(root,{attributes:true,attributeFilter:['class']});
+window.addEventListener('pagehide',close);setInterval(()=>{if(editing&&!current())close();},300);prepare();
+})();
