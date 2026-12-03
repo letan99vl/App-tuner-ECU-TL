@@ -42,3 +42,9 @@ Mọi bản phát hành dùng duy nhất https://letan99vl.github.io/App-tuner-E
 - Sửa nhóm trang Tùy chọn để đủ 8 card V363; có nhóm Lửa khi đề riêng. Khôi phục cảnh báo CKP yên ít nhất 1 giây cho thao tác đổi CRANKIGN thủ công theo file nguồn V363, tách khỏi ngưỡng hot restart 200 ms.
 - QA Chromium cảm ứng offline: 390×650, 390×360, 360×600, 320×568, 844×390 và desktop 1440×900; thử nhập RPM, ±50, hủy, xác nhận, từ chối ngoài giới hạn, đổi trang hủy bản nháp, map 420 ô, chọn vùng 9 ô và bàn phím map. Chưa xác minh trên iPhone/Bluefy hoặc ECU thật.
 - Duy nhất URL https://letan99vl.github.io/App-tuner-ECU-TL/ ; cache key tài nguyên v=5, số PB5 cạnh logo.
+
+## PB6 — Sửa chống che giao diện + tính năng Tuner V365
+- Cùng URL GitHub Pages; cache key v=6. Giữ các chức năng và giao thức PB5, bổ sung A1–A4 trực tiếp, menu cuộn độc lập và bàn phím số dùng visualViewport cho map, RPM, bước chỉnh, điền vùng, cảm biến và các ô số khác. Hủy không sửa dữ liệu; xác nhận gọi handler gốc. Không render lại trang khi xoay màn hình.
+- Nhập tqECU REDLEO đủ 4 bộ (3.360 ô), kiểm tra trục/đơn vị, đọc CRC gốc, xác nhận hai bước khi máy dừng, lưu và xác minh từng bộ; không sửa các ô khác hay map đang chọn. Không đảm bảo giao dịch nguyên tử qua 4 bộ nếu mất nguồn giữa chừng.
+- CRANKIGN hỗ trợ xác nhận FRAM từ V365 và phản hồi RAM_ONLY của firmware cũ. Dải nhập giới hạn tua 2.000–15.000 RPM; giá trị mặc định cũ 11.500 giữ nguyên, giới hạn thực phụ thuộc firmware. Không thay đổi giới hạn Auto Tune hay bảo vệ firmware. Không đổi firmware; BENCH ONLY. Không sử dụng bản LAB offline để thay thế toàn bộ website.
+- Kiểm tra cú pháp JS và thử parser/luồng ghép 4 map với transport giả trước khi commit; chưa xác minh Bluefy/ECU thật trên bản web tích hợp.

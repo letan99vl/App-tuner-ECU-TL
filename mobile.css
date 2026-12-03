@@ -150,3 +150,46 @@
  .tl-mobile #tlFormValue{font-size:17px}
  .tl-mobile #tlFormCancel,.tl-mobile .tl-form-step button{min-height:24px}
 }
+
+/* PB6 responsive input and zoom. Keep every action reachable on narrow/short viewports. */
+:root{--tl-vh:100dvh;--tl-vw:100vw;--tl-vx:0px;--tl-vy:0px}
+.tl-mobile .shell{height:var(--tl-vh)!important;min-height:0!important}
+.tl-mobile .topbar-actions:not(.tl-more-open){display:grid!important;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:3px!important;overflow:visible!important;min-width:0}
+.tl-mobile .topbar-actions:not(.tl-more-open)>.topbtn{min-width:0!important;max-width:100%;white-space:normal!important;line-height:1.1;padding:4px 2px!important;font-size:11px!important}
+.tl-mobile .topbar-actions:not(.tl-more-open)>#btnEngineStop:not([hidden]){min-width:0!important;font-size:9px!important;overflow-wrap:anywhere}
+.tl-mobile .topbar-actions.tl-more-open{position:fixed!important;top:calc(var(--tl-vy) + 4px);left:calc(var(--tl-vx) + 4px);width:calc(var(--tl-vw) - 8px)!important;max-height:calc(var(--tl-vh) - 8px)!important;z-index:10001;overflow:auto!important;align-content:flex-start;display:flex!important;flex-wrap:wrap!important;gap:5px!important;padding:8px!important;background:#131923;border:1px solid #506174;border-radius:9px;box-shadow:0 8px 40px #000c}
+.tl-mobile .topbar:has(.tl-more-open){z-index:10001}
+.tl-mobile .topbar-actions.tl-more-open>#tlMore{order:-2;flex:1 0 100%;min-height:37px}
+.tl-mobile .topbar-actions.tl-more-open>#btnEngineStop:not([hidden]){order:-1}
+.tl-mobile #tlTouchBar:not([hidden]){display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr));overflow:visible!important;gap:3px!important;padding:3px 4px!important;min-width:0}
+.tl-mobile #tlTouchBar>button{min-width:0!important;max-width:100%;min-height:29px;padding:3px 2px!important;white-space:normal!important;font-size:11px!important;line-height:1.1}
+.tl-mobile #tlTouchBar>span{text-align:center}
+@media(min-width:701px){.tl-mobile #tlTouchBar:not([hidden]){grid-template-columns:repeat(12,minmax(0,1fr))}}
+.tl-mobile #tlFormKeypad:not([hidden]),.tl-mobile #tlKeypad:not([hidden]){position:fixed!important;left:calc(var(--tl-vx) + 4px)!important;top:auto!important;bottom:calc(100vh - var(--tl-vy) - var(--tl-vh) + 4px)!important;width:calc(var(--tl-vw) - 8px)!important;max-width:none!important;max-height:calc(var(--tl-vh) - 8px)!important;z-index:10010!important;box-sizing:border-box;display:flex!important;flex-direction:column;gap:5px;padding:7px!important;overflow-y:auto!important;border:1px solid #526b7c;border-radius:9px;background:#111820;box-shadow:0 0 0 100vmax #0009;overscroll-behavior:contain}
+.tl-mobile #tlFormKeypad[hidden],.tl-mobile #tlKeypad[hidden]{display:none!important}
+.tl-mobile #tlFormKeypad .tl-form-head,.tl-mobile #tlKeypad .tl-kp-head{flex:none;position:sticky;top:0;z-index:1;background:#111820;min-height:28px}
+.tl-mobile #tlKeypad .tl-kp-head span{white-space:normal;overflow:visible;overflow-wrap:anywhere;line-height:1.15}
+.tl-mobile #tlKpClose{width:auto;min-width:43px;font-size:13px;font-weight:750}
+.tl-mobile .tl-form-values{flex:none;flex-wrap:wrap}
+.tl-mobile #tlFormValue{overflow-wrap:anywhere;white-space:normal}
+.tl-mobile .tl-form-grid,.tl-mobile .tl-kp-grid{grid-template-columns:repeat(4,minmax(0,1fr));flex:0 0 auto;gap:4px}
+.tl-mobile .tl-form-grid button,.tl-mobile .tl-kp-grid button{min-height:35px}
+.tl-mobile .tl-pb6-actions{position:sticky;bottom:0;flex:none;display:flex;gap:5px;background:#111820;padding:4px 0 0;z-index:2}
+.tl-mobile .tl-pb6-actions button{flex:1;min-width:0;min-height:39px;padding:5px;border:1px solid #51c795;border-radius:6px;background:#176044;color:white;font-size:14px;font-weight:850}
+.tl-mobile .tl-pb6-actions button[id$="Stop"]{background:#9b2635;border-color:#ff8e99;font-size:12px}
+.tl-mobile .tl-pb6-actions button[hidden]{display:none!important}
+.tl-mobile .tl-keypad-open #tlSelectionPad:not([hidden]){bottom:0}
+.tl-mobile .tl-map-kp-open .tl-keypad-open>#gridWrap{min-height:0}
+.tl-mobile #tlFormHint{overflow-wrap:anywhere}
+.tl-mobile input[data-tl-number]{font-size:16px!important}
+.tl-mobile .modal,.tl-mobile .ecu-log-panel,.tl-mobile .io-test-dialog{max-height:calc(var(--tl-vh) - 16px)!important;min-height:0!important}
+.tl-mobile .ecu-log-panel{overflow:auto!important;overscroll-behavior:contain}
+.tl-mobile .ecu-log-panel>*{flex-shrink:0}
+.tl-mobile .ecu-log-panel .ecu-log-table-wrap{min-height:180px}
+.tl-mobile .v059-page,.tl-mobile .settings-container:not(.v059-panel){overflow:auto!important;overscroll-behavior:contain}
+@media(max-height:520px){
+ .tl-mobile .tl-form-grid,.tl-mobile .tl-kp-grid{grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}
+ .tl-mobile .tl-form-grid button,.tl-mobile .tl-kp-grid button{min-height:29px;font-size:15px}
+ .tl-mobile .tl-pb6-actions button{min-height:33px}
+}
+@media(max-width:360px){.tl-mobile .topbar-actions:not(.tl-more-open)>.topbtn{font-size:10px!important}.tl-mobile #tlTouchBar>button{font-size:10px!important}.tl-mobile .tl-form-step button{min-width:30px;padding:2px 3px}}
