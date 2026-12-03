@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0b0d11">
   <meta name="description" content="ECU TL — giao diện tuner ECU tiếng Việt, phong cách đỏ đen, thử nghiệm trên Chrome.">
-  <title>ECU TL PB6 · V365 TUNER FEATURES · BENCH</title>
+  <title>ECU TL V365 SHARED4 · FIRST READ B64 · PB7</title>
 <style>
 :root{color-scheme:dark;--bg:#080a0e;--panel:#12151c;--panel-2:#171b24;--panel-3:#1c202a;--line:#2a303c;--line-soft:#222733;--ink:#f4f5f8;--muted:#8e98a8;--muted-2:#6e788a;--red:#ed3045;--red-bright:#ff5062;--red-soft:#3b1921;--blue:#6da6e2;--amber:#ffc183;--success:#2fd79b;--radius:13px;--shadow:0 16px 70px #00000040}
 *{box-sizing:border-box}html{min-height:100%;height:100%;scroll-behavior:smooth}body{margin:0;min-height:100vh;height:100vh;overflow:hidden;background:var(--bg);color:var(--ink);font-family:Inter,"Segoe UI",Arial,sans-serif;font-size:13px;font-weight:400;line-height:1.5}button,input,select{font:inherit}button{cursor:pointer}.shell{min-height:100vh;height:100vh;display:flex;flex-direction:column}.main{flex:1;min-height:0;display:flex;flex-direction:column}.workspace{flex:1;min-height:0;display:flex;flex-direction:column}.tab-content{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column}button:focus-visible,[tabindex]:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #ff5e6e;outline-offset:2px}button:disabled{cursor:not-allowed;opacity:.45}h1,h2,h3,p{margin:0}b,strong{font-weight:700}.svg-sprite{position:absolute;width:0;height:0;overflow:hidden}::selection{background:#fd4b62;color:#fff}
@@ -545,8 +545,8 @@ html,body{height:100%;overflow:hidden}
 #mapTransferStrip .map-transfer-head{font-size:16px;line-height:1.4}#mapTransferStrip .map-transfer-status{font-size:15px;line-height:1.45;margin:14px 0}#mapTransferStrip .map-transfer-track{height:13px;margin:11px 0}#mapTransferStrip .map-transfer-clock{font-size:13px}
 #mapTransferStrip.indeterminate .map-transfer-fill{width:32%!important;animation:compTransfer 1.25s ease-in-out infinite}@keyframes compTransfer{0%{transform:translateX(-100%)}100%{transform:translateX(320%)}}
 #mapTransferStrip[data-status="ok"]{border-color:#47bc91}#mapTransferStrip[data-status="fail"]{border-color:#d76a76}
-#btnReadCurrent,#btnRead,#btnSaveCurrent,#btnWrite,#btnApplyLive{font-size:13px!important;font-weight:800;min-height:34px;padding:6px 12px!important;display:inline-flex!important;align-items:center;white-space:nowrap}
-#btnReadCurrent,#btnRead{background:#214b70;border:1px solid #69adf0;color:#f2f9ff}#btnSaveCurrent,#btnWrite{background:#176646;border:1px solid #63d9a1;color:#fff}#btnApplyLive{background:#76521f;border-color:#e4b360;color:#fff3d4}#btnReadCurrent:disabled,#btnRead:disabled,#btnSaveCurrent:disabled,#btnWrite:disabled,#btnApplyLive:disabled{opacity:.46;cursor:not-allowed}
+#btnReadCurrent,#btnRead,#btnSaveCurrent,#btnWrite{font-size:13px!important;font-weight:800;min-height:34px;padding:6px 12px!important;display:inline-flex!important;align-items:center;white-space:nowrap}
+#btnReadCurrent,#btnRead{background:#214b70;border:1px solid #69adf0;color:#f2f9ff}#btnSaveCurrent,#btnWrite{background:#176646;border:1px solid #63d9a1;color:#fff}#btnReadCurrent:disabled,#btnRead:disabled,#btnSaveCurrent:disabled,#btnWrite:disabled{opacity:.46;cursor:not-allowed}
 .topbar{height:auto!important;min-height:45px;flex-wrap:nowrap;align-items:center;padding:5px 10px!important}.topbar-actions{min-width:0;flex:1 1 auto;flex-wrap:wrap;justify-content:flex-start!important;overflow:visible!important;gap:5px!important}.topbar-actions>.topbtn{flex-shrink:0}#btnRunMap{display:none!important}@media(max-width:900px){.topbar{flex-wrap:wrap}.topbar-actions{flex-basis:100%}}.workspace-foot #cellStatus{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 /* Prevent the oversized panels: align to top and use their natural height. */
 .v059-page{overflow:auto!important;display:block!important}.v059-page[hidden]{display:none!important}.v059-page .v059-grid,.v059-page .v059-grid.v059-has-note{grid-template-rows:auto!important;grid-auto-rows:auto!important;align-content:start!important;align-items:start!important;max-height:none!important;overflow:visible!important;gap:12px!important;flex:none!important}
@@ -665,44 +665,7 @@ body.at334-mapview .telemetry,body.at334-mapview .diagnostic-row,body.at334-mapv
 @media(max-width:900px){#at334workspace .at-controls{gap:4px}#at334workspace .at-display{margin-left:0}#at334workspace .at-stats small{font-size:9px}#at334workspace .at-stats strong{font-size:15px}#at334workspace .at-nav button,#at334workspace .at-actions button{font-size:11px;padding:4px 6px}}
 @media(max-width:700px){#at334workspace{padding:4px;gap:4px}#at334workspace .at-map-head span{font-size:10px}#at334workspace .at-legend,#at334workspace .at-inspector{font-size:10px}}
 </style>
-<style id="tl-racing-intro-css">
-/* Branding only. Same 4.5-second startup and existing Skip handler. */
-.splash-inner{width:min(94vw,650px)}
-.splash-overline{font-size:10px;letter-spacing:clamp(1.5px,.65vw,4px)}
-.splash-scenes.tl-racing-scene{width:min(520px,94vw);height:auto;aspect-ratio:440/250;margin:4px 0 0;position:relative}
-.tl-racing-scene>svg{display:block;width:100%;height:100%;overflow:visible}
-.splash-title{margin-top:4px;line-height:1.15}
-.splash-subtitle{letter-spacing:2.6px;text-align:center}
-.splash-progress{margin-top:22px}
-.tl-turtle-phase{animation:tlTurtlePhase 4.5s linear both;transform-origin:220px 150px}
-.tl-ecu-install{animation:tlEcuInstall 4.5s cubic-bezier(.4,0,.25,1) both;transform-origin:0 0}
-.tl-install-arm{animation:tlInstallArm 4.5s cubic-bezier(.4,0,.25,1) both;fill:none;stroke-linecap:round;stroke-linejoin:round}
-.tl-install-hand{animation:tlInstallHand 4.5s cubic-bezier(.4,0,.25,1) both}
-.tl-ecu-led{animation:tlEcuLed 4.5s linear both}
-.tl-power{animation:tlPower 4.5s linear both;transform-origin:220px 129px;opacity:0}
-.tl-flash{animation:tlFlash 4.5s linear both;opacity:0;transform-origin:220px 129px}
-.tl-rabbit-phase{animation:tlRabbitPhase 4.5s linear both;opacity:0;transform-origin:220px 129px}
-.tl-speed{animation:tlSpeed 4.5s linear both;opacity:0}
-.tl-label-ready{animation:tlReady 4.5s linear both}
-.tl-label-power{animation:tlPowerLabel 4.5s linear both;opacity:0}
-.tl-label-racing{animation:tlRacingLabel 4.5s linear both;opacity:0}
-@keyframes tlTurtlePhase{0%,46%{opacity:1;transform:translateY(0) scale(1)}50%{opacity:1;transform:translateY(-3px) scale(1.035)}57%,100%{opacity:0;transform:translateY(-8px) scale(.78)}}
-@keyframes tlEcuInstall{0%,16%{transform:translate(315px,110px) rotate(-8deg)}30%{transform:translate(263px,53px) rotate(-14deg)}40%,100%{transform:translate(180px,79px) rotate(-10deg)}}
-@keyframes tlInstallArm{0%,16%{d:path('M263 141 Q284 154 315 136')}30%{d:path('M263 141 Q300 87 263 79')}40%,100%{d:path('M263 141 Q249 73 201 104')}}
-@keyframes tlInstallHand{0%,16%{transform:translate(315px,136px)}30%{transform:translate(263px,79px)}40%,100%{transform:translate(201px,104px)}}
-@keyframes tlEcuLed{0%,39%{fill:#712631;opacity:.75}40%,43%{fill:#fff;opacity:1}44%,47%{fill:#ff4c64;opacity:.8}48%,100%{fill:#fff;opacity:1}}
-@keyframes tlPower{0%,39%{opacity:0;transform:scale(.55)}42%{opacity:.9;transform:scale(.8)}48%{opacity:.5;transform:scale(1.03)}52%{opacity:1;transform:scale(1.18)}61%,100%{opacity:0;transform:scale(1.55)}}
-@keyframes tlFlash{0%,48%{opacity:0;transform:scale(.45)}53%{opacity:1;transform:scale(1)}59%,100%{opacity:0;transform:scale(1.5)}}
-@keyframes tlRabbitPhase{0%,49%{opacity:0;transform:translateX(-25px) scale(.72)}54%{opacity:.35;transform:translateX(-20px) scale(.85)}62%,75%{opacity:1;transform:translateX(-13px) scale(1)}80%{opacity:1;transform:translateX(-27px) scale(.95)}90%{opacity:1;transform:translateX(32px) scale(1.05)}100%{opacity:1;transform:translateX(25px) scale(1)}}
-@keyframes tlSpeed{0%,60%{opacity:0;transform:translateX(20px)}68%{opacity:.45;transform:translateX(0)}79%{opacity:.2;transform:translateX(15px)}88%{opacity:1;transform:translateX(-20px)}100%{opacity:.65;transform:translateX(-35px)}}
-@keyframes tlReady{0%,37%{opacity:1}40%,100%{opacity:0}}
-@keyframes tlPowerLabel{0%,37%{opacity:0}41%,53%{opacity:1}59%,100%{opacity:0}}
-@keyframes tlRacingLabel{0%,54%{opacity:0}62%,100%{opacity:1}}
-@media(max-width:480px){.splash-title{font-size:36px}.splash-subtitle{font-size:9px;letter-spacing:1.5px}.splash-progress{margin-top:17px}}
-@media(max-height:460px){.splash-scenes.tl-racing-scene{width:min(340px,85vw)}.splash-title{font-size:30px}.splash-progress{margin-top:10px}.splash-skip{margin-top:9px}}
-@media(prefers-reduced-motion:reduce){.splash{display:none}}
-</style>
-  <link rel="stylesheet" href="./mobile.css?v=6">
+  <link rel="stylesheet" href="./mobile.css?v=7">
 </head>
 <body>
   <svg class="svg-sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -719,113 +682,24 @@ body.at334-mapview .telemetry,body.at334-mapview .diagnostic-row,body.at334-mapv
       <circle cx="152" cy="72" r="3.5" fill="#14171d"/><path d="M155 83L160 82" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
     </symbol>
     <symbol id="logo-rabbit" viewBox="0 0 170 135">
-      <defs>
-        <linearGradient id="tl-fur" x2=".75" y2="1"><stop stop-color="#fffaf4"/><stop offset=".55" stop-color="#d4dce4"/><stop offset="1" stop-color="#8899ad"/></linearGradient>
-        <linearGradient id="tl-race-red" x2=".7" y2="1"><stop stop-color="#ff7580"/><stop offset=".37" stop-color="#f2384c"/><stop offset="1" stop-color="#870d28"/></linearGradient>
-        <linearGradient id="tl-visor" x2=".8" y2="1"><stop stop-color="#4b647e"/><stop offset=".5" stop-color="#171f2b"/><stop offset="1" stop-color="#070a12"/></linearGradient>
-      </defs>
-      <!-- Speed signature and far limbs. -->
-      <g fill="none" stroke-linecap="round"><path d="M6 68H44M1 81H32M15 96H39" stroke="#f53d54" stroke-width="3.8"/><path d="M8 74H26M5 104H18" stroke="#ffb3ad" stroke-width="1.6"/></g>
-      <path d="M83 82Q102 81 118 91L143 84Q151 82 153 88Q155 93 147 96L117 104Q111 106 103 100L85 96Z" fill="#961a32" stroke="#280d1c" stroke-width="2.7" stroke-linejoin="round"/>
-      <path d="M78 95Q93 100 100 112L130 116Q141 119 139 125L101 126Q96 126 92 121L66 106Z" fill="#202a3a" stroke="#090d17" stroke-width="2.7" stroke-linejoin="round"/>
-      <path d="M118 116L139 116Q146 118 147 124L140 129L116 128Z" fill="url(#tl-race-red)" stroke="#370c19" stroke-width="2"/><path d="M119 126H143" stroke="#f8e8e8" stroke-width="2"/>
-      <!-- Sprinting torso and extended rear boot. -->
-      <path d="M93 64Q75 60 57 74Q42 83 46 96Q50 109 67 106L98 91L118 71Z" fill="url(#tl-race-red)" stroke="#360d1b" stroke-width="3" stroke-linejoin="round"/>
-      <path d="M52 87L68 77L82 81L64 94L48 97" fill="#f5ebed"/><path d="M71 102L87 91L100 92L82 104" fill="#671125"/>
-      <path d="M64 95Q71 98 70 105L39 118L24 117L13 125Q9 128 5 124Q1 120 7 116L28 103L44 103L54 96Z" fill="#202936" stroke="#0b0e16" stroke-width="2.5" stroke-linejoin="round"/>
-      <path d="M9 113L29 106L37 114L23 126L6 128Q0 125 3 120Z" fill="url(#tl-race-red)" stroke="#390c1c" stroke-width="2.4"/><path d="M5 125L23 123L32 116" fill="none" stroke="#f9e8e9" stroke-width="2"/>
-      <!-- ECU on back, retained after transformation. -->
-      <g transform="translate(43 61) rotate(-19)">
-        <rect width="32" height="22" rx="3" fill="#111923" stroke="#ffc0c5" stroke-width="1.6"/>
-        <path d="M3 4H29V17H3Z" fill="#293644"/><path d="M4 3H10M4 19H11M22 19H28" stroke="#798da1" stroke-width="1.2"/>
-        <path d="M32 5h4v12h-4" fill="#788596"/><path d="M35 7v8" stroke="#f6aeb6" stroke-width="1.6"/>
-        <text x="16" y="10" font-family="Arial,sans-serif" font-weight="900" font-size="6.5" text-anchor="middle" fill="#fff">ECU</text><text x="16" y="17" font-family="Arial,sans-serif" font-weight="900" font-size="7" text-anchor="middle" fill="#ff5069">TL</text><circle cx="27" cy="5" r="1.6" fill="#ff5b70"/>
-      </g>
-      <!-- Distinctive swept-back rabbit ears. -->
-      <path d="M108 52Q91 40 67 13Q61 5 66 3Q77 0 101 19Q116 32 122 47Z" fill="url(#tl-fur)" stroke="#283444" stroke-width="2.4"/>
-      <path d="M113 47Q107 30 100 9Q99 1 105 2Q118 8 132 32Q138 43 134 50Z" fill="url(#tl-fur)" stroke="#283444" stroke-width="2.4"/>
-      <path d="M108 43Q87 30 70 8Q89 14 113 40M125 39Q117 18 105 8Q108 24 120 43" fill="#ec8c9e" stroke="#b35370" stroke-width=".7" stroke-linejoin="round"/>
-      <!-- Racing helmet, visor, rabbit muzzle. -->
-      <path d="M95 67Q94 45 114 38Q136 30 151 45L163 57L158 74L144 86L121 86Q99 80 95 67Z" fill="url(#tl-fur)" stroke="#293341" stroke-width="2.6" stroke-linejoin="round"/>
-      <path d="M94 63Q94 40 115 35Q137 29 152 45L160 52L151 57L118 53L111 75L101 78Z" fill="url(#tl-race-red)" stroke="#3b1525" stroke-width="2.4" stroke-linejoin="round"/>
-      <path d="M99 50Q114 34 133 38L142 41L132 43L113 43L102 55Z" fill="#faf0ed"/><path d="M116 53L149 49L164 56L158 66L132 69L114 63Z" fill="url(#tl-visor)" stroke="#090f1a" stroke-width="2.2" stroke-linejoin="round"/>
-      <path d="M120 56L148 52L154 55L127 59Z" fill="#b9e9f7" opacity=".8"/><path d="M144 61L156 58" stroke="#ff5368" stroke-width="2.4" stroke-linecap="round"/>
-      <path d="M143 68Q154 64 165 69L166 75L158 80L142 83L131 77Z" fill="#fff5ef" stroke="#293341" stroke-width="1.4"/>
-      <path d="M161 68L168 70L165 75L160 73Z" fill="#1a1d28"/><path d="M149 79L158 78" stroke="#5a3841" stroke-width="1.7" stroke-linecap="round"/>
-      <path d="M101 68L110 62L120 69L118 79L107 82Z" fill="#9f1732" stroke="#491423" stroke-width="1.5"/><path d="M105 70L114 72L112 77L105 77Z" fill="#f1ecec"/>
-      <!-- Near arm drives forward in racing pose. -->
-      <path d="M99 75Q107 70 113 78L125 90L146 80Q153 77 156 83L157 90L128 105Q123 108 116 102L98 88Q92 83 99 75Z" fill="url(#tl-race-red)" stroke="#3b1424" stroke-width="2.5" stroke-linejoin="round"/>
-      <path d="M116 92L123 98L141 88" fill="none" stroke="#f7e8e7" stroke-width="3" stroke-linecap="round"/><path d="M145 80L155 77L163 81L162 89L153 94L146 88Z" fill="#202b39" stroke="#0b111b" stroke-width="2"/><path d="M153 81L159 84" stroke="#b6c5d5" stroke-width="1.6" stroke-linecap="round"/>
+      <path d="M29 88L8 96M43 101L17 111M33 72L4 73" stroke="#ff4153" stroke-width="8" stroke-linecap="round"/>
+      <path d="M76 68C70 43 67 22 76 8C91 13 99 42 101 59C108 35 124 12 136 15C140 30 125 56 118 74" fill="url(#rabbitRed)" stroke="#ff8791" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M84 45L82 19M119 45L132 25" fill="none" stroke="#561119" stroke-width="6" stroke-linecap="round"/>
+      <path d="M45 96C45 64 65 50 95 53C127 56 152 76 146 101L130 111L95 111L75 121L51 111Z" fill="url(#rabbitRed)" stroke="#ff8791" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M63 99L37 117L65 118L85 108M108 108L128 122L152 119L136 104" stroke="#ff5e6a" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M133 85L159 91L144 101" fill="#f8e5e6"/><circle cx="119" cy="80" r="4.7" fill="#15161c"/>
+      <path d="M76 107Q95 93 117 103" fill="none" stroke="#57131d" stroke-width="4" stroke-linecap="round"/>
     </symbol>
   </svg>
 
-  <div id="splash" class="splash" role="dialog" aria-label="Hiệu ứng rùa lắp ECU TL và biến thành thỏ Racing">
+  <div id="splash" class="splash" role="dialog" aria-label="Hiệu ứng mở ECU TL">
     <div class="splash-grid"></div>
     <div class="splash-inner">
       <span class="eyebrow splash-overline">ENGINE CONTROL · TUNING STUDIO</span>
-      <div class="splash-scenes tl-racing-scene" aria-hidden="true">
-        <svg viewBox="0 0 440 250" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <linearGradient id="tl-shell" x2=".65" y2="1"><stop stop-color="#8fbe63"/><stop offset=".55" stop-color="#4c7f4a"/><stop offset="1" stop-color="#234436"/></linearGradient>
-            <linearGradient id="tl-skin" x2=".7" y2="1"><stop stop-color="#b9d98d"/><stop offset=".65" stop-color="#78a95e"/><stop offset="1" stop-color="#3c704e"/></linearGradient>
-            <linearGradient id="tl-belly" x2=".8" y2="1"><stop stop-color="#f4dc9c"/><stop offset="1" stop-color="#b29257"/></linearGradient>
-            <linearGradient id="tl-box" x2=".8" y2="1"><stop stop-color="#526273"/><stop offset=".15" stop-color="#29323f"/><stop offset="1" stop-color="#10131c"/></linearGradient>
-            <radialGradient id="tl-burst"><stop stop-color="#fff"/><stop offset=".15" stop-color="#ffd1ce"/><stop offset=".34" stop-color="#ff5468" stop-opacity=".9"/><stop offset="1" stop-color="#fa223e" stop-opacity="0"/></radialGradient>
-            <linearGradient id="tl-ground" x1="0" x2="1"><stop stop-color="#9d273a" stop-opacity="0"/><stop offset=".5" stop-color="#f85065" stop-opacity=".8"/><stop offset="1" stop-color="#9d273a" stop-opacity="0"/></linearGradient>
-          </defs>
-          <!-- Quiet technical backdrop, shared through the transformation. -->
-          <g fill="none" stroke="#984152" opacity=".3"><circle cx="220" cy="121" r="95" stroke-dasharray="2 8"/><circle cx="220" cy="121" r="106" stroke-dasharray="37 12 4 15"/><path d="M96 121H112M328 121H344M220 1V15M220 227V237"/></g>
-          <path d="M20 213H420" stroke="url(#tl-ground)" stroke-width="1.6"/>
-          <ellipse cx="220" cy="207" rx="91" ry="9" fill="#ed3045" opacity=".09"/>
-          <g class="tl-turtle-phase" stroke-linejoin="round">
-            <!-- Legs, shell, upright turtle body. -->
-            <path d="M197 171Q189 188 177 194L161 197Q156 205 167 207H199Q208 202 215 181M248 170Q263 185 265 195L283 199Q291 206 280 209H251Q242 206 239 194L227 179" fill="url(#tl-skin)" stroke="#1e3e33" stroke-width="3"/>
-            <path d="M164 151Q145 167 155 181Q166 179 175 166" fill="url(#tl-skin)" stroke="#234736" stroke-width="3"/>
-            <path d="M238 92Q258 100 268 129Q277 158 259 180Q249 194 229 193Q205 184 207 145L218 107Z" fill="url(#tl-skin)" stroke="#203e33" stroke-width="3.5"/>
-            <path d="M252 115Q275 126 269 157Q262 183 244 183Q226 175 230 149L235 126Z" fill="url(#tl-belly)" stroke="#785b3f" stroke-width="2.3"/>
-            <path d="M232 146Q248 151 269 142M230 160Q249 165 265 156M235 172L255 173" fill="none" stroke="#a38553" stroke-width="2"/>
-            <path d="M231 93Q209 76 186 86Q158 97 151 126Q145 158 163 181Q186 198 214 182Q235 164 237 131Z" fill="url(#tl-shell)" stroke="#182f29" stroke-width="4"/>
-            <path d="M230 99Q208 83 187 95Q165 105 158 133Q155 159 173 177Q192 189 214 173" fill="none" stroke="#bdcf81" stroke-width="4" stroke-linecap="round" opacity=".85"/>
-            <path d="M192 96L209 112L201 142L177 148L161 132M209 112L230 120M201 142L217 161L207 181M177 148L174 176M201 142L230 148" fill="none" stroke="#2d543b" stroke-width="3"/>
-            <!-- Head, gaze directed at the ECU before mounting. -->
-            <path d="M246 112Q245 97 247 85Q246 66 263 55Q285 41 305 54Q321 64 321 82L331 91Q332 103 318 110L289 113L272 124Z" fill="url(#tl-skin)" stroke="#214535" stroke-width="3.5"/>
-            <path d="M276 86Q292 78 316 83L330 92Q329 102 317 106L289 108Q279 104 276 86Z" fill="#c5dca2"/>
-            <path d="M294 72Q302 66 311 73" fill="none" stroke="#315640" stroke-width="3" stroke-linecap="round"/>
-            <ellipse cx="303" cy="81" rx="6" ry="8" fill="#eff8e0"/><ellipse cx="306" cy="82" rx="3.3" ry="5" fill="#122b23"/><circle cx="307" cy="79.5" r="1.1" fill="white"/>
-            <circle cx="324" cy="92" r="1.9" fill="#395d3c"/><path d="M315 102Q322 102 326 98" fill="none" stroke="#3f5f3c" stroke-width="2" stroke-linecap="round"/>
-            <path d="M259 63Q270 54 282 54" fill="none" stroke="#d5edb8" stroke-width="3" stroke-linecap="round" opacity=".7"/>
-            <!-- Mounting arm follows the ECU from hand to shell. -->
-            <path class="tl-install-arm" d="M263 141 Q284 154 315 136" stroke="#244c39" stroke-width="20"/>
-            <path class="tl-install-arm" d="M263 141 Q284 154 315 136" stroke="url(#tl-skin)" stroke-width="14"/>
-            <g class="tl-ecu-install" transform="translate(315 110) rotate(-8)">
-              <rect x="-2" y="-2" width="58" height="40" rx="6" fill="#0b0f16" stroke="#ff5267" stroke-width="1.7"/>
-              <rect x="1" y="1" width="52" height="34" rx="4" fill="url(#tl-box)" stroke="#8697ab" stroke-width="1"/>
-              <path d="M5 5H49M5 31H49" stroke="#6a7b90" opacity=".7"/>
-              <rect x="53" y="7" width="9" height="22" rx="1.5" fill="#4a596c" stroke="#171b24" stroke-width="1.2"/>
-              <path d="M56 10H60M56 14H60M56 18H60M56 22H60M56 26H60" stroke="#a9b2c2" stroke-width="1.2"/>
-              <path d="M5 10H9M5 14H9M5 18H9M5 22H9M5 26H9" stroke="#8492a4" stroke-width="1.3"/>
-              <text x="28" y="16" font-family="Arial,sans-serif" font-size="12" font-weight="900" fill="#fff" text-anchor="middle">ECU</text>
-              <text x="28" y="28" font-family="Arial,sans-serif" font-size="12" font-weight="900" font-style="italic" fill="#ff5369" text-anchor="middle">TL</text>
-              <circle class="tl-ecu-led" cx="47" cy="7" r="2.7" fill="#712631"/>
-              <g fill="#8b9caf"><circle cx="5" cy="5" r="1.4"/><circle cx="5" cy="31" r="1.4"/><circle cx="48" cy="31" r="1.4"/></g>
-            </g>
-            <g class="tl-install-hand" transform="translate(315 136)"><path d="M-7 4Q-13-3-6-8L1-10Q6-9 5-5L12-7Q18-5 14 0L7 6Q1 10-7 4Z" fill="url(#tl-skin)" stroke="#254a36" stroke-width="2"/><path d="M5-5L1-1M10-3L6 1" stroke="#467748" stroke-width="1.3" stroke-linecap="round"/></g>
-          </g>
-          <!-- Ignition pulse and speed trails reveal the racing mascot. -->
-          <g class="tl-power" fill="none" stroke-linejoin="round">
-            <circle cx="220" cy="129" r="81" stroke="#ff556c" stroke-width="2.8" stroke-dasharray="85 18 12 22"/>
-            <circle cx="220" cy="129" r="94" stroke="#fdb6bb" stroke-width="1.4" stroke-dasharray="4 9"/>
-            <path d="M177 62L163 87L178 84L163 117M276 56L289 83L278 79L298 109M154 151L172 158L162 170L185 180M288 151L270 166L282 171L255 191" stroke="#ffe2dc" stroke-width="3.2" stroke-linecap="round"/>
-          </g>
-          <g class="tl-speed" fill="none" stroke-linecap="round"><path d="M8 94H106M26 119H134M0 147H117M15 177H153" stroke="#ff344e" stroke-width="5"/><path d="M44 83H113M2 130H86M41 188H123" stroke="#ffd4d2" stroke-width="1.6"/><path d="M40 154H146M21 204H181" stroke="#ae233d" stroke-width="2"/></g>
-          <g class="tl-rabbit-phase"><use href="#logo-rabbit" x="82" y="13" width="282" height="204"/></g>
-          <circle class="tl-flash" cx="220" cy="129" r="115" fill="url(#tl-burst)"/>
-          <g font-family="Arial,sans-serif" font-size="10" font-weight="800" letter-spacing="2.1" text-anchor="middle">
-            <text class="tl-label-ready" x="220" y="236" fill="#c6d8bb">LẮP ECU TL</text>
-            <text class="tl-label-power" x="220" y="236" fill="#ffb7bd">KÍCH HOẠT ECU TL</text>
-            <text class="tl-label-racing" x="220" y="236" fill="#ff7889">ECU TL · RACING MODE</text>
-          </g>
-        </svg>
+      <div class="splash-scenes" aria-hidden="true">
+        <svg class="splash-mascot splash-turtle"><use href="#logo-turtle"/></svg>
+        <div class="splash-word">ECU <span>TL</span><small>CHUYỂN ĐỘNG ĐỂ BỨT PHÁ</small></div>
+        <svg class="splash-mascot splash-rabbit"><use href="#logo-rabbit"/></svg>
       </div>
       <strong class="splash-title">ECU <span>TL</span></strong>
       <p class="splash-subtitle">TỪ BỀN BỈ ĐẾN BỨT TỐC</p>
@@ -838,17 +712,18 @@ body.at334-mapview .telemetry,body.at334-mapview .diagnostic-row,body.at334-mapv
     <header class="topbar">
       <div class="brand" aria-label="ECU TL">
         <div class="brand-icon"><svg viewBox="0 0 170 135"><use href="#logo-rabbit"/></svg></div>
-        <div class="brand-copy"><b>ECU <span>TL</span> <span id="tlAppPB" class="tl-app-pb" title="Phiên bản ứng dụng">PB6</span></b><small>TUNER STUDIO</small></div>
+        <div class="brand-copy"><b>ECU <span>TL</span> <span id="tlAppPB" class="tl-app-pb" title="Phiên bản ứng dụng">PB7</span></b><small>TUNER STUDIO</small></div>
         <span class="brand-separator"></span>
-        <span class="build-tag">V092 · <b>ĐỌC MỚI HIỆN</b></span>
+        <span class="build-tag">V365 · <b>SHARED4</b></span>
+        <span class="build-tag" role="note" title="Ngõ ra được cấu hình như V365 gốc; chưa kiểm chứng trên phần cứng. Chỉ thử trên tải giả cách ly.">OUTPUT · CHƯA KIỂM CHỨNG PHẦN CỨNG</span>
         <span id="outputModeTag" class="safe-top-tag" title="Chế độ firmware thực tế">CHƯA KẾT NỐI</span>
       </div>
       <nav class="topbar-actions" aria-label="Chức năng chung">
         <button id="btnEngineStop" type="button" class="topbtn" hidden disabled style="background:#bb2525;color:#fff;border:1px solid #e07878;font-weight:800;flex-shrink:0" title="Ngắt phun, lửa và relay bơm. Cần tắt/mở khóa để chạy lại. Nếu mất kết nối, dùng khóa điện.">DỪNG NGÕ RA</button>
         <button type="button" id="btnReadCurrent" class="topbtn subtle protocol-btn" title="Đọc đúng trang đang xem từ ECU; các trang chưa đọc vẫn trống">Đọc hiện tại</button>
         <button type="button" id="btnSaveCurrent" class="topbtn subtle protocol-btn" title="Lưu vĩnh viễn RAM vào FRAM, kể cả khi CKP đang quay. Enter áp dụng RAM, ECU tự lưu FRAM trong nền; nút này yêu cầu lưu ngay.">Lưu ngay</button>
-        <button type="button" id="btnApplyLive" class="topbtn protocol-btn" title="Gửi các ô đang sửa sang RAM ECU; ECU tự lưu FRAM nền, không cần dừng CKP.">⚡ Áp dụng RAM LIVE</button>
-        <button type="button" id="btnRead" class="topbtn subtle protocol-btn">Đọc toàn bộ map</button>
+
+        <button type="button" id="btnRead" class="topbtn subtle protocol-btn" title="Đọc đủ 4 bộ map ECU, không đổi bộ đang chạy">Đọc tất cả 4 map</button>
         <button type="button" id="btnWrite" class="topbtn subtle protocol-btn">Lưu toàn bộ map</button>
         <button type="button" id="btnAiAllLog" class="topbtn" style="background:#176747;color:#fff;border:1px solid #75c99b;font-weight:800" title="Đề nổ / thử máy, dừng máy giữ nguồn ECU, bấm nút này. Tự lấy lịch sử Swing 720° và toàn bộ log, không cần đọc thủ công.">&#8659; XU&#7844;T LOG G&#7916;I AI</button>
         <button type="button" id="btnImport" class="topbtn subtle" title="Mở JSON ECU TL hoặc nhập đủ 4 bộ xăng + lửa từ REDLEO .tqECU"><span aria-hidden="true">↥</span> Mở file</button>
@@ -867,7 +742,7 @@ body.at334-mapview .telemetry,body.at334-mapview .diagnostic-row,body.at334-mapv
         <div id="tlBatteryChip" title="Điện áp ắc quy LIVE từ ECU"><span>BAT</span><strong id="tlBatteryValue">—</strong></div>
         <button type="button" id="btnConnect" class="topbtn connect-btn"><span class="status-dot"></span><span id="connectLabel">Kết nối Type-C</span></button>
         <button type="button" id="btnUartBridge" class="topbtn subtle" hidden>USB qua ESP32</button>
-        <button type="button" id="btnBluetooth" class="topbtn subtle" hidden>Kết nối Bluetooth</button>
+        <button type="button" id="btnBluetooth" class="topbtn subtle" title="Kết nối thủ công. ECU kết nối thành công gần nhất sẽ được nhớ để tự kết nối khi mở lại app." hidden>Kết nối Bluetooth</button>
       </div>
     </header>
     <section id="mapTransferStrip" class="map-transfer-strip" hidden aria-live="polite" aria-atomic="true">
@@ -949,7 +824,7 @@ body.at334-mapview .telemetry,body.at334-mapview .diagnostic-row,body.at334-mapv
         </div>
         <div class="tab-rail" role="tablist" aria-label="Danh sách chức năng ECU" id="tabRail"></div>
         <div class="map-toolbar">
-          <div class="map-heading"><span class="map-glyph">▦</span><div><strong id="panelTitle">Bản đồ phun xăng</strong><small id="panelDescription">Tỉ lệ TPS và tốc độ động cơ</small></div></div>
+          <div class="map-heading"><span class="map-glyph">▦</span><div><strong id="panelTitle">Thời gian phun</strong><small id="panelDescription">Tỉ lệ TPS và tốc độ động cơ</small></div></div>
           <div id="compSwitchBar" class="comp-switch-bar" hidden></div>
           <div id="gridTools" class="grid-tools">
             <button type="button" id="undoBtn" title="Hoàn tác (Ctrl+Z)" class="icon-btn">↶</button>
@@ -966,8 +841,8 @@ body.at334-mapview .telemetry,body.at334-mapview .diagnostic-row,body.at334-mapv
             <span class="toolbar-divider"></span>
             <button type="button" id="resetTabBtn" class="reset-button">↺ <span>Khôi phục tab</span></button>
           </div>
-          <div id="revLimitControl" class="rev-limit-inline" hidden title="Giới hạn tua theo profile hiện chỉ là dữ liệu cài đặt; chưa xác nhận chức năng cắt tua trên STM32 đang chạy.">
-            <label for="revLimitRpm">GIỚI HẠN TUA</label>
+          <div id="revLimitControl" class="rev-limit-inline" hidden title="Giới hạn RPM riêng của từng SỐ; đọc từ ECU và lưu theo bộ map.">
+            <label for="revLimitRpm">GIỚI HẠN RPM</label>
             <input id="revLimitRpm" type="number" min="2000" max="15000" step="100" inputmode="numeric" aria-label="Giới hạn vòng tua cho bộ map đang chọn">
             <span>RPM</span><small>THỬ BÀN</small>
           </div>
@@ -1013,6 +888,20 @@ body.at334-mapview .telemetry,body.at334-mapview .diagnostic-row,body.at334-mapv
         <p>Nhãn nén 1 suy ra từ CKP xe thử, chưa có kiểm chứng vật lý độc lập. Không chạy đường. Map xăng giữ nguyên độ rộng xung, không tự nhân. Không có nút bật/tắt 720°.</p>
         <p><b>Chỉ cần dừng máy, giữ nguồn ECU, bấm XUẤT LOG GỬI AI.</b> ECU tự lưu lịch sử khóa pha, trạng thái chạy 720°, số xung và sự kiện ngắt quyền.</p>
       </section></details>
+      <div id="ecuLogStatus" class="ecu-log-status" role="status" aria-live="polite">Chưa kết nối ECU.</div>
+      <div id="ecuDiagStatus" class="ecu-log-status" style="border-top:1px solid #38404d">Chẩn đoán chỉ đọc; không phát xung, không xóa lỗi.</div><div id="ecuCkpAuditStatus" class="ecu-log-status" style="border-top:1px solid #38404d;white-space:normal">CKPAUDIT: chưa đọc. Chỉ thống kê, không can thiệp; RU12 là bộ giải mã CKP chủ động.</div><div id="ecuCkpVerifyStatus" class="ecu-log-status" style="border-top:1px solid #38404d;white-space:normal">CKPVERIFY RU12: chưa đọc. Đủ 2 tỷ lệ chuẩn rusEFI tại MỘT khe là bắt SYNC; vòng tiếp theo kiểm tra 11 răng. BENCH ONLY.</div><div id="ecuStallGuardStatus" class="ecu-log-status" style="border-top:1px solid #38404d;white-space:normal">STALLGUARD: chưa đọc. Phân biệt máy ĐỀ với máy đã nổ rồi hụt dưới ngưỡng; chỉ đọc bộ đếm, không phát xung.</div><div id="ecuRusPipeStatus" class="ecu-log-status" style="border-top:1px solid #38404d;white-space:normal">RUSPIPE: chưa đọc. RPM theo vòng / RPM tức thời, vị trí răng và lịch lửa/phun đang chờ. Chỉ đọc.</div><div id="ecuCkpInputStatus" class="ecu-log-status" style="border-top:1px solid #38404d;white-space:normal">CKPINPUT V2: chưa đọc. Cạnh lên/xuống được phân loại theo mức GPIO LÚC ngắt, không thay thế máy hiện sóng và không tự đảo cực tính.</div><div id="ecuCkpRunStatus" class="ecu-log-status" style="border-top:1px solid #38404d;white-space:normal">V3.6 CKPRUN: tự ghi tối đa 4 lỗi CKP sau khi máy đã chạy ổn định trên khoảng 1.200 RPM; mỗi lỗi có 16 xung trước + xung gây lỗi + 8 xung sau. Tắt máy nhưng giữ nguồn rồi nhấn XUẤT TOÀN BỘ LOG (không cần thao tác ghi/bật riêng).</div><div id="ecuCkpTrace2Status" class="ecu-log-status" style="border-top:1px solid #38404d;white-space:normal">CKPTR2 V3.6: giữ 256 cạnh trước + 64 sau lỗi CHỈ KHI MÁY ĐÃ CHẠY ỔN ĐỊNH. Sau khi thấy RPM nhảy, tắt máy nhưng giữ nguồn ECU rồi dùng nút XUẤT TOÀN BỘ LOG.</div><div id="ecuCkpTraceStatus" class="ecu-log-status" style="border-top:1px solid #38404d;white-space:normal">CKPTRACE: chưa đọc. Sau khi thấy RPM nhảy, dừng máy nhưng giữ nguồn ECU, rồi nhấn ĐỌC CKPTRACE. Nếu trace đã đóng băng từ lỗi cũ, dùng Chuẩn bị trace khi dừng trước lần thử tiếp theo.</div><div class="ecu-log-table-wrap" id="ecuLogScroll">
+        <table class="ecu-log-table"><thead><tr><th>Thời điểm</th><th>Mã</th><th>Loại</th><th>Sự kiện / nguyên nhân</th><th>RPM</th><th>Dữ liệu gốc</th></tr></thead>
+          <tbody id="ecuLogRows"><tr><td colspan="6">Chưa có nhật ký</td></tr></tbody>
+        </table>
+      </div>
+      <footer class="ecu-log-footer">
+        <span id="ecuLogCount">0 sự kiện</span>
+        <label><input type="checkbox" id="ecuLogAuto" checked> Tự đọc khi đang mở</label>
+      </footer>
+    </section>
+  </div>
+
+  <div id="fanParking" hidden>
       <section id="fanPanel" class="ecu-log-status" style="border:1px solid #52755e;border-radius:9px;margin:9px 10px;padding:12px;white-space:normal" aria-label="Điều khiển quạt theo nhiệt độ ECT">
         <strong style="color:#80e6ad">QUẠT KÉT NƯỚC — TLE8080 OUT5 / J11-2</strong>
         <p style="margin:4px 0 8px">Mặc định <b>ECT ≥80°C bật</b> / <b>ECT ≤75°C tắt</b>. Dải giữa giữ trạng thái cũ. ECT lỗi → yêu cầu quạt bật để bảo vệ. Điều khiển lưu RAM: ngắt Bluetooth vẫn giữ; cấp nguồn lại quay về AUTO 80/75.</p>
@@ -1029,19 +918,7 @@ body.at334-mapview .telemetry,body.at334-mapview .diagnostic-row,body.at334-mapv
         <div id="fanStatusText" role="status" aria-live="polite" style="margin-top:8px;color:#d6e7dd">Chưa đọc FANSTAT. Chỉ firmware FAN=1 mới điều khiển được. Ngõ ra relay, không được nối motor quạt trực tiếp.</div>
         <small>Trạng thái OUT5 trên Tuner chỉ xác nhận lệnh và bit báo driver; không bảo đảm motor quạt đã quay. Bản thử BENCH, cần đo xác nhận J11-2 trên board thực tế.</small>
       </section>
-      <div id="ecuLogStatus" class="ecu-log-status" role="status" aria-live="polite">Chưa kết nối ECU.</div>
-      <div id="ecuDiagStatus" class="ecu-log-status" style="border-top:1px solid #38404d">Chẩn đoán chỉ đọc; không phát xung, không xóa lỗi.</div><div id="ecuCkpAuditStatus" class="ecu-log-status" style="border-top:1px solid #38404d;white-space:normal">CKPAUDIT: chưa đọc. Chỉ thống kê, không can thiệp; RU12 là bộ giải mã CKP chủ động.</div><div id="ecuCkpVerifyStatus" class="ecu-log-status" style="border-top:1px solid #38404d;white-space:normal">CKPVERIFY RU12: chưa đọc. Đủ 2 tỷ lệ chuẩn rusEFI tại MỘT khe là bắt SYNC; vòng tiếp theo kiểm tra 11 răng. BENCH ONLY.</div><div id="ecuStallGuardStatus" class="ecu-log-status" style="border-top:1px solid #38404d;white-space:normal">STALLGUARD: chưa đọc. Phân biệt máy ĐỀ với máy đã nổ rồi hụt dưới ngưỡng; chỉ đọc bộ đếm, không phát xung.</div><div id="ecuRusPipeStatus" class="ecu-log-status" style="border-top:1px solid #38404d;white-space:normal">RUSPIPE: chưa đọc. RPM theo vòng / RPM tức thời, vị trí răng và lịch lửa/phun đang chờ. Chỉ đọc.</div><div id="ecuCkpInputStatus" class="ecu-log-status" style="border-top:1px solid #38404d;white-space:normal">CKPINPUT V2: chưa đọc. Cạnh lên/xuống được phân loại theo mức GPIO LÚC ngắt, không thay thế máy hiện sóng và không tự đảo cực tính.</div><div id="ecuCkpRunStatus" class="ecu-log-status" style="border-top:1px solid #38404d;white-space:normal">V3.6 CKPRUN: tự ghi tối đa 4 lỗi CKP sau khi máy đã chạy ổn định trên khoảng 1.200 RPM; mỗi lỗi có 16 xung trước + xung gây lỗi + 8 xung sau. Tắt máy nhưng giữ nguồn rồi nhấn XUẤT TOÀN BỘ LOG (không cần thao tác ghi/bật riêng).</div><div id="ecuCkpTrace2Status" class="ecu-log-status" style="border-top:1px solid #38404d;white-space:normal">CKPTR2 V3.6: giữ 256 cạnh trước + 64 sau lỗi CHỈ KHI MÁY ĐÃ CHẠY ỔN ĐỊNH. Sau khi thấy RPM nhảy, tắt máy nhưng giữ nguồn ECU rồi dùng nút XUẤT TOÀN BỘ LOG.</div><div id="ecuCkpTraceStatus" class="ecu-log-status" style="border-top:1px solid #38404d;white-space:normal">CKPTRACE: chưa đọc. Sau khi thấy RPM nhảy, dừng máy nhưng giữ nguồn ECU, rồi nhấn ĐỌC CKPTRACE. Nếu trace đã đóng băng từ lỗi cũ, dùng Chuẩn bị trace khi dừng trước lần thử tiếp theo.</div><div class="ecu-log-table-wrap" id="ecuLogScroll">
-        <table class="ecu-log-table"><thead><tr><th>Thời điểm</th><th>Mã</th><th>Loại</th><th>Sự kiện / nguyên nhân</th><th>RPM</th><th>Dữ liệu gốc</th></tr></thead>
-          <tbody id="ecuLogRows"><tr><td colspan="6">Chưa có nhật ký</td></tr></tbody>
-        </table>
-      </div>
-      <footer class="ecu-log-footer">
-        <span id="ecuLogCount">0 sự kiện</span>
-        <label><input type="checkbox" id="ecuLogAuto" checked> Tự đọc khi đang mở</label>
-      </footer>
-    </section>
   </div>
-
   <div id="ioTestOverlay" class="io-test-overlay" hidden>
     <section class="io-test-dialog" role="dialog" aria-modal="true" aria-labelledby="ioTestTitle">
       <header class="io-test-head"><div><h2 id="ioTestTitle">TEST NGÕ RA ECU · V091</h2>
@@ -1072,6 +949,13 @@ body.at334-mapview .telemetry,body.at334-mapview .diagnostic-row,body.at334-mapv
     </section>
   </div>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <div id="appConfirmOverlay" class="modal-backdrop" hidden style="z-index:2147483000">
+    <section class="modal" role="alertdialog" aria-modal="true" aria-labelledby="appConfirmTitle" aria-describedby="appConfirmMessage" style="max-width:min(640px,94vw)">
+      <div class="modal-top"><div><span class="eyebrow">ECU TL · XÁC NHẬN</span><h2 id="appConfirmTitle">Xác nhận thao tác</h2></div><button type="button" id="appConfirmClose" class="modal-close" aria-label="Đóng">×</button></div>
+      <div id="appConfirmMessage" class="modal-body" style="white-space:pre-wrap;overflow-wrap:anywhere;max-height:52vh;overflow-y:auto"></div>
+      <div class="modal-actions"><button type="button" id="appConfirmCancel" class="topbtn subtle">Hủy</button><button type="button" id="appConfirmAccept" class="topbtn connect-btn">Xác nhận</button></div>
+    </section>
+  </div>
   <div id="modal" class="modal-backdrop" hidden>
     <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
       <div class="modal-top"><div><span class="eyebrow">THÔNG BÁO ECU TL</span><h2 id="modalTitle"></h2></div><button type="button" id="closeModal" class="modal-close" aria-label="Đóng">×</button></div>
@@ -1447,8 +1331,8 @@ body.at334-mapview .telemetry,body.at334-mapview .diagnostic-row,body.at334-mapv
     if(error?.code==='BLE_CONNECT_BUSY'||isBleConnectBusy(error))failure.code='BLE_CONNECT_BUSY';
     return failure;
   }
-  async function openBlePort(){
-    const device=await navigator.bluetooth.requestDevice({
+  async function openBlePort(rememberedDevice=null){
+    const device=rememberedDevice||await navigator.bluetooth.requestDevice({
       filters:[{namePrefix:'ECU-TL-V093'},{namePrefix:'ECU-TL-V089'},{namePrefix:'ECU-TL-V086'}],optionalServices:[bleService]
     });
     const gatt=device.gatt;
@@ -1514,16 +1398,15 @@ body.at334-mapview .telemetry,body.at334-mapview .diagnostic-row,body.at334-mapv
           for(let offset=0;offset<bytes.length;offset+=bleChunkSize){
             if(closed||!gatt.connected)throw new Error('Bluetooth đã ngắt');
             const chunk=bytes.subarray(offset,offset+bleChunkSize);
-            const writeChunk=()=>typeof rx.writeValueWithResponse==='function'?rx.writeValueWithResponse(chunk):rx.writeValue(chunk);
             // Retry only BRIDGE_PING and HELLO during setup.
-            if(opening)await openingStep('Gửi lệnh qua Bluetooth',writeChunk);
-            else await writeChunk();
+            if(opening)await openingStep('Gửi lệnh qua Bluetooth',()=>rx.writeValueWithResponse(chunk));
+            else await rx.writeValueWithResponse(chunk);
           }
         }
       });
       tx.addEventListener('characteristicvaluechanged',onValue);
       await openingStep('Mở kênh nhận dữ liệu',()=>tx.startNotifications());
-      return {readable,writable,close,finishOpening(){opening=false;},setChunkSize(n){
+      return {readable,writable,close,deviceId:device.id,finishOpening(){opening=false;},setChunkSize(n){
         if(Number.isInteger(n)&&n>=20&&n<=244)bleChunkSize=n;
       }};
     }catch(error){
@@ -1549,12 +1432,12 @@ body.at334-mapview .telemetry,body.at334-mapview .diagnostic-row,body.at334-mapv
       this.busy=false;this.buffer='';this._closed=false;this.onLost=()=>{};this.onProgress=()=>{};
       this._requests=[];this._wireJob=null;this._epoch=0;this._stopSeq=0;this._operationStopSeq=0;
       this._operationToken=null;this._desynced=false;this.onBusy=()=>{};
-      this.hasFastStat=false;this.hasFastLive=false;this.hasFastCommand=false;this.hasIgnDiag=false;this.hasRunWhy=false;this.hasIoDiag=false;this.hasIgnBurst=false;this.hasIgn10=false;this.hasCkpMon=false;this.buildInfo='';this.bridgeInfo='';this.bridgeVersion='';this.fastRttMs=0;this.fastIntervalMs=0;this.lastFastAt=0;this.hasUartTest=false;this.hasNvBlock=false;this.hasCellBatch=false;this.hasNvStep=false;
+      this.hasFastStat=false;this.hasFastLive=false;this.hasFastCommand=false;this.hasIgnDiag=false;this.hasRunWhy=false;this.hasIoDiag=false;this.hasIgnBurst=false;this.hasIgn10=false;this.hasCkpMon=false;this.buildInfo='';this.bridgeInfo='';this.bridgeVersion='';this.fastRttMs=0;this.fastIntervalMs=0;this.lastFastAt=0;this.hasUartTest=false;this.hasNvBlock=false;this.hasCellBatch=false;this.hasNvStep=false;this.hasPackedRead=false;
     }
     get connected(){return this.active&&this.port!==null;}
     get supported(){return this.wifi||!!(typeof navigator!=='undefined'&&navigator.serial&&globalThis.isSecureContext);}
     get linkName(){return this.wifi?'Wi-Fi':this.bluetooth?'Bluetooth':this.uartBridge?'USB qua ESP32':'Type-C';}
-    async connect(useBridge=false,useBluetooth=false){
+    async connect(useBridge=false,useBluetooth=false,rememberedDevice=null){
       if(useBluetooth){
         if(!globalThis.isSecureContext||!root.navigator?.bluetooth)
           throw new Error('Dùng Chrome trên máy có Bluetooth LE. Mở file Tuner V091 trong Chrome hoặc qua localhost.');
@@ -1564,7 +1447,7 @@ body.at334-mapview .telemetry,body.at334-mapview .diagnostic-row,body.at334-mapv
       this.bluetooth=useBluetooth&&!this.wifi;
       this.uartBridge=(useBridge||this.bluetooth)&&!this.wifi;
       if(this.uartBridge)this.uartSeq=root.crypto.getRandomValues(new Uint32Array(1))[0];
-      this.hasNvBlock=false;this.hasCellBatch=false;this.hasNvStep=false;this.hasIOTest=false;this.hasInjDt=false;this.hasMapRef=null;this.hasArmChk=false;this.hasRunGate=false;this.hasFaultSnap=false;this.hasCkpDiag=false;this.hasTimingDiag=false;this.hasIsrDiag=false;this.hasEventLog=false;this.hasIgnChk=false;this.hasIgnHil=false;this.hasFuelChk=false;this.hasFuelTest=false;
+      this.hasNvBlock=false;this.hasCellBatch=false;this.hasNvStep=false;this.hasPackedRead=false;this.hasIOTest=false;this.hasInjDt=false;this.hasMapRef=null;this.hasArmChk=false;this.hasRunGate=false;this.hasFaultSnap=false;this.hasCkpDiag=false;this.hasTimingDiag=false;this.hasIsrDiag=false;this.hasEventLog=false;this.hasIgnChk=false;this.hasIgnHil=false;this.hasFuelChk=false;this.hasFuelTest=false;
       let port;
       try{
         if(this.wifi){
@@ -1573,7 +1456,7 @@ body.at334-mapview .telemetry,body.at334-mapview .diagnostic-row,body.at334-mapv
           this.port={};
         }else{
           if(this.bluetooth){
-            port=await openBlePort();
+            port=await openBlePort(rememberedDevice);
           }else{
             port=await navigator.serial.requestPort();
             await port.open({baudRate:115200,bufferSize:2048});
@@ -1684,15 +1567,21 @@ body.at334-mapview .telemetry,body.at334-mapview .diagnostic-row,body.at334-mapv
         }
         // Capability probe is independent from strict legacy HELLO/BUILDINFO.
         // Old firmware remains fully compatible via per-cell CELLSET fallback.
-        this.hasNvBlock=false;this.hasCellBatch=false;this.hasNvStep=false;
+        this.hasNvBlock=false;this.hasCellBatch=false;this.hasNvStep=false;this.hasPackedRead=false;
         if(this.isV110Run){
           try{
             const cap=await this.request('BATCHCAP',1500);
             this.hasCellBatch=cap==='BATCHCAP 1 10 CAS=ATOMIC RAM_ONLY=1';
-          }catch(_){this.hasNvBlock=false;this.hasCellBatch=false;this.hasNvStep=false;}
+          }catch(_){this.hasNvBlock=false;this.hasCellBatch=false;this.hasNvStep=false;this.hasPackedRead=false;}
         }
         if(this.isV110Run){
           try{this.hasNvBlock=(await this.request('NVCAP',2500))==='NVCAP 1 READBLOCK=90 PUTBLOCK=50 FLASHDETAIL=1';}catch(_){this.hasNvBlock=false;}
+        }
+        // Compact read-only protocol. Old STM32 firmware returns UNKNOWN_COMMAND;
+        // in that case keep using READBLOCK unchanged. No FRAM or map writes.
+        if(this.hasNvBlock){
+          try{this.hasPackedRead=(await this.request('PACKCAP',2500))==='PACKCAP 1 READPACK=240 CODEC=B64 CRC32=1';}
+          catch(_){this.hasPackedRead=false;}
         }
         if(this.hasNvBlock&&/(?:^| )NVSTEP=1(?: |$)/.test(this.buildInfo)){
           try{this.hasNvStep=(await this.request('NVSTEPCAP',2500))==='NVSTEPCAP 1 64';}catch(_){this.hasNvStep=false;}
@@ -1792,13 +1681,13 @@ body.at334-mapview .telemetry,body.at334-mapview .diagnostic-row,body.at334-mapv
       this._wireJob=job;
       let wireAt=null;
       const op=job.command.split(' ')[0];
-      const mapWire=/^(?:ABORT|BEGIN|PUT|PUTBLOCK|COMMIT|CHECK|CELLSET|CELLBATCH|ATWRITE|ATBEGIN|ATTRY|ATSAVE|ATKEEP|NVSTAT|NVCHECKPOINT|NVCHECKSTEP|FLASHDETAIL|NVSTEPCAP|NVCAP|BATCHCAP|READBLOCK|SELECT)$/.test(op);
+      const mapWire=/^(?:ABORT|BEGIN|PUT|PUTBLOCK|COMMIT|CHECK|CELLSET|CELLBATCH|ATWRITE|ATBEGIN|ATTRY|ATSAVE|ATKEEP|NVSTAT|NVCHECKPOINT|NVCHECKSTEP|FLASHDETAIL|NVSTEPCAP|NVCAP|PACKCAP|BATCHCAP|READBLOCK|READPACK|SELECT)$/.test(op);
       const recordMapWire=(ok,reply)=>{
         if(!mapWire||typeof ecuDiag==='undefined'||!Array.isArray(ecuDiag.mapWireHistory))return;
         const now=Date.now();
         // Keep exact verb/ACK/error, but not complete map payloads.
         const raw=String(reply?.message||reply);
-        const detail=op==='READBLOCK'&&ok?raw.split(' ').slice(0,4).join(' ')+' [data omitted] '+raw.split(' ').at(-1):raw.slice(0,300);
+        const detail=(op==='READBLOCK'||op==='READPACK')&&ok?raw.split(' ').slice(0,4).join(' ')+' [data omitted] '+raw.split(' ').at(-1):raw.slice(0,300);
         ecuDiag.mapWireHistory.push({command:op,ok,raw:detail,at:new Date(now).toISOString(),roundTripMs:wireAt===null?null:now-wireAt});
         if(ecuDiag.mapWireHistory.length>300)ecuDiag.mapWireHistory.shift();
       };
@@ -1813,6 +1702,11 @@ body.at334-mapview .telemetry,body.at334-mapview .diagnostic-row,body.at334-mapv
         if(typeof ecuDiag!=='undefined'){
           ecuDiag.lastRtt=Date.now()-wireAt;
           ecuDiag.requests.push({command:job.command.split(' ')[0],at:new Date().toISOString(),queueMs:wireAt-job.queuedAt,roundTripMs:ecuDiag.lastRtt});
+          if(/^(?:FASTSTAT2?|FASTLIVE)$/.test(job.command)){
+            if(ecuDiag.fastHistoryEpoch!==job.epoch){ecuDiag.fastHistory.length=0;ecuDiag.fastHistoryDropped=0;ecuDiag.fastHistoryEpoch=job.epoch;}
+            ecuDiag.fastHistory.push({command:job.command,at:new Date().toISOString(),raw:answer});
+            if(ecuDiag.fastHistory.length>4096){ecuDiag.fastHistory.shift();ecuDiag.fastHistoryDropped++;}
+          }
           if(/^(?:F|FASTSTAT|STATUS|ATSTAT|CKPMON|CKPAUDIT|CKPVERIFY|CKPPOS|RUSPIPE|STALLGUARD|CKPINPUT|CKPRUNSTAT|CKPTR2STAT|SENSORDIAG|FANSTAT|CKPDIAG|ISRDIAG|TLESTAT|FAULTSNAP|RUNSTAT|START|RESETINFO|IGNDIAG|IGNHW|TESTDIAG|RUNWHY|EVSTAT|BRIDGE_INFO|TESTIO (?:STAT|IGN|IGN3|IGN10(?:X3)? RESISTIVE|INJ|PUMP|STOP))$/.test(job.command)){
             ecuDiag.rawResponses.push({command:job.command,sentAt:new Date(wireAt).toISOString(),receivedAt:new Date().toISOString(),raw:answer});
             if(/^(TESTIO |TESTDIAG$|IGNHW$|IGNDIAG$)/.test(job.command)){ecuDiag.ioHistory.push(ecuDiag.rawResponses.at(-1));if(ecuDiag.ioHistory.length>120)ecuDiag.ioHistory.shift();}
@@ -2389,20 +2283,49 @@ body.at334-mapview .telemetry,body.at334-mapview .diagnostic-row,body.at334-mapv
       if(!m||+m[1]!==profileIndex||+m[2]!==start||+m[3]!==count)throw Error('READBLOCK sai địa chỉ: '+line);
       return P.decodeRow(m[4],m[5],{start,count});
     }
+    async readPacked(profileIndex,start,count){
+      if(!Number.isInteger(count)||count<1||count>240)throw Error('READPACK size invalid');
+      const line=await this.request(`READPACK ${profileIndex} ${start} ${count}`,this.bluetooth?8500:4000);
+      const m=/^PACK (\d+) (\d+) (\d+) ([A-Za-z0-9+/]+={0,2}) ([0-9A-F]{8})$/.exec(line);
+      if(!m||+m[1]!==profileIndex||+m[2]!==start||+m[3]!==count)throw Error('READPACK sai địa chỉ hoặc dữ liệu');
+      let bytes;
+      try{
+        const decoded=atob(m[4]);
+        if(decoded.length!==count*2)throw Error('Thiếu bytes');
+        bytes=Uint8Array.from(decoded,ch=>ch.charCodeAt(0));
+      }catch(e){throw Error('READPACK base64 không hợp lệ: '+e.message);}
+      if(P.crcHex(bytes)!==m[5])throw Error('CRC READPACK sai, cần đọc lại');
+      return P.fromBytes(bytes);
+    }
     async readWireRow(profileIndex,row){
       const line=await this.request(`READ ${profileIndex} ${row.tab} ${row.row}`,this.bluetooth?8500:4000);
       const m=/^ROW (\d+) (\d+) (\d+) ([0-9A-F]+) ([0-9A-F]{8})$/.exec(line);
       if(!m||+m[1]!==profileIndex||+m[2]!==row.tab||+m[3]!==row.row)throw Error('READ sai địa chỉ: '+line);
       return P.decodeRow(m[4],m[5],row);
     }
-    async readVerifiedRange(profileIndex,rows,all,label){
+    async readVerifiedRange(profileIndex,rows,all,label,progress=(msg)=>this.onProgress(msg)){
       const total=rows.reduce((n,r)=>n+r.count,0);
       let done=0;
       const retryAllowed=e=>this.canReconcile()&&(this.isTransferUncertain(e)||!/Firmware báo lỗi/.test(e.message));
       const readOnlyRetry=async(fn)=>{
         try{return await fn();}catch(e){if(!retryAllowed(e))throw e;return await fn();}
       };
-      if(this.hasNvBlock){
+      if(this.hasPackedRead){
+        // 240 cells per verified packet; 33% less wire text than HEX and
+        // far fewer BLE request/response turns than legacy 90-cell blocks.
+        const first=rows[0].start;let off=0,limit=240;
+        while(off<total){
+          let n=Math.min(limit,total-off),start=first+off,data;
+          try{data=await this.readPacked(profileIndex,start,n);}
+          catch(e){
+            if(!retryAllowed(e))throw e;
+            try{data=await this.readPacked(profileIndex,start,n);}
+            catch(e2){if(!retryAllowed(e2)||n<=30)throw e2;limit=Math.max(30,Math.floor(n/2));continue;}
+          }
+          all.set(data,start);off+=n;done+=n;
+          progress(`${label}: ${done}/${total} ô đã xác minh CRC · PACK`);
+        }
+      }else if(this.hasNvBlock){
         const first=rows[0].start;let off=0,limit=90;
         while(off<total){
           let n=Math.min(limit,total-off),start=first+off,data;
@@ -2415,14 +2338,14 @@ body.at334-mapview .telemetry,body.at334-mapview .diagnostic-row,body.at334-mapv
             catch(e2){if(!retryAllowed(e2)||n<=15)throw e2;limit=Math.max(15,Math.floor(n/2));continue;}
           }
           all.set(data,start);off+=n;done+=n;
-          this.onProgress(`${label}: ${done}/${total} ô đã xác minh CRC`);
+          progress(`${label}: ${done}/${total} ô đã xác minh CRC`);
         }
       }else for(const row of rows){
         all.set(await readOnlyRetry(()=>this.readWireRow(profileIndex,row)),row.start);
-        done+=row.count;this.onProgress(`${label}: ${done}/${total} ô đã xác minh CRC`);
+        done+=row.count;progress(`${label}: ${done}/${total} ô đã xác minh CRC`);
       }
     }
-    async readTab(profileIndex,tabId,template){
+    async readTab(profileIndex,tabId,template,withRevLimit=false){
       const section=tabId==='accel'?'idle':tabId;
       const tabIndex=P.TAB_DEFS.findIndex(t=>t.id===section);
       if(tabIndex<0)throw new Error('Trang không có khối dữ liệu ECU: '+tabId);
@@ -2433,6 +2356,15 @@ body.at334-mapview .telemetry,body.at334-mapview .diagnostic-row,body.at334-mapv
         if(!new RegExp('^CRC '+profileIndex+' [0-9A-F]{8}$').test(check))throw Error('Không lấy được CRC trước khi đọc trang.');
         const all=P.flattenProfile(template);
         await this.readVerifiedRange(profileIndex,rows,all,`ĐỌC TRANG ${tabId}`);
+        if(withRevLimit&&section!=='idle'){
+          if(this.hasPackedRead)all.set(await this.readPacked(profileIndex,2750,2),2750);
+          else if(this.hasNvBlock)all.set(await this.readBlock(profileIndex,2750,2),2750);
+          else{
+            const row=P.ROWS.find(r=>r.start<=2750&&r.start+r.count>2751);
+            const values=await this.readWireRow(profileIndex,row);
+            all.set(values.slice(2750-row.start,2752-row.start),2750);
+          }
+        }
         if(await this.request('CHECK '+profileIndex,8000)!==check)throw Error('Map thay đổi trong lúc đọc; đọc lại trang.');
         this.onProgress(`ĐỌC TRANG HOÀN TẤT: ${rows.length}/${rows.length} dòng; CHECK CRC khớp RAM.`);
         return {received:P.inflateProfile(all,template),rawCells:all,rows};
@@ -2444,23 +2376,75 @@ body.at334-mapview .telemetry,body.at334-mapview .diagnostic-row,body.at334-mapv
       if(this.hasNvBlock)return (await this.readBlock(profileIndex,index,1))[0];
       return (await this.readWireRow(profileIndex,row))[index-row.start];
     }
-    async readProfile(profileIndex,template,verifiedCache=null){
+    async readProfile(profileIndex,template,verifiedCache=null,progress=(msg)=>this.onProgress(msg)){
       return this.operation(async()=>{
-        this.onProgress(`ĐỌC ECU bộ ${profileIndex+1}: kiểm tra CRC trước khi đọc.`);
+        progress(`ĐỌC ECU bộ ${profileIndex+1}: kiểm tra CRC trước khi đọc.`);
         const check=await this.request('CHECK '+profileIndex,8000);
         const m=/^CRC (\d+) ([0-9A-F]{8})$/.exec(check);
         if(!m||+m[1]!==profileIndex)throw Error('ECU không trả CRC profile');
         if(verifiedCache instanceof Int16Array&&verifiedCache.length===P.TOTAL&&P.crcHex(P.asBytes(verifiedCache))===m[2]){
           const cached=new Int16Array(verifiedCache);
-          this.onProgress(`ĐỌC ECU HOÀN TẤT: ${P.TOTAL}/${P.TOTAL} ô; CRC ${m[2]} khớp bản RAM đã đọc trước.`);
+          progress(`ĐỌC ECU HOÀN TẤT: ${P.TOTAL}/${P.TOTAL} ô; CRC ${m[2]} khớp bản RAM đã đọc trước.`);
           return {profile:P.inflateProfile(cached,template),crc:m[2],rawCells:cached,cached:true};
         }
         const all=new Int16Array(P.TOTAL);
-        await this.readVerifiedRange(profileIndex,P.ROWS,all,`ĐỌC ECU bộ ${profileIndex+1}`);
+        await this.readVerifiedRange(profileIndex,P.ROWS,all,`ĐỌC ECU bộ ${profileIndex+1}`,progress);
         if(P.crcHex(P.asBytes(all))!==m[2])throw Error('CRC toàn bộ map không khớp khi đọc');
         if(await this.request('CHECK '+profileIndex,8000)!==check)throw Error('Map trên ECU đã thay đổi trong lúc đọc');
-        this.onProgress(`ĐỌC ECU HOÀN TẤT: ${P.TOTAL}/${P.TOTAL} ô; CRC ${m[2]} khớp RAM`);
+        progress(`ĐỌC ECU HOÀN TẤT: ${P.TOTAL}/${P.TOTAL} ô; CRC ${m[2]} khớp RAM`);
         return {profile:P.inflateProfile(all,template),crc:m[2],rawCells:all};
+      });
+    }
+    // SHARED4 fast read: read private maps 0..1259 + per-bank RPM limit
+    // 2750..2751. Reconstruct only from the CRC-verified shared bytes of
+    // bank 0. Never publish a reconstructed bank unless its full 2,871-cell
+    // CRC matches the firmware. Fall back to a full read on any mismatch.
+    async readSharedProfileFast(profileIndex,template,sharedRaw,verifiedCache=null,progress=(msg)=>this.onProgress(msg)){
+      if(profileIndex===0||!(sharedRaw instanceof Int16Array)||sharedRaw.length!==P.TOTAL)
+        return this.readProfile(profileIndex,template,verifiedCache,progress);
+      return this.operation(async()=>{
+        const check=await this.request('CHECK '+profileIndex,8000);
+        const m=/^CRC (\d+) ([0-9A-F]{8})$/.exec(check);
+        if(!m||+m[1]!==profileIndex)throw Error('Không lấy được CRC SỐ '+(profileIndex+1));
+        if(verifiedCache instanceof Int16Array&&verifiedCache.length===P.TOTAL&&P.crcHex(P.asBytes(verifiedCache))===m[2]){
+          const cached=new Int16Array(verifiedCache);
+          progress(`SỐ ${profileIndex+1}: CRC khớp dữ liệu đã đọc trước; không truyền lại map.`);
+          return {profile:P.inflateProfile(cached,template),crc:m[2],rawCells:cached,cached:true,fast:true};
+        }
+        // If the ECU's whole-profile CRC equals the already verified bank 0,
+        // all 2,871 cells are identical. Reuse without another data transfer.
+        // The final 4 x CHECK barrier in readAllProfilesVerified still applies.
+        if(m[2]===P.crcHex(P.asBytes(sharedRaw))){
+          const same=new Int16Array(sharedRaw);
+          progress(`SỐ ${profileIndex+1}: CRC trùng hoàn toàn SỐ 1; không phải truyền lại ô nào.`);
+          return {profile:P.inflateProfile(same,template),crc:m[2],rawCells:same,cached:true,fast:true,identicalToBank0:true};
+        }
+        const all=new Int16Array(sharedRaw);
+        const privateRows=P.ROWS.filter(r=>r.start<1260);
+        await this.readVerifiedRange(profileIndex,privateRows,all,`SỐ ${profileIndex+1}: bảng riêng`,progress);
+        // The two 16-bit values at 2750/2751 store the per-bank RPM limit.
+        if(this.hasPackedRead)all.set(await this.readPacked(profileIndex,2750,2),2750);
+        else if(this.hasNvBlock)all.set(await this.readBlock(profileIndex,2750,2),2750);
+        else{
+          const row=P.ROWS.find(r=>r.start<=2750&&r.start+r.count>2751);
+          if(!row)throw Error('Thiếu dòng giới hạn RPM');
+          const data=await this.readWireRow(profileIndex,row);
+          all.set(data.slice(2750-row.start,2752-row.start),2750);
+        }
+        progress(`SỐ ${profileIndex+1}: đã đọc đủ 1.262 ô riêng; đang so CRC toàn bộ 2.871 ô.`);
+        let fast=true;
+        if(P.crcHex(P.asBytes(all))!==m[2]){
+          // Firmware not truly SHARED4, or shared bytes changed. Never
+          // publish a reconstructed profile with unverified data.
+          fast=false;
+          progress(`SỐ ${profileIndex+1}: CRC không khớp bản dùng chung; tự chuyển đọc đầy đủ.`);
+          await this.readVerifiedRange(profileIndex,P.ROWS,all,`SỐ ${profileIndex+1}: đọc đủ`,progress);
+          if(P.crcHex(P.asBytes(all))!==m[2])throw Error('CRC toàn bộ map không khớp khi đọc SỐ '+(profileIndex+1));
+        }
+        if(await this.request('CHECK '+profileIndex,8000)!==check)
+          throw Error('Map SỐ '+(profileIndex+1)+' thay đổi trong lúc đọc');
+        progress(`SỐ ${profileIndex+1}: 2.871/2.871 ô đã xác minh CRC`);
+        return {profile:P.inflateProfile(all,template),crc:m[2],rawCells:all,fast,fallback:!fast};
       });
     }
     async verifySavedProfile(profileIndex,checksum){
@@ -2589,15 +2573,15 @@ const ECT=[126,112,98,84,70,56,42,28,14,0,-14];
 const MAP=[120,108,96,84,72,60,48,36,24,12,0];
 const IGN_TIME=[5.9,5.7,5.2,4.7,4.5,4.2,3.9,3.5,3.3,3.1,3.0,3.0,2.9,2.8,2.6,2.6,2.6,2.6,2.9,2.8,2.7,2.6,2.6,2.6,2.6,2.6,2.6,2.6,2.6,2.6];
 const TABS=[
- {id:'injVe',label:'Phun VE',title:'Bản đồ phun xăng (INJ VE)',description:'Bản đồ TPS × RPM · dữ liệu hiện tại chỉ dùng RUN sau khi được hiệu chuẩn và xác nhận',type:'grid',rows:TPS,cols:RPM,unit:'ms',precision:2,heat:true,short:'TPS'},
- {id:'injDegree',label:'Góc phun',title:'Góc KẾT THÚC phun (EOI)',description:'EOI: dương (+) = kết thúc TRƯỚC ĐCT; âm (−) = kết thúc SAU ĐCT. Firmware TDCADV=20 dùng mốc ĐCT hiệu chuẩn sớm 20° cho cả xăng và lửa; không cộng thêm vào map. Đề 360°, sau khi đủ điều kiện chuyển 720°. BENCH, cần cân lửa thực tế.',type:'grid',rows:TPS,cols:RPM,unit:'°',precision:0,heat:false,short:'TPS'},
+ {id:'injVe',label:'Thời gian phun',title:'Thời gian phun',description:'Bản đồ TPS × RPM · dữ liệu hiện tại chỉ dùng RUN sau khi được hiệu chuẩn và xác nhận',type:'grid',rows:TPS,cols:RPM,unit:'ms',precision:2,heat:true,short:'TPS'},
+ {id:'injDegree',label:'Góc phun',title:'Góc phun (EOI)',description:'EOI: dương (+) = kết thúc TRƯỚC ĐCT; âm (−) = kết thúc SAU ĐCT. Firmware TDCADV=20 dùng mốc ĐCT hiệu chuẩn sớm 20° cho cả xăng và lửa; không cộng thêm vào map. Đề 360°, sau khi đủ điều kiện chuyển 720°. BENCH, cần cân lửa thực tế.',type:'grid',rows:TPS,cols:RPM,unit:'°',precision:0,heat:false,short:'TPS'},
  {id:'ignDegree',label:'Góc đánh lửa',title:'Bảng góc đánh lửa (IGN Degree)',description:'Góc đánh lửa tính theo ° BTDC · cần xác nhận ĐCT thực',type:'grid',rows:TPS,cols:RPM,unit:'°',precision:1,heat:true,short:'TPS'},
  {id:'ignTime',label:'Thời gian nạp lửa CỐ ĐỊNH',title:'Thời gian ngậm bobin (CỐ ĐỊNH theo RPM)',description:'Bảng cố định theo RPM · chỉ xem · giới hạn ngắt khẩn cấp 10 ms, CHƯA KIỂM CHỨNG BOBIN THẬT',type:'grid',rows:['TIME'],cols:RPM,unit:'ms',precision:1,heat:false,short:'RPM'},
  {id:'afr',label:'AFR mục tiêu',title:'Bảng tỉ lệ xăng / không khí (AFR)',description:'AFR mục tiêu · thu thập Wideband · đối chiếu map xăng · Auto Tune',type:'grid',rows:TPS,cols:RPM,unit:'AFR',precision:1,heat:true,short:'TPS'},
- {id:'ectInj',label:'Bù nhiệt phun',title:'Bù lượng phun theo nhiệt độ máy',description:'Hệ số bù ECT × RPM · dữ liệu mô phỏng',type:'grid',rows:ECT,cols:RPM,unit:'%',precision:0,heat:false,short:'NHIỆT °C'},
- {id:'ectIgn',label:'Bù nhiệt lửa',title:'Bù góc lửa theo nhiệt độ máy (%)',description:'Tỷ lệ bù theo % góc lửa chính · ECT × RPM; phải kiểm chuẩn trước khi RUN',type:'grid',rows:ECT,cols:RPM,unit:'%',precision:1,heat:false,short:'NHIỆT °C'},
+ {id:'ectInj',label:'Bù phun ECT',title:'Bù phun ECT',description:'Hệ số bù ECT × RPM · dữ liệu mô phỏng',type:'grid',rows:ECT,cols:RPM,unit:'%',precision:0,heat:false,short:'NHIỆT °C'},
+ {id:'ectIgn',label:'Bù lửa ECT',title:'Bù lửa ECT (%)',description:'Tỷ lệ bù theo % góc lửa chính · ECT × RPM; phải kiểm chuẩn trước khi RUN',type:'grid',rows:ECT,cols:RPM,unit:'%',precision:1,heat:false,short:'NHIỆT °C'},
  {id:'mapInj',label:'Bù MAP phun',title:'Bù phun theo áp suất đường nạp',description:'MAP × RPM · không dùng MAP để nhận biết kỳ động cơ',type:'grid',rows:MAP,cols:RPM,unit:'%',precision:0,heat:false,short:'kPa'},
- {id:'idle',label:'Bù lửa ga-lăng-ti',title:'Bù góc đánh lửa ga-lăng-ti',description:'Giữ nguyên hàng TPS 0% của map chính · cộng/trừ góc theo sai lệch RPM',type:'form'},
+ {id:'idle',label:'Garanti',title:'Garanti · Bù góc đánh lửa',description:'Giữ nguyên hàng TPS 0% của map chính · cộng/trừ góc theo sai lệch RPM',type:'form'},
  {id:'accel',label:'Bù xăng tăng tốc',title:'Bù xăng tăng tốc theo TPS',description:'TPSdot → % cộng theo map xăng chính · nhận biết nhấp ga ngay · không dùng MAP/dRPM/tốc độ xe',type:'form'},
  {id:'options',label:'Tùy chọn',title:'Các tùy chọn động cơ',description:'Thông số chung, bù nhiệt khí nạp và điều chỉnh ngoài',type:'form'},
  {id:'sensors',label:'Điện áp cảm biến',title:'Hiệu chuẩn điện áp cảm biến',description:'Điện áp thực qua ADC, tính ngược mạch chia áp và học TPS',type:'form'},
@@ -2712,7 +2696,27 @@ const readTabs=Array.from({length:4},()=>new Set());
 const allTabIds=TABS.map(t=>t.id);
 const hasReadTab=(id=state.active,p=state.profile)=>readTabs[p]?.has(id)===true;
 const fullyRead=(p=state.profile)=>allTabIds.every(id=>hasReadTab(id,p));
-function markTabsRead(p,ids){for(const id of ids)readTabs[p].add(id);}
+function markTabsRead(p,ids){for(const id of ids)readTabs[p].add(id);if(ids.includes('idle'))readTabs[p].add('revLimit');}
+const privateTabs=new Set(['injVe','injDegree','ignDegree']);
+const sharedCell=i=>i>=1260&&(i<2750||i>=2752);
+function sharedMode(){return /(?:^| )S4=1(?: |$)/.test(benchUSB.buildInfo||'');}
+function syncSharedView(p){
+ if(!sharedMode())return;
+ const src=state.profiles[p];
+ for(let q=0;q<4;q++)if(q!==p){
+   const dst=state.profiles[q];
+   for(const t of TABS){
+     if(privateTabs.has(t.id)||!hasReadTab(t.id,p))continue;
+     if(t.type==='grid')dst.maps[t.id]=deepClone(src.maps[t.id]);else dst[t.id]=deepClone(src[t.id]);
+     readTabs[q].add(t.id);
+     for(let i=1260;i<ECUTLProto.TOTAL;i++)if(sharedCell(i)&&nvIndexInTab(t.id,i)){
+       const v=nvOldValue(p,i);if(v===undefined)continue;
+       const shadow=ecuShadows.get(q);if(shadow)shadow[i]=v;
+       ecuSparseShadows.set(q+':'+i,v);
+     }
+   }
+ }
+}
 let nvDisconnectDraft=null;
 function preserveDisconnectDraft(){
  try{
@@ -2744,6 +2748,29 @@ function profile(){return state.profiles[state.profile];}
 function activeTab(){return TAB_BY_ID[state.active];}
 function showToast(msg){toast(msg);}
 function toast(msg,ms=3000){const box=$('toast');box.textContent=msg;box.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>box.classList.remove('show'),Math.max(3000,Math.min(15000,Number(ms)||3000)));}
+let appConfirmPending=null;
+function appConfirm(message){
+ if(appConfirmPending)return Promise.resolve(false);
+ const overlay=$('appConfirmOverlay'),accept=$('appConfirmAccept'),cancel=$('appConfirmCancel'),close=$('appConfirmClose');
+ const prior=document.activeElement, epoch=benchUSB._epoch,stop=benchUSB._stopSeq,p=state.profile,tab=state.active,connected=benchUSB.connected;
+ $('appConfirmMessage').textContent=String(message);
+ overlay.hidden=false;
+ return new Promise(resolve=>{
+   let settled=false;
+   const finish=ok=>{
+     if(settled)return;settled=true;overlay.hidden=true;appConfirmPending=null;
+     accept.removeEventListener('click',yes);cancel.removeEventListener('click',no);close.removeEventListener('click',no);overlay.removeEventListener('click',backdrop);window.removeEventListener('keydown',key,true);
+     const valid=epoch===benchUSB._epoch&&stop===benchUSB._stopSeq&&p===state.profile&&tab===state.active&&connected===benchUSB.connected;
+     if(ok&&!valid)toast('Trạng thái ECU đã thay đổi; thao tác đã hủy.');
+     if(prior?.isConnected)prior.focus();resolve(Boolean(ok&&valid));
+   };
+   const yes=()=>finish(true),no=()=>finish(false),backdrop=e=>{if(e.target===overlay)no();};
+   const key=e=>{e.stopImmediatePropagation();if(e.key==='Escape'){e.preventDefault();no();return;}if(e.key==='Tab'){e.preventDefault();const buttons=[close,cancel,accept],i=buttons.indexOf(document.activeElement);buttons[(i+(e.shiftKey?2:1)+3)%3].focus();}else if((e.key==='Enter'||e.key===' ')&&!overlay.contains(document.activeElement)){e.preventDefault();cancel.focus();}};
+   appConfirmPending=no;
+   accept.addEventListener('click',yes);cancel.addEventListener('click',no);close.addEventListener('click',no);overlay.addEventListener('click',backdrop);window.addEventListener('keydown',key,true);
+   cancel.focus();
+ });
+}
 function showModal(title,html){const transfer=$('mapTransferStrip');if(transfer?.dataset.status==='fail')transfer.hidden=true;$('modalTitle').textContent=title;$('modalBody').innerHTML=html;$('modal').hidden=false;$('modalDismiss').focus();}
 function closeModal(){if(isLearningTPS){toast('Đang thu mẫu TPS, không thể đóng ở bước này.');return;}$('modal').hidden=true;}
 function showUSBInfo(){showModal('ECU TL V110R3 + V092 - ket noi USB / ESP32',`
@@ -2805,6 +2832,7 @@ function renderPreset(){
          return;
        }
      }
+     syncSharedView(state.profile);
      resetAETelemetry();
      state.profile=i;state.selection={r:0,c:0,r2:0,c2:0};
      state.history=[];state.redo=[];render();
@@ -2819,13 +2847,13 @@ const v059PageState=Object.create(null);
 const v059PagePlan={
  idle:{labels:['Kích hoạt & RPM','Bù góc & Theo dõi'],groups:[[0,1],[2,3,4]],intro:true},
  accel:{labels:['Độ nhạy & Giới hạn','Bảng TPSdot','Ma trận từ → đến','Theo dõi & Nguyên lý'],groups:[[0,1],[2],[3],[4,5]],intro:true},
- options:{labels:['Lửa khi đề','TPS & AFR','Tùy chọn & Bù map','Bù MAP & IAT','Hiệu chỉnh TPS ngoài'],groups:[[0],[1,2],[3,4],[5,6],[7]]},
+ options:{labels:['Đề & TPS','AFR & Tùy chọn','Bù map','Bù MAP & IAT','Hiệu chỉnh TPS ngoài','Quạt'],groups:[[0,1],[2,3],[4],[5,6],[7],[8]]},
  sensors:{labels:['Điện áp thật & Học TPS','Hiệu chuẩn AFR & ECT','Hiệu chuẩn IAT & MAP'],groups:[[0,1],[2,3],[4,5,6]]},
  info:{labels:['Giám sát TLE & an toàn','Giao diện & FRAM','Thông tin & Oxy'],groups:[[0,5],[1,2],[3,4]]}
 };
 function mountSettingsPager(content, tabId){
  const basePlan=v059PagePlan[tabId];if(!basePlan)return;
- const plan=innerHeight>=860&&tabId==='options'?{labels:['Lửa khi đề','Hiệu chỉnh & Tùy chọn','Bảng bù MAP / IAT / TPS'],groups:[[0],[1,2,3,4],[5,6,7]]}:
+ const plan=innerHeight>=860&&tabId==='options'?{labels:['Hiệu chỉnh & Tùy chọn','Bù map / IAT / TPS','Quạt'],groups:[[0,1,2,3],[4,5,6,7],[8]]}:
    innerHeight>=860&&tabId==='accel'?{labels:['Độ nhạy & Giới hạn','Bảng TPSdot & Ma trận','Theo dõi & Nguyên lý'],groups:[[0,1],[2,3],[4,5]],intro:true}:basePlan;
  const root=content.querySelector('.settings-container');const source=root?.querySelector('.settings-grid');
  if(!root||!source)return;
@@ -2894,20 +2922,22 @@ function renderUnreadPage(el,tab){
  <div style="text-align:center;max-width:550px;color:#b8c9d9;padding:30px">
  <strong style="font-size:18px;color:#edf4fc">Chưa đọc dữ liệu trang ${safeText(tab.label)}</strong>
  <p style="margin:13px 0;font-size:13px">Các cài đặt vẫn ở trong ECU/FRAM. Tuner không tự nạp dữ liệu mẫu hoặc dữ liệu cũ khi mở.</p>
- <p style="font-size:12px;color:#9cb5c9">Nhấn <b>Đọc hiện tại</b> để hiển thị trang này, hoặc <b>Đọc toàn bộ map</b> để hiển thị tất cả 12 trang của bộ SỐ ${state.profile+1}.</p>
+ <p style="font-size:12px;color:#9cb5c9">Nhấn <b>Đọc hiện tại</b> để hiển thị trang này, hoặc <b>Đọc tất cả 4 map</b> để hiển thị đủ các trang của cả bốn bộ SỐ 1–4.</p>
  </div></div>`;
 }
 function render(){
+ const parked=$('fanPanel');if(parked)$('fanParking').append(parked);
+ syncSharedView(state.profile);
  const tab=activeTab(),loaded=hasReadTab();renderTabButtons();renderPreset();
  const revCtl=$('revLimitControl');
- if(revCtl){revCtl.hidden=tab.id!=='injVe';if(!revCtl.hidden){
-   const valid=loaded&&hasReadTab('idle');
+ if(revCtl){revCtl.hidden=!privateTabs.has(tab.id);if(!revCtl.hidden){
+   const valid=hasReadTab('revLimit');
    $('revLimitRpm').value=valid?String(profile().revLimitRpm??11500):'';
    $('revLimitRpm').disabled=!valid;
    $('revLimitRpm').placeholder='—';
  }}
- $('panelTitle').textContent=tab.title;$('panelDescription').textContent=tab.description;
- $('activeTabHint').textContent=tab.id==='ignTime'?'CỐ ĐỊNH THEO RPM • CHỈ XEM • KHÔNG CHỈNH':loaded?(tab.type==='grid'?(tab.id==='injVe'?'Quét vùng · I nội suy · +/− chỉnh bước · Enter áp dụng RAM LIVE':'Quét vùng · +/− chỉnh bước · F2 sửa ô · Enter áp dụng RAM LIVE'):'Đã đọc từ ECU · chỉnh các thông số trong biểu mẫu'):'CHƯA ĐỌC TỪ ECU · dùng Đọc hiện tại / Đọc toàn bộ map';
+ $('panelTitle').textContent=tab.title;$('panelDescription').textContent=(sharedMode()?(privateTabs.has(tab.id)?'RIÊNG SỐ '+(state.profile+1)+' · ':'DÙNG CHUNG SỐ 1–4 · '):'')+tab.description;
+ $('activeTabHint').textContent=tab.id==='ignTime'?'CỐ ĐỊNH THEO RPM • CHỈ XEM • KHÔNG CHỈNH':loaded?(tab.type==='grid'?(tab.id==='injVe'?'Quét vùng · I nội suy · +/− chỉnh bước · Enter áp dụng RAM LIVE':'Quét vùng · +/− chỉnh bước · F2 sửa ô · Enter áp dụng RAM LIVE'):'Đã đọc từ ECU · chỉnh các thông số trong biểu mẫu'):'CHƯA ĐỌC TỪ ECU · dùng Đọc hiện tại / Đọc tất cả 4 map';
  $('gridTools').style.display=tab.type==='grid'&&tab.id!=='ignTime'?'':'none';
  $('gridTools').style.visibility=tab.type==='grid'&&tab.id!=='ignTime'?'visible':'hidden';
  $('gridTools').querySelectorAll('button,input,select').forEach(ctrl=>ctrl.disabled=!loaded);
@@ -2929,7 +2959,7 @@ function countEOIInvalid(p){
 function renderGrid(el,tab){
  if(tab.id==='ignTime'){
    const note=document.createElement('p');note.className='micro-note';
-   note.textContent='CHỈ XEM: thời gian ngậm bobin đã được cố định trong firmware theo RPM, làm tròn 0,1 ms. Không thể chỉnh / ghi từ Tuner. CRANK V363: Mode 1 nạp cạnh lên R6/nhả cạnh xuống R6 hợp lệ, timeout 6 ms; Mode 2 nạp cạnh lên R6/nhả sau 5 ms (mặc định). Chế độ chỉ áp dụng CRANK 360°, không thay đổi RUN 720°. CHỈ THỬ VỚI TẢI GIẢ, KHÔNG DÙNG BOBIN THẬT KHI CHƯA KIỂM CHỨNG.';
+   note.textContent='CHỈ XEM: thời gian ngậm bobin đã được cố định trong firmware theo RPM, làm tròn 0,1 ms. Không thể chỉnh / ghi từ Tuner. CRANK V364 (logic V363): Mode 1 nạp cạnh lên R6/nhả cạnh xuống R6 hợp lệ, timeout 6 ms; Mode 2 nạp cạnh lên R6/nhả sau 5 ms (mặc định). Chế độ chỉ áp dụng CRANK 360°, không thay đổi RUN 720°. CHỈ THỬ VỚI TẢI GIẢ, KHÔNG DÙNG BOBIN THẬT KHI CHƯA KIỂM CHỨNG.';
    el.append(note);
    const wrap=document.createElement('div');wrap.className='map-wrap';wrap.id='gridWrap';
    const table=document.createElement('table');table.className='map-table';
@@ -3239,9 +3269,9 @@ function adjustCells(sign){
  const count=selectedCellCount(range);
  toast(`Đã ${sign>0?'tăng':'giảm'} ${amount}${relative?'%':` ${activeTab().unit}`} cho ${count} ô${relative?' (theo giá trị từng ô)':''}.`);
 }
-function resetActive(){
+async function resetActive(){
  if(!hasReadTab()){toast('Trang chưa đọc ECU, không thể khôi phục.');return;}
- if(activeTab().type!=='grid')return;if(!confirm(`Đưa trang "${activeTab().label}" về giá trị V092 xuất xưởng trên bản nháp? Không tự ghi ECU; cần xác nhận Lưu ngay sau khi kiểm tra.`))return;
+ if(activeTab().type!=='grid')return;if(!await appConfirm(`Đưa trang "${activeTab().label}" về giá trị V092 xuất xưởng trên bản nháp? Không tự ghi ECU; cần xác nhận Lưu ngay sau khi kiểm tra.`))return;
  const before=deepClone(currentMap()),after=demoMaps()[state.active];recordMapChange(before,after);render();toast('Đã thay các ô bằng giá trị V092 xuất xưởng trên bản nháp. Đây chưa phải dữ liệu vừa đọc từ ECU.');
 }
 function createCard(title,inner,extra=''){return `<div class="settings-card ${extra}"><h3 class="card-title">${title}</h3><div class="card-body">${inner}</div></div>`;}
@@ -3321,7 +3351,7 @@ function renderIdle(el){
  <div class="idle-intro"><span class="idle-accent"></span><div><strong>BÙ GÓC LỬA GARANTI THEO RPM</strong>
  <p>ECU lấy phun xăng và góc lửa nền từ map chính TPS × RPM. ECT chỉ chọn RPM mục tiêu nguội/nóng. Bù góc lửa dựa vào RPM CKP và chỉ được phép khi TPS ≤ 0,5%. Không dùng IAT/MAP để bật bù.</p></div></div>
  <div class="settings-grid">
- ${createCard('01 · Kích hoạt bù lửa idle',checkRow('Cho phép tự bù góc lửa ga-lăng-ti','idle','idleSparkEnabled')+`<p class="micro-note">Khi bật: TPS ≤ 0,5%, CKP đồng bộ và RPM trong vùng idle. TPS > 0,5%: bù về 0° và xóa tích lũy ngay lần tính tiếp theo. Nhả ga ổn định 50 ms mới cho phép bù lại. ECT chỉ chọn mục tiêu. Bù = 0° nếu ra ngoài vùng RPM hoặc mất đồng bộ CKP.</p>`)}
+ ${createCard('01 · Kích hoạt bù lửa idle',checkRow('Cho phép tự bù góc lửa garanti','idle','idleSparkEnabled')+`<p class="micro-note">Khi bật: TPS ≤ 0,5%, CKP đồng bộ và RPM trong vùng idle. TPS > 0,5%: bù về 0° và xóa tích lũy ngay lần tính tiếp theo. Nhả ga ổn định 50 ms mới cho phép bù lại. ECT chỉ chọn mục tiêu. Bù = 0° nếu ra ngoài vùng RPM hoặc mất đồng bộ CKP.</p>`)}
  ${createCard('02 · RPM mục tiêu theo nhiệt độ máy',
     numberRow('RPM mục tiêu dưới 70°C','idle','idleCold','RPM',50,900,3000)+
     numberRow('RPM mục tiêu từ 70°C trở lên','idle','idleHot','RPM',50,900,3000)+
@@ -3512,7 +3542,7 @@ function bindCrankIgnMode(root){
    if(!benchUSB.connected){status.textContent='Hãy kết nối ECU trước.';return;}
    if(busy)return;
    const mode=Number(select.value);if(![1,2].includes(mode))return;
-   if(!confirm('Chỉ đổi khi động cơ đã dừng hoàn toàn, CKP yên ít nhất 1 giây. Áp dụng và lưu chế độ đề '+mode+'?'))return;
+   if(!await appConfirm('Chỉ đổi khi động cơ đã dừng hoàn toàn, CKP yên ít nhất 1 giây. Áp dụng và lưu chế độ đề '+mode+'?'))return;
    busy=true;readBtn.disabled=true;applyBtn.disabled=true;select.disabled=true;
    try{
      await benchUSB.operation(async()=>{
@@ -3542,8 +3572,8 @@ function renderOptions(el){
  const o=profile().options;const MAPPRESS=[0,12,24,36,48,60,72,84,96,108,120];const AIR=[-14,-7,0,7,14,21,28,35,42,49,56];
  el.innerHTML=`<div class="settings-container"><div class="settings-grid">
  ${createCard('Đánh lửa khi đề · CRANK 360°',`<div class="setting-row"><label for="crankIgnMode">Chế độ đánh lửa đề</label><span class="input-pack"><select id="crankIgnMode" class="setting-input"><option value="2" selected>2 · Cạnh lên R6 + 5 ms (mặc định)</option><option value="1">1 · Cạnh lên R6 → cạnh xuống R6</option></select></span></div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button type="button" class="topbtn subtle" id="crankIgnRead">ĐỌC ECU</button><button type="button" class="topbtn" id="crankIgnApply">ÁP DỤNG & LƯU</button></div><p class="micro-note" id="crankIgnStatus">Mode 2 mặc định: bắt đầu nạp ở cạnh lên R6, nhả sau 5 ms. Chế độ chỉ tác động lúc CRANK 360°, không thay đổi RUN 720°. Lưu FRAM toàn cục; chỉ báo đã lưu khi ECU xác nhận.</p>`)}
-  ${createCard('Hiệu chỉnh TPS / chế độ chờ',numberRow('Điện áp TPS nhỏ nhất','options','tpsMin','V',.01)+numberRow('Điện áp TPS lớn nhất','options','tpsMax','V',.01)+numberRow('Phun tối thiểu khi nguội','options','idleInjCold','ms',.01)+numberRow('Phun tối thiểu khi nóng','options','idleInjHot','ms',.01)+numberRow('Stepper (lưu cấu hình, chưa có driver)','options','stepper','mức',1))}
- ${createCard('Hiệu chỉnh đánh lửa / AFR',numberRow('Độ trễ AFR khi nguội','options','afrDelayCold','giây',1)+numberRow('Độ trễ AFR khi nóng','options','afrDelayHot','giây',1)+numberRow('Nhiệt độ bật quạt (chưa dùng)','options','openFanAt','°C',1))}
+ ${createCard('Hiệu chỉnh TPS / chế độ chờ',numberRow('Điện áp TPS nhỏ nhất','options','tpsMin','V',.01)+numberRow('Điện áp TPS lớn nhất','options','tpsMax','V',.01)+numberRow('Phun tối thiểu khi nguội','options','idleInjCold','ms',.01)+numberRow('Phun tối thiểu khi nóng','options','idleInjHot','ms',.01)+numberRow('Stepper (lưu cấu hình, chưa có driver)','options','stepper','mức',1))}
+ ${createCard('Hiệu chỉnh đánh lửa / AFR',numberRow('Độ trễ AFR khi nguội','options','afrDelayCold','giây',1)+numberRow('Độ trễ AFR khi nóng','options','afrDelayHot','giây',1))}
  <div class="span-two">${createCard('Cảm biến và các tùy chọn phụ','<div class="settings-check"><span style="color:#60d9b0;font-weight:800">✓</span> MAP chỉ dùng để tính tải; không dùng để nhận biết kỳ 360°/720°</div>'+checkRow('Điều khiển AFR vòng kín (lưu, KHÔNG tác động)','options','closedLoop')+checkRow('Ưu tiên công suất TPS 100% (lưu, chưa dùng)','options','tpsMaxPower')+checkRow('Chế độ không phụ thuộc TPS (lưu, chưa dùng)','options','injNoTPS')+checkRow('Không dùng MAP xác định kỳ (lưu cấu hình)','options','noMapPhase'),'')}</div>
  <div class="span-two">${createCard('Ch\u1ebf \u0111\u1ed9 b\u00f9 theo map - m\u1eb7c \u0111\u1ecbnh T\u1eaeT',
    checkRow('ECT: B\u1eadt b\u00f9 phun (%)','options','useEctFuel')+
@@ -3554,7 +3584,9 @@ function renderOptions(el){
  <div class="span-two">${createCard('Bù stepper theo MAP — chưa kết nối phần cứng',vectorTable('Áp suất đường nạp',MAPPRESS,['mapStepper'],'options',['mapStepper'],['Motor bước'], ' kPa'),'')}</div>
  <div class="span-two">${createCard('Bù theo nhiệt độ khí nạp IAT (% so với map xăng chính)',vectorTable('Nhiệt độ khí nạp',AIR,['iATAdd'],'options',['iATAdd'],['Bù phun (%)'],'°C'),'')}</div>
  <div class="span-two">${createCard('Hiệu chỉnh ngoài theo TPS',vectorTable('Phụ thuộc mức mở bướm ga',TPS,['injAdjust','ignAdjust'],'options',['injAdjust','ignAdjust'],['Tăng/giảm phun (%)','Tăng/giảm góc (%)'],''),'')}</div>
+ <div class="span-two" id="fanOptionsHost"></div>
  </div></div>`;
+ $('fanOptionsHost').append($('fanPanel'));
  addFormHandlers(el);
  bindCrankIgnMode(el);
 }
@@ -3903,7 +3935,7 @@ async function startTpsStage(stage){
 }
 async function saveTPSFlash(autoConfirmed=false){
  if(!benchUSB.connected || isLearningTPS)return;
- if(!autoConfirmed&&!confirm('Lưu hai mốc TPS vào FRAM I2C. Chỉ thao tác khi máy dừng, không có CKP và không có xung trace. Tiếp tục?'))return;
+ if(!autoConfirmed&&!await appConfirm('Lưu hai mốc TPS vào FRAM I2C. Chỉ thao tác khi máy dừng, không có CKP và không có xung trace. Tiếp tục?'))return;
  isLearningTPS=true;
  const msg=$('tpsWizardMessage');
  try{
@@ -4160,13 +4192,14 @@ function nvRebuildDraft(p){
  }
 }
 function nvIndexInTab(tab,i){
+ if(tab==='revLimit')return i>=2750&&i<2752;
  const defs=ECUTLProto.TAB_DEFS;
  const normalized=tab==='accel'?'idle':tab;
  const t=defs.findIndex(x=>x.id===normalized);
  if(t<0)return false;
  const start=defs.slice(0,t).reduce((n,x)=>n+x.cells,0);
  if(tab==='accel')return i>=2708&&i<=2749;
- if(tab==='idle')return (i>=2700&&i<=2707)||(i>=2750&&i<=2751);
+ if(tab==='idle')return i>=2700&&i<=2707;
  return i>=start&&i<start+defs[t].cells;
 }
 function nvReadTabComplete(p,tab){
@@ -4273,6 +4306,7 @@ function confirmRamShadow(p,i,value){
  const shadow=ecuShadows.get(p);
  if(shadow)shadow[i]=value;
  ecuSparseShadows.set(p+':'+i,value);
+ if(sharedMode()&&sharedCell(i))for(let q=0;q<4;q++)if(q!==p){const other=ecuShadows.get(q);if(other)other[i]=value;ecuSparseShadows.set(q+':'+i,value);}
  if(ECUTLProto.flattenProfile(state.profiles[p])[i]===value)nvTouchedCells[p].delete(i);
 }
 // Verify a whole CAS batch; on lost ACK, read the affected cells rather than
@@ -4508,7 +4542,7 @@ async function ioTestFire(kind){
   const extended=kind.startsWith('IGN10');
   if(extended&&(!benchUSB.hasIgn10||!$('ioTestConfirm10').checked))return;
   const label={IGN10:'PA8 1 xung 10 ms - CHỈ TẢI GIẢ, ĐÃ THÁO BOBIN',IGN10X3:'PA8 3 xung 10 ms, nghỉ 1 s - CHỈ TẢI GIẢ, ĐÃ THÁO BOBIN',IGN3:'3 xung PA8, mỗi xung 1,5 ms, nghỉ 500 ms; KHÔNG phải 10 ms',IGN:'đánh lửa PA8 một xung 1,5 ms',INJ:'kim phun PB8 một xung 2 ms',PUMP:'bơm xăng OUT4 tối đa 2 giây'}[kind];
-  if(!window.confirm('Xác nhận thử thật '+label+'?\nChỉ thực hiện trên bàn, máy dừng và tải được bố trí an toàn.'))return;
+  if(!await appConfirm('Xác nhận thử thật '+label+'?\nChỉ thực hiện trên bàn, máy dừng và tải được bố trí an toàn.'))return;
   ioTestUi.busy=true;ioTestControls();
   const confirmedStopSeq=benchUSB._stopSeq,confirmedEpoch=benchUSB._epoch;
   try{
@@ -4551,7 +4585,7 @@ function paintEngineRun(v){
   $('btnEngineStop').disabled=!benchUSB.connected||!benchUSB.hasEngineRun;
   if(!v)return;
   const reasons=ENGINE_RUN_REASONS.filter(([bit])=>(v.mask&bit)!==0).map(([,label])=>label).join(' · ');
-  $('engineRunStatus').textContent=`${v.ready?'ĐÃ CHO PHÉP PHUN / LỬA':'ĐANG CHỜ / NGẮT PHUN LỬA'} | Bơm yêu cầu ${v.pumpRequest?'ON':'OFF'} / driver ST4 ${v.pumpReadback?'ON':'OFF'} | Giới hạn ${v.rpmLimit} RPM · trần dwell phần mềm ${v.dwellLimit} µs | ${reasons||'Đủ điều kiện chạy'} (0x${v.mask.toString(16).toUpperCase().padStart(8,'0')})`;
+  $('engineRunStatus').textContent=`${v.ready?'ĐÃ CHO PHÉP PHUN / LỬA':'ĐANG CHỜ / NGẮT PHUN LỬA'} | Bơm yêu cầu ${v.pumpRequest?'ON':'OFF'} / xác nhận lệnh SPI gần nhất ${v.pumpReadback?'ON':'OFF'} (không đo relay) | Giới hạn ${v.rpmLimit} RPM · trần dwell phần mềm ${v.dwellLimit} µs | ${reasons||'Đủ điều kiện chạy'} (0x${v.mask.toString(16).toUpperCase().padStart(8,'0')})`;
 }
 async function stopEngineOutputs(){
   try{await benchUSB.emergencyEngineStop();toast((benchUSB.wifi||benchUSB.uartBridge)?'ECU đã xác nhận DỪNG ngõ ra.':'Đã gửi DỪNG. Chờ xác nhận ECU.');}
@@ -4564,7 +4598,7 @@ let latestTleStatus=null, latestLivePlan=null, latestIdleState=null, latestAESta
 const ecuLog={open:false,records:[],cursor:null,loading:false,lastNext:0,lastUptime:null,
   dropped:0,note:'',legacy:null,session:0,
   firstNext:null,lastNew:0,backlog:null,statReceivedAt:0,bootGeneration:0,resets:0};
-const ecuDiag={busy:false,captures:[],lastRtt:0,lastFastRtt:0,requests:[],lastSlowAt:0,rawResponses:[],ioHistory:[],runWhy:null,ckpMonitorHistory:[],lastCkpPoll:0,mapTransferHistory:[],mapWireHistory:[],ckpAuditHistory:[],ckpVerifyHistory:[],stallGuardHistory:[]};
+const ecuDiag={busy:false,captures:[],lastRtt:0,lastFastRtt:0,requests:[],lastSlowAt:0,rawResponses:[],fastHistory:[],fastHistoryDropped:0,fastHistoryEpoch:null,ioHistory:[],runWhy:null,ckpMonitorHistory:[],lastCkpPoll:0,mapTransferHistory:[],mapWireHistory:[],ckpAuditHistory:[],ckpVerifyHistory:[],stallGuardHistory:[]};
 let lastMapTransfer={message:'',at:0,startedAt:0,mode:'',completedAt:0};
 function ecuLogProgress(){
   if(ecuLog.lastUptime===null)return '\u0110ang \u0111\u1ee3i EVSTAT; ch\u01b0a bi\u1ebft s\u1ed1 log trong ECU.';
@@ -5177,7 +5211,7 @@ async function exportAllLogsOneClick(){
  const epoch=benchUSB._epoch;
  const stopSeq=benchUSB._stopSeq;
  const data={
-  type:'ECU_TL_ONE_CLICK_FULL_DIAGNOSTICS',schemaVersion:1,tunerBuild:'V357L_TH80_ADAPTIVE_QUARANTINE_BENCH_AFR338_2',
+  type:'ECU_TL_ONE_CLICK_FULL_DIAGNOSTICS',schemaVersion:1,tunerBuild:'V365_PUMP_CKP_HOLD',
   exportedAt:new Date().toISOString(),
   firmware:benchUSB.buildInfo||'',transport:benchUSB.linkName,
   bridgeInfo:benchUSB.bridgeInfo||null,
@@ -5189,9 +5223,9 @@ async function exportAllLogsOneClick(){
    'If CKPTR2 was empty/unfrozen this is not a continuous 720-degree phase sample.',
    'PH720_SHADOW records digital intervals/widths for up to 128 complete revolutions. Parity/score is NOT proven compression without independent reference.',
    'VDDA reported by ECU is nominal, not an independent reference measurement.',
-   'V357L bench-only TH80 experimental: HIGH width geometric/adaptive gate ON; implausible short HIGH in CRANK quarantines position and cancels pending IGN/INJ until two strict G3 gap confirmations, rather than assuming a dropped physical tooth is harmless. Special narrow-high permission only for output-quarantined post-TDC tooth8 when multi-shape corroborates fast acceleration. RUN hard faults, SPI/driver fail-closed gates, VR 1200 ohm/-500mV, physical tooth7 TDC and calibration are unchanged. Not an actual oscilloscope capture or hardware-tested build. DO NOT road-test.'
+   'V365: pump motion hold independent of ADC/MAP/sync; RUNSTOP and driver/SPI protection retained. V364 diagnostics and FRAM retained. Legacy RUNSTAT pump readback repeats last verified command, not physical relay feedback. Existing ECU traces are automatic and bounded, not full-duration per-pulse recording. OUTPUT EXPERIMENTAL, isolated dummy loads only. Not hardware-tested. DO NOT road-test.'
   ],
-  commands:[],errors:[],unsupported:[],
+  commands:[],errors:[],unsupported:[],retryLog:[],
   ckpRun:{stats:null,faults:[],complete:false},
   ckpTraceV1:{pages:[],events:[],complete:false},
   ckpTraceV2:{stats:null,pages:[],events:[],complete:false},
@@ -5200,6 +5234,7 @@ async function exportAllLogsOneClick(){
   tunerHistory:null,summary:{complete:true,stoppedConfirmed:false}
  };
  const started=Date.now();
+ const fastHistory=ecuDiag.fastHistoryEpoch===epoch?{samples:ecuDiag.fastHistory.slice(),dropped:ecuDiag.fastHistoryDropped}: {samples:[],dropped:0};
  let fatal=false;
  function tell(message){allLogStatus(message);}
  function checkAlive(){
@@ -5208,24 +5243,43 @@ async function exportAllLogsOneClick(){
   if(benchUSB._stopSeq!==stopSeq)throw Error('Da co lenh DUNG, huy viec xuat log dang do.');
  }
  async function read(cmd,ms=4500){
+  if(fatal)return null;
   checkAlive();
-  const startedAt=Date.now();
-  try{
-   const raw=await benchUSB.request(cmd,ms);
-   const entry={command:cmd,sentAt:new Date(startedAt).toISOString(),elapsedMs:Date.now()-startedAt,raw};
-   data.commands.push(entry);
-   if(typeof raw!=='string'||raw.startsWith('ERR ')||raw==='ERR'){
-    data.unsupported.push({command:cmd,response:raw,reason:'ECU rejected or unsupported'});
+  // Only retry idempotent, read-only queries on a framed transport.
+  // A timed-out raw CDC reply cannot be safely associated with a later query.
+  const framed=Boolean(benchUSB.uartBridge||benchUSB.wifi);
+  for(let attempt=1;attempt<=2;attempt++){
+   const startedAt=Date.now();
+   try{
+    const raw=await benchUSB.request(cmd,ms);
+    checkAlive();
+    data.commands.push({command:cmd,attempt,sentAt:new Date(startedAt).toISOString(),elapsedMs:Date.now()-startedAt,raw});
+    if(typeof raw!=='string'||/^ERR(?: |$)/.test(raw)){
+     data.unsupported.push({command:cmd,response:raw,reason:'ECU rejected or unsupported'});
+     return null;
+    }
+    return raw;
+   }catch(e){
+    const error=String(e?.message||e);
+    data.commands.push({command:cmd,attempt,sentAt:new Date(startedAt).toISOString(),elapsedMs:Date.now()-startedAt,error});
+    const lost=benchUSB._desynced||!benchUSB.connected||epoch!==benchUSB._epoch||benchUSB._stopSeq!==stopSeq;
+    const timeout=/timeout|khong tra loi|không trả lời|qua han|quá hạn|aborted/i.test(error);
+    if(lost||(!framed&&timeout)){
+     fatal=true;data.errors.push({command:cmd,error});return null;
+    }
+    if(framed&&timeout&&attempt===1){
+     data.retryLog.push({command:cmd,attempt,error});
+     continue;
+    }
+    if(/ERR (?:UNKNOWN(?:_COMMAND)?|UNSUPPORTED(?:_COMMAND)?|BAD_COMMAND)\b/i.test(error)){
+     data.unsupported.push({command:cmd,response:error,reason:'ECU rejected or unsupported'});return null;
+    }
+    data.errors.push({command:cmd,error});
+    // Keep reading unrelated sections. Missing pages still mark PARTIAL.
     return null;
    }
-   return raw;
-  }catch(e){
-   const error=String(e?.message||e);
-   data.commands.push({command:cmd,sentAt:new Date(startedAt).toISOString(),elapsedMs:Date.now()-startedAt,error});
-   data.errors.push({command:cmd,error});
-   if(benchUSB._desynced||epoch!==benchUSB._epoch||/timeout|khong tra loi|qua han|mat ket noi/i.test(error))fatal=true;
-   return null;
   }
+  return null;
  }
  function archiveTuner(){
   return {
@@ -5247,6 +5301,9 @@ async function exportAllLogsOneClick(){
    cachedMapWire:ecuDiag.mapWireHistory.slice(),
    cachedCaptures:ecuDiag.captures.slice(-5),
    cachedResponses:ecuDiag.rawResponses.slice(),
+   cachedFastHistory:fastHistory.samples,
+   cachedFastHistoryDropped:fastHistory.dropped,
+   cachedFastHistoryNote:'Sampled Tuner telemetry before export, not individual physical pulses. Only current connection.',
    cachedRequests:ecuDiag.requests.slice(),
    cachedRunWhy:ecuDiag.runWhy,
    cachedLive:latestFast,
@@ -5281,7 +5338,7 @@ async function exportAllLogsOneClick(){
      'HELLO','BUILDINFO','RUNSTAT','START','FASTSTAT','CKPMON','CKPWIDTH',
      'CKPAUDIT','CKPVERIFY','CKPPOS','CKPINPUT','RUSPIPE','STALLGUARD','FANSTAT',
      'SENSORDIAG','SENSORV','TEMPS','MAPREF',...(/(?:^| )CV=1(?: |$)/.test(benchUSB.buildInfo||'')?['FASTSTAT2']:[]),'AESTAT',...(/(?:^| )AEKEY=1(?: |$)/.test(benchUSB.buildInfo||'')?['AESTAT2']:[]),...(/(?:^| )AED=1(?: |$)/.test(benchUSB.buildInfo||'')?['AESTAT3']:[]),'IDLESTAT',
-     'TLESTAT','RUNWHY','PULSEMON',...(data.firmware.includes('SCHEDQ=1')?['SCHEDSTAT']:[]),'DRIVER','FUELMON','CFG',
+     'TLESTAT','RUNWHY',...(data.firmware.includes('PUMPSTAT=1')?['PUMPSTAT']:[]),'PULSEMON',...(data.firmware.includes('SCHEDQ=1')?['SCHEDSTAT']:[]),'DRIVER','FUELMON','CFG',
      'MAPINFO','MAPLIVE','EOISTAT','EOIMIGRATE STATUS','NVSTAT','FLASHDIAG','FLASHDETAIL','FRAMSTAT',...(benchUSB.hasNvStep?['NVSTEPCAP']:[]),'TPSCAL',
      'LIVEPLAN','RESETINFO','IGNDIAG','TESTDIAG','IGNHW',
      'CKPDIAG','ISRDIAG','FAULTSNAP','TESTIO STAT'
@@ -5334,11 +5391,33 @@ async function exportAllLogsOneClick(){
          if(p.length>=34) data.th80.belowReferenceFloor=Number(p[33]);
        }
      }
+     if(cmd==='PUMPSTAT'&&result){
+       const f=result.trim().split(/\s+/);
+       const keys=['intent','lastVerifiedCommand','spiValid','reason','motionSeen','motionActive','motionAgeUs','onTransitions','offTransitions','lastTransitionUs','spiFaults','driverFaults','adcGood','mapOk','runStopped'];
+       if(f.length===17&&f[0]==='PUMPSTAT'&&f[1]==='1'&&f.slice(2).every(v=>/^\d+$/.test(v)))data.pump=Object.fromEntries(keys.map((k,i)=>[k,Number(f[i+2])]));
+       else data.errors.push({command:'PUMPSTAT/PARSE',error:'Invalid pump diagnostic'});
+     }
      if(cmd==='BUILDINFO'&&result?.startsWith('BUILDINFO '))data.firmware=result.slice(10);
     }
     // V3.6.5 EOI queue: do not assume old V3.6.4 firmware supports the
     // new read-only command. Capability comes from BUILD, not the EOI map.
-    const eoiQueueBuild=await read('BUILD');
+    const buildReply=await read('BUILD');
+    let eoiQueueBuild=buildReply?.startsWith('BUILD ')?buildReply:null;
+    if(buildReply&&!eoiQueueBuild)data.errors.push({command:'BUILD/PARSE',error:'Invalid BUILD response'});
+    if(eoiQueueBuild?.includes('BUILDDETAIL=1')&&!fatal){
+      const detail=await read('BUILDDETAIL');
+      if(/^BUILDDETAIL V36[45]=1 /.test(detail||'')){
+        data.buildDetail=detail;
+        eoiQueueBuild+=' '+detail.slice('BUILDDETAIL '.length);
+      }else if(detail)data.errors.push({command:'BUILDDETAIL/PARSE',error:'Invalid BUILDDETAIL response'});
+    }
+    data.build=eoiQueueBuild;
+    if(!eoiQueueBuild)data.errors.push({command:'BUILD',error:'Build capability information unavailable; other read-only sections still attempted'});
+    if(eoiQueueBuild?.includes('BUILDDETAIL=1')&&!data.buildDetail)data.errors.push({command:'BUILDDETAIL',error:'Build detail unavailable'});
+    if(eoiQueueBuild?.includes('CRANKIGN=SELECTABLE')&&!fatal){
+      const raw=await read('CRANKIGN');
+      if(raw){try{data.crankIgnition=parseCrankIgnMode(raw);}catch(e){data.errors.push({command:'CRANKIGN/PARSE',error:e.message});}}
+    }
     // V356D: read the bounded SPI/driver permission timeline. Read-only and
     // capability-gated; older V355R firmware is not queried for these commands.
     if(eoiQueueBuild?.includes('DRVDIAG=1')&&!fatal){
@@ -5420,7 +5499,7 @@ async function exportAllLogsOneClick(){
       const names=['autoMode','runRequired','runLatches','stopRearms','blockedStarts'];
       if(raw){const f=raw.trim().split(/\s+/);
         if(f[0]==='SEQAUTO'&&f[1]==='1'&&f.length===names.length+2&&f.slice(2).every(x=>/^\d+$/.test(x)))
-          data.seq720Auto={...Object.fromEntries(names.map((name,i)=>[name,Number(f[i+2])])),crankBelowRpm:1000,stopSilenceUs:200000,compressionLabelInferred:1,strokeVerified:false};
+          data.seq720Auto={...Object.fromEntries(names.map((name,i)=>[name,Number(f[i+2])])),crankBelowRpm:1000,stopSilenceUs:eoiQueueBuild.includes('RESTART360=STALL200MS')?200000:1000000,compressionLabelInferred:1,strokeVerified:false};
         else data.errors.push({command:'SEQAUTO/PARSE',error:'Invalid automatic sequential status'});
       }
     }
@@ -5830,8 +5909,14 @@ async function exportAllLogsOneClick(){
     }
     if(!fatal){
      tell('5/5: Chot thong so va kiem tra lan cuoi ...');
-     await read('STATUS');await read('CKPMON');
+     const finalStatus=await read('STATUS');await read('CKPMON');
      if(benchUSB.hasFan)await read('FANSTAT');
+     const counter=data.summary.ckpCounter;
+     const finalCounter=counter?await read(counter):null;
+     const f=String(finalCounter||'').split(/\s+/);
+     const edge=counter==='CKPMOTION'&&f[0]==='CKPMOTION'&&f[1]==='1'&&f.length===6&&f[4]==='0'&&f[5]==='0'?f[2]:counter==='CKPINPUT'&&f[0]==='CKPINPUT'?f[9]:counter==='CKPMON'&&f[0]==='CKPMON'?f[2]:null;
+     data.summary.stoppedAtEnd=/^STATUS 0 0 \d+ /.test(finalStatus||'')&&(!counter||(/^\d+$/.test(edge||'')&&Number(edge)===data.summary.ckpEdgesSecond));
+     if(!data.summary.stoppedAtEnd)data.errors.push({command:'STOPCHECK_END',error:'CKP moved, reset, or final stop check incomplete'});
     }
   });
  }catch(e){
@@ -5845,6 +5930,7 @@ async function exportAllLogsOneClick(){
   data.summary.successfulCommands=data.commands.filter(c=>typeof c.raw==='string'&&!/^ERR(?: |$)/.test(c.raw)).length;
   data.summary.unsupportedCount=data.unsupported.length;
   data.summary.errors=data.errors.length;
+  data.summary.retryAttempts=data.retryLog.length;
   data.summary.ckpTrace2Count=data.ckpTraceV2.events.length;
   data.summary.ckpTrace1Count=data.ckpTraceV1.events.length;
   data.summary.phase720Revolutions=data.phase720Shadow.revolutions.length;
@@ -5854,6 +5940,7 @@ async function exportAllLogsOneClick(){
   data.summary.phase720BestStrokeVerified=false;
   data.summary.eventCount=data.eventJournal.events.length;
   data.summary.complete=data.summary.complete && !fatal && data.errors.length===0 &&
+    Boolean(data.summary.stoppedAtEnd) && (!benchUSB.hasCkpRunDiag||data.ckpRun.complete) &&
     (!benchUSB.hasCkpTrace2||data.ckpTraceV2.complete) &&
     (!benchUSB.hasPhase720||data.phase720Shadow.complete) &&
     (!benchUSB.hasPhase720V2||(Boolean(data.phase720Shadow.bestRun)&&Boolean(data.phase720Shadow.lastFinishedRun))) &&
@@ -5868,9 +5955,17 @@ async function exportAllLogsOneClick(){
   data.summary.swingHistoryOverwritten=data.swingHistory?.before?.overwritten??null;
   if(data.swingHistory&&!data.swingHistory.complete)data.summary.complete=false;
   if(data.handoff324&&!data.handoff324.complete)data.summary.complete=false;
+  if(data.driverDiagnostics&&!data.driverDiagnostics.complete)data.summary.complete=false;
+  // An explicitly advertised group must exist, even if a command is rejected.
+  const expectedGroups={'DRVDIAG=1':'driverDiagnostics','CRANKIGN=SELECTABLE':'crankIgnition','SEQ720=AUTO_CRANK360':'seq720','SEQAUTO=1':'seq720Auto','SEQDIAG=1':'seq720Diagnostics','P324=1':'handoff324','SWINGHIST=1':'swingHistory','CRANK326=1':'crank326','CRANK341=1':'crank341','CRANK343=1':'crank343','START353=1':'ckpStart353'};
+  if(data.build?.includes('START353=1')&&!data.start353?.complete)data.summary.complete=false;
+  data.summary.missingGroups=Object.entries(expectedGroups).filter(([flag,key])=>data.build?.split(/\s+/).includes(flag)&&(!data[key]||data[key].complete===false)).map(([,key])=>key);
+  if(data.summary.missingGroups.length)data.summary.complete=false;
+  data.summary.fastTelemetrySamples=fastHistory.samples.length;
+  data.summary.captureCoverage={ckpTrace:data.ckpTraceV2.stats?'bounded-ring':'unavailable',phase720:data.phase720Shadow.stats?'bounded-revolutions':'unavailable',fullDurationPulseHistory:false};
   if(!data.summary.stoppedConfirmed)data.summary.complete=false;
   data.summary.phase720IndependentVerification=false; // CKP-only inference needs reference verification.
-  data.firmware=benchUSB.buildInfo||data.firmware;
+  data.firmware=data.firmware||benchUSB.buildInfo||'';
   try{data.tunerHistory=archiveTuner();}
   catch(e){data.errors.push({command:'TUNER_CACHE',error:String(e.message||e)});data.summary.complete=false;data.summary.errors=data.errors.length;}
   lastAllLogBundle=data;
@@ -5881,7 +5976,7 @@ async function exportAllLogsOneClick(){
     const filename=allLogExportJson(data);
     tell((data.summary.complete?'Đã thu đủ log. ':'Đã thu LOG CHƯA ĐẦY ĐỦ. ')+
        'Lệnh đọc: '+data.summary.commandsRead+' | CKP: '+data.ckpTraceV2.events.length+
-       ' | 720°: '+(data.handoff324?.events.length??0)+' sự kiện. '+
+       ' | 720°: '+data.phase720Shadow.revolutions.length+' vòng | lỗi: '+data.errors.length+'. '+
        (data.summary.engineRunning?'CKP chưa dừng: hãy dừng máy, giữ nguồn và đọc lại. ':!data.summary.stoppedConfirmed?'Chưa xác nhận CKP đã dừng. ':'')+
        'Nếu không thấy file tự tải, bấm TẢI JSON ĐÃ THU. '+filename);
   }catch(e){tell('Đã thu dữ liệu nhưng chưa tạo được file: '+String(e.message)+'. Bấm ĐỌC LẠI LOG.');}
@@ -6073,13 +6168,41 @@ function changeLiveMode(name,detail){
  $('connectionInfoText')?.replaceChildren(document.createTextNode(detail));
 }
 let linkConnecting=false;
+// Remember only a browser-granted BLE identity, never calibration data.
+// Startup is a single attempt; a manual action cancels any pending lookup.
+const LAST_BLE_KEY='ECUTL_LAST_SUCCESSFUL_BLE_V1';
+let autoBleStartupDone=false,autoBleSuppressed=false,autoBleConnecting=false;
+function rememberConnectedBle(){
+ try{
+   if(benchUSB.bluetooth&&benchUSB.port?.deviceId){localStorage.setItem(LAST_BLE_KEY,benchUSB.port.deviceId);}
+   else if(!benchUSB.bluetooth){localStorage.removeItem(LAST_BLE_KEY);}
+ }catch(_){/* storage denied: manual connection still works */}
+}
+async function autoConnectLastBle(){
+ if(autoBleStartupDone||autoBleSuppressed)return;
+ autoBleStartupDone=true;
+ if(benchUSB.wifi||benchUSB.connected||linkConnecting||!globalThis.isSecureContext)return;
+ let id;
+ try{id=localStorage.getItem(LAST_BLE_KEY);}catch(_){return;}
+ if(!id)return;
+ const bt=navigator.bluetooth;
+ if(typeof bt?.getDevices!=='function'){
+   toast('Chrome chưa hỗ trợ tự kết nối BLE. Bấm Kết nối Bluetooth để chọn ECU.',6500);return;
+ }
+ let device;
+ try{device=(await bt.getDevices()).find(d=>d.id===id);}
+ catch(_){if(!autoBleSuppressed&&!linkConnecting&&!benchUSB.connected)toast('Chưa có quyền tự kết nối BLE. Kết nối thủ công để cấp lại quyền.',6500);return;}
+ if(autoBleSuppressed||linkConnecting||benchUSB.connected||document.hidden)return;
+ if(!device){toast('Chưa có quyền với ECU đã nhớ. Chọn lại Bluetooth để cấp quyền.',6500);return;}
+ await connectUSB(true,true,device);
+}
 function setUSBState(){
  paintEngineRun(latestEngineRun);
  const connected=benchUSB.connected&&!linkConnecting;
  const transferBusy=benchUSB.busy||legacyMigrationBusy||nvBulkOperation||compSwitchBusy;
  $('btnImport').disabled=nvBulkOperation;
  const link=connected?benchUSB.linkName:benchUSB.wifi?'Wi-Fi':'Type-C';
- $('connectLabel').textContent=linkConnecting?'Đang kết nối…':(connected?'Ngắt ':'Kết nối ')+link;
+ $('connectLabel').textContent=linkConnecting?(autoBleConnecting?'Tự kết nối ECU…':'Đang kết nối…'):(connected?'Ngắt ':'Kết nối ')+link;
  $('btnConnect').classList.toggle('is-connected',connected);
  $('btnUartBridge').hidden=benchUSB.wifi||connected;
  $('btnUartBridge').disabled=transferBusy||linkConnecting;
@@ -6090,13 +6213,12 @@ function setUSBState(){
  $('btnRead').disabled=!connected||transferBusy;
  $('btnReadCurrent').disabled=!connected||transferBusy;
  $('btnSaveCurrent').disabled=!connected||transferBusy;
- $('btnApplyLive').disabled=!connected||transferBusy;
  $('btnRunMap').disabled=true; // MAIN TPSxRPM always selected by STM32
  $('btnWrite').disabled=!connected||transferBusy;
  $('btnSelectMap').disabled=!connected||transferBusy;
  $('btnConnect').disabled=transferBusy||linkConnecting;
  if($('btnLearnTPS'))$('btnLearnTPS').disabled=!connected||transferBusy||isLearningTPS;
-  if(connected&&benchUSB.hasEngineRun&&/(?:^| )OUTPUT_EXPERIMENTAL=1(?: |$)/.test(benchUSB.buildInfo||''))changeLiveMode('ECU THỰC · OUTPUT THỬ NGHIỆM',(/(?:^| )R6EDGE=1(?: |$)/.test(benchUSB.buildInfo||'')?'V363 · CRANKIGN MODE '+(/(?:^| )CRANKIGN=2(?: |$)/.test(benchUSB.buildInfo||'')?'2 DEFAULT 5 ms':'SELECTABLE')+' · RESTART 360/200 ms':'V363 · CRANKIGN SELECTABLE')+' · INJ/IGN/BƠM/QUẠT có đầu ra · CHỈ TẢI GIẢ · '+link);
+ if(connected&&benchUSB.hasEngineRun&&/(?:^| )OUTPUT_EXPERIMENTAL=1(?: |$)/.test(benchUSB.buildInfo||''))changeLiveMode('ECU THỰC · OUTPUT THỬ NGHIỆM',(/(?:^| )R6EDGE=1(?: |$)/.test(benchUSB.buildInfo||'')?(benchUSB.buildInfo.includes('V365=1')?'V365':benchUSB.buildInfo.includes('V364=1')?'V364':'V363')+' · CRANKIGN MODE '+(/(?:^| )CRANKIGN=2(?: |$)/.test(benchUSB.buildInfo||'')?'2 DEFAULT 5 ms':'SELECTABLE')+' · RESTART 360/200 ms':'CRANKIGN SELECTABLE')+' · INJ/IGN/BƠM/QUẠT có đầu ra · CHỈ TẢI GIẢ · '+link);
  else if(connected&&benchUSB.hasEngineRun&&/(?:^| )V357L=1(?: |$)/.test(benchUSB.buildInfo||''))changeLiveMode('ECU THỰC · BENCH ONLY','V357L TH80 ADAPTIVE ON · CKP Q2 · CẦN ĐO OSCILLOSCOPE · '+link);
  else if(connected&&benchUSB.hasEngineRun&&/(?:^| )V355R=1(?: |$)/.test(benchUSB.buildInfo||''))changeLiveMode('ECU THỰC · RUN THỬ NGHIỆM','V355R CRANK OUTPUT · TH80 HIGH OFF · VR 1.2k · phun sớm CRANK · PUMP 2s · chưa xác minh góc · '+link);
  else if(connected&&benchUSB.hasEngineRun&&/(?:^| )V354R=1(?: |$)/.test(benchUSB.buildInfo||''))changeLiveMode('ECU THỰC · RUN THỬ NGHIỆM','V354R FAST START TRACE · TH80 HIGH OFF · VR 1.2k · phun/lửa thật · PUMP 2s · chưa xác minh góc · '+link);
@@ -6135,17 +6257,27 @@ benchUSB.onProgress=(msg,ui={})=>{
  if(ecuDiag.mapTransferHistory.length>400)ecuDiag.mapTransferHistory.splice(0,ecuDiag.mapTransferHistory.length-400);
 };
 benchUSB.onBusy=()=>{setUSBState();ioTestControls();paintLegacyControls();};
-async function connectUSB(useBridge=false,useBluetooth=false){
- if(legacyMigrationBusy||benchUSB.busy||linkConnecting)return;
+async function connectUSB(useBridge=false,useBluetooth=false,rememberedDevice=null){
+ const automatic=rememberedDevice!==null;
+ if(!automatic)autoBleSuppressed=true;
+ if(legacyMigrationBusy||benchUSB.busy||linkConnecting||nvBulkOperation||compSwitchBusy)return;
+ if(automatic&&(autoBleSuppressed||benchUSB.connected))return;
  legacySOIBackup=null;legacyMigrationMessage='';
- if(benchUSB.connected){preserveDisconnectDraft();await benchUSB.disconnect();discardReadState();latestMapRef=null;latestDeadTime=null;ecuShadows.clear();pendingNvEdits.length=0;paintFramStatus(null);latestVoltage=null;latestTPSCal=null;latestTleStatus=null;latestIdleState=null;resetAETelemetry();updateSensorPanel();updateStartMonitor(null);setUSBState();updateWatchdogPanel();toast(benchUSB.wifi?'Đã ngắt kết nối Tuner.':'Đã ngắt kết nối USB.');return;}
+ if(benchUSB.connected){
+   linkConnecting=true;setUSBState();
+   try{
+     preserveDisconnectDraft();await benchUSB.disconnect();discardReadState();latestMapRef=null;latestDeadTime=null;ecuShadows.clear();pendingNvEdits.length=0;paintFramStatus(null);latestVoltage=null;latestTPSCal=null;latestTleStatus=null;latestIdleState=null;resetAETelemetry();updateSensorPanel();updateStartMonitor(null);
+     toast('Đã ngắt ECU. Có thể chọn ECU khác thủ công.');
+   }finally{linkConnecting=false;setUSBState();updateWatchdogPanel();}
+   return;
+ }
  if(!useBluetooth&&!benchUSB.supported){showUSBInfo();return;}
- linkConnecting=true;
+ linkConnecting=true;autoBleConnecting=automatic;
  setUSBState();
  try{
    demoEnabled=false;$('btnDemo').textContent='Demo: Tắt';
    latestDeadTime=null;
-       await benchUSB.connect(useBridge,useBluetooth);
+       await benchUSB.connect(useBridge,useBluetooth,rememberedDevice);
     // Synchronize the viewed bank to the actual active bank, without SELECT/write.
     resetAETelemetry();
     try{const active=await benchUSB.activeProfile();if(Number.isInteger(active)&&active>=0&&active<4){state.profile=active;confirmedLegacyProfile={profile:active,epoch:benchUSB._epoch};}}catch(_){/* legacy */}
@@ -6158,15 +6290,18 @@ async function connectUSB(useBridge=false,useBluetooth=false){
    latestTPSCal=await benchUSB.tpsCalibration();
    latestTleStatus=await benchUSB.tleStatus();
     if(benchUSB.hasRunWhy)renderRunWhy(await benchUSB.request('RUNWHY'));
-   toast(benchUSB.hasIgnHil?'CẢNH BÁO: HIL LỬA CÓ THỂ KÍCH PA8 – chỉ thử bàn có bảo vệ và tải cô lập.':'Đã kết nối ECU qua '+benchUSB.linkName+'.');
+   if(!benchUSB.connected)throw new Error('ECU đã ngắt trước khi hoàn tất kết nối.');
+   rememberConnectedBle();
+   toast(benchUSB.hasIgnHil?'CẢNH BÁO: HIL LỬA CÓ THỂ KÍCH PA8 – chỉ thử bàn có bảo vệ và tải cô lập.':(automatic?'Đã tự kết nối ECU qua ':'Đã kết nối ECU qua ')+benchUSB.linkName+'.');
  }catch(e){
    await benchUSB.disconnect();
-   if(useBluetooth&&e.code==='BLE_CONNECT_BUSY')showModal('Bluetooth đang bận',`<p>${safeText(e.message)}</p><p>Đóng các tab Tuner khác và các ứng dụng đang kết nối ESP32, rồi chọn lại <strong>ECU-TL-V093</strong> trong Chrome.</p>`);
+   if(automatic)toast('Không tự kết nối được ECU đã nhớ. Bấm Kết nối Bluetooth để chọn lại.',6500);
+   else if(useBluetooth&&e.code==='BLE_CONNECT_BUSY')showModal('Bluetooth đang bận',`<p>${safeText(e.message)}</p><p>Đóng các tab Tuner khác và các ứng dụng đang kết nối ESP32, rồi chọn lại <strong>ECU-TL-V093</strong> trong Chrome.</p>`);
    else if(useBluetooth&&/ERR ECU_UART_TIMEOUT|ECU không trả lời: HELLO/.test(e.message))showModal('Bluetooth đã thông, STM32 chưa trả lời',`<p>${safeText(e.message)}</p><p>Kiểm tra nguồn STM32, GND chung và UART. Với PCB A4.19, kiểm tra cả đường reset từ TLE8080 và nhánh U4 chân 8 nối PA10.</p>`);
    else if(useBluetooth)showModal('Không kết nối được Bluetooth',`<p>${safeText(e.message)}</p><p>Bật Bluetooth, cấp nguồn ESP32 V093 rồi chọn <strong>ECU-TL-V093</strong> trong Chrome.</p>`);
    else if(benchUSB.wifi||useBridge)showModal('Không kết nối được ECU',`<p>${safeText(e.message)}</p><p>Kiểm tra nguồn ECU, dây UART và firmware STM32 V080.</p>`);
    else showModal('Không kết nối được USB',`<p>${safeText(e.message)}</p><p>Chọn cổng USB CDC <strong>ECU TL F411 RUN USB</strong> (hoặc SAFE USB của bản cũ), không chọn chế độ STM32 BOOTLOADER (DFU). Dùng firmware V076 RUN / SAFE hoặc phiên bản PROTO=13 tương thích.</p>`);
- }finally{linkConnecting=false;setUSBState();updateWatchdogPanel();}
+ }finally{linkConnecting=false;autoBleConnecting=false;setUSBState();updateWatchdogPanel();}
  await pollStatus();
 }
 const QUAL_REASONS=[
@@ -6231,7 +6366,7 @@ function updateStartMonitor(v,qualification=null,runtime=null,snapshot=null,ckpD
     [64,'Kế hoạch phun LIVE chưa hợp lệ'],[128,'Driver chưa sẵn sàng'],
     [256,'ADC chưa hợp lệ'],[512,'ADC/SPI/kế hoạch cập nhật trễ'],
     [1024,'Độ rộng phun sai hoặc chồng chu kỳ'],[2048,'Có lỗi cứng'],
-    [4096,'Map phun còn DEMO'],[8192,'Bù MAP đang dùng đường cong tham chiếu'],
+    [4096,'Thời gian phun còn DEMO'],[8192,'Bù MAP đang dùng đường cong tham chiếu'],
     [16384,'Đã khóa lỗi'],[32768,'FSM CKP chưa ổn định']
   ].filter(([bit])=>(fuelDiag.inhibit&bit)!==0).map(([,name])=>name):[];
   const fuelText=fuelDiag?` | V074 FUELCHK: ${fuelDiag.mode?'THỬ PHUN PB8, PA8/BƠM OFF':'PB8 OFF'}, ${fuelDiag.ready?'đã đủ điều kiện':'đang khóa'}, xung ${fuelDiag.pulseUs}µs, map khác DEMO=${fuelDiag.nonDemo?'có':'chưa'}, lỗi 0x${fuelDiag.inhibit.toString(16).toUpperCase().padStart(8,'0')} (${fuelReasons.join(' / ')||'Không có'})`:'';
@@ -6529,7 +6664,7 @@ async function checkFramDiagnostic(showDialog=true){
 async function framMaintenance(cmd,reboot){
  if(!benchUSB.connected||benchUSB.busy||nvBulkOperation)return;
  const warning=cmd==='FRAMINITFACTORY'?'Chỉ dùng khi cả hai bank Flash V328 hoàn toàn trống và FRAM được phép ghi đè. Tất cả profile sẽ dùng thông số ROM mặc định, không dùng cho xe trước khi hiệu chỉnh và xác minh.':cmd==='FRAMINIT'?'Chỉ khi module đúng 32 KB và được phép ghi đè. Đã sao lưu 4 map/TPS V328 và Flash thô? Lệnh đọc Flash cũ, không sửa Flash. FRAM sẽ được khởi tạo.':'Đã đọc, sao lưu và kiểm tra CẢ 4 profile phục hồi, profile đang chọn và TPS? Lệnh này chấp nhận bản lưu nhiều profile bị gián đoạn; không tự hoàn tất dữ liệu RAM đã mất.';
- if(!confirm(warning)||!confirm('Xác nhận lần 2: máy dừng hoàn toàn, giữ nguồn và chỉ thử BENCH.'))return;
+ if(!await appConfirm(warning)||!await appConfirm('Xác nhận lần 2: máy dừng hoàn toàn, giữ nguồn và chỉ thử BENCH.'))return;
  nvBulkOperation=true;setUSBState();
  try{
    await verifyStoppedForFlash();
@@ -6640,7 +6775,7 @@ async function backupLegacySOI(){
   await legacyStopped();
   const before=await legacyMigrationStatus();
   if(before.ready||!before.legacy)throw new Error(before.ready?'ECU đã ở TLV2, không cần chuyển.':'Flash TLV1 không khôi phục được CRC; không được cố ghi.');
-  if(!confirm('Sao lưu nguyên vẹn 4 profile TLV1 SOI từ ECU, kiểm tra CRC từng profile rồi tải JSON. Máy phải DỪNG. Tiếp tục?'))return;
+  if(!await appConfirm('Sao lưu nguyên vẹn 4 profile TLV1 SOI từ ECU, kiểm tra CRC từng profile rồi tải JSON. Máy phải DỪNG. Tiếp tục?'))return;
   legacySOIBackup=null;
   const entries=[];
   for(let pr=0;pr<4;pr++){
@@ -6674,7 +6809,7 @@ async function migrateLegacyEOI(){
   const s=await legacyMigrationStatus();
   if(s.ready||!s.legacy||s.bank!==legacySOIBackup.bank)throw new Error('Không còn đúng bank TLV1 vừa sao lưu. Hãy sao lưu lại.');
   await legacyStopped();
-  if(!confirm('XÁC NHẬN: tôi đã mở/kiểm tra file TLV1_SOI_BACKUP JSON đã tải về máy. Nâng cấp Flash TLV1→TLV2 sẽ giữ 4 map xăng/lửa/TPS và THAY 420 ô SOI của MỖI bộ bằng EOI mặc định. Chỉ máy DỪNG; không tắt nguồn trong khi ghi. Tiếp tục?'))return;
+  if(!await appConfirm('XÁC NHẬN: tôi đã mở/kiểm tra file TLV1_SOI_BACKUP JSON đã tải về máy. Nâng cấp Flash TLV1→TLV2 sẽ giữ 4 map xăng/lửa/TPS và THAY 420 ô SOI của MỖI bộ bằng EOI mặc định. Chỉ máy DỪNG; không tắt nguồn trong khi ghi. Tiếp tục?'))return;
   for(let pr=0;pr<4;pr++)if(await benchUSB.request('CHECK '+pr,8500)!==`CRC ${pr} ${legacySOIBackup.profiles[pr]}`)throw new Error('CRC ECU đã thay đổi từ lúc sao lưu. Sao lưu lại.');
   const checked=await legacyMigrationStatus();
   if(checked.ready||!checked.legacy||checked.bank!==legacySOIBackup.bank)throw new Error('Bank TLV1 đã thay đổi.');
@@ -6700,7 +6835,7 @@ async function migrateLegacyEOI(){
 }
 async function factoryResetECU(){
  if(!benchUSB.connected||nvBulkOperation||benchUSB.busy||nvFlushRunning||enterRamWorkerActive||enterRamQueue.size)return;
- if(!confirm('KHÔI PHỤC 4 MAP FRAM XUẤT XƯỞNG? Máy dừng, đã sao lưu dữ liệu?')||!confirm('Xác nhận lần 2: thay cả 4 map và TPS bằng mặc định.'))return;
+ if(!await appConfirm('KHÔI PHỤC 4 MAP FRAM XUẤT XƯỞNG? Máy dừng, đã sao lưu dữ liệu?')||!await appConfirm('Xác nhận lần 2: thay cả 4 map và TPS bằng mặc định.'))return;
  nvBulkOperation=true;setUSBState();
  try{
    await verifyStoppedForFlash();await benchUSB.factoryReset();
@@ -6713,7 +6848,7 @@ async function factoryResetECU(){
 // RPM=0 as proof of one second of quiet CKP. Read-only, no actuator commands.
 async function readStoppedWindow(client,read=cmd=>client.request(cmd,4000),sleep=ms=>new Promise(r=>setTimeout(r,ms))){
  const statusCmd=client.isV110Run?'STATUS':'V092STATUS';
- const counter=client.hasCkpInput?'CKPINPUT':client.hasCkpMon?'CKPMON':null;
+ const counter=/(?:^| )CKPMOTION=1(?: |$)/.test(client.buildInfo||'')?'CKPMOTION':client.hasCkpInput?'CKPINPUT':client.hasCkpMon?'CKPMON':null;
  const result={counter,quietMs:1200,first:null,last:null};
  function fail(message,motion=false){const e=Error(message);e.motion=motion;e.stopCheck=result;throw e;}
  async function sample(){
@@ -6725,7 +6860,7 @@ async function readStoppedWindow(client,read=cmd=>client.request(cmd,4000),sleep
    if(counter){
      const p=String(await read(counter)||'').trim().split(/\s+/);
      // CKPINPUT 3: raw_samples is field 7 after version. CKPMON 110: raw_edges.
-     const token=counter==='CKPINPUT'&&p[0]==='CKPINPUT'&&p[1]==='3'?p[9]:counter==='CKPMON'&&p[0]==='CKPMON'&&p[1]==='110'?p[2]:null;
+     const token=counter==='CKPMOTION'&&p[0]==='CKPMOTION'&&p[1]==='1'&&p.length===6&&p[4]==='0'&&p[5]==='0'?p[2]:counter==='CKPINPUT'&&p[0]==='CKPINPUT'&&p[1]==='3'?p[9]:counter==='CKPMON'&&p[0]==='CKPMON'&&p[1]==='110'?p[2]:null;
      if(token===null||!/^\d+$/.test(token||'')||!Number.isSafeInteger(+token))fail('Không đọc được bộ đếm CKP; chưa xác nhận máy dừng.');
      v.edges=+token;
    }
@@ -6770,11 +6905,11 @@ async function readCurrentPage(){
  if(nvBulkOperation||nvFlushRunning||enterRamWorkerActive||enterRamQueue.size){toast('Đang gửi ô vào RAM; chờ xác nhận xong rồi mới Đọc lại trang.');return;}
  if(!benchUSB.connected){showProtocolInfo();return;}
  const p=state.profile,tab=state.active,wireSection=tab==='accel'?'idle':tab;
- const unsent=nvKnownChanges(p).filter(d=>nvIndexInTab(tab,d.i)).length;
- if(unsent&&!confirm(`Trang này còn ${unsent} ô sửa trên Chrome chưa áp dụng RAM. Đọc lại sẽ BỎ các bản nháp đó và lấy dữ liệu thực từ ECU. Tiếp tục?`))return;
+ const unsent=nvKnownChanges(p).filter(d=>nvIndexInTab(tab,d.i)||nvIndexInTab('revLimit',d.i)).length;
+ if(unsent&&!await appConfirm(`Trang này còn ${unsent} ô sửa trên Chrome chưa áp dụng RAM. Đọc lại sẽ BỎ các bản nháp đó và lấy dữ liệu thực từ ECU. Tiếp tục?`))return;
  try{
    nvBulkOperation=true;setUSBState();
-   const result=await benchUSB.readTab(p,tab,state.profiles[p]);
+   const result=await benchUSB.readTab(p,tab,state.profiles[p],true);
    const target=state.profiles[p];
    if(TAB_BY_ID[tab].type==='grid') target.maps[tab]=result.received.maps[tab];
    else if(tab==='idle'){
@@ -6788,11 +6923,17 @@ async function readCurrentPage(){
        if(ecuShadows.has(p))ecuShadows.get(p)[i]=result.rawCells[i];
      }
    }
-   nvReadTabComplete(p,tab);
+   target.revLimitRpm=result.received.revLimitRpm;
+   for(const i of [2750,2751]){
+     ecuSparseShadows.set(p+':'+i,result.rawCells[i]);
+     if(ecuShadows.has(p))ecuShadows.get(p)[i]=result.rawCells[i];
+   }
+   nvReadTabComplete(p,tab);nvReadTabComplete(p,'revLimit');
+   readTabs[p].add('revLimit');
    markTabsRead(p,[tab]);state.history=[];state.redo=[];
    state.selection={r:0,c:0,r2:0,c2:0}; // Do not keep a 420-cell selection after re-reading.
    render();
-   toast(`Đã đọc trang ${TAB_BY_ID[tab].label} của bộ SỐ ${p+1} (${result.rows.length} dòng, CRC hợp lệ). Các trang khác vẫn trống.`);
+   toast(`Đã đọc trang ${TAB_BY_ID[tab].label} của bộ SỐ ${p+1} (CRC hợp lệ) · giới hạn RPM ${target.revLimitRpm.toLocaleString('vi-VN')}.`);
  }catch(error){
    benchUSB.onProgress('ĐỌC TRANG THẤT BẠI: '+error.message,{mode:'ĐỌC',status:'fail'});
    showModal('Đọc trang hiện tại thất bại',`<p>${safeText(error.message)}</p><p>Không hiển thị dữ liệu mẫu thay cho dữ liệu ECU.</p>`);
@@ -6804,7 +6945,7 @@ async function toggleRunMap(){
  try{
    const status=await benchUSB.request('RUNMAP STATUS');
    const active=/^RUNMAP 1 /.test(status);
-   if(!active&&!confirm('Bật bộ map V092 cho ngõ ra thực, chỉ sau khi đo kiểm cảm biến và định thời trên bàn thử?'))return;
+   if(!active&&!await appConfirm('Bật bộ map V092 cho ngõ ra thực, chỉ sau khi đo kiểm cảm biến và định thời trên bàn thử?'))return;
    const reply=await benchUSB.request(active?'RUNMAP OFF':'RUNMAP ON');
    $('btnRunMap').textContent=active?'Map V092: Tắt':'Map V092: Bật';
    toast(reply);
@@ -6820,23 +6961,158 @@ async function toggleRunMap(){
    showModal('ECU từ chối chế độ RUNMAP',`<p>${safeText(error.message)}</p>${extra}<p>Không tự bỏ giới hạn map hoặc bật máy với dữ liệu chưa hiệu chuẩn.</p>`);
  }
 }
+// Read only: stage all four profiles, then verify every CRC once more before publishing.
+// Private, opt-in-by-use cache of fully verified READ results (never edits).
+// Keyed by the exact BLE device Chrome previously authorized. Never display
+// locally cached cells before CHECK on the live ECU has confirmed the CRC.
+// This does not send commands or alter the ECU during page startup.
+const READ4_LOCAL_CACHE_PREFIX='ECUTL_V365_SHARED4_CRC_READ_V2:';
+function read4PersistentKey(client){
+ const id=client?.bluetooth&&client?.port?.deviceId;
+ return typeof id==='string'&&id.length>0&&id.length<300
+  ?READ4_LOCAL_CACHE_PREFIX+encodeURIComponent(id):null;
+}
+function loadRead4VerifiedCache(client){
+ const cache=new Map(),key=read4PersistentKey(client);
+ if(!key)return cache;
+ try{
+   const text=localStorage.getItem(key);
+   if(!text||text.length>150000)return cache;
+   const obj=JSON.parse(text);
+   if(obj?.format!==2||obj?.build!==client.buildInfo||!Array.isArray(obj.banks)||obj.banks.length!==4||
+      !Number.isFinite(obj.savedAt)||Date.now()-obj.savedAt>30*86400000||obj.savedAt>Date.now()+3600000)return cache;
+   for(let p=0;p<4;p++){
+     const item=obj.banks[p];
+     if(!item||typeof item.hex!=='string'||item.hex.length!==ECUTLProto.TOTAL*4||
+        typeof item.crc!=='string'||!/^[0-9A-F]{8}$/.test(item.crc))return new Map();
+     const bytes=ECUTLProto.hexDecode(item.hex);
+     if(ECUTLProto.crcHex(bytes)!==item.crc)return new Map();
+     const cells=ECUTLProto.fromBytes(bytes);
+     if(cells.length!==ECUTLProto.TOTAL)return new Map();
+     cache.set(p,cells);
+   }
+ }catch(_){return new Map();} // private browsing, file:// permissions, corrupt cache
+ return cache;
+}
+function saveRead4VerifiedCache(client,results){
+ const key=read4PersistentKey(client);
+ if(!key||!Array.isArray(results)||results.length!==4)return false;
+ try{
+   const banks=results.map(r=>{
+     if(!(r.rawCells instanceof Int16Array)||r.rawCells.length!==ECUTLProto.TOTAL)return null;
+     const bytes=ECUTLProto.asBytes(r.rawCells);
+     const crc=ECUTLProto.crcHex(bytes);
+     if(crc!==r.crc)return null;
+     return {crc,hex:ECUTLProto.hexEncode(bytes)};
+   });
+   if(banks.some(x=>!x))return false;
+   localStorage.setItem(key,JSON.stringify({format:2,build:client.buildInfo,savedAt:Date.now(),banks}));
+   return true;
+ }catch(_){return false;}
+}
+// Read every bank with complete CRC verification. On S4=1 firmware, the
+// non-private cells are read once from bank 0; the other three banks only
+// transfer the 1,260 private map cells plus 2 RPM-limit cells.
+async function readAllProfilesVerified(client,template,cache,guard,progress){
+ const results=[],total=4*ECUTLProto.TOTAL;
+ // Even when BUILDINFO omits S4=1 (for instance due to a bridge firmware
+ // exposing a shortened capabilities string), a private+shared reconstruction
+ // can be independently verified by the ECU's live CRC. Nothing is trusted
+ // or displayed until every complete CRC has been checked twice.
+ const advertisedShared=sharedMode();
+ let tryCompact=advertisedShared||!!client.hasNvBlock;
+ let confirmedCompact=advertisedShared;
+ let compactFailed=false,wireCells=0;
+ let expectedWireCells=tryCompact?ECUTLProto.TOTAL+3*(1260+2):total;
+ if(!advertisedShared&&tryCompact)
+   progress('ECU chưa báo S4=1: thử đọc phần riêng và kiểm CRC toàn bộ; nếu khác sẽ đọc đủ để tránh sai map.');
+ for(let p=0;p<4;p++){
+   guard();
+   let lastProgressAt=0,expanded=false;
+   const oneProgress=msg=>{
+     if(/tự chuyển đọc đầy đủ|đọc đủ/i.test(msg))expanded=true;
+     const now=Date.now();
+     if(now-lastProgressAt<120)return;
+     lastProgressAt=now;
+     const match=msg.match(/(\d+)\/(\d+) ô/);
+     const compactPhase=p>0&&tryCompact&&!expanded;
+     const bound=compactPhase?1262:ECUTLProto.TOTAL;
+     const current=match?Math.min(bound,+match[1]):0;
+     const mode=compactPhase?' · đối chiếu bảng riêng':' · đọc đủ';
+     progress(`SỐ ${p+1}/4 · ${p*ECUTLProto.TOTAL+current}/${total} ô kiểm tra CRC${mode}`);
+   };
+   const attemptFast=p>0&&tryCompact;
+   const r=attemptFast
+     ?await client.readSharedProfileFast(p,template(),results[0].rawCells,cache.get(p),oneProgress)
+     :await client.readProfile(p,template(),cache.get(p),oneProgress);
+   guard();results.push(r);
+   if(!r.cached){
+     if(attemptFast)wireCells+=r.fallback?1262+ECUTLProto.TOTAL:r.identicalToBank0?0:1262;
+     else wireCells+=ECUTLProto.TOTAL;
+   }
+   if(attemptFast&&r.fallback){
+     // Do not repeatedly transfer private maps as well as full banks when
+     // the physical ECU's common cells actually differ between profiles.
+     tryCompact=false;confirmedCompact=false;compactFailed=true;
+     expectedWireCells=total+1262;
+     progress(`SỐ ${p+1}: CRC không khớp chế độ dùng chung. Đã đọc đầy đủ và tự tắt thử đọc gọn cho các SỐ còn lại.`);
+   }else if(attemptFast&&r.fast&&!r.cached){confirmedCompact=true;}
+   progress(`SỐ ${p+1}/4 · ${(p+1)*ECUTLProto.TOTAL}/${total} ô đã xác minh CRC · đã truyền ${wireCells.toLocaleString('vi-VN')} ô${confirmedCompact?' · đọc gọn':''}.`);
+ }
+ // The final 4-bank CHECK barrier is mandatory even for cache hits.
+ for(let p=0;p<4;p++){
+   guard();
+   const check=await client.request('CHECK '+p,8000);
+   guard();
+   if(check!==`CRC ${p} ${results[p].crc}`)throw Error(`SỐ ${p+1} thay đổi trong lúc đọc 4 bộ. Hãy đọc lại.`);
+ }
+ return {results,compact:confirmedCompact,wireCells,expectedWireCells,compactFailed,advertisedShared};
+}
 async function readECU(){
- if(nvBulkOperation||nvFlushRunning||enterRamWorkerActive||enterRamQueue.size){toast('Có ô đang áp dụng RAM; chưa thể Đọc toàn bộ.');return;}
  if(!benchUSB.connected){showProtocolInfo();return;}
- const unsent=nvKnownChanges(state.profile).length;
- if(!confirm(`ĐỌC ECU (RAM) — sẽ thay toàn bộ 12 trang giao diện / 12 khối dữ liệu ở bộ map ${state.profile+1} trên trình duyệt. Các ô sẽ lấy từ ECU thực tế, không sử dụng dữ liệu mẫu trên trình duyệt.${unsent?` CẢNH BÁO: ${unsent} ô sửa chưa gửi RAM sẽ bị bỏ.`:''} Tiếp tục?`))return;
- const p=state.profile;
+ if(redleoMapsBusy()||window.tlAutoTune333Priority?.()){toast('ECU đang bận hoặc đang AutoTune; hãy kết thúc thao tác trước khi đọc 4 map.');return;}
+ const drafts=Array.from({length:4},(_,p)=>({p,n:nvKnownChanges(p).length,imported:explicitImportedProfiles.has(p)})).filter(d=>d.n||d.imported);
+ const warning=drafts.length?'\nCẢNH BÁO: bản nháp chưa gửi ở '+drafts.map(d=>`SỐ ${d.p+1} (${d.n} ô${d.imported?', file đã nhập':''})`).join(', ')+' sẽ bị thay sau khi đọc thành công.':'';
+ const compactRead=sharedMode();
+ if(benchUSB.hasPackedRead)benchUSB.onProgress('READPACK 240 / BASE64 đang bật: đọc lần đầu bằng lệnh gọn, CRC vẫn được kiểm tra.',{mode:'ĐỌC',status:'progress'});
+ const smartProbe=!compactRead&&!!benchUSB.hasNvBlock;
+ const savedCache=loadRead4VerifiedCache(benchUSB);
+ const countKnown=savedCache.size;
+ const wireCount=compactRead?'6.657':smartProbe?'6.657 nếu CRC bảng chung trùng, nếu khác sẽ đọc đầy đủ':'11.484';
+ const cacheHint=countKnown===4?' Có bản đã đọc trước; ECU không đổi có thể chỉ cần xác minh CRC.':'';
+ if(!await appConfirm(`ĐỌC TẤT CẢ 4 MAP từ RAM ECU (11.484 ô dữ liệu, ước tính truyền ${wireCount} ô).${cacheHint} Không đổi map đang chạy, không ghi RAM/FRAM.${warning}\nTiếp tục?`))return;
+ const epoch=benchUSB._epoch,stop=benchUSB._stopSeq,p=state.profile;
+ const guard=()=>{if(!benchUSB.connected||benchUSB._epoch!==epoch||benchUSB._stopSeq!==stop||state.profile!==p)throw Error('Kết nối hoặc trạng thái ECU đã thay đổi; dừng đọc.');};
  try{
    nvBulkOperation=true;setUSBState();
-   const {profile:received,crc,rawCells}=await benchUSB.readProfile(p,defaultProfile(),ecuShadows.get(p));
-   state.profiles[p]=received;ecuShadows.set(p,rawCells);explicitImportedProfiles.delete(p);markTabsRead(p,allTabIds);state.history=[];state.redo=[];
-   nvForgetProfile(p);
+   benchUSB.onProgress(`ĐỌC 4 MAP: 0/11484 ô · ${compactRead?'SHARED4':'tự kiểm tra chế độ đọc gọn bằng CRC'}.`,{mode:'ĐỌC',status:'progress',start:true});
+   const wait=Date.now();
+   while(statusPending||ecuLog.loading||ioTestUi.refreshPending){guard();if(Date.now()-wait>10000)throw Error('ECU chưa hết đọc dữ liệu LIVE.');await new Promise(r=>setTimeout(r,40));}
+   // Use a persistent snapshot only as a CRC-checked candidate. Current
+   // session's fully verified cache takes priority if it exists.
+   const candidates=new Map(savedCache);
+   for(const [bank,raw] of ecuShadows)if(raw instanceof Int16Array)candidates.set(bank,raw);
+   const readStarted=Date.now();
+   const readResult=await readAllProfilesVerified(benchUSB,defaultProfile,candidates,guard,msg=>benchUSB.onProgress(msg,{mode:'ĐỌC',status:'progress'}));
+   const {results}=readResult;
+   guard();
+   if(sharedMode())for(let bank=1;bank<4;bank++)for(let i=1260;i<ECUTLProto.TOTAL;i++)if(sharedCell(i)&&results[bank].rawCells[i]!==results[0].rawCells[i])throw Error('Dữ liệu dùng chung chưa khớp giữa các SỐ; dừng và đọc lại.');
+   for(let bank=0;bank<4;bank++){
+     const r=results[bank];state.profiles[bank]=r.profile;ecuShadows.set(bank,r.rawCells);
+     explicitImportedProfiles.delete(bank);markTabsRead(bank,allTabIds);nvForgetProfile(bank);
+   }
+   ecuSparseShadows.clear();state.history=[];state.redo=[];state.selection={r:0,c:0,r2:0,c2:0};
    render();
-   toast(received.accel.legacyNeedsWrite?'Đã đọc RAM ECU bù tăng tốc kiểu cũ (+ms): AE đã TẮT để tránh hiểu sai đơn vị. Chỉnh và lưu một thông số AE để tạo cấu hình +% mới.':
-     received.accel.legacyMatrixNeedsWrite?'Đã đọc RAM ECU phiên bản cũ: bảng TPS đầu → TPS cuối tạm 100% (trung tính), sửa một ô để kích hoạt lưu ma trận.': 
-     received.idle.legacyNeedsWrite?'Đã đọc dữ liệu Idle cũ: bù lửa mặc định TẮT.':`Đã đọc đủ 12 trang giao diện / 12 khối dữ liệu từ ECU, CRC ${crc}.`);
- }catch(e){benchUSB.onProgress('ĐỌC ECU THẤT BẠI: '+e.message,{mode:'ĐỌC',status:'fail'});showModal('Đọc ECU thất bại',`<p>${safeText(e.message)}</p><p>Dữ liệu đang chỉnh trên web đã được giữ nguyên.</p>`);}
- finally{nvBulkOperation=false;setUSBState();updateStatus();}
+   // Save only after final 4/4 CHECK barrier and common-cell verification.
+   const stored=saveRead4VerifiedCache(benchUSB,results);
+   const elapsed=((Date.now()-readStarted)/1000).toFixed(1);
+   benchUSB.onProgress(`ĐỌC 4 MAP HOÀN TẤT trong ${elapsed} giây: CRC 4/4 khớp RAM · ${readResult.wireCells.toLocaleString('vi-VN')} ô truyền, 11.484 ô xác minh${stored?' · đã lưu cache an toàn':''}.`,{mode:'ĐỌC',status:'ok'});
+   const legacy=results.map((r,i)=>r.profile.accel.legacyNeedsWrite||r.profile.accel.legacyMatrixNeedsWrite||r.profile.idle.legacyNeedsWrite?'SỐ '+(i+1):null).filter(Boolean);
+   toast('Đã đọc đủ 4/4 bộ map. Bấm SỐ 1–4 để xem; không tự ghi map.'+(legacy.length?' Cấu hình Idle/AE đời cũ ở '+legacy.join(', ')+': kiểm tra trạng thái trước khi lưu.':''),8000);
+ }catch(e){
+   benchUSB.onProgress('ĐỌC 4 MAP THẤT BẠI: '+e.message,{mode:'ĐỌC',status:'fail'});
+   showModal('Đọc 4 map chưa hoàn tất',`<p>${safeText(e.message)}</p><p>Không ghi ECU. Không thay dữ liệu hiển thị bằng bộ đọc dở; nếu mất kết nối, cần đọc lại.</p>`);
+ }finally{nvBulkOperation=false;setUSBState();updateStatus();}
 }
 let nvFailedBulkDraft=null;
 const explicitImportedProfiles=new Set();
@@ -6854,7 +7130,7 @@ async function writeECU(){
  if(!benchUSB.isV110Run&&(!Number.isFinite(Number(latestLive?.rpm))||Number(latestLive.rpm)!==0||latestLive?.sync)){
    toast('Chỉ Lưu toàn bộ vào FRAM khi CKP dừng và RPM = 0.');return;
  }
- if(!fullyRead()){showModal('Chưa đủ dữ liệu để Lưu toàn bộ',`<p>Bộ SỐ ${state.profile+1} còn ${allTabIds.filter(t=>!hasReadTab(t)).length} trang chưa đọc. Hãy <b>Đọc toàn bộ map</b> trước khi ghi đủ 2.871 ô xuống FRAM; không được ghi các giá trị mẫu chưa đọc.</p>`);return;}
+ if(!fullyRead()){showModal('Chưa đủ dữ liệu để Lưu toàn bộ',`<p>Bộ SỐ ${state.profile+1} còn ${allTabIds.filter(t=>!hasReadTab(t)).length} trang chưa đọc. Hãy <b>Đọc tất cả 4 map</b> trước khi ghi đủ 2.871 ô xuống FRAM; không được ghi các giá trị mẫu chưa đọc.</p>`);return;}
  try{
    const bad=countEOIInvalid(profile());
    if(bad)throw new Error(`Góc phun bộ ${state.profile+1}: còn ${bad} ô ngoài −180 đến +180°. Dùng Lưu file để sao lưu JSON, rồi chỉnh các ô góc phun về −180 đến +180° trước khi Ghi ECU.`);
@@ -6885,6 +7161,7 @@ async function writeECU(){
    const crc=await benchUSB.writeProfile(p,flat,expectedBaseCRC);
    ecuShadows.set(p,flat);
    nvForgetProfile(p);explicitImportedProfiles.delete(p);nvFailedBulkDraft=null;
+   syncSharedView(p);
    paintFramStatus(benchUSB.lastVerifiedNv);
    // writeProfile already displays the CRC-confirmed centered progress completion.
  }catch(e){benchUSB.onProgress('GHI ECU THẤT BẠI: '+e.message,{mode:'GHI',status:'fail'});showModal('Ghi ECU chưa được xác nhận',`<p>${safeText(e.message)}</p><p>Lịch sử từng bước nằm trong JSON chẩn đoán. Nếu mất kết nối khi COMMIT, hãy kết nối lại và Đọc ECU để kiểm tra CRC trước khi ghi lại. Bản nháp lưu toàn bộ còn giữ trong phiên Tuner; dùng Lưu file để xuất bản nháp trước khi đóng HTML.</p>`);}
@@ -6999,7 +7276,7 @@ async function copyRedleoMaps4(client,maps,guard,stopped,authorize,onVerified,on
  }
  // Preflight all four (including inactive banks) before making any changes.
  for(const j of jobs){guard();if(await client.request('CHECK '+j.p,8000)!==`CRC ${j.p} ${j.baseCRC}`)throw Error('RAM bộ '+(j.p+1)+' đã thay đổi trước khi ghi.');}
- if(!authorize(jobs,active))return null;
+ if(!await authorize(jobs,active))return null;
  // Commit inactive banks first; preserve the user's selected bank throughout.
  for(const j of [...jobs.filter(j=>j.p!==active),jobs[active]]){
    guard();await stopped();guard();
@@ -7038,7 +7315,7 @@ async function importRedleoMaps4(file){
    if(sensorCalUnverified.size)throw Error('Cảm biến còn hiệu chuẩn chưa xác minh; xử lý trước khi ghi FRAM.');
    const range=m=>`${Math.min(...m.flat())} – ${Math.max(...m.flat())}`;
    const summary=maps.map((m,i)=>`Map ${i+1} → SỐ ${i+1}: ${range(m.injVe)} ms / ${range(m.ignDegree)}°`).join('\n');
-   if(!confirm(`NHẬP ĐỦ 4 MAP REDLEO (3.360 ô)\n${summary}\nFile không có trục/đơn vị rõ ràng. Chỉ xác nhận nếu REDLEO dùng ms, độ BTDC, RPM 500–15000 bước 500, TPS từ trên xuống: ${TPS.join(', ')}%.\nGiữ nguyên từng ô, không nội suy, không nhân đôi xăng. Giữ nguyên EOI, Dwell, giới hạn tua, cảm biến, thông số khác và map đang chọn.\nChỉ thực hiện trên bàn BENCH, ngắt nhiên liệu / tải thật, dừng máy và không đề trong khi đọc/ghi. Tiếp tục đọc 4 bộ từ ECU?`))return;
+   if(!await appConfirm(`NHẬP ĐỦ 4 MAP REDLEO (3.360 ô)\n${summary}\nFile không có trục/đơn vị rõ ràng. Chỉ xác nhận nếu REDLEO dùng ms, độ BTDC, RPM 500–15000 bước 500, TPS từ trên xuống: ${TPS.join(', ')}%.\nGiữ nguyên từng ô, không nội suy, không nhân đôi xăng. Giữ nguyên EOI, Dwell, giới hạn tua, cảm biến, thông số khác và map đang chọn.\nChỉ thực hiện trên bàn BENCH, ngắt nhiên liệu / tải thật, dừng máy và không đề trong khi đọc/ghi. Tiếp tục đọc 4 bộ từ ECU?`))return;
    nvBulkOperation=true;locked=true;setUSBState();
    const wait=Date.now();
    while(statusPending||ecuLog.loading||ioTestUi.refreshPending){
@@ -7047,7 +7324,7 @@ async function importRedleoMaps4(file){
    }
    const result=await copyRedleoMaps4(benchUSB,maps,guard,verifyStoppedForFlash,(jobs,active)=>{
      const lines=jobs.map(j=>`SỐ ${j.p+1}: ${j.changed}/840 ô thay đổi, CRC đích ${j.crc}`).join('\n');
-     return confirm(`XÁC NHẬN GHI 4 MAP VÀO FRAM\n${lines}\nGiữ nguyên map đang chọn SỐ ${active+1}.\nGhi từng bộ khi máy dừng; nếu mất nguồn/kết nối giữa chừng, có thể chỉ lưu được một phần. Giữ nguồn cho tới khi xác nhận đủ cả 4 bộ.\nChỉ bấm OK nếu đã đối chiếu trục, đơn vị và hiệu chỉnh phù hợp. Ghi 4 bộ ngay?`);
+     return appConfirm(`XÁC NHẬN GHI 4 MAP VÀO FRAM\n${lines}\nGiữ nguyên map đang chọn SỐ ${active+1}.\nGhi từng bộ khi máy dừng; nếu mất nguồn/kết nối giữa chừng, có thể chỉ lưu được một phần. Giữ nguồn cho tới khi xác nhận đủ cả 4 bộ.\nChỉ bấm OK nếu đã đối chiếu trục, đơn vị và hiệu chỉnh phù hợp. Ghi 4 bộ ngay?`);
    },j=>{
      // State becomes visible only after the exact RAM image and FRAM are confirmed.
      state.profiles[j.p]=ECUTLProto.inflateProfile(j.target,defaultProfile());
@@ -7080,18 +7357,19 @@ function importJSON(file){
  if(!file)return;
  if(file.size>2000000){toast('Tệp quá lớn (tối đa 2 MB).');return;}
  const reader=new FileReader();reader.onerror=()=>toast('Không đọc được file.');
- reader.onload=()=>{
+ reader.onload=async()=>{
    try{
      if(nvBulkOperation)throw new Error('Đang lưu ECU, không nhập JSON lúc này.');
      const parsed=JSON.parse(reader.result);
      if(parsed.format==='ECU_TL_TUNER_EOI_V1'){
        if(!Array.isArray(parsed.profiles)||parsed.profiles.length!==4)throw new Error('Cần đủ 4 bộ map');
-       if(!confirm('Mở file V0.4 sẽ thay CẢ 4 BỘ MAP đang lưu trong trình duyệt. Tiếp tục?'))return;
+       if(!await appConfirm('Mở file V0.4 sẽ thay CẢ 4 BỘ MAP đang lưu trong trình duyệt. Tiếp tục?'))return;
        const next=parsed.profiles.map(normalizeImported);
        state.profiles=next;for(let p=0;p<4;p++){markTabsRead(p,allTabIds);explicitImportedProfiles.add(p);nvForgetProfile(p);}state.profile=Number.isInteger(parsed.selectedProfile)?clamp(parsed.selectedProfile,0,3):0;
-       toast('Đã mở đầy đủ 4 bộ map V0.4 trên trình duyệt.');
+       if(sharedMode())syncSharedView(state.profile);
+       toast('Đã mở đầy đủ 4 bộ map. Nếu ECU dùng cấu hình chung, lấy thông số chung từ SỐ đã chọn trong file.');
      }else if(parsed.format==='ECU_TL_EOI_MAP_V1'){
-       if(!confirm(`Mở file V0.1 vào bộ map ${state.profile+1} hiện tại?`))return;
+       if(!await appConfirm(`Mở file V0.1 vào bộ map ${state.profile+1} hiện tại?`))return;
        state.profiles[state.profile]=normalizeImported(parsed.profile);markTabsRead(state.profile,allTabIds);explicitImportedProfiles.add(state.profile);nvForgetProfile(state.profile);
        toast(`Đã mở bộ map cũ vào vị trí ${state.profile+1}.`);
      }else throw new Error('File SOI cũ không tương thích map EOI. Hãy Đọc ECU EOI mới hoặc dùng bản EOI_V1, không nhập nhầm dữ liệu SOI.');
@@ -7099,12 +7377,12 @@ function importJSON(file){
    }catch(e){showModal('Không mở được file',`<p>${safeText(e.message)}</p><p>Chưa thay đổi bộ map hiện hành.</p>`);}
  };reader.readAsText(file,'utf-8');
 }
-function downloadJSON(){
- if(nvDisconnectDraft&&confirm('Có bản nháp khôi phục trước khi mất kết nối. Xuất file kiểm tra các ô chưa xác nhận? Không tự ghi trở lại ECU.')){
+async function downloadJSON(){
+ if(nvDisconnectDraft&&await appConfirm('Có bản nháp khôi phục trước khi mất kết nối. Xuất file kiểm tra các ô chưa xác nhận? Không tự ghi trở lại ECU.')){
    const url=URL.createObjectURL(new Blob([JSON.stringify(nvDisconnectDraft,null,2)],{type:'application/json;charset=utf-8'}));
    const a=document.createElement('a');a.href=url;a.download='ECU_TL_RECOVERY_CHUA_XAC_NHAN.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),5000);return;
  }
- if(nvFailedBulkDraft&&confirm(`Có bản nháp Lưu toàn bộ chưa xác nhận của bộ ${nvFailedBulkDraft.p+1}. Xuất bản nháp này ra file để sao lưu?`)){
+ if(nvFailedBulkDraft&&await appConfirm(`Có bản nháp Lưu toàn bộ chưa xác nhận của bộ ${nvFailedBulkDraft.p+1}. Xuất bản nháp này ra file để sao lưu?`)){
    const d=nvFailedBulkDraft;
    const content={format:'ECU_TL_EOI_MAP_V1',notice:'RECOVERY DRAFT - NOT CONFIRMED SAVED TO ECU',schema:'TL12C2871',selectedProfile:d.p,exportedAt:new Date().toISOString(),profile:d.profile};
    const url=URL.createObjectURL(new Blob([JSON.stringify(content,null,2)],{type:'application/json;charset=utf-8'}));
@@ -7136,7 +7414,7 @@ function downloadJSON(){
 }
 async function selectECUProfile(){
  if(!benchUSB.connected){showProtocolInfo();return;}
- if(!confirm(`Chọn bộ map ${state.profile+1} làm bộ dữ liệu MÔ PHỎNG đang chọn trên ECU?
+ if(!await appConfirm(`Chọn bộ map ${state.profile+1} làm bộ dữ liệu MÔ PHỎNG đang chọn trên ECU?
 Lệnh không kích hoạt động cơ. Khi ghi đủ 12 trang giao diện / 12 khối dữ liệu, FRAM được cập nhật và xác minh bằng CRC.`))return;
  try{await benchUSB.selectProfile(state.profile);confirmedLegacyProfile={profile:state.profile,epoch:benchUSB._epoch};latestFast=null;paintCompView();toast(`ECU xác nhận đã chọn bộ map ${state.profile+1}. Map chính TPS × RPM luôn bật trên ECU.`);}
  catch(e){showModal('Không chọn được map',`<p>${safeText(e.message)}</p><p>Hãy Ghi ECU bộ map trước và đảm bảo CKP đã dừng hẳn.</p>`);}
@@ -7153,12 +7431,12 @@ function formatPreview(v,source){
  return `<div class="settings-card"><h3 class="card-title">${safeText(source)}</h3><div class="card-body">
    <p><b>Góc lửa:</b> ${(v.ignitionD10/10).toFixed(1)}° BTDC · <b>EOI mục tiêu:</b> ${(v.injectionD10/10).toFixed(1)}°</p>
    <p><b>Nạp bobin:</b> ${(v.dwellUs/1000).toFixed(3)} ms · <b>Phun hiệu dụng (chưa dead time):</b> ${(v.fuelUs/1000).toFixed(3)} ms</p>
-   <p><b>AFR mục tiêu:</b> ${(v.afrX100/100).toFixed(2)} · <b>Ga-lăng-ti mục tiêu tham khảo:</b> ${v.idleTargetRpm} RPM</p>
+   <p><b>AFR mục tiêu:</b> ${(v.afrX100/100).toFixed(2)} · <b>Garanti mục tiêu tham khảo:</b> ${v.idleTargetRpm} RPM</p>
    <p>${errors.length?`<strong>⚠ Cảnh báo:</strong> ${errors.map(safeText).join('; ')}`:'Không có cờ giới hạn trong các phép thử này.'}</p>
   </div></div>`;
 }
 function openPreview(){
- if(!fullyRead()){toast('Hãy Đọc toàn bộ map của bộ hiện tại trước khi Tra map thử.');return;}
+ if(!fullyRead()){toast('Hãy Đọc tất cả 4 map trước khi Tra map thử.');return;}
  showModal('Tra map thử bàn · không xuất xung',`<p>Thử tính trực tiếp từ 12 trang giao diện / 12 khối dữ liệu đang chỉnh. Thông số gửi vào ECU là giá trị mô phỏng có đơn vị rõ ràng. Nếu đã ghi map vào ECU, có thể đối chiếu kết quả firmware.</p>
  <div class="settings-grid">
  <div class="setting-row"><label>RPM</label><span class="input-pack"><input type="number" id="previewRpm" class="setting-input" value="3000" min="0" max="20000" step="1"></span></div>
@@ -7184,7 +7462,7 @@ function getPreviewInput(){
 }
 async function setScopeTrace(){
  if(!benchUSB.connected)return;
- if(!confirm('Chỉ đặt xung LOGIC mô phỏng trên PC13/PB7 khi dùng bộ tạo CKP thử bàn. PA8/PB8 khóa LOW. Trước khi làm phải tháo bobin và kim phun. Tiếp tục?'))return;
+ if(!await appConfirm('Chỉ đặt xung LOGIC mô phỏng trên PC13/PB7 khi dùng bộ tạo CKP thử bàn. PA8/PB8 khóa LOW. Trước khi làm phải tháo bobin và kim phun. Tiếp tục?'))return;
  try{await benchUSB.tracePlan(state.profile,getPreviewInput());toast('Đã đặt trace mô phỏng PC13/PB7. Không xuất phun/lửa công suất.');}
  catch(e){$('calcPreviewResult').textContent='TRACEPLAN bị từ chối: '+e.message+' (kiểm tra thời gian nạp lửa và Ghi/Chọn map).';}
 }
@@ -7230,7 +7508,7 @@ async function runPreview(){
 }
 function setup(){
  $('skipIntro').addEventListener('click',()=>{$('splash').classList.add('hide');});
- window.addEventListener('resize',()=>{requestAnimationFrame(fitMapToViewport);requestAnimationFrame(paintLiveCursor);}); // PB6: do not destroy in-progress numeric inputs on resize.
+ window.addEventListener('resize',()=>{requestAnimationFrame(fitMapToViewport);requestAnimationFrame(paintLiveCursor);}); // PB7: retain selection and numeric draft when viewport changes.
  setTimeout(()=>$('splash').classList.add('hide'),4500);
  $('btnConnect').addEventListener('click',()=>connectUSB(false));
  $('btnUartBridge').addEventListener('click',()=>connectUSB(true));
@@ -7290,19 +7568,6 @@ function setup(){
  $('btnEngineStop').addEventListener('click',stopEngineOutputs);
  $('btnRead').addEventListener('click',readECU);
  $('btnReadCurrent').addEventListener('click',readCurrentPage);
- $('btnApplyLive').addEventListener('click',async()=>{
-   if(!benchUSB.connected){toast('Chưa kết nối ECU.');return;}
-   if(compSwitchBusy||nvBulkOperation||nvFlushRunning||enterRamWorkerActive||enterRamQueue.size||benchUSB.busy){
-     toast('Đường RAM LIVE đang bận; không gửi đè lên lệnh trước.',6500);return;
-   }
-   const p=state.profile, n=nvKnownChanges(p).length;
-   if(!n){toast('Không còn ô thay đổi cần gửi lên RAM ECU.');return;}
-   const start=Date.now();
-   const ok=await flushNvEdits(p);
-   if(ok===true&&!nvKnownChanges(p).length){
-     toast(`RAM LIVE: đã xác nhận ${n} ô sau ${(Date.now()-start)/1000}s. CHƯA XÁC NHẬN FRAM.`,7000);
-   }
- });
  $('btnSaveCurrent').addEventListener('click',async()=>{
   if(sensorCalUnverified.size){toast('Hiệu chuẩn cảm biến chưa xác minh. Hiệu chuẩn lại trước khi lưu FRAM.');return;}
   if(!benchUSB.connected){toast('Chưa kết nối ECU.');return;}
@@ -7370,7 +7635,7 @@ function setup(){
  $('revLimitRpm').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();e.currentTarget.blur();}});
  $('revLimitRpm').addEventListener('change',e=>{
    if(nvBulkOperation){toast('Đang lưu ECU, chưa nhận chỉnh mới.');render();return;}
-   if(!hasReadTab('idle')){toast('Đọc trang bù lửa ga-lăng-ti trước khi chỉnh giới hạn tua.');return;}
+   if(!hasReadTab('revLimit')){toast('Bấm Đọc hiện tại để đọc giới hạn RPM trước khi chỉnh.');return;}
    const input=e.currentTarget, text=input.value.trim(), limit=Number(text);
    if(!/^\d+$/.test(text)||!Number.isInteger(limit)||limit<2000||limit>15000){
      input.value=String(profile().revLimitRpm??11500);
@@ -7417,6 +7682,8 @@ function setup(){
   setInterval(()=>{if(!(benchUSB.isV110Run&&benchUSB.hasFastStat)&&ecuLog.open&&$('ecuLogAuto').checked)void pollEcuLog();},750);
 }
 setup();
+// A local file / HTTPS origin must already have permission for this exact device.
+window.addEventListener('load',()=>{setTimeout(()=>void autoConnectLastBle(),250);},{once:true});
 
 </script>
 <section id="at334workspace" hidden aria-label="AFR Auto Tune">
@@ -7425,7 +7692,7 @@ setup();
  <div class="at-actions"><button id="at334read">Đọc 2 map</button><button id="at333start" class="at-primary">▶ Thu thập</button><button id="at333stop" disabled>Ⅱ Tạm dừng</button><button id="at334try" disabled>▶ Auto Tune thử</button><button id="at335unlock" disabled>Mở khóa ô</button><button id="at334cancel" disabled>Hủy thử</button><button id="at334save" class="at-save" disabled>Lưu áp dụng vào bảng xăng chính</button></div>
  <div class="at-display"><label id="at334sizeLabel" class="at-size-label" for="at334size">Cỡ ô</label><select id="at334size" aria-label="Cỡ ô bảng AFR và xăng"><option value="fit">Tự vừa</option><option value="overview">Toàn bảng</option><option value="large">Lớn</option><option value="xl">Rất lớn</option></select><span id="at334mode" class="at-chip">CHƯA THU THẬP</span></div></div>
  <div class="at-stats"><div><small>RPM / TPS LIVE</small><strong id="at334rpm">—</strong></div><div><small>AFR LIVE · PA0</small><strong id="at334afr">—</strong></div><div><small>AFR MỤC TIÊU / Ô</small><strong id="at334target">—</strong></div><div><small>PW ECU (ms)</small><strong id="at334pw">—</strong></div><div><small>ĐÃ ĐO / KHÓA / XÁC MINH</small><strong id="at334counts">0 / 0 / 0</strong></div><div><small>Ô THỬ / ĐỦ LƯU / CHỜ</small><strong id="at334trialcount">0 / 0 / 0</strong></div></div>
- <div class="at-status" role="status" id="at333status">Đọc bảng AFR và Phun VE, hiệu chuẩn Wideband trước khi thu thập. Không tự ghi ECU.</div>
+ <div class="at-status" role="status" id="at333status">Đọc bảng AFR và Thời gian phun, hiệu chuẩn Wideband trước khi thu thập. Không tự ghi ECU.</div>
  <div id="at338diag" class="at-status" style="border-left-color:#bfa35d;font-size:11px">Chưa thu thập. AFR LIVE chỉ là dữ liệu tức thời.</div>
  <div id="at334targetslot" class="at-targetslot"></div>
  <div id="at334maps" hidden class="at-maps">
@@ -7602,7 +7869,7 @@ function cfg(){const c=voltageCalibration();for(const n of fields){const x=el('a
 function stepPreview(){const up=Number(el('at333up').value),down=Number(el('at333down').value);el('at337preview').textContent=up>=.5&&up<=3&&down>=.5&&down<=2?`Ví dụ ô 5,00 ms: tối đa +${(5*up/100).toFixed(3)} / −${(5*down/100).toFixed(3)} ms mỗi lần, trước giới hạn độ phân giải và xác minh.`:'Bước bù ngoài phạm vi cho phép.';}
 for(const key of ['up','down'])el('at333'+key).addEventListener('input',stepPreview);stepPreview();
 function readMap(p){
- if(!hasReadTab('injVe',p)||!hasReadTab('afr',p))throw Error('Bấm Đọc 2 map để đọc Phun VE và AFR mục tiêu.');
+ if(!hasReadTab('injVe',p)||!hasReadTab('afr',p))throw Error('Bấm Đọc 2 map để đọc Thời gian phun và AFR mục tiêu.');
  if(nvKnownChanges(p).length)throw Error('Còn bản nháp chưa ghi; xử lý hoặc đọc lại map trước.');
  const flat=ECUTLProto.flattenProfile(state.profiles[p]);for(const [lo,hi] of [[0,420],[1290,1710]])for(let i=lo;i<hi;i++)if(nvOldValue(p,i)!==flat[i])throw Error('Map chưa đối chiếu RAM đầy đủ.');
  return {fuel:Array.from(flat.slice(0,420)),target:Array.from(flat.slice(1290,1710),v=>v/100)};
@@ -7685,16 +7952,16 @@ function clearCell(s,id){s.observed[id]=null;s.buckets[id]=A.bucket();s.candidat
 function resetEvidence(s){resetWindow(s);s.observed=Array(420).fill(null);s.rawLive=null;s.buckets=Array.from({length:420},A.bucket);s.candidates.clear();s.reached.fill(0);s.pending.clear();s.gen.fill(0);s.settleUntil.fill(0);}
 
 function newSession(c,p,m,seq){return {c,p,epoch:benchUSB._epoch,stopSeq:benchUSB._stopSeq,seq,original:m.fuel.slice(),fuel:m.fuel.slice(),target:m.target,records:Array(420).fill(null),observed:Array(420).fill(null),rawLive:null,diag:null,verified:new Set(),responseOK:new Set(),locks:new Map(),attempts:Array(420).fill(0),reached:Array(420).fill(0),history:A.history(),buckets:Array.from({length:420},A.bucket),candidates:new Map(),gen:Array(420).fill(0),settleUntil:Array(420).fill(0),livePrev:null,pending:new Map(),token:0,rev:0,keep:0,running:true,writes:0,saved:false};}
-async function readBoth(){if(busy||session?.token||session?.running)return;busy=true;paint();try{if(!linkReady(true))throw Error('Kết nối ECU hoặc chờ thao tác khác kết thúc.');const p=state.profile;if(nvKnownChanges(p).length&&!confirm('Đọc lại sẽ bỏ bản nháp AFR / xăng. Tiếp tục?'))return;nvBulkOperation=true;setUSBState();const epoch=benchUSB._epoch;for(const tab of ['afr','injVe']){const result=await benchUSB.readTab(p,tab,state.profiles[p]);if(benchUSB._epoch!==epoch||state.profile!==p)throw Error('Đổi phiên kết nối / profile.');state.profiles[p].maps[tab]=result.received.maps[tab];for(const row of result.rows)for(let i=row.start;i<row.start+row.count;i++){ecuSparseShadows.set(p+':'+i,result.rawCells[i]);if(ecuShadows.has(p))ecuShadows.get(p)[i]=result.rawCells[i];}nvReadTabComplete(p,tab);markTabsRead(p,[tab]);}session=null;uncertainUntil=0;state.history=[];state.redo=[];render();say('Đã đọc hai map thật. Mở Cài đặt để hiệu chuẩn rồi Thu thập.');}catch(e){say('ĐỌC CHƯA XÁC NHẬN: '+e.message);}finally{nvBulkOperation=false;busy=false;setUSBState();paint();}}
+async function readBoth(){if(busy||session?.token||session?.running)return;busy=true;paint();try{if(!linkReady(true))throw Error('Kết nối ECU hoặc chờ thao tác khác kết thúc.');const p=state.profile;if(nvKnownChanges(p).length&&!await appConfirm('Đọc lại sẽ bỏ bản nháp AFR / xăng. Tiếp tục?'))return;nvBulkOperation=true;setUSBState();const epoch=benchUSB._epoch;for(const tab of ['afr','injVe']){const result=await benchUSB.readTab(p,tab,state.profiles[p]);if(benchUSB._epoch!==epoch||state.profile!==p)throw Error('Đổi phiên kết nối / profile.');state.profiles[p].maps[tab]=result.received.maps[tab];for(const row of result.rows)for(let i=row.start;i<row.start+row.count;i++){ecuSparseShadows.set(p+':'+i,result.rawCells[i]);if(ecuShadows.has(p))ecuShadows.get(p)[i]=result.rawCells[i];}nvReadTabComplete(p,tab);markTabsRead(p,[tab]);}session=null;uncertainUntil=0;state.history=[];state.redo=[];render();say('Đã đọc hai map thật. Mở Cài đặt để hiệu chuẩn rồi Thu thập.');}catch(e){say('ĐỌC CHƯA XÁC NHẬN: '+e.message);}finally{nvBulkOperation=false;busy=false;setUSBState();paint();}}
 function validSession(s){return benchUSB.connected&&benchUSB._epoch===s.epoch&&benchUSB._stopSeq===s.stopSeq&&state.profile===s.p;}
 async function start(){if(busy||session?.running)return;busy=true;paint();try{if(!linkReady(true))throw Error('ECU chưa kết nối / đang bận.');require334();const c=cfg(),p=state.profile,m=readMap(p),v=A.parse(await benchUSB.request('ATSTAT'));if(v.p!==p)throw Error('Chỉ thu thập profile đang chạy.');const q=(await benchUSB.request('ATSTATE')).match(/^ATSTATE (\d+) (\d+) (\d+)$/);if(!q||+q[3]!==v.seq)throw Error('Phiên RAM thay đổi; đọc lại.');if(session?.token&&(+q[1]!==session.token||+q[2]!==session.rev))throw Error('RAM thử đã hết hạn; hủy và đọc lại.');if(!session?.token&&+q[1])throw Error('ECU còn RAM thử; chờ hết hạn 10 giây rồi đọc lại.');
  const old=session;if(old?.uncertain)throw Error('Đọc lại 2 map để xác nhận trạng thái ECU trước phiên mới.');if(old&&!old.saved&&validSession(old)&&old.seq===v.seq&&old.original.every((x,i)=>x===m.fuel[i])&&old.target.every((x,i)=>x===m.target[i])&&JSON.stringify(old.c)===JSON.stringify(c)){old.running=true;resetWindow(old);session=old;}else {if(old?.token)throw Error('Map hoặc cấu hình đã thay đổi; hủy thử trước.');session=newSession(c,p,m,v.seq);selected=null;}
  if(view==='target'||view==='settings')setView('measured');say('Đang thu thập AFR/PW thật. Chưa tự ghi map chính.');}catch(e){say('CHƯA BẮT ĐẦU: '+e.message);}finally{busy=false;paint();}}
 function pause(){if(!session)return;session.running=false;resetWindow(session);say(session.token?'Tạm dừng học; giữ RAM thử khi còn kết nối. Có thể tiếp tục / hủy / lưu nếu đã xác minh.':'Tạm dừng thu thập; dữ liệu vẫn giữ để xem.');paint();}
-async function beginTrial(){const s=session;if(!s?.running||s.token||busy)return;if(!confirm('BENCH/DYNO: Bật tự áp dụng từng bước đề xuất vào RAM thử. Map chính/FRAM không đổi. Hủy thử hoặc mất liên lạc 10 giây sẽ trở về map chính. Tiếp tục?'))return;busy=true;paint();try{if(!validSession(s)||!linkReady(true))throw Error('ECU đang bận / phiên thay đổi.');const n=await benchUSB.nvStatus();if(!benchUSB.nvClean(n)||n.ramSeq!==s.seq)throw Error('Map chính chưa đồng bộ FRAM hoặc sequence thay đổi.');const ack=(await benchUSB.request(`ATBEGIN ${s.p} ${s.seq} ${s.c.upBP} ${s.c.downBP}`)).match(/^OK ATBEGIN (\d+) (\d+) (\d+)$/);if(!ack||+ack[1]===0||+ack[2]!==s.c.upBP||+ack[3]!==s.c.downBP)throw Error('ECU chưa xác nhận RAM thử.');s.token=+ack[1];uncertainUntil=0;s.rev=0;s.keep=performance.now();resetEvidence(s);s.verified.clear();s.responseOK.clear();s.locks.clear();s.attempts.fill(0);s.fuel=s.original.slice();setView('split');say('RAM thử đã mở. Auto Tune chỉ áp dụng các ô đủ điều kiện, không lưu FRAM.');}catch(e){say('CHƯA MỞ THỬ: '+e.message);}finally{busy=false;paint();}}
+async function beginTrial(){const s=session;if(!s?.running||s.token||busy)return;if(!await appConfirm('BENCH/DYNO: Bật tự áp dụng từng bước đề xuất vào RAM thử. Map chính/FRAM không đổi. Hủy thử hoặc mất liên lạc 10 giây sẽ trở về map chính. Tiếp tục?'))return;busy=true;paint();try{if(!validSession(s)||!linkReady(true))throw Error('ECU đang bận / phiên thay đổi.');const n=await benchUSB.nvStatus();if(!benchUSB.nvClean(n)||n.ramSeq!==s.seq)throw Error('Map chính chưa đồng bộ FRAM hoặc sequence thay đổi.');const ack=(await benchUSB.request(`ATBEGIN ${s.p} ${s.seq} ${s.c.upBP} ${s.c.downBP}`)).match(/^OK ATBEGIN (\d+) (\d+) (\d+)$/);if(!ack||+ack[1]===0||+ack[2]!==s.c.upBP||+ack[3]!==s.c.downBP)throw Error('ECU chưa xác nhận RAM thử.');s.token=+ack[1];uncertainUntil=0;s.rev=0;s.keep=performance.now();resetEvidence(s);s.verified.clear();s.responseOK.clear();s.locks.clear();s.attempts.fill(0);s.fuel=s.original.slice();setView('split');say('RAM thử đã mở. Auto Tune chỉ áp dụng các ô đủ điều kiện, không lưu FRAM.');}catch(e){say('CHƯA MỞ THỬ: '+e.message);}finally{busy=false;paint();}}
 async function cancelTrial(message='Đã hủy thử; map chính không đổi.'){const s=session;if(!s)return;const token=s.token;s.running=false;resetWindow(s);if(token&&validSession(s)){try{if(await benchUSB.request(`ATCANCEL ${token}`)!=='OK ATCANCEL')throw Error('ACK');say(message);}catch(e){uncertainUntil=performance.now()+10000;s.uncertain=true;say('Chưa xác nhận hủy; ECU tự hết hạn RAM thử sau tối đa 10 giây không duy trì. Đọc lại map.');}}else {if(token){uncertainUntil=performance.now()+10000;s.uncertain=true;}say(token?'Mất phiên; RAM thử tự hết hạn nếu ECU còn chạy. Đọc lại map chính.':message);}s.token=0;resetEvidence(s);s.rev=0;s.verified.clear();s.responseOK.clear();s.locks.clear();s.attempts.fill(0);s.fuel=s.original.slice();s.records=Array(420).fill(null);paint();}
 async function cancelClick(){if(busy)return;busy=true;try{await cancelTrial();}finally{busy=false;paint();}}
-async function save(){const s=session;if(busy||!s?.token||s.pending.size)return;const changed=s.fuel.map((x,i)=>x!==s.original[i]?i:-1).filter(i=>i>=0);if(!changed.length||changed.some(i=>!s.verified.has(i)||s.locks.get(i)!=='locked'||!s.responseOK.has(i)))return;if(!confirm(`Lưu ${changed.length} ô đã xác minh từ RAM thử vào bảng xăng chính và FRAM?`))return;busy=true;s.running=false;paint();let committed=false;try{if(!validSession(s)||!linkReady(true))throw Error('Phiên ECU thay đổi / đang bận.');nvBulkOperation=true;
+async function save(){const s=session;if(busy||!s?.token||s.pending.size)return;const changed=s.fuel.map((x,i)=>x!==s.original[i]?i:-1).filter(i=>i>=0);if(!changed.length||changed.some(i=>!s.verified.has(i)||s.locks.get(i)!=='locked'||!s.responseOK.has(i)))return;if(!await appConfirm(`Lưu ${changed.length} ô đã xác minh từ RAM thử vào bảng xăng chính và FRAM?`))return;busy=true;s.running=false;paint();let committed=false;try{if(!validSession(s)||!linkReady(true))throw Error('Phiên ECU thay đổi / đang bận.');nvBulkOperation=true;
  const expected=(s.seq+changed.length)>>>0,ack=await benchUSB.request(`ATSAVE ${s.token} ${s.rev}`);if(ack!==`OK ATSAVE ${expected}`)throw Error('ACK lưu chưa khớp; đọc lại map chính và NVSTAT, không gửi lại.');committed=true;s.token=0;s.seq=expected;s.pending.clear();
  for(const i of changed){if(await benchUSB.readCell(s.p,i)!==s.fuel[i])throw Error('Đọc lại map chính không khớp ô '+i);}
  for(const i of changed){state.profiles[s.p].maps.injVe[Math.floor(i/30)][i%30]=s.fuel[i]/100;confirmRamShadow(s.p,i,s.fuel[i]);}
@@ -7803,6 +8070,6 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden&&session){s
 window.tlAfr334Mount(state.active,el('tabContent'));
 })();
 </script>
-  <script src="./mobile.js?v=6"></script>
+  <script src="./mobile.js?v=7"></script>
 </body>
 </html>

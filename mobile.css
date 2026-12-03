@@ -193,3 +193,14 @@
  .tl-mobile .tl-pb6-actions button{min-height:33px}
 }
 @media(max-width:360px){.tl-mobile .topbar-actions:not(.tl-more-open)>.topbtn{font-size:10px!important}.tl-mobile #tlTouchBar>button{font-size:10px!important}.tl-mobile .tl-form-step button{min-width:30px;padding:2px 3px}}
+
+/* PB7: in-app confirmation and source-compatible menu. */
+.tl-mobile #appConfirmOverlay:not([hidden]){align-items:center;justify-content:center;padding:8px!important}
+.tl-mobile #appConfirmOverlay .modal{width:min(100%,640px)!important;max-height:calc(var(--tl-vh) - 16px)!important}
+.tl-mobile #appConfirmOverlay .modal-top,.tl-mobile #appConfirmOverlay .modal-actions{flex-shrink:0;padding:10px 12px}
+.tl-mobile #appConfirmMessage{min-height:0;max-height:none!important;flex:1 1 auto;overflow:auto!important;padding:0 12px 8px;font-size:13px;line-height:1.45}
+.tl-mobile #appConfirmOverlay .modal-actions>.topbtn{display:inline-flex!important;align-items:center;justify-content:center;min-height:40px;flex:1}
+.tl-mobile #appConfirmOverlay .modal-close{min-width:40px;min-height:40px}
+.tl-mobile .topbar-actions:not(.tl-more-open)>#btnRead,.tl-mobile .topbar-actions:not(.tl-more-open)>#btnWrite{display:none!important}
+.tl-mobile .topbar-actions.tl-more-open>#btnRead,.tl-mobile .topbar-actions.tl-more-open>#btnWrite{display:inline-flex!important}
+.tl-mobile #btnEngineStop[hidden]{display:none!important}

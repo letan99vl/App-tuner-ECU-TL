@@ -48,3 +48,9 @@ Mọi bản phát hành dùng duy nhất https://letan99vl.github.io/App-tuner-E
 - Nhập tqECU REDLEO đủ 4 bộ (3.360 ô), kiểm tra trục/đơn vị, đọc CRC gốc, xác nhận hai bước khi máy dừng, lưu và xác minh từng bộ; không sửa các ô khác hay map đang chọn. Không đảm bảo giao dịch nguyên tử qua 4 bộ nếu mất nguồn giữa chừng.
 - CRANKIGN hỗ trợ xác nhận FRAM từ V365 và phản hồi RAM_ONLY của firmware cũ. Dải nhập giới hạn tua 2.000–15.000 RPM; giá trị mặc định cũ 11.500 giữ nguyên, giới hạn thực phụ thuộc firmware. Không thay đổi giới hạn Auto Tune hay bảo vệ firmware. Không đổi firmware; BENCH ONLY. Không sử dụng bản LAB offline để thay thế toàn bộ website.
 - Kiểm tra cú pháp JS và thử parser/luồng ghép 4 map với transport giả trước khi commit; chưa xác minh Bluefy/ECU thật trên bản web tích hợp.
+
+## PB7 — V365 SHARED4 FIRST READ B64
+- Nguồn: ECU_TL_V365_SHARED4_FIRST_READ_B64_TUNER.html; giữ logic Tuner/protocol của file người dùng, giao diện mobile PB6, nhãn PB7 và cache key v=7. URL không thay đổi.
+- Thương lượng PACKCAP; READPACK tối đa 240 ô/khối Base64 kèm CRC32, hỗ trợ READBLOCK cũ. Đọc 4 map SHARED4: 2.871 ô bộ đầu và tối đa 1.262 ô riêng mỗi bộ còn lại (6.657 ô khi đọc gọn; tổng 11.484 ô xác minh). Cache chỉ dùng khi CRC hiện tại khớp; tự đọc đầy đủ nếu dữ liệu dùng chung không khớp. Không tự ghi ECU khi đọc.
+- Giữ luồng xác nhận trong app, BLE, CRANKIGN, REDLEO 4 bộ và ràng buộc nguồn V365. Tương thích nguồn mới đã bỏ nút RAM riêng; Lưu ngay và các thao tác map vẫn theo nguồn. Hiện Hủy/Xác nhận trên màn hình hẹp, giữ bản nháp khi xoay.
+- Kiểm tra byte nguồn, cú pháp JavaScript, mô phỏng READPACK/CRC, SHARED4, cache và đọc đầy đủ dự phòng. Chưa kiểm chứng thời gian truyền, iPhone/Bluefy hay ECU thật. BENCH ONLY; không đổi firmware.
