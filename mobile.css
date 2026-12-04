@@ -266,3 +266,16 @@
 .tl-mobile #at334workspace[data-tl-afr-view=split] .at-map-head{height:36px!important;min-height:36px!important;max-height:36px!important;flex:0 0 36px!important;overflow:auto;align-content:center}
 .tl-mobile #at334workspace[data-tl-afr-view=split] .at-map-pane{min-height:96px!important}
 @media(max-width:649px){.tl-mobile #at334workspace[data-tl-afr-view=split] .at-maps{min-height:200px!important}}
+
+/* PB9: context & verified status; maximize unselected map area. */
+#tlPB9Context,#tlFramDetails{display:none}
+.tl-mobile #tlPB9Context{display:block;flex:0 0 auto;min-width:0;padding:2px 6px;background:#17232d;color:#a9c7d7;font-size:10px;font-weight:750;line-height:1.2;overflow-wrap:anywhere;border-bottom:1px solid #344c5d}
+.tl-mobile #tlPB9Context[data-warning=true]{color:#ffd4a1;background:#372719;border-color:#795132}
+.tl-mobile #tlFramDetails{display:inline-grid;place-items:center;flex:0 0 23px;min-height:18px;color:#d6e6f4;background:transparent;border:0;font-size:13px;padding:0}
+.tl-mobile .fram-status-strip[data-level=error]{height:auto!important;min-height:19px!important;white-space:normal!important;align-items:center}
+.tl-mobile .fram-status-strip[data-level=error] #framLiveStatus{white-space:normal!important;overflow:visible!important;overflow-wrap:anywhere}
+.tl-mobile #tlTransferEstimate:not([hidden]){display:block;color:#b5e3cf;font-size:11px;font-weight:700;line-height:1.3;padding:2px 0}
+.tl-mobile:not(.tl-has-selection) .tl-map-host>#gridWrap{margin-right:0!important;width:100%!important}
+.tl-mobile.tl-pb9-locked #gridTools,.tl-mobile.tl-pb9-locked #compSwitchBar{opacity:.55}
+.tl-mobile #tlAfrFollow{min-width:44px}
+@media(max-height:520px){.tl-mobile #tlPB9Context{font-size:9px;padding:1px 4px}}

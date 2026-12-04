@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0b0d11">
   <meta name="description" content="ECU TL — giao diện tuner ECU tiếng Việt, phong cách đỏ đen, thử nghiệm trên Chrome.">
-  <title>ECU TL V365 SHARED4 · FIRST READ B64 · PB8</title>
+  <title>ECU TL V365 SHARED4 · FIRST READ B64 · PB9</title>
 <style>
 :root{color-scheme:dark;--bg:#080a0e;--panel:#12151c;--panel-2:#171b24;--panel-3:#1c202a;--line:#2a303c;--line-soft:#222733;--ink:#f4f5f8;--muted:#8e98a8;--muted-2:#6e788a;--red:#ed3045;--red-bright:#ff5062;--red-soft:#3b1921;--blue:#6da6e2;--amber:#ffc183;--success:#2fd79b;--radius:13px;--shadow:0 16px 70px #00000040}
 *{box-sizing:border-box}html{min-height:100%;height:100%;scroll-behavior:smooth}body{margin:0;min-height:100vh;height:100vh;overflow:hidden;background:var(--bg);color:var(--ink);font-family:Inter,"Segoe UI",Arial,sans-serif;font-size:13px;font-weight:400;line-height:1.5}button,input,select{font:inherit}button{cursor:pointer}.shell{min-height:100vh;height:100vh;display:flex;flex-direction:column}.main{flex:1;min-height:0;display:flex;flex-direction:column}.workspace{flex:1;min-height:0;display:flex;flex-direction:column}.tab-content{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column}button:focus-visible,[tabindex]:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #ff5e6e;outline-offset:2px}button:disabled{cursor:not-allowed;opacity:.45}h1,h2,h3,p{margin:0}b,strong{font-weight:700}.svg-sprite{position:absolute;width:0;height:0;overflow:hidden}::selection{background:#fd4b62;color:#fff}
@@ -665,7 +665,7 @@ body.at334-mapview .telemetry,body.at334-mapview .diagnostic-row,body.at334-mapv
 @media(max-width:900px){#at334workspace .at-controls{gap:4px}#at334workspace .at-display{margin-left:0}#at334workspace .at-stats small{font-size:9px}#at334workspace .at-stats strong{font-size:15px}#at334workspace .at-nav button,#at334workspace .at-actions button{font-size:11px;padding:4px 6px}}
 @media(max-width:700px){#at334workspace{padding:4px;gap:4px}#at334workspace .at-map-head span{font-size:10px}#at334workspace .at-legend,#at334workspace .at-inspector{font-size:10px}}
 </style>
-  <link rel="stylesheet" href="./mobile.css?v=8">
+  <link rel="stylesheet" href="./mobile.css?v=9">
 </head>
 <body>
   <svg class="svg-sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -712,7 +712,7 @@ body.at334-mapview .telemetry,body.at334-mapview .diagnostic-row,body.at334-mapv
     <header class="topbar">
       <div class="brand" aria-label="ECU TL">
         <div class="brand-icon"><svg viewBox="0 0 170 135"><use href="#logo-rabbit"/></svg></div>
-        <div class="brand-copy"><b>ECU <span>TL</span> <span id="tlAppPB" class="tl-app-pb" title="Phiên bản ứng dụng">PB8</span></b><small>TUNER STUDIO</small></div>
+        <div class="brand-copy"><b>ECU <span>TL</span> <span id="tlAppPB" class="tl-app-pb" title="Phiên bản ứng dụng">PB9</span></b><small>TUNER STUDIO</small></div>
         <span class="brand-separator"></span>
         <span class="build-tag">V365 · <b>SHARED4</b></span>
         <span class="build-tag" role="note" title="Ngõ ra được cấu hình như V365 gốc; chưa kiểm chứng trên phần cứng. Chỉ thử trên tải giả cách ly.">OUTPUT · CHƯA KIỂM CHỨNG PHẦN CỨNG</span>
@@ -2815,6 +2815,7 @@ function renderPreset(){
    const btn=document.createElement('button');btn.type='button';btn.className='preset-btn'+(state.profile===i?' active':'');btn.textContent='SỐ '+(i+1);btn.title=`Bộ dữ liệu ${i+1}`;
    btn.addEventListener('click',async()=>{
      if(state.profile===i)return;
+     if(pb9ManualEditBlocked())return;
      if(compSwitchBusy||nvBulkOperation||nvFlushRunning||pendingNvEdits.length||benchUSB.busy){
        toast('Còn thao tác FRAM đang thực hiện. Chưa đổi bộ map.');return;
      }
@@ -3088,6 +3089,7 @@ function commitEdit(td){
  }
 }
 function beginEdit(td,initial){
+ if(pb9ManualEditBlocked())return;
  if(!td||state.editing)return;
  state.editing=true;td.contentEditable='true';td.classList.add('editing');
  if(initial!==undefined)td.textContent=initial;
@@ -3183,7 +3185,13 @@ function setSelectionValue(value){
  for(let r=range.minR;r<=range.maxR;r++)for(let c=range.minC;c<=range.maxC;c++)after[r][c]=value;
  if(recordMapChange(before,after))renderGridPreservingView(true);
 }
+function pb9ManualEditBlocked(notify=true){
+ const blocked=!!window.tlAutoTune333EditLocked?.();
+ if(blocked&&notify)toast('Auto Tune đang thu thập / giữ RAM thử hoặc chưa xác minh. Hãy Tạm dừng, Hủy thử / Lưu, hoặc Đọc 2 map để xác nhận trước khi chỉnh tay.');
+ return blocked;
+}
 function recordMapChange(before,after){
+ if(pb9ManualEditBlocked())return false;
  if(state.active==='ignTime'){toast('Thời gian ngậm bobin đã cố định theo RPM trong firmware; không chỉnh được.');return false;}
  if(!hasReadTab()){toast('Phải đọc trang từ ECU trước khi chỉnh.');return false;}
  if(nvBulkOperation){toast('Đang ghi/đối chiếu ECU, chưa cho chỉnh tiếp.');return false;}
@@ -3206,8 +3214,10 @@ function recordMapChange(before,after){
  profile().maps[state.active]=after;persist();queueNvDelta(oldProfile,profile(),state.profile);
  return true;
 }
-function undo(){if(nvBulkOperation){toast('Đang ghi ECU, chưa hoàn tác được.');return;}const entry=state.history.pop();if(!entry){toast('Không còn thao tác để hoàn tác.');return;}if(entry.profile!==state.profile){toast('Bộ dữ liệu đã thay đổi.');return;}const oldProfile=deepClone(profile());profile().maps[entry.tab]=deepClone(entry.before);state.redo.push(entry);persist();queueNvDelta(oldProfile,profile(),state.profile);renderGridPreservingView(true);toast('Đã hoàn tác.');}
-function redo(){if(nvBulkOperation){toast('Đang ghi ECU, chưa làm lại được.');return;}const entry=state.redo.pop();if(!entry){toast('Không còn thao tác để làm lại.');return;}if(entry.profile!==state.profile)return;const oldProfile=deepClone(profile());profile().maps[entry.tab]=deepClone(entry.after);state.history.push(entry);persist();queueNvDelta(oldProfile,profile(),state.profile);renderGridPreservingView(true);toast('Đã làm lại.');}
+function undo(){
+ if(pb9ManualEditBlocked())return;if(nvBulkOperation){toast('Đang ghi ECU, chưa hoàn tác được.');return;}const entry=state.history.pop();if(!entry){toast('Không còn thao tác để hoàn tác.');return;}if(entry.profile!==state.profile){toast('Bộ dữ liệu đã thay đổi.');return;}const oldProfile=deepClone(profile());profile().maps[entry.tab]=deepClone(entry.before);state.redo.push(entry);persist();queueNvDelta(oldProfile,profile(),state.profile);renderGridPreservingView(true);toast('Đã hoàn tác.');}
+function redo(){
+ if(pb9ManualEditBlocked())return;if(nvBulkOperation){toast('Đang ghi ECU, chưa làm lại được.');return;}const entry=state.redo.pop();if(!entry){toast('Không còn thao tác để làm lại.');return;}if(entry.profile!==state.profile)return;const oldProfile=deepClone(profile());profile().maps[entry.tab]=deepClone(entry.after);state.history.push(entry);persist();queueNvDelta(oldProfile,profile(),state.profile);renderGridPreservingView(true);toast('Đã làm lại.');}
 // Linear (one axis) / bilinear (rectangle) interpolation on physical axes.
 // The corner values are read from the unchanged original map, never from a
 // progressively modified row. Only interior/non-anchor cells are overwritten.
@@ -3270,6 +3280,7 @@ function adjustCells(sign){
  toast(`Đã ${sign>0?'tăng':'giảm'} ${amount}${relative?'%':` ${activeTab().unit}`} cho ${count} ô${relative?' (theo giá trị từng ô)':''}.`);
 }
 async function resetActive(){
+ if(pb9ManualEditBlocked())return;
  if(!hasReadTab()){toast('Trang chưa đọc ECU, không thể khôi phục.');return;}
  if(activeTab().type!=='grid')return;if(!await appConfirm(`Đưa trang "${activeTab().label}" về giá trị V092 xuất xưởng trên bản nháp? Không tự ghi ECU; cần xác nhận Lưu ngay sau khi kiểm tra.`))return;
  const before=deepClone(currentMap()),after=demoMaps()[state.active];recordMapChange(before,after);render();toast('Đã thay các ô bằng giá trị V092 xuất xưởng trên bản nháp. Đây chưa phải dữ liệu vừa đọc từ ECU.');
@@ -3279,6 +3290,7 @@ function addFormHandlers(root){
  root.querySelectorAll('[data-model]').forEach(inp=>{
    const model=inp.dataset.model,key=inp.dataset.key,index=inp.hasAttribute('data-idx')?Number(inp.dataset.idx):null;
    inp.addEventListener('change',()=>{
+     if(pb9ManualEditBlocked()){render();return;}
      if(nvBulkOperation){toast('Đang ghi ECU, không nhận chỉnh mới.');render();return;}
      const target=profile()[model];if(!target||!(key in target))return;
      if(model==='accel'&&benchUSB.connected&&Array.from({length:42},(_,j)=>2708+j).some(i=>nvOldValue(state.profile,i)===undefined)){
@@ -3683,6 +3695,7 @@ async function sensorCalSample(key){
  return samples[1];
 }
 async function sensorCalApply(key,actual){
+ if(pb9ManualEditBlocked())return;
  const s=sensorCalSpec[key];if(!s)return;
  if(!benchUSB.connected||!benchUSB.isV110Run){sensorCalStatus(key,'Kết nối ECU TDC20 trước.');return;}
  if(sensorCalBusy||redleoMap1Busy()){sensorCalStatus(key,'Đang có thao tác khác.');return;}
@@ -4267,6 +4280,7 @@ function tlRamBatchSize(){
 const enterRamQueue=new Map();
 let enterRamWorkerActive=false;
 function queueEnterRamApply(p,indices){
+ if(pb9ManualEditBlocked())return false;
  if(!benchUSB.connected){toast('Đã sửa trên web. Chưa kết nối ECU nên RAM chưa được áp dụng.');return false;}
  if(nvBulkOperation){toast('ECU đang đối chiếu/lưu, hãy thử lại khi thao tác hoàn thành.');return false;}
  if(nvNeedsAtomicSchema(p)){toast('Map Idle/AE đời cũ: cần Đọc tất cả và Lưu toàn bộ khi dừng máy để chuyển schema nguyên vẹn. Bản nháp chưa gửi.',9000);return false;}
@@ -6881,6 +6895,7 @@ async function verifyStoppedForFlash(){
  });
 }
 async function checkpointFLASH(){
+ if(pb9ManualEditBlocked())return;
  if(legacyMigrationBusy){toast('Đang sao lưu/chuyển EOI. Không ghi FRAM.');return;}
  if(!benchUSB.connected){toast('Chưa kết nối ECU');return;}
  if(nvBulkOperation||nvFlushRunning||enterRamWorkerActive||enterRamQueue.size||benchUSB.busy){
@@ -7124,6 +7139,7 @@ function fullSaveCells(p){
  return merged;
 }
 async function writeECU(){
+ if(pb9ManualEditBlocked())return;
  if(sensorCalUnverified.size){toast('Hiệu chuẩn cảm biến chưa xác minh; hiệu chuẩn lại trước khi lưu.');return;}
  if(compSwitchBusy||nvBulkOperation||nvFlushRunning||enterRamWorkerActive||enterRamQueue.size){toast('Đang áp dụng RAM; hãy đợi xác nhận rồi Lưu toàn bộ.');return;}
  if(!benchUSB.connected){showProtocolInfo();return;}
@@ -7299,6 +7315,7 @@ async function copyRedleoMaps4(client,maps,guard,stopped,authorize,onVerified,on
  return {jobs,active,nv:after};
 }
 async function importRedleoMaps4(file){
+ if(pb9ManualEditBlocked())return;
  if(!file)return;
  if(!benchUSB.connected||!benchUSB.isV110Run){toast('Kết nối ECU TL VR500 trước khi nhập 4 map REDLEO.');return;}
  if(redleoMapsBusy()){toast('ECU đang bận, chưa nhập REDLEO.');return;}
@@ -7353,12 +7370,14 @@ async function importRedleoMaps4(file){
 }
 
 function importJSON(file){
+ if(pb9ManualEditBlocked())return;
  if(nvBulkOperation){toast('Đang ghép/lưu ECU, chưa được nhập dữ liệu mới.');return;}
  if(!file)return;
  if(file.size>2000000){toast('Tệp quá lớn (tối đa 2 MB).');return;}
  const reader=new FileReader();reader.onerror=()=>toast('Không đọc được file.');
  reader.onload=async()=>{
    try{
+     if(pb9ManualEditBlocked(false))throw new Error('Kết thúc hoặc xác minh Auto Tune trước khi nhập JSON.');
      if(nvBulkOperation)throw new Error('Đang lưu ECU, không nhập JSON lúc này.');
      const parsed=JSON.parse(reader.result);
      if(parsed.format==='ECU_TL_TUNER_EOI_V1'){
@@ -7413,6 +7432,7 @@ async function downloadJSON(){
  toast(all4?'Đã xuất bản sao đủ 4 bộ.':'Đã xuất bản sao bộ SỐ '+(state.profile+1)+' (13 trang).');
 }
 async function selectECUProfile(){
+ if(pb9ManualEditBlocked())return;
  if(!benchUSB.connected){showProtocolInfo();return;}
  if(!await appConfirm(`Chọn bộ map ${state.profile+1} làm bộ dữ liệu MÔ PHỎNG đang chọn trên ECU?
 Lệnh không kích hoạt động cơ. Khi ghi đủ 12 trang giao diện / 12 khối dữ liệu, FRAM được cập nhật và xác minh bằng CRC.`))return;
@@ -7569,6 +7589,7 @@ function setup(){
  $('btnRead').addEventListener('click',readECU);
  $('btnReadCurrent').addEventListener('click',readCurrentPage);
  $('btnSaveCurrent').addEventListener('click',async()=>{
+  if(pb9ManualEditBlocked())return;
   if(sensorCalUnverified.size){toast('Hiệu chuẩn cảm biến chưa xác minh. Hiệu chuẩn lại trước khi lưu FRAM.');return;}
   if(!benchUSB.connected){toast('Chưa kết nối ECU.');return;}
   if(compSwitchBusy||nvBulkOperation||nvFlushRunning||enterRamWorkerActive||enterRamQueue.size){
@@ -7634,6 +7655,7 @@ function setup(){
  // Per-map limit is saved with local data and JSON. Do NOT claim V054 ECU applied it.
  $('revLimitRpm').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();e.currentTarget.blur();}});
  $('revLimitRpm').addEventListener('change',e=>{
+   if(pb9ManualEditBlocked()){render();return;}
    if(nvBulkOperation){toast('Đang lưu ECU, chưa nhận chỉnh mới.');render();return;}
    if(!hasReadTab('revLimit')){toast('Bấm Đọc hiện tại để đọc giới hạn RPM trước khi chỉnh.');return;}
    const input=e.currentTarget, text=input.value.trim(), limit=Number(text);
@@ -7929,14 +7951,25 @@ function setView(v){if(v!=='target'&&document.activeElement?.closest('#gridWrap'
 function sessionForPage(){return session&&session.p===state.profile?session:null;}
 function stateOf(r,s,id){if(s?.pending?.has(id))return 'pending';if(s?.locks?.has(id))return s.locks.get(id);return r?.status||(s?.buckets[id]?.items.length?'waiting':s?.observed[id]?'observed':'');}
 function afrColor(ratio){if(!Number.isFinite(ratio))return '#202d3b';const err=ratio-1;if(Math.abs(err)<=.012)return '#216c50';const sat=Math.min(1,Math.abs(err)/.20);return err>0?`hsl(${35-29*sat} 63% ${29+9*sat}%)`:`hsl(${199+13*sat} 60% ${28+10*sat}%)`;}
+// PB9: write the DOM only when the displayed value changes. No change to AFR math.
+const atPaintCache=new WeakMap();
+function paintAtCell(cell,value,mark,color,flags,title){
+ let old=atPaintCache.get(cell.td);
+ if(!old){old={flags:{}};atPaintCache.set(cell.td,old);}
+ if(old.value!==value){cell.v.textContent=value;old.value=value;}
+ if(old.mark!==mark){cell.m.textContent=mark;old.mark=mark;}
+ if(old.color!==color){cell.td.style.background=color;old.color=color;}
+ for(const [k,v] of Object.entries(flags)){const s=String(v);if(old.flags[k]!==s){cell.td.dataset[k]=s;old.flags[k]=s;}}
+ if(old.title!==title){cell.td.title=title;old.title=title;}
+}
 function paint(){if(!active()||root.hidden)return;const s=sessionForPage(),loaded=hasReadTab('injVe'),base=loaded?state.profiles[state.profile].maps.injVe.flat():null,targets=hasReadTab('afr')?state.profiles[state.profile].maps.afr.flat():null;
  if(!s?.running||!validSession(s)||!s.lastLive||performance.now()-s.lastLive>2000){el('at334rpm').textContent='—';el('at334afr').textContent='—';el('at334target').textContent='—';el('at334pw').textContent='—';liveNode=null;}
  paintVoltagePreview();
  let measured=0,verified=0,proposals=0,changed=0,tested=0;
  for(let id=0;id<420;id++){const r=s?.records[id],partial=s?.buckets[id]?.items,obs=s?.observed[id],overlay=s?.running&&s.rawLive?.id===id&&performance.now()-s.rawLive.ms<=1000?s.rawLive:null,a=partial?.length?partial.map(x=>x.afr).sort((a,b)=>a-b)[Math.floor(partial.length/2)]:r?.last?.afr??obs?.afr??overlay?.afr,t=r?.last?.target??s?.target[id]??targets?.[id],status=stateOf(r,s,id)||(overlay?'live':''),f=s?.token?s.fuel[id]/100:base?.[id],isChanged=!!s?.token&&s.fuel[id]!==s.original[id];if(r||obs||partial?.length)measured++;if(status==='locked')verified++;if(s?.locks.has(id))proposals++;if(isChanged){changed++;if(s.verified.has(id))tested++;}
   const m=tables.measured[id],u=tables.fuel[id],focus=liveNode===id,sel=selected===id;
-  m.v.textContent=Number.isFinite(a)?a.toFixed(2):'—';m.m.textContent=marks[status]||'';m.td.style.background=Number.isFinite(a)&&t>0?afrColor(a/t):'#202d3b';m.td.dataset.state=status;m.td.dataset.active=focus;m.td.dataset.selected=sel;m.td.title=`${partial?.length?'Đang tích lũy · ':''}${A.R[id%30]} RPM / TPS ${A.T[Math.floor(id/30)]}% | AFR ${Number.isFinite(a)?a.toFixed(2):'—'} / mục tiêu ${Number.isFinite(t)?t.toFixed(2):'—'} | ${r?.reason||obs?.hold||(status==='live'?'LIVE chưa ghép, chỉ tham khảo':'Chưa đủ cửa sổ xác minh')}`;
-  u.v.textContent=Number.isFinite(f)?f.toFixed(2):'—';u.m.textContent=s?.locks.has(id)?marks[status]:isChanged?(s.responseOK.has(id)?'↗':'◷'):'';u.td.dataset.active=focus;u.td.dataset.selected=sel;u.td.dataset.trial=isChanged;u.td.style.background=isChanged?(s.fuel[id]>s.original[id]?'#205c47':'#245483'):'#253341';u.td.title=`${A.R[id%30]} RPM / TPS ${A.T[Math.floor(id/30)]}% | Đang chạy ${Number.isFinite(f)?f.toFixed(2):'—'} ms | Map chính ${Number.isFinite(base?.[id])?base[id].toFixed(2):'—'} ms${r?.proposal!=null?' | Đề xuất '+(r.proposal/100).toFixed(2)+' ms':''}`;
+  paintAtCell(m,Number.isFinite(a)?a.toFixed(2):'—',marks[status]||'',Number.isFinite(a)&&t>0?afrColor(a/t):'#202d3b',{state:status,active:focus,selected:sel},`${partial?.length?'Đang tích lũy · ':''}${A.R[id%30]} RPM / TPS ${A.T[Math.floor(id/30)]}% | AFR ${Number.isFinite(a)?a.toFixed(2):'—'} / mục tiêu ${Number.isFinite(t)?t.toFixed(2):'—'} | ${r?.reason||obs?.hold||(status==='live'?'LIVE chưa ghép, chỉ tham khảo':'Chưa đủ cửa sổ xác minh')}`);
+  paintAtCell(u,Number.isFinite(f)?f.toFixed(2):'—',s?.locks.has(id)?marks[status]:isChanged?(s.responseOK.has(id)?'↗':'◷'):'',isChanged?(s.fuel[id]>s.original[id]?'#205c47':'#245483'):'#253341',{active:focus,selected:sel,trial:isChanged},`${A.R[id%30]} RPM / TPS ${A.T[Math.floor(id/30)]}% | Đang chạy ${Number.isFinite(f)?f.toFixed(2):'—'} ms | Map chính ${Number.isFinite(base?.[id])?base[id].toFixed(2):'—'} ms${r?.proposal!=null?' | Đề xuất '+(r.proposal/100).toFixed(2)+' ms':''}`);
  }
  const d=s?.diag;el('at338diag').textContent=d?`ATSTAT ${d.total} mẫu · ghép ${d.matched} · đủ lọc ${d.learned} · RTT ${d.rtt.toFixed(0)} ms · cách mẫu ${d.gap.toFixed(0)} ms · ECT ${d.ect.toFixed(1)}°C · ADC ${d.raw}/4095 · ECU gate ${d.ok} · ${d.why}${d.afr<10||d.afr>16?' · AFR ngoài 10–16: không ghi thử':''}${d.raw>=4085?' · PA0 gần trần ADC, đối chiếu Wideband':''}`:'Chưa thu thập. AFR LIVE chỉ là dữ liệu tức thời.';
  el('at334counts').textContent=`${measured} / ${proposals} / ${verified}`;el('at334trialcount').textContent=`${changed} / ${tested} / ${s?.pending.size||0}`;
@@ -8064,12 +8097,15 @@ for(const b of root.querySelectorAll('[data-atview]'))b.onclick=()=>setView(b.da
 el('at335unlock').onclick=unlockCell;el('at334read').onclick=readBoth;el('at333start').onclick=start;el('at333stop').onclick=pause;el('at334try').onclick=beginTrial;el('at334cancel').onclick=cancelClick;el('at334save').onclick=save;el('at334reset').onclick=()=>{if(!busy&&!session?.running&&!session?.token){session=null;selected=liveNode=null;say('Đã xóa dữ liệu phiên; map chính không đổi.');paint();}};
 window.tlAutoTune333Tick=tick;
 window.tlAutoTune333Priority=()=>!!(active()&&!document.hidden&&session?.running);
+// PB9: keep manual-edit lock when paused with a trial token or unresolved result.
+window.tlAutoTune333EditLocked=()=>!!(busy||session?.running||session?.token||session?.uncertain||performance.now()<uncertainUntil);
+window.tlAutoTune333ActiveLock=()=>!!(busy||session?.running||session?.token);
 window.tlAfr334Mount=(tab,content)=>{if(tab!=='afr'){document.body.classList.remove('at334-split','at334-mapview');if(session?.running)session.running=false;root.hidden=true;document.body.append(root);if(session?.token&&!busy){busy=true;void cancelTrial('Đã rời trang AFR: hủy RAM thử.').finally(()=>{busy=false;});}return;}if(lastViewProfile!==null&&lastViewProfile!==state.profile&&!session?.token){session=null;selected=liveNode=null;}lastViewProfile=state.profile;const wrap=content.querySelector('#gridWrap');root.hidden=false;content.append(root);if(wrap)el('at334targetslot').replaceChildren(wrap);setView(view);};
 window.addEventListener('pagehide',()=>{if(session)session.running=false;});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&session){session.running=false;resetWindow(session);}});
 window.tlAfr334Mount(state.active,el('tabContent'));
 })();
 </script>
-  <script src="./mobile.js?v=8"></script>
+  <script src="./mobile.js?v=9"></script>
 </body>
 </html>
