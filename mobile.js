@@ -187,3 +187,31 @@ window.addEventListener('tl-close-form-keypad',close);window.addEventListener('p
  function viewport(){const v=window.visualViewport;root.style.setProperty('--tl-vh',(v?.height||innerHeight)+'px');root.style.setProperty('--tl-vw',(v?.width||innerWidth)+'px');root.style.setProperty('--tl-vx',(v?.offsetLeft||0)+'px');root.style.setProperty('--tl-vy',(v?.offsetTop||0)+'px');}
  window.addEventListener('resize',viewport);window.visualViewport?.addEventListener('resize',viewport);window.visualViewport?.addEventListener('scroll',viewport);viewport();
 })();
+
+/* PB8: layout controls only. No ECU commands, no calibration changes. */
+(function(){
+ 'use strict';
+ const doc=document.documentElement,afr=document.getElementById('at334workspace'),size=document.getElementById('at334size'),mode=document.getElementById('at334mode');
+ if(!afr||!size||!mode||document.getElementById('tlAfrSizes'))return;
+ const display=mode.parentElement;
+ const button=(id,label,desc,fn)=>{const b=document.createElement('button');b.id=id;b.type='button';b.textContent=label;b.title=desc;b.setAttribute('aria-label',desc);b.setAttribute('aria-pressed','false');b.addEventListener('click',fn);return b;};
+ const sizes=document.createElement('div');sizes.id='tlAfrSizes';sizes.className='tl-afr-mobile-only';sizes.setAttribute('role','group');sizes.setAttribute('aria-label','Cỡ ô AFR và xăng');
+ const keys=['overview','fit','large','xl'];
+ const buttons=keys.map((key,i)=>{const b=button('tlAfrA'+(i+1),'A'+(i+1),'Cỡ ô AFR A'+(i+1),()=>{if(size.value!==key){size.value=key;size.dispatchEvent(new Event('change',{bubbles:true}));}sync();});sizes.append(b);return b;});
+ const live=button('tlAfrLive','LIVE +','Hiện hoặc ẩn đồng hồ LIVE đầy đủ',()=>{const on=doc.classList.toggle('tl-afr-dashboard');live.textContent=on?'LIVE −':'LIVE +';live.setAttribute('aria-pressed',String(on));});
+ const detail=button('tlAfrDetail','Chi tiết','Hiện hoặc thu gọn chú giải, chẩn đoán và chi tiết ô',()=>{const on=afr.classList.toggle('tl-afr-details');detail.textContent=on?'Thu gọn':'Chi tiết';detail.setAttribute('aria-pressed',String(on));});
+ live.className=detail.className='tl-afr-mobile-only';display.insertBefore(sizes,mode);display.append(live,detail);
+ function sync(){
+  const active=!afr.hidden;doc.classList.toggle('tl-afr-active',active);
+  const view=afr.querySelector('[data-atview][aria-pressed="true"]')?.dataset.atview||'target';
+  afr.dataset.tlAfrView=view;afr.dataset.tlAfrSize=size.value;
+  sizes.hidden=view!=='measured'&&view!=='split';
+  buttons.forEach((b,i)=>{const v=String(keys[i]===size.value);if(b.getAttribute('aria-pressed')!==v)b.setAttribute('aria-pressed',v);});
+ }
+ // Only observe the source view selectors, not the 840 cells repainted by Auto Tune.
+ const observer=new MutationObserver(sync);observer.observe(afr,{attributes:true,attributeFilter:['hidden']});
+ for(const b of afr.querySelectorAll('[data-atview]'))observer.observe(b,{attributes:true,attributeFilter:['aria-pressed']});
+ size.addEventListener('change',sync);
+ const diag=document.getElementById('at338diag');if(diag){const warn=()=>diag.classList.toggle('tl-afr-warning',/không ghi thử|gần trần ADC/i.test(diag.textContent));new MutationObserver(warn).observe(diag,{childList:true,characterData:true,subtree:true});warn();}
+ sync();
+})();
