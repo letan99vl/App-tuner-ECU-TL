@@ -66,3 +66,8 @@ Mọi bản phát hành dùng duy nhất https://letan99vl.github.io/App-tuner-E
 - Vùng map full-width khi chưa chọn ô; nhớ cỡ ô, trang và vị trí cuộn trong sessionStorage (chỉ giao diện; không tự SELECT map ECU, không lưu calibration). Theo ô LIVE chỉ khi còn mẫu thật; tạm nghỉ khi chạm bảng. AFR có Theo ô riêng, mặc định tắt. 
 - Nhãn SHARED4 theo capability S4=1, cảnh báo mất kết nối/LIVE cũ/khóa chỉnh tay, nút xem đầy đủ RAM/FRAM. Tiến độ đọc kèm tốc độ ô xác minh và ETA ước tính theo bước (không phải tốc độ byte Bluetooth, không tính xác minh cuối). 
 - QA: compile JS, mock kiểm tra cập nhật DOM sai khác, khóa phiên và đối chiếu các dòng tính toán/transport. Chưa chạy ECU thật hoặc kiểm tra layout Bluefy thực tế. Không đổi firmware, không thay quy tắc ghi RAM/FRAM.
+
+## PB10 — Mặc định AFR theo yêu cầu
+- PA0: 0,000 V = AFR 10; 3,230 V = AFR 20; dead time 1,00 ms; delay Wideband 50 ms; chờ thêm sau chỉnh 100 ms. Các trường có giá trị thực, không phải placeholder. Kiểm tra Wideband và dead time thực tế trước khi chạy thử bàn.
+- Mức tăng/giảm yêu cầu mặc định 10%/10%; giữ giới hạn hiệu lực AT=337 +3%/−2% mỗi lần, hiển thị cả yêu cầu và hiệu lực ngay trong Cài đặt. Không đổi ngưỡng tổng, điều kiện ghi thử, firmware hoặc lệnh giao thức. Chờ thêm 100 ms không đồng nghĩa xác minh xong trong 100 ms: giữ 5 mẫu / 0,8 s và 2 cửa sổ, đối chiếu lân cận, xác minh đọc lại RAM/FRAM.
+- QA: kiểm tra cú pháp, chạy mô phỏng cfg và hai điểm hiệu chuẩn, kiểm tra clamp mức yêu cầu 10% và biên cài đặt. Chưa kiểm thử trên động cơ/Bluefy thật. BENCH/DYNO ONLY.
