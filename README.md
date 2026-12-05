@@ -71,3 +71,9 @@ Mọi bản phát hành dùng duy nhất https://letan99vl.github.io/App-tuner-E
 - PA0: 0,000 V = AFR 10; 3,230 V = AFR 20; dead time 1,00 ms; delay Wideband 50 ms; chờ thêm sau chỉnh 100 ms. Các trường có giá trị thực, không phải placeholder. Kiểm tra Wideband và dead time thực tế trước khi chạy thử bàn.
 - Mức tăng/giảm yêu cầu mặc định 10%/10%; giữ giới hạn hiệu lực AT=337 +3%/−2% mỗi lần, hiển thị cả yêu cầu và hiệu lực ngay trong Cài đặt. Không đổi ngưỡng tổng, điều kiện ghi thử, firmware hoặc lệnh giao thức. Chờ thêm 100 ms không đồng nghĩa xác minh xong trong 100 ms: giữ 5 mẫu / 0,8 s và 2 cửa sổ, đối chiếu lân cận, xác minh đọc lại RAM/FRAM.
 - QA: kiểm tra cú pháp, chạy mô phỏng cfg và hai điểm hiệu chuẩn, kiểm tra clamp mức yêu cầu 10% và biên cài đặt. Chưa kiểm thử trên động cơ/Bluefy thật. BENCH/DYNO ONLY.
+
+## PB11 — V365 AUTOTUNE_NOLOCK12
+- Thay nền HTML bằng toàn bộ ECU_TL_V365_AUTOTUNE_NOLOCK12_TUNER.html (CRC32 0CE77EEB); giữ giao diện mobile PB6–PB10, khóa chỉnh tay, render sai khác và bảng so sánh trước/sau. Bao gồm cập nhật CYCLE360/720 COUNTERFIX của file nguồn.
+- Auto Tune thật: giữ nguyên ATPIPE, xác minh hai cửa sổ, hoàn tác riêng bước, ATSAVE vào map RAM và FRAM nền, dừng khi trạng thái không chắc chắn. Không tắt bảo vệ; không thay BIN. BENCH/DYNO ONLY, sao lưu map gốc và kiểm tra hiệu chuẩn trước thử.
+- Mặc định 0 V = AFR 10; 3,230 V = AFR 20; dead 1 ms; trễ 50 ms; chờ thêm 100 ms; tăng/giảm 10% nếu BIN đáp ứng ATPIPE 1 RAM_COMMIT FRAM_BACKGROUND UP10 DOWN10. BIN không hỗ trợ bị từ chối theo code gốc.
+- QA: checksum nguồn, compile JS, đối chiếu script giao thức/thuật toán và toàn bộ handler ATPIPE/tick/commit/rollback giữ nguyên, mock cfg và render, ID mobile. Chưa thử Bluefy/ECU/động cơ thật.

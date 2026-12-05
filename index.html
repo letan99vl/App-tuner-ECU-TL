@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0b0d11">
   <meta name="description" content="ECU TL — giao diện tuner ECU tiếng Việt, phong cách đỏ đen, thử nghiệm trên Chrome.">
-  <title>ECU TL V365 SHARED4 · FIRST READ B64 · PB10</title>
+  <title>ECU TL V365 AUTOTUNE NOLOCK12 · PB11</title>
 <style>
 :root{color-scheme:dark;--bg:#080a0e;--panel:#12151c;--panel-2:#171b24;--panel-3:#1c202a;--line:#2a303c;--line-soft:#222733;--ink:#f4f5f8;--muted:#8e98a8;--muted-2:#6e788a;--red:#ed3045;--red-bright:#ff5062;--red-soft:#3b1921;--blue:#6da6e2;--amber:#ffc183;--success:#2fd79b;--radius:13px;--shadow:0 16px 70px #00000040}
 *{box-sizing:border-box}html{min-height:100%;height:100%;scroll-behavior:smooth}body{margin:0;min-height:100vh;height:100vh;overflow:hidden;background:var(--bg);color:var(--ink);font-family:Inter,"Segoe UI",Arial,sans-serif;font-size:13px;font-weight:400;line-height:1.5}button,input,select{font:inherit}button{cursor:pointer}.shell{min-height:100vh;height:100vh;display:flex;flex-direction:column}.main{flex:1;min-height:0;display:flex;flex-direction:column}.workspace{flex:1;min-height:0;display:flex;flex-direction:column}.tab-content{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column}button:focus-visible,[tabindex]:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #ff5e6e;outline-offset:2px}button:disabled{cursor:not-allowed;opacity:.45}h1,h2,h3,p{margin:0}b,strong{font-weight:700}.svg-sprite{position:absolute;width:0;height:0;overflow:hidden}::selection{background:#fd4b62;color:#fff}
@@ -665,7 +665,56 @@ body.at334-mapview .telemetry,body.at334-mapview .diagnostic-row,body.at334-mapv
 @media(max-width:900px){#at334workspace .at-controls{gap:4px}#at334workspace .at-display{margin-left:0}#at334workspace .at-stats small{font-size:9px}#at334workspace .at-stats strong{font-size:15px}#at334workspace .at-nav button,#at334workspace .at-actions button{font-size:11px;padding:4px 6px}}
 @media(max-width:700px){#at334workspace{padding:4px;gap:4px}#at334workspace .at-map-head span{font-size:10px}#at334workspace .at-legend,#at334workspace .at-inspector{font-size:10px}}
 </style>
-  <link rel="stylesheet" href="./mobile.css?v=10">
+<style>
+/* CYCLE360_60: only the info/settings tab; preserve map layout elsewhere. */
+.tab-content:has(.cycle-mode-unread){overflow-y:auto}
+.cycle-mode-unread{flex:0 0 auto;min-height:0}
+@media(max-width:780px){
+ html:has(#cycleModeSelect),body:has(#cycleModeSelect){height:auto;min-height:100%;overflow-y:auto;overflow-x:hidden}
+ .shell:has(#cycleModeSelect){height:auto;min-height:100dvh;overflow:visible}
+ .main:has(#cycleModeSelect),.workspace:has(#cycleModeSelect){flex:0 0 auto;overflow:visible;min-height:0}
+ .tab-content:has(#cycleModeSelect){flex:0 0 auto;min-height:240px;overflow:visible}
+ .tab-content:has(#cycleModeSelect) .settings-container.v059-panel{height:auto;overflow:visible}
+ .tab-content:has(#cycleModeSelect) .v059-pages{height:auto;min-height:0;overflow:visible}
+ .tab-content:has(#cycleModeSelect) .v059-page:not([hidden]){height:auto;overflow:visible!important}
+ .setting-row:has(#cycleModeSelect){flex-direction:column;align-items:stretch}
+ .setting-row:has(#cycleModeSelect) .input-pack{width:100%}
+ #cycleModeSelect{font-size:16px!important}
+}
+</style>
+
+<style id="at365-converge-css">
+#at334workspace .at-fuel-compare{flex:0 0 auto;padding:6px 9px;background:#142c3b;border-bottom:1px solid #5086a1;display:grid;grid-template-columns:minmax(145px,1fr) minmax(340px,2fr);gap:3px 14px;min-width:0}
+#at334workspace .at-compare-title{display:flex;flex-direction:column;justify-content:center;min-width:0;gap:2px}
+#at334workspace .at-compare-title b{font-size:12px;color:#a7e4ff}
+#at334workspace .at-compare-title small{font-size:10px;color:#bdceda}
+#at334workspace .at-compare-values{display:grid;grid-template-columns:1fr 1fr 1.6fr;gap:5px;min-width:0}
+#at334workspace .at-compare-values>div{min-width:0}
+#at334workspace .at-compare-values small{display:block;font-size:10px;color:#bdceda;line-height:1.25}
+#at334workspace .at-compare-values strong{display:block;font-size:16px;line-height:1.4;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;color:#f4fbff}
+#at334workspace .at-compare-state{grid-column:1/-1;font-size:10px;color:#a5e4c5;line-height:1.3;overflow-wrap:anywhere}
+#at334workspace .at-fuel-compare[data-pending=true] .at-compare-state{color:#ffe5a8}
+#at334workspace .at-fuel-compare[data-uncertain=true] .at-compare-state{color:#ffb2a3}
+@media(max-width:700px){#at334workspace .at-fuel-compare{grid-template-columns:1fr;padding:5px 7px;gap:4px}#at334workspace .at-compare-title{flex-direction:row;justify-content:space-between;gap:4px;flex-wrap:wrap}#at334workspace .at-compare-title small{font-size:9px}#at334workspace .at-compare-values strong{font-size:13px}#at334workspace .at-compare-values small{font-size:9px}}
+
+/* Fixed dashboard rows can consume the whole viewport on a phone. In AFR
+ * only, use normal page scrolling on narrow/short screens; both maps retain
+ * equal, independently scrollable 300px panes. No calibration changes. */
+@media(max-width:700px),(max-height:820px){
+ html:has(#at334workspace:not([hidden])),body:has(#at334workspace:not([hidden])){height:auto;min-height:100%;overflow-y:auto;overflow-x:hidden}
+ .shell:has(#at334workspace:not([hidden])){height:auto;min-height:100dvh;overflow:visible}
+ .main:has(#at334workspace:not([hidden])),.workspace:has(#at334workspace:not([hidden])){flex:0 0 auto;min-height:0;overflow:visible}
+ .tab-content:has(#at334workspace:not([hidden])){flex:0 0 auto;min-height:360px;overflow:visible}
+ #at334workspace{flex:0 0 auto;overflow:visible;min-height:0}
+ #at334workspace #at334targetslot:not([hidden]){flex:0 0 420px;height:420px;min-height:0;overflow:auto}
+ #at334workspace .at-settings{flex:0 0 auto;overflow:visible}
+ #at334workspace #at334maps{flex:0 0 auto;overflow:visible;min-height:0}
+ #at334workspace .at-map-pane{flex:0 0 300px;height:300px;min-height:300px}
+ #at334workspace .at-map-head{height:48px;min-height:48px;flex:0 0 48px;align-content:center}
+ #at334workspace .at-fuel-compare{flex:0 0 auto}
+}
+</style>
+  <link rel="stylesheet" href="./mobile.css?v=11">
 </head>
 <body>
   <svg class="svg-sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -712,7 +761,7 @@ body.at334-mapview .telemetry,body.at334-mapview .diagnostic-row,body.at334-mapv
     <header class="topbar">
       <div class="brand" aria-label="ECU TL">
         <div class="brand-icon"><svg viewBox="0 0 170 135"><use href="#logo-rabbit"/></svg></div>
-        <div class="brand-copy"><b>ECU <span>TL</span> <span id="tlAppPB" class="tl-app-pb" title="Phiên bản ứng dụng">PB10</span></b><small>TUNER STUDIO</small></div>
+        <div class="brand-copy"><b>ECU <span>TL</span> <span id="tlAppPB" class="tl-app-pb" title="Phiên bản ứng dụng">PB11</span></b><small>TUNER STUDIO</small></div>
         <span class="brand-separator"></span>
         <span class="build-tag">V365 · <b>SHARED4</b></span>
         <span class="build-tag" role="note" title="Ngõ ra được cấu hình như V365 gốc; chưa kiểm chứng trên phần cứng. Chỉ thử trên tải giả cách ly.">OUTPUT · CHƯA KIỂM CHỨNG PHẦN CỨNG</span>
@@ -872,6 +921,13 @@ body.at334-mapview .telemetry,body.at334-mapview .diagnostic-row,body.at334-mapv
           <a id="aiAllLogDownload" hidden style="padding:8px 12px;background:#20415c;color:white;border:1px solid #7db5e7;border-radius:6px;text-decoration:none">TẢI JSON ĐÃ THU</a>
         </div>
       </div>
+      <div id="ckpLogControl" style="margin:10px;padding:11px;border:1px solid #405b61;border-radius:9px;background:#17232a;display:flex;flex-wrap:wrap;align-items:center;gap:9px">
+        <label style="display:flex;align-items:center;gap:8px;color:#dcece8;font-weight:750"><input type="checkbox" id="ckpLogEnabled" style="accent-color:#24a87c"/> Ghi log CKP chi tiết</label>
+        <button type="button" id="ckpLogRefresh" class="topbtn" style="padding:7px 10px">Đọc trạng thái</button>
+        <button type="button" id="stackStatRead" class="topbtn" style="padding:7px 10px" title="Dừng máy nhưng giữ nguồn ECU trước khi xem mức sử dụng stack">Kiểm tra RAM / Stack</button>
+        <span id="ckpLogState" style="font-size:11px;color:#aecdc4">Mặc định tắt sau khi ECU khởi động; tính RPM, đồng bộ CKP, phun/lửa vẫn hoạt động.</span>
+        <span id="stackStatState" style="font-size:11px;color:#aecdc4"></span>
+      </div>
       <details id="ecuAdvancedLogs" style="margin:4px 10px 10px;padding:5px 10px;border:1px solid #38404d;border-radius:8px">
         <summary style="cursor:pointer;padding:7px 0;color:#bfc9da">Xem ri&#234;ng c&#225;c log / n&#250;t k&#7929; thu&#7853;t (kh&#244;ng c&#7847;n d&#249;ng)</summary>
       <div class="ecu-log-tools">
@@ -889,7 +945,7 @@ body.at334-mapview .telemetry,body.at334-mapview .diagnostic-row,body.at334-mapv
         <p><b>Chỉ cần dừng máy, giữ nguồn ECU, bấm XUẤT LOG GỬI AI.</b> ECU tự lưu lịch sử khóa pha, trạng thái chạy 720°, số xung và sự kiện ngắt quyền.</p>
       </section></details>
       <div id="ecuLogStatus" class="ecu-log-status" role="status" aria-live="polite">Chưa kết nối ECU.</div>
-      <div id="ecuDiagStatus" class="ecu-log-status" style="border-top:1px solid #38404d">Chẩn đoán chỉ đọc; không phát xung, không xóa lỗi.</div><div id="ecuCkpAuditStatus" class="ecu-log-status" style="border-top:1px solid #38404d;white-space:normal">CKPAUDIT: chưa đọc. Chỉ thống kê, không can thiệp; RU12 là bộ giải mã CKP chủ động.</div><div id="ecuCkpVerifyStatus" class="ecu-log-status" style="border-top:1px solid #38404d;white-space:normal">CKPVERIFY RU12: chưa đọc. Đủ 2 tỷ lệ chuẩn rusEFI tại MỘT khe là bắt SYNC; vòng tiếp theo kiểm tra 11 răng. BENCH ONLY.</div><div id="ecuStallGuardStatus" class="ecu-log-status" style="border-top:1px solid #38404d;white-space:normal">STALLGUARD: chưa đọc. Phân biệt máy ĐỀ với máy đã nổ rồi hụt dưới ngưỡng; chỉ đọc bộ đếm, không phát xung.</div><div id="ecuRusPipeStatus" class="ecu-log-status" style="border-top:1px solid #38404d;white-space:normal">RUSPIPE: chưa đọc. RPM theo vòng / RPM tức thời, vị trí răng và lịch lửa/phun đang chờ. Chỉ đọc.</div><div id="ecuCkpInputStatus" class="ecu-log-status" style="border-top:1px solid #38404d;white-space:normal">CKPINPUT V2: chưa đọc. Cạnh lên/xuống được phân loại theo mức GPIO LÚC ngắt, không thay thế máy hiện sóng và không tự đảo cực tính.</div><div id="ecuCkpRunStatus" class="ecu-log-status" style="border-top:1px solid #38404d;white-space:normal">V3.6 CKPRUN: tự ghi tối đa 4 lỗi CKP sau khi máy đã chạy ổn định trên khoảng 1.200 RPM; mỗi lỗi có 16 xung trước + xung gây lỗi + 8 xung sau. Tắt máy nhưng giữ nguồn rồi nhấn XUẤT TOÀN BỘ LOG (không cần thao tác ghi/bật riêng).</div><div id="ecuCkpTrace2Status" class="ecu-log-status" style="border-top:1px solid #38404d;white-space:normal">CKPTR2 V3.6: giữ 256 cạnh trước + 64 sau lỗi CHỈ KHI MÁY ĐÃ CHẠY ỔN ĐỊNH. Sau khi thấy RPM nhảy, tắt máy nhưng giữ nguồn ECU rồi dùng nút XUẤT TOÀN BỘ LOG.</div><div id="ecuCkpTraceStatus" class="ecu-log-status" style="border-top:1px solid #38404d;white-space:normal">CKPTRACE: chưa đọc. Sau khi thấy RPM nhảy, dừng máy nhưng giữ nguồn ECU, rồi nhấn ĐỌC CKPTRACE. Nếu trace đã đóng băng từ lỗi cũ, dùng Chuẩn bị trace khi dừng trước lần thử tiếp theo.</div><div class="ecu-log-table-wrap" id="ecuLogScroll">
+      <div id="ecuDiagStatus" class="ecu-log-status" style="border-top:1px solid #38404d">Chẩn đoán chỉ đọc; không phát xung, không xóa lỗi.</div><div id="ecuCkpAuditStatus" class="ecu-log-status" style="border-top:1px solid #38404d;white-space:normal">CKPAUDIT: chưa đọc. Chỉ thống kê, không can thiệp; RU12 là bộ giải mã CKP chủ động.</div><div id="ecuCkpVerifyStatus" class="ecu-log-status" style="border-top:1px solid #38404d;white-space:normal">CKPVERIFY RU12: chưa đọc. Đủ 2 tỷ lệ chuẩn rusEFI tại MỘT khe là bắt SYNC; vòng tiếp theo kiểm tra 11 răng. BENCH ONLY.</div><div id="ecuStallGuardStatus" class="ecu-log-status" style="border-top:1px solid #38404d;white-space:normal">STALLGUARD: chưa đọc. Phân biệt máy ĐỀ với máy đã nổ rồi hụt dưới ngưỡng; chỉ đọc bộ đếm, không phát xung.</div><div id="ecuRusPipeStatus" class="ecu-log-status" style="border-top:1px solid #38404d;white-space:normal">RUSPIPE: chưa đọc. RPM theo vòng / RPM tức thời, vị trí răng và lịch lửa/phun đang chờ. Chỉ đọc.</div><div id="ecuCkpInputStatus" class="ecu-log-status" style="border-top:1px solid #38404d;white-space:normal">CKPINPUT V2: chưa đọc. Cạnh lên/xuống được phân loại theo mức GPIO LÚC ngắt, không thay thế máy hiện sóng và không tự đảo cực tính.</div><div id="ecuCkpRunStatus" class="ecu-log-status" style="border-top:1px solid #38404d;white-space:normal">V3.6 CKPRUN: tự ghi tối đa 4 lỗi CKP sau khi máy đã chạy ổn định trên khoảng 1.200 RPM; mỗi lỗi có 16 xung trước + xung gây lỗi + 8 xung sau. Bật Ghi log CKP chi tiết khi cần chẩn đoán, dừng máy nhưng giữ nguồn rồi nhấn XUẤT TOÀN BỘ LOG.</div><div id="ecuCkpTrace2Status" class="ecu-log-status" style="border-top:1px solid #38404d;white-space:normal">CKPTR2 V3.6: giữ 256 cạnh trước + 64 sau lỗi CHỈ KHI MÁY ĐÃ CHẠY ỔN ĐỊNH. Sau khi thấy RPM nhảy, tắt máy nhưng giữ nguồn ECU rồi dùng nút XUẤT TOÀN BỘ LOG.</div><div id="ecuCkpTraceStatus" class="ecu-log-status" style="border-top:1px solid #38404d;white-space:normal">CKPTRACE: chưa đọc. Sau khi thấy RPM nhảy, dừng máy nhưng giữ nguồn ECU, rồi nhấn ĐỌC CKPTRACE. Nếu trace đã đóng băng từ lỗi cũ, dùng Chuẩn bị trace khi dừng trước lần thử tiếp theo.</div><div class="ecu-log-table-wrap" id="ecuLogScroll">
         <table class="ecu-log-table"><thead><tr><th>Thời điểm</th><th>Mã</th><th>Loại</th><th>Sự kiện / nguyên nhân</th><th>RPM</th><th>Dữ liệu gốc</th></tr></thead>
           <tbody id="ecuLogRows"><tr><td colspan="6">Chưa có nhật ký</td></tr></tbody>
         </table>
@@ -1954,9 +2010,12 @@ body.at334-mapview .telemetry,body.at334-mapview .diagnostic-row,body.at334-mapv
         return this.waitFramMaintenance(true);
       });
     }
-    async nvCheckpoint(){
+    async nvCheckpoint(options={}){
       if(sensorCalUnverified.size)throw Error('Hiệu chuẩn cảm biến trước đó chưa xác minh. Hãy hiệu chuẩn lại cảm biến bị gián đoạn trước khi lưu FRAM.');
-      return this.operation(()=>this.checkpointWire());
+      // Auto Tune uses a nonblocking inline progress message; manual saves retain the transfer overlay.
+      const quiet=options?.quiet===true;
+      const onPending=typeof options?.onPending==='function'?options.onPending:null;
+      return this.operation(()=>this.checkpointWire(null,false,quiet,onPending));
     }
     isTransferUncertain(error){
       const m=String(error?.message||error);
@@ -1991,12 +2050,12 @@ body.at334-mapview .telemetry,body.at334-mapview .diagnostic-row,body.at334-mapv
         throw e;
       }
     }
-    async checkpointWire(before=null,stageAborted=false){
+    async checkpointWire(before=null,stageAborted=false,quiet=false,onPending=null){
       before=before||await this.nvStatus();
       if(!before?.healthy)throw Error('FRAM chưa sẵn sàng');
       if(this.nvClean(before))return before;
       if(!stageAborted)await this.abortStagingIfPresent();
-      const epoch=this._epoch,stop=this._stopSeq,deadline=Date.now()+120000;
+      const epoch=this._epoch,stop=this._stopSeq,startedAt=Date.now(),deadline=startedAt+120000;
       try{
         for(let step=0;Date.now()<deadline;step++){
           if(epoch!==this._epoch||stop!==this._stopSeq||!this.connected)throw Error('Phiên ECU đã thay đổi; chưa xác nhận lưu FRAM.');
@@ -2004,10 +2063,12 @@ body.at334-mapview .telemetry,body.at334-mapview .diagnostic-row,body.at334-mapv
           if(line==='OK NVCHECKSTEP FRAM_VERIFIED'){
             const after=await this.nvStatus();
             if(!this.nvClean(after)||after.ramSeq!==before.ramSeq)throw Error('NVSTAT chưa xác nhận lưu FRAM.');
+            if(!quiet)this.onProgress('LƯU RAM → FRAM: NVSTAT và sequence đã xác nhận lưu vĩnh viễn.',{mode:'FRAM',status:'ok'});
             return after;
           }
           if(line!=='OK NVCHECKSTEP MORE')throw Error('NVCHECKSTEP chưa xác nhận: '+line);
-          this.onProgress('ĐANG LƯU RAM → FRAM; ECU ghi nền, chưa xác nhận lưu vĩnh viễn.',{mode:'FRAM'});
+          if(quiet){if(onPending)onPending({step:step+1,elapsedMs:Date.now()-startedAt});}
+          else this.onProgress('ĐANG LƯU RAM → FRAM; ECU ghi nền, chưa xác nhận lưu vĩnh viễn.',{mode:'FRAM'});
           await new Promise(r=>setTimeout(r,80));
         }
         throw Error('Hết thời gian chờ FRAM. Dữ liệu có thể còn chờ hoặc đang phục hồi.');
@@ -2019,9 +2080,13 @@ body.at334-mapview .telemetry,body.at334-mapview .diagnostic-row,body.at334-mapv
             const after=await this.nvStatus();
             return this.nvClean(after)&&after.ramSeq===before.ramSeq?after:null;
           });
-          if(recovered)return recovered;
+          if(recovered){
+            if(!quiet)this.onProgress('LƯU RAM → FRAM: xác minh NVSTAT thành công sau gián đoạn phản hồi.',{mode:'FRAM',status:'ok'});
+            return recovered;
+          }
         }
         let detail='';if(this.canReconcile()){try{detail=' · '+await this.request('FLASHDETAIL',3500);}catch(_){}}
+        if(!quiet)this.onProgress('LƯU FRAM CHƯA XÁC NHẬN: '+e.message,{mode:'FRAM',status:'fail'});
         throw Error(e.message+detail+' · Chưa xác nhận FRAM; không tự gửi lại lệnh ghi.');
       }
     }
@@ -2230,9 +2295,30 @@ body.at334-mapview .telemetry,body.at334-mapview .diagnostic-row,body.at334-mapv
       return this.operation(async()=>{
         if(!Number.isInteger(profileIndex)||profileIndex<0||profileIndex>3)throw new Error('Bộ map không hợp lệ');
         const reply=await this.request('SELECT '+profileIndex,20000);
-        if(![`OK SELECT ${profileIndex} RAM_ONLY_UNSAVED`,`OK SELECT ${profileIndex} RAM_ONLY`].includes(reply))
-          throw new Error('ECU chưa xác nhận chọn map RAM: '+reply);
-        return profileIndex;
+        if([`OK SELECT ${profileIndex} RAM_ONLY_UNSAVED`,`OK SELECT ${profileIndex} RAM_ONLY`].includes(reply))return profileIndex;
+        if(reply!==`OK SELECT ${profileIndex} PENDING`)
+          throw new Error('ECU từ chối chuyển map: '+reply);
+        // ACK PENDING is only an acknowledgement of the request, NOT a
+        // confirmation that the selected map has changed. Poll ACTIVE.
+        for(let attempt=0;attempt<48;attempt++){
+          await new Promise(resolve=>setTimeout(resolve,125));
+          if(!this.connected)throw new Error('Mất kết nối trước khi chuyển map được xác nhận');
+          const actual=await this.request('ACTIVE',3000);
+          if(actual===`ACTIVE ${profileIndex}`)return profileIndex;
+          const stat=await this.request('MAPSWSTAT',3000);
+          const values=stat.match(/^MAPSWSTAT ([0-3]) ([01]) ([0-3]) (\d+) (\d+) (\d+)$/);
+          if(!values)throw new Error('Không đọc được trạng thái chuyển map: '+stat);
+          if(Number(values[2])===0){
+            if(Number(values[1])===profileIndex)return profileIndex;
+            throw new Error('ECU đã hủy yêu cầu chuyển map; mã '+values[4]);
+          }
+        }
+        // Avoid a queued request switching unexpectedly long after the UI
+        // reports failure. A commit racing with cancellation is read back.
+        await this.request('SWCANCEL '+profileIndex,3000).catch(()=>{});
+        const actual=await this.request('ACTIVE',3000);
+        if(actual===`ACTIVE ${profileIndex}`)return profileIndex;
+        throw new Error('ECU chưa tìm được chu kỳ 720° an toàn trong 6 giây; đã yêu cầu hủy. Map đang chạy giữ nguyên.');
       });
     }
     async plan(profileIndex,{rpm,tps,map,ect,iat}){
@@ -2829,7 +2915,7 @@ function renderPreset(){
          latestFast=null;
        }catch(error){
          showModal('ECU không xác nhận chuyển map',
-           `<p>${safeText(error.message)}</p><p>Bộ map đang chạy không được thay đổi trên app. Nếu CKP đang quay và RUNMAP được bật, chuyển live vẫn khóa đến khi có kiểm thử định thời thực tế.</p>`);
+           `<p>${safeText(error.message)}</p><p>ECU chỉ xác nhận chuyển sau ranh giới chu kỳ 720° phù hợp; nếu chưa đủ điều kiện thì vẫn giữ map cũ.</p>`);
          return;
        }
      }
@@ -2850,7 +2936,7 @@ const v059PagePlan={
  accel:{labels:['Độ nhạy & Giới hạn','Bảng TPSdot','Ma trận từ → đến','Theo dõi & Nguyên lý'],groups:[[0,1],[2],[3],[4,5]],intro:true},
  options:{labels:['Đề & TPS','AFR & Tùy chọn','Bù map','Bù MAP & IAT','Hiệu chỉnh TPS ngoài','Quạt'],groups:[[0,1],[2,3],[4],[5,6],[7],[8]]},
  sensors:{labels:['Điện áp thật & Học TPS','Hiệu chuẩn AFR & ECT','Hiệu chuẩn IAT & MAP'],groups:[[0,1],[2,3],[4,5,6]]},
- info:{labels:['Giám sát TLE & an toàn','Giao diện & FRAM','Thông tin & Oxy'],groups:[[0,5],[1,2],[3,4]]}
+ info:{labels:['Chu kỳ 720° / 360°','Giám sát TLE & an toàn','Giao diện & FRAM','Thông tin & Oxy'],groups:[[0],[1,6],[2,3],[4,5]]}
 };
 function mountSettingsPager(content, tabId){
  const basePlan=v059PagePlan[tabId];if(!basePlan)return;
@@ -2918,6 +3004,7 @@ function fitMapToViewport(){
  requestAnimationFrame(paintLiveCursor);
 }
 function renderUnreadPage(el,tab){
+ if(tab.id==='info'){el.innerHTML=`<div class="settings-container cycle-mode-unread"><div class="settings-grid">${cycleModeCard()}</div><p class="micro-note">Các thiết lập khác: bấm Đọc hiện tại. Chu kỳ 720°/360° được đọc riêng từ ECU, không cần tải map.</p></div>`;bindCycleMode(el);return;}
  if(tab.id==='sensors'){el.innerHTML=`<div class="settings-container">${createCard('Hiệu chuẩn cảm biến',sensorCalPanel())}<p class="micro-note">Bảng chi tiết: Đọc hiện tại. Hiệu chuẩn nhanh tự đọc đúng bảng đang hoạt động.</p></div>`;bindSensorCal(el);return;}
  el.innerHTML=`<div class="settings-container" style="height:100%;display:grid;place-items:center">
  <div style="text-align:center;max-width:550px;color:#b8c9d9;padding:30px">
@@ -3187,7 +3274,7 @@ function setSelectionValue(value){
 }
 function pb9ManualEditBlocked(notify=true){
  const blocked=!!window.tlAutoTune333EditLocked?.();
- if(blocked&&notify)toast('Auto Tune đang thu thập / giữ RAM thử hoặc chưa xác minh. Hãy Tạm dừng, Hủy thử / Lưu, hoặc Đọc 2 map để xác nhận trước khi chỉnh tay.');
+ if(blocked&&notify)toast('Auto Tune đang thu thập / xác minh / lưu nền hoặc chưa xác nhận. Tạm dừng và chờ FRAM xác nhận, hoặc Đọc 2 map để phục hồi trước khi chỉnh tay.');
  return blocked;
 }
 function recordMapChange(before,after){
@@ -3527,6 +3614,83 @@ function updateIdleMonitor(){
    'Chưa có dữ liệu trực tiếp từ ECU. Hiển thị mục tiêu nguội / nóng trong bản nháp.';
  if(benchUSB.connected&&!/(?:^| )IDLE70=1(?: |$)/.test(benchUSB.buildInfo||''))$('idleLiveNote').textContent+=' · Firmware chưa xác nhận IDLE70; kiểm tra đã nạp BIN V3.3.2 FRAM.';
 }
+/* CYCLE360_60_DEAD1_V2: ECU-owned global setting; maps are never rewritten. */
+let refreshCycleModePanel=()=>{};
+function parseCycleMode(line){
+ const f=String(line).trim().split(/\s+/);
+ const states=['FRAM_DEFAULT','FRAM_SAVED','FRAM_PENDING','FRAM_ERROR','RAM_ONLY'];
+ if(f.length!==6||f[0]!=='CYCLEMODE'||f[1]!=='2'||!['720','360'].includes(f[2])||f[3]!== (f[2]==='360'?'60':'100')||f[4]!== (f[2]==='360'?'1000':'0')||!states.includes(f[5])||(f[5]==='FRAM_DEFAULT'&&f[2]!=='720'))throw Error('C\u1ea7n firmware CYCLE360_60_DEAD1 v2; ph\u1ea3n h\u1ed3i kh\u00f4ng kh\u1edbp: '+line);
+ return {mode:Number(f[2]),fuelPercent:Number(f[3]),deadUs:Number(f[4]),storage:f[5],durable:f[5]==='FRAM_SAVED'};
+}
+function cycleModeCard(){
+ return '<div class="span-two">'+createCard('Chu k\u1ef3 phun & \u0111\u00e1nh l\u1eeda \u00b7 720\u00b0 / 360\u00b0',`
+ <div class="setting-row"><label for="cycleModeSelect">Ch\u1ebf \u0111\u1ed9 v\u1eadn h\u00e0nh</label><span class="input-pack" style="min-width:0;max-width:100%"><select id="cycleModeSelect" class="setting-input" style="width:100%;max-width:100%;min-width:0" disabled>
+ <option value="" selected>Ch\u01b0a \u0111\u1ecdc ECU</option>
+ <option value="720">720\u00b0 \u00b7 Gi\u1eef nguy\u00ean hi\u1ec7n t\u1ea1i</option>
+ <option value="360">360\u00b0 \u00b7 60% + 1 ms, l\u1eeda m\u1ed7i v\u00f2ng</option>
+ </select></span></div>
+ <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button type="button" class="topbtn" id="cycleModeRead">\u0110\u1eccC ECU</button><button type="button" class="topbtn" id="cycleModeApply" disabled>\u00c1P D\u1ee4NG & L\u01afU</button></div>
+ <p class="micro-note" id="cycleModeStatus" role="status" aria-live="polite">Ch\u01b0a \u0111\u1ecdc ch\u1ebf \u0111\u1ed9 t\u1eeb ECU. C\u1ea7n firmware CYCLE360_60_DEAD1 m\u1edbi.</p>
+ <p class="micro-note"><strong>Ph\u1ea7n \u0111\u1ec1 gi\u1eef nguy\u00ean \u1edf c\u1ea3 hai ch\u1ebf \u0111\u1ed9.</strong> Kh\u00f4ng gi\u1ea3m x\u0103ng \u0111\u1ec1, kh\u00f4ng c\u1ed9ng 1 ms l\u00fac \u0111\u1ec1, kh\u00f4ng \u0111\u1ed5i l\u1ecbch l\u1eeda \u0111\u1ec1.</p>
+ <p class="micro-note">720\u00b0: gi\u1eef nguy\u00ean. 360\u00b0 khi RUN: kh\u00f4ng ch\u1edd nh\u1eadn pha; phun v\u00e0 \u0111\u00e1nh l\u1eeda m\u1ed7i v\u00f2ng tr\u1ee5c khu\u1ef7u. <strong>Th\u1eddi gian phun = (map/b\u00f9 x\u0103ng \u00d7 0,60) + 1 ms dead kim.</strong> C\u1ed9ng sau khi nh\u00e2n 60%, ch\u1ec9 m\u1ed9t l\u1ea7n cho m\u1ed7i xung; map kh\u00f4ng b\u1ecb s\u1eeda.</p>
+ <p class="micro-note"><strong>V\u00ed d\u1ee5:</strong> map 5 ms, kh\u00f4ng b\u00f9, ch\u01b0a ch\u1ea1m gi\u1edbi h\u1ea1n \u2192 4 ms m\u1ed7i 360\u00b0. Hai l\u1ea7n = 8 ms / 720\u00b0. \u0110\u00e2y l\u00e0 th\u1eddi gian xung \u0111i\u1ec7n, kh\u00f4ng ph\u1ea3i cam k\u1ebft l\u01b0u l\u01b0\u1ee3ng x\u0103ng.</p>
+ <p class="micro-note"><strong>C\u1eaft x\u0103ng v\u1eabn l\u00e0 0, kh\u00f4ng t\u1ef1 sinh xung 1 ms.</strong> Gi\u1edbi h\u1ea1n xung theo tua v\u00e0 kho\u1ea3ng ngh\u1ec9 kim v\u1eabn \u00e1p d\u1ee5ng cho c\u1ea3 ph\u1ea7n 1 ms. \u0110\u00e2y l\u00e0 b\u00f9 c\u1ed1 \u0111\u1ecbnh, kh\u00f4ng ph\u1ea3i b\u1ea3ng dead time theo \u0111i\u1ec7n \u00e1p.</p>
+ <p class="micro-note"><strong>Ch\u1ec9 \u0111\u1ed5i khi m\u00e1y d\u1eebng, CKP y\u00ean \u00edt nh\u1ea5t 1 gi\u00e2y.</strong> L\u01b0u chung cho c\u1ea3 4 map; ch\u1edd b\u00e1o \u0110\u00c3 L\u01afU FRAM tr\u01b0\u1edbc khi t\u1eaft kh\u00f3a. C\u1ea7n th\u1eed bobin/IGBT v\u00e0 AFR tr\u00ean b\u00e0n th\u1eed tr\u01b0\u1edbc khi ch\u1ea1y t\u1ea3i.</p>
+ `)+'</div>';
+}
+function bindCycleMode(root){
+ const select=root.querySelector('#cycleModeSelect'),read=root.querySelector('#cycleModeRead'),apply=root.querySelector('#cycleModeApply'),status=root.querySelector('#cycleModeStatus');
+ if(!select||!read||!apply||!status)return;
+ let busy=false,known=null,knownEpoch=null;
+ const storageText={FRAM_DEFAULT:'M\u1eb7c \u0111\u1ecbnh 720\u00b0, ch\u01b0a l\u01b0u l\u1ef1a ch\u1ecdn.',FRAM_SAVED:'\u0110\u00c3 L\u01afU FRAM v\u00e0 \u0111\u1ecdc x\u00e1c nh\u1eadn.',FRAM_PENDING:'\u0110ang ghi FRAM; ch\u01b0a x\u00e1c nh\u1eadn l\u01b0u, kh\u00f4ng t\u1eaft kh\u00f3a.',FRAM_ERROR:'L\u1ed7i FRAM; ch\u01b0a x\u00e1c nh\u1eadn l\u01b0u.',RAM_ONLY:'Ch\u1ec9 RAM, kh\u00f4ng gi\u1eef sau khi t\u1eaft kh\u00f3a.'};
+ function fresh(){return benchUSB.connected&&known!==null&&knownEpoch===benchUSB._epoch;}
+ function paint(){
+   if(root.isConnected===false)return;
+   if(known&&knownEpoch!==benchUSB._epoch){known=null;select.value='';status.textContent='Phi\u00ean k\u1ebft n\u1ed1i \u0111\u00e3 \u0111\u1ed5i. B\u1ea5m \u0110\u1eccC ECU \u0111\u1ec3 x\u00e1c nh\u1eadn.';}
+   read.disabled=busy||!benchUSB.connected;select.disabled=busy||!fresh();apply.disabled=busy||!fresh();
+ }
+ function alive(epoch){if(!benchUSB.connected||benchUSB._epoch!==epoch)throw Error('M\u1ea5t ho\u1eb7c \u0111\u1ed5i k\u1ebft n\u1ed1i ECU.');}
+ function accept(d,epoch){known=d;knownEpoch=epoch;select.value=String(d.mode);const fuel=d.mode===360?'60% + 1 ms dead kim':'100%, kh\u00f4ng c\u1ed9ng dead kim';status.textContent='ECU: '+d.mode+'\u00b0 \u00b7 Phun '+fuel+' khi RUN; \u0111\u1ec1 gi\u1eef nguy\u00ean. '+storageText[d.storage];}
+ async function readMode(){
+   if(busy||!benchUSB.connected)return;
+   busy=true;paint();const epoch=benchUSB._epoch;
+   try{const d=parseCycleMode(await benchUSB.request('CYCLEMODE',3500));alive(epoch);accept(d,epoch);}
+   catch(e){known=null;select.value='';status.textContent='Ch\u01b0a x\u00e1c nh\u1eadn ch\u1ebf \u0111\u1ed9: '+e.message;}
+   finally{busy=false;paint();}
+ }
+ async function applyMode(){
+   if(busy||!fresh())return;
+   const mode=Number(select.value),epoch=benchUSB._epoch;
+   if(![360,720].includes(mode))return;
+   busy=true;paint();
+   try{
+     const warning=mode===360?'\u0110\u1ec1 gi\u1eef nguy\u00ean. 360\u00b0 khi RUN: phun (60% + 1 ms dead kim) m\u1ed7i v\u00f2ng, c\u1ed9ng sau khi nh\u00e2n 60%; l\u1eeda m\u1ed7i v\u00f2ng. C\u1eaft x\u0103ng v\u1eabn l\u00e0 0.':'720\u00b0: tr\u1edf l\u1ea1i c\u01a1 ch\u1ebf hi\u1ec7n t\u1ea1i, phun 100%, kh\u00f4ng c\u1ed9ng 1 ms.';
+     if(!await appConfirm(warning+' Ch\u1ec9 \u0111\u1ed5i khi m\u00e1y \u0111\u00e3 d\u1eebng ho\u00e0n to\u00e0n, CKP y\u00ean 1 gi\u00e2y. \u00c1p d\u1ee5ng v\u00e0 l\u01b0u cho c\u1ea3 4 map?'))return;
+     alive(epoch);
+     await benchUSB.operation(async()=>{
+       alive(epoch);
+       const ack=await benchUSB.request('CYCLEMODE '+mode+' CONFIRM',4000);alive(epoch);
+       if(!['FRAM_PENDING','FRAM_SAVED','RAM_ONLY'].some(s=>ack===`ACK CYCLEMODE ${mode} ${s}`))throw Error(ack);
+       status.textContent='ECU \u0111\u00e3 nh\u1eadn l\u1ec7nh. \u0110ang \u0111\u1ecdc l\u1ea1i v\u00e0 ch\u1edd l\u01b0u FRAM; kh\u00f4ng t\u1eaft kh\u00f3a.';
+       const deadline=Date.now()+20000;
+       for(let i=0;i<80;i++){
+         alive(epoch);const d=parseCycleMode(await benchUSB.request('CYCLEMODE',3500));alive(epoch);
+         if(d.mode!==mode)throw Error('Ch\u1ebf \u0111\u1ed9 \u0111\u1ecdc l\u1ea1i kh\u00f4ng kh\u1edbp.');
+         accept(d,epoch);
+         if(d.storage==='FRAM_SAVED'||d.storage==='RAM_ONLY')return;
+         if(d.storage==='FRAM_ERROR')throw Error(storageText.FRAM_ERROR);
+         if(Date.now()>=deadline)break;
+         await new Promise(r=>setTimeout(r,250));
+       }
+       throw Error('H\u1ebft th\u1eddi gian ch\u1edd l\u01b0u; b\u1ea5m \u0110\u1eccC ECU \u0111\u1ec3 ki\u1ec3m tra, ch\u01b0a \u0111\u01b0\u1ee3c coi l\u00e0 \u0111\u00e3 l\u01b0u.');
+     });
+   }catch(e){known=null;status.textContent='CH\u01afA X\u00c1C NH\u1eacN: '+e.message;}
+   finally{busy=false;paint();}
+ }
+ read.addEventListener('click',()=>void readMode());apply.addEventListener('click',()=>void applyMode());
+ refreshCycleModePanel=paint;paint();if(benchUSB.connected)void readMode();
+}
+
 function parseCrankIgnMode(line){
  const f=String(line).trim().split(/\s+/);
  if(f.length!==8||f[0]!=='CRANKIGN'||f[1]!=='1'||!['1','2'].includes(f[2])||f[3]!=='2'||f[4]!=='5000'||f[5]!=='6000'||f[6]!=='200000'||!['RAM_ONLY','FRAM_DEFAULT','FRAM_SAVED','FRAM_PENDING','FRAM_ERROR'].includes(f[7]))throw Error('Phản hồi CRANKIGN không hợp lệ: '+line);
@@ -4006,6 +4170,7 @@ function openTPSWizard(){
 
 function renderInfo(el){
  el.innerHTML=`<div class="settings-container"><div class="settings-grid">
+ ${cycleModeCard()}
  <div class="span-two">${createCard('TLE8080EM — kiểm tra watchdog SPI',`
  <p id="tleWatchdogState" class="micro-note">Chưa kết nối ECU. WD_DIS kéo GND qua R6: watchdog bật; firmware dự kiến gửi SPI 16-bit mỗi 10 ms, cần kiểm chứng bằng thiết bị đo.</p>
  <p class="micro-note">WD_DIS (chân 12 TLE8080) qua R6 xuống GND: watchdog đang bật, cần giao dịch SPI 16-bit hợp lệ trong chu kỳ 50–70 ms. Firmware gửi mỗi ~10 ms. Kết quả trên bảng là đọc thanh ghi, chưa chứng minh thời gian thực bằng máy đo.</p>
@@ -4017,6 +4182,7 @@ function renderInfo(el){
  <div class="span-two"><div class="notice-box"><strong>Trạng thái kết nối USB Type-C:</strong> <span id="connectionInfoText">Đang chờ kết nối.</span> Nạp firmware qua DFU là thao tác khác với truyền map qua USB CDC. Map có thể lưu FRAM ngoài; FRAM chương trình giữ bản mặc định mẫu DEMO. Chưa có map chạy động cơ đã kiểm chứng.</div></div>
  </div></div>`;
  addFormHandlers(el);
+ bindCycleMode(el);
  $('btnFactoryReset')?.addEventListener('click',factoryResetECU);
  $('btnBackupLegacySOI')?.addEventListener('click',backupLegacySOI);
  $('btnLoadLegacyBackup')?.addEventListener('click',()=>{$('legacyBackupInput').value='';$('legacyBackupInput').click();});
@@ -5697,10 +5863,10 @@ async function exportAllLogsOneClick(){
       const u=x=>/^\d+$/.test(x)&&Number(x)<=4294967295;
       const parts=(r)=>r?.trim().split(/\s+/)||[];
       const f=parts(raw),names=['pairedGapVeto','postGapHold','totalLossWindows','storedWindows','omittedWindows','capacity','preCapacity','postCapacity','revision'];
-      if(f[0]==='CRANK343'&&f[1]==='1'&&f.length===11&&f.slice(2).every(u)&&Number(f[7])===24&&Number(f[8])===28&&Number(f[9])===10&&Number(f[5])<=24&&Number(f[4])===Number(f[5])+Number(f[6])){
+      if(f[0]==='CRANK343'&&f[1]==='1'&&f.length===11&&f.slice(2).every(u)&&Number(f[7])>=1&&Number(f[7])<=24&&Number(f[8])===28&&Number(f[9])===10&&Number(f[5])<=Number(f[7])&&Number(f[4])===Number(f[5])+Number(f[6])){
         const h=Object.fromEntries(names.map((n,i)=>[n,Number(f[i+2])]));
         const out=data.crank343={...h,raw,windows:[],complete:false,physicalAngleVerified:false,directionVerified:false,starterButtonMeasured:false,
-          note:'First 24 CRANK capture-path or stall losses, independent of CKPTR2. Pre includes trigger; post may stop early at quiet interval. Width stored as uint16 (saturates at 65535 us). Other external invalidations may not have windows. Match attemptId with H341. Digital trace only.'};
+          note:'First CRANK capture-path or stall losses (count limited by current MCU capacity), independent of CKPTR2. Pre includes trigger; post may stop early at quiet interval. Width stored as uint16 (saturates at 65535 us). Other external invalidations may not have windows. Match attemptId with H341. Digital trace only.'};
         const meta=['slot','revision','preCount','postCount','attemptId','faultAtUs','rpmBefore','toothBefore','positionValidBefore','pitchBeforeUs','meanBeforeUs','filterMinUs','geometricMinUs','adaptiveMinUs','filterKind'];
         const fields=['atUs','deltaUs','irqLatencyUs','widthUs','kind','flags','tooth','decoderEvent'];
         let ok=true;
@@ -6146,6 +6312,7 @@ async function pollEcuLog(fromTelemetry=false,force=false){
   finally{ecuLog.loading=false;renderEcuLog();}
 }
 function openEcuLog(){
+  if(benchUSB.connected)void readCKPLog();
   ecuLog.open=true;$('ecuLogOverlay').hidden=false;$('ecuLogAuto').checked=true;
   ecuLog.note='\u0110ang x\u1ebfp l\u1ecbch \u0111\u1ecdc nh\u1eadt k\u00fd ECU...';
   renderEcuLog();$('ecuLogClose').focus();
@@ -6211,6 +6378,7 @@ async function autoConnectLastBle(){
  await connectUSB(true,true,device);
 }
 function setUSBState(){
+ refreshCycleModePanel();
  paintEngineRun(latestEngineRun);
  const connected=benchUSB.connected&&!linkConnecting;
  const transferBusy=benchUSB.busy||legacyMigrationBusy||nvBulkOperation||compSwitchBusy;
@@ -7526,9 +7694,50 @@ async function runPreview(){
    }
  }catch(e){result.textContent='Không tính được: '+e.message;}
 }
+/* CKPLOG toggles only passive trace buffers in STM32 RAM, never CKP sync.
+ * The setting is volatile and OFF after every power-on. */
+let ckpLogRequestBusy=false;
+function parseCKPLog(raw){
+  const m=/^CKPLOG 1 ([01]) (\d+)$/.exec(String(raw||'').trim());
+  if(!m||Number(m[2])<1||Number(m[2])>24)throw Error('Phản hồi CKPLOG không hợp lệ');
+  return {enabled:m[1]==='1',capacity:+m[2]};
+}
+async function readCKPLog(){
+  if(ckpLogRequestBusy)return;
+  ckpLogRequestBusy=true;
+  try{
+    if(!benchUSB.connected)throw Error('Chưa kết nối ECU');
+    const d=parseCKPLog(await benchUSB.request('CKPLOG',5000));
+    $('ckpLogEnabled').checked=d.enabled;
+    $('ckpLogState').textContent=`${d.enabled?'ĐANG GHI':'ĐÃ TẮT'} log CKP · ${d.capacity} cửa sổ đề máy · không ảnh hưởng đến phát hiện và bảo vệ CKP.`;
+  }catch(e){$('ckpLogState').textContent='Không đọc được CKPLOG: '+e.message;}
+  finally{ckpLogRequestBusy=false;}
+}
+async function changeCKPLog(on){
+  if(ckpLogRequestBusy)return;
+  ckpLogRequestBusy=true;
+  try{
+    if(!benchUSB.connected)throw Error('Chưa kết nối ECU');
+    const d=parseCKPLog(await benchUSB.request(`CKPLOG ${on?1:0}`,5000));
+    if(d.enabled!==on)throw Error('ECU chưa xác nhận chế độ');
+    $('ckpLogEnabled').checked=d.enabled;
+    $('ckpLogState').textContent=d.enabled?'Đang ghi log chi tiết. Dừng máy và giữ nguồn trước khi xuất dữ liệu.':'Đã ngừng ghi log chi tiết; log đã bắt vẫn ở RAM đến lần bật lại hoặc mất nguồn.';
+  }catch(e){$('ckpLogEnabled').checked=!on;$('ckpLogState').textContent='Không đổi được CKPLOG: '+e.message;}
+  finally{ckpLogRequestBusy=false;}
+}
+async function readStackStat(){
+  const el=$('stackStatState');
+  try{
+    if(!benchUSB.connected)throw Error('Chưa kết nối ECU');
+    const raw=await benchUSB.request('STACKSTAT',5000);
+    const m=/^STACKSTAT 1 ([01]) (\d+) (\d+) ([01])$/.exec(String(raw).trim());
+    if(!m)throw Error(raw==='ERR STACKSTAT_STOP_ENGINE'?'Dừng máy, giữ nguồn rồi đọc lại':'Firmware chưa hỗ trợ STACKSTAT');
+    el.textContent=m[1]==='1'?`Stack chưa dùng thấp nhất (ước tính): ${(+m[2]/1024).toFixed(1)} KB · RAM ngoài biến tĩnh ${(+m[3]/1024).toFixed(1)} KB · ${m[4]==='1'?'CẢNH BÁO stack thấp':'Chưa thấy tràn stack'}`:'Không đọc được mức dùng stack.';
+  }catch(e){el.textContent='STACKSTAT: '+e.message;}
+}
 function setup(){
  $('skipIntro').addEventListener('click',()=>{$('splash').classList.add('hide');});
- window.addEventListener('resize',()=>{requestAnimationFrame(fitMapToViewport);requestAnimationFrame(paintLiveCursor);}); // PB7: retain selection and numeric draft when viewport changes.
+ window.addEventListener('resize',()=>{requestAnimationFrame(fitMapToViewport);requestAnimationFrame(paintLiveCursor);}); // Retain numeric draft on resize.
  setTimeout(()=>$('splash').classList.add('hide'),4500);
  $('btnConnect').addEventListener('click',()=>connectUSB(false));
  $('btnUartBridge').addEventListener('click',()=>connectUSB(true));
@@ -7566,6 +7775,9 @@ function setup(){
   $('ecuCkpVerifyRead').addEventListener('click',()=>void readCkpVerify());
   $('ecuRusPipeRead').addEventListener('click',()=>void readRusPipe());
   $('ecuStallGuardRead').addEventListener('click',()=>void readStallGuard());
+  $('ckpLogEnabled').addEventListener('change',e=>void changeCKPLog(e.target.checked));
+  $('ckpLogRefresh').addEventListener('click',()=>void readCKPLog());
+  $('stackStatRead').addEventListener('click',()=>void readStackStat());
   $('ecuCkpTraceRead').addEventListener('click',()=>void readCkpTrace());
   $('ecuCkpTraceArm').addEventListener('click',()=>void armCkpTrace());
   $('ecuCkpTraceExport').addEventListener('click',exportCkpTrace);
@@ -7711,19 +7923,20 @@ window.addEventListener('load',()=>{setTimeout(()=>void autoConnectLastBle(),250
 <section id="at334workspace" hidden aria-label="AFR Auto Tune">
  <div class="at-controls">
  <nav class="at-nav" aria-label="Chế độ xem AFR"><button data-atview="target" aria-pressed="true">AFR mục tiêu</button><button data-atview="measured">AFR thu thập</button><button data-atview="split">AFR + Xăng 50/50</button><button data-atview="settings">⚙ Cài đặt</button></nav>
- <div class="at-actions"><button id="at334read">Đọc 2 map</button><button id="at333start" class="at-primary">▶ Thu thập</button><button id="at333stop" disabled>Ⅱ Tạm dừng</button><button id="at334try" disabled>▶ Auto Tune thử</button><button id="at335unlock" disabled>Mở khóa ô</button><button id="at334cancel" disabled>Hủy thử</button><button id="at334save" class="at-save" disabled>Lưu áp dụng vào bảng xăng chính</button></div>
+ <div class="at-actions"><button id="at334read">Đọc 2 map</button><button id="at333start" class="at-primary">▶ Thu thập</button><button id="at333stop" disabled>Ⅱ Tạm dừng</button><button id="at334try" disabled>▶ AUTO TUNE THẬT</button><button id="at335unlock" disabled>Mở khóa ô</button><button id="at334cancel" disabled>Dừng Auto Tune</button></div>
  <div class="at-display"><label id="at334sizeLabel" class="at-size-label" for="at334size">Cỡ ô</label><select id="at334size" aria-label="Cỡ ô bảng AFR và xăng"><option value="fit">Tự vừa</option><option value="overview">Toàn bảng</option><option value="large">Lớn</option><option value="xl">Rất lớn</option></select><span id="at334mode" class="at-chip">CHƯA THU THẬP</span></div></div>
- <div class="at-stats"><div><small>RPM / TPS LIVE</small><strong id="at334rpm">—</strong></div><div><small>AFR LIVE · PA0</small><strong id="at334afr">—</strong></div><div><small>AFR MỤC TIÊU / Ô</small><strong id="at334target">—</strong></div><div><small>PW ECU (ms)</small><strong id="at334pw">—</strong></div><div><small>ĐÃ ĐO / KHÓA / XÁC MINH</small><strong id="at334counts">0 / 0 / 0</strong></div><div><small>Ô THỬ / ĐỦ LƯU / CHỜ</small><strong id="at334trialcount">0 / 0 / 0</strong></div></div>
- <div class="at-status" role="status" id="at333status">Đọc bảng AFR và Thời gian phun, hiệu chuẩn Wideband trước khi thu thập. Không tự ghi ECU.</div>
+ <div class="at-stats"><div><small>RPM / TPS LIVE</small><strong id="at334rpm">—</strong></div><div><small>AFR LIVE · PA0</small><strong id="at334afr">—</strong></div><div><small>AFR MỤC TIÊU / Ô</small><strong id="at334target">—</strong></div><div><small>PW ECU (ms)</small><strong id="at334pw">—</strong></div><div><small>ĐÃ ĐO / KHÓA / XÁC MINH</small><strong id="at334counts">0 / 0 / 0</strong></div><div><small>Ô FRAM / BƯỚC FRAM / CHỜ</small><strong id="at334trialcount">0 / 0 / 0</strong></div></div>
+ <div class="at-status" role="status" id="at333status">Đọc bảng AFR và Thời gian phun, hiệu chuẩn Wideband trước khi thu thập. Chỉ thu thập không ghi ECU; Auto Tune thật chốt bước đã xác minh vào RAM rồi lưu FRAM nền.</div>
  <div id="at338diag" class="at-status" style="border-left-color:#bfa35d;font-size:11px">Chưa thu thập. AFR LIVE chỉ là dữ liệu tức thời.</div>
  <div id="at334targetslot" class="at-targetslot"></div>
  <div id="at334maps" hidden class="at-maps">
   <div class="at-map-pane"><div class="at-map-head"><b>AFR thu thập</b><span> <i class="at-dot rich"></i> Dư xăng <i class="at-dot good"></i> Đạt <i class="at-dot lean"></i> Thiếu xăng <i class="at-dot blank"></i> Chưa đo</span></div><div class="at-tablewrap" id="at334measured"></div></div>
-  <div id="at334fuelpane" class="at-map-pane" hidden><div class="at-map-head"><b id="at334fuelheading">Map xăng đang chạy (ms)</b><span>Viền vàng: ô thử · màu xanh: tăng · xanh dương: giảm</span></div><div class="at-tablewrap" id="at334fuel"></div></div>
+  <div id="at365compare" class="at-fuel-compare" hidden aria-label="So sánh thời gian phun"><div class="at-compare-title"><b id="at365comparecell"></b><small>Map đầu phiên → sau Auto Tune</small></div><div class="at-compare-values"><div><small>Ban đầu</small><strong id="at365before">—</strong></div><div><small id="at365afterlabel">Sau tune</small><strong id="at365after">—</strong></div><div><small>Chênh lệch</small><strong id="at365delta">—</strong></div></div><div id="at365comparestate" class="at-compare-state" role="status"></div></div>
+  <div id="at334fuelpane" class="at-map-pane" hidden><div class="at-map-head"><b id="at334fuelheading">Map xăng đang chạy (ms)</b><span>Viền vàng: đang xác minh · xanh lá: tăng · xanh dương: giảm</span></div><div class="at-tablewrap" id="at334fuel"></div></div>
   <div class="at-legend"><span>≈ LIVE chưa ghép (không lưu)</span><span>○ Đã đo, chưa đủ điều kiện canh</span><span>… Tích lũy / chờ dữ liệu</span><span>↗ Đang canh</span><span>◷ Chờ phản hồi</span><span>◇ Khóa tạm</span><span>✓✓ Khóa xác minh</span><span>! Cần kiểm tra</span><span>Viền trắng: ô đang chạy</span></div>
   <div class="at-inspector"><strong id="at334selected">Chạm một ô để xem chi tiết</strong><span id="at333detail">Chưa có dữ liệu.</span></div>
  </div>
- <div id="at334settings" class="at-settings" hidden><div class="at-setting-box"><h3>Hiệu chuẩn Wideband · Analog PA0</h3><p>Nhập hai điện áp thực đo ngay tại chân PA0 và AFR tương ứng. Không nhập ADC thô hay điện áp 5 V trước mạch chia áp. Quy đổi ADC theo VREF danh định 3,3 V; PA0 chỉ nhận 0–3,3 V. Mặc định 0,000 V = AFR 10 và 3,230 V = AFR 20. Đối chiếu điện áp và AFR thực tế trên Wideband trước khi thu thập / thử.</p><div class="at-fields"><label>Điện áp PA0 điểm 1 (V)<input id="at333raw0" type="number" min="0" max="3.3" step="0.001" value="0.000"></label><label>Điện áp PA0 điểm 2 (V)<input id="at333raw5" type="number" min="0" max="3.3" step="0.001" value="3.230"></label><label>AFR tương ứng điểm 1<input id="at333afr0" type="number" step="any" value="10"></label><label>AFR tương ứng điểm 2<input id="at333afr5" type="number" step="any" value="20"></label></div><div class="at-voltlive" style="display:flex;gap:12px;flex-wrap:wrap;margin-top:12px"><div><small>PA0 LIVE (V)</small><br><strong id="at338volt" style="font-size:20px;color:#9ce0f9">—</strong></div><div><small>AFR LIVE</small><br><strong id="at338calafr" style="font-size:20px;color:#92e4bb">—</strong></div><div><small>ADC thô (tham khảo)</small><br><strong id="at338adc">—</strong></div></div><p id="at338calnote" role="status">Kết nối ECU để đọc PA0, không cần bắt đầu Thu thập.</p></div><div class="at-setting-box"><h3>Thu thập & xác minh</h3><div class="at-fields"><label>Dead time kim phun (ms)<input id="at333dead" type="number" min="0" max="3" step="0.01" value="1.00"></label><label>Trễ Wideband (ms)<input id="at333delay" type="number" min="0" max="3000" step="any" value="50"></label><label>Sai lệch K tối đa (%)<input id="at333threshold" type="number" step="any" value="15"></label></div><p>V338.2 (firmware V337): chỉ lấy một ô xăng và AFR mục tiêu gần nhất theo trục RPM/TPS. Điểm giữa chọn RPM/TPS cao hơn. Không nội suy xăng cả khi chạy và khi canh. Giữ ga lâu thì tự canh; đi qua nhanh thì tích lũy riêng từng ô qua nhiều lượt. AFR được ghép với lịch sử theo timestamp ECU và tuổi mẫu ADC; loại bỏ mẫu không xác định được ô phát sinh. Mỗi cửa sổ cần ≥5 mẫu và ≥0,8 giây dữ liệu hợp lệ cộng dồn; cần hai cửa sổ tương đồng. Lịch sử gián đoạn hoặc trộn ô không được tính. Tối đa 4 ô chờ phản hồi cùng lúc, không ghi lại ô đang chờ. Lượng xăng có thể nhảy tại ranh giới ô. Tự canh và khóa sau 2 cửa sổ đạt sai số AFR đã cài đặt. Bảng hiện cả AFR đã ghép đúng ô nhưng chưa đạt điều kiện học; ký hiệu ≈ chỉ là LIVE tại ô hiện tại, không ghi vào lịch sử. Khi Thu thập, ưu tiên ATSTAT để tránh mất lịch sử do truy vấn khác. Không hạ điều kiện ghi thử. Chưa có lân cận vẫn canh thử trong giới hạn +10%/−5%; xác minh 3×3, mở rộng 5×5 khi thiếu dữ liệu. Tô màu AFR theo tỷ lệ thực đo/mục tiêu; ký hiệu riêng cho trạng thái xác minh. Không chẩn đoán cảm biến sống/chết.</p></div><div class="at-setting-box at-wide"><h3>Tốc độ & độ chính xác Auto Tune</h3><div class="at-fields at-step-fields"><label>Gain tối đa (%)<input id="at333gain" type="number" min="5" max="30" step="1" value="20"></label><label>Giới hạn tăng yêu cầu (%/lần)<input id="at333up" type="number" min="0.5" max="10" step="0.1" value="10"></label><label>Giới hạn giảm yêu cầu (%/lần)<input id="at333down" type="number" min="0.5" max="10" step="0.1" value="10"></label><label>Sai số AFR cho phép (±)<input id="at333deadband" type="number" min="0.10" max="0.30" step="0.01" value="0.15"></label><label>Chờ thêm sau chỉnh (ms)<input id="at333settle" type="number" min="100" max="3000" step="50" value="100"></label></div><p id="at337preview" aria-live="polite"></p><p>Gain tự giảm khi gần mục tiêu. Mức yêu cầu mặc định +10%/−10%; với giao thức AT=337, bước hiệu lực vẫn tối đa +3%/−2% mỗi lần (hoặc nhỏ hơn theo mức yêu cầu), không mở rộng giới hạn firmware. Chờ thêm mặc định 100 ms, trễ Wideband 50 ms; thời gian chờ thêm không thay thế cửa sổ xác minh ≥0,8 giây, ≥5 mẫu và hai cửa sổ tương đồng. Độ trễ cần hiệu chuẩn thực tế; thuật toán loại mẫu gần ranh giới và khi lịch sử quá thưa. Cài đặt được khóa khi thu thập hoặc có RAM thử; dừng/hủy thử trước khi thay đổi.</p></div><div class="at-setting-box at-wide"><h3>Quy trình sử dụng · BENCH / DYNO</h3><p>1. Đọc 2 map. 2. Hiệu chuẩn. 3. Thu thập (chỉ đọc). 4. Auto Tune thử: giữ ga để tự canh hoặc tích lũy nhiều lần đi qua cùng ô; quay lại để thực hiện/xác minh bước chỉnh. Không cần chờ một ô xác minh xong mới thu thập ô khác. Khóa tạm sẽ được xác minh khi có dữ liệu lân cận. 5. Lưu chỉ khi tất cả ô thay đổi đã khóa xác minh. Chọn ô và bấm Mở khóa nếu muốn canh lại. Hủy thử hoặc mất duy trì liên kết 10 giây: quay về map chính. Chưa kiểm thử trên động cơ thật.</p><p>Giới hạn thử: 720°, 1.000–10.000 RPM, TPS ≤60%, bước tăng 0,5–3%, bước giảm 0,5–2%, tổng +15%/−8% so với map chính. Tối đa 16 lần chỉnh mỗi ô. Mẫu AFR ghi thử 10–16. Không tự nạp giá trị giả lập.</p><button id="at334reset">Xóa phiên thu thập</button></div></div>
+ <div id="at334settings" class="at-settings" hidden><div class="at-setting-box"><h3>Hiệu chuẩn Wideband · Analog PA0</h3><p>Nhập hai điện áp thực đo ngay tại chân PA0 và AFR tương ứng. Không nhập ADC thô hay điện áp 5 V trước mạch chia áp. Quy đổi ADC theo VREF danh định 3,3 V; PA0 chỉ nhận 0–3,3 V. Mặc định 0,000 V = AFR 10 và 3,230 V = AFR 20; đối chiếu thiết bị đo trước khi chạy thử.</p><div class="at-fields"><label>Điện áp PA0 điểm 1 (V)<input id="at333raw0" type="number" min="0" max="3.3" step="0.001" value="0.000"></label><label>Điện áp PA0 điểm 2 (V)<input id="at333raw5" type="number" min="0" max="3.3" step="0.001" value="3.230"></label><label>AFR tương ứng điểm 1<input id="at333afr0" type="number" step="any" value="10"></label><label>AFR tương ứng điểm 2<input id="at333afr5" type="number" step="any" value="20"></label></div><div class="at-voltlive" style="display:flex;gap:12px;flex-wrap:wrap;margin-top:12px"><div><small>PA0 LIVE (V)</small><br><strong id="at338volt" style="font-size:20px;color:#9ce0f9">—</strong></div><div><small>AFR LIVE</small><br><strong id="at338calafr" style="font-size:20px;color:#92e4bb">—</strong></div><div><small>ADC thô (tham khảo)</small><br><strong id="at338adc">—</strong></div></div><p id="at338calnote" role="status">Kết nối ECU để đọc PA0, không cần bắt đầu Thu thập.</p></div><div class="at-setting-box"><h3>Thu thập & xác minh</h3><div class="at-fields"><label>Dead time kim phun (ms; ví dụ 0,5)<input id="at333dead" type="number" min="0" max="3" step="0.01" value="1.00"></label><label>Trễ Wideband (ms)<input id="at333delay" type="number" step="any" value="50"></label><label>Ngưỡng K tham khảo (%; không khóa ô)<input id="at333threshold" type="number" step="any" value="15"></label></div><p>Auto Tune thật: chọn đúng một ô RPM/TPS theo firmware, ghép AFR theo timestamp ECU và trễ Wideband. Mỗi cửa sổ cần ít nhất 2 mẫu ADC mới và tối thiểu 100 ms dữ liệu hợp lệ; cần hai cửa sổ trước khi chỉnh. Con trỏ LIVE còn trong cùng ô RPM/TPS thì không chặn chỉ vì chênh hơn 100 rpm giữa hai lần đo; vẫn phải cùng tải MAP/TPS và đủ điều kiện an toàn ECU. Mỗi bước được thử trong RAM đang chạy; sau hai cửa sổ xác minh đạt, ECU chốt nhanh vào map chính RAM, tự ghi FRAM nền độc lập. Tuner tiếp tục đo và chỉnh dù FRAM chưa xong (tối đa 4 bước chưa xác nhận). Chỉ khi NVSTAT xác nhận sequence lưu mới hiện ĐÃ LƯU FRAM. Không giới hạn tổng theo map đầu phiên hoặc số lần chỉnh: bước đã xác minh được lưu, rồi tiếp tục đo và chỉnh đến dải AFR mục tiêu. Phản hồi chưa rõ sẽ được đo lại/hoàn tác bước, không khóa ô chỉ vì chưa hội tụ. AFR phản hồi ngược hoặc K lệch không còn tạo dấu ! hoặc khóa ô; nếu AFR không cải thiện thì hoàn tác riêng bước thử và tự đo lại, không lưu bước chưa xác minh. Các bước đã lưu không mất. Không nội suy hoặc ghi các ô chưa đo. Chỉ một bước chưa xác minh cùng lúc.</p></div><div class="at-setting-box at-wide"><h3>Tốc độ & độ chính xác Auto Tune</h3><div class="at-fields at-step-fields"><label>Gain tối đa (%)<input id="at333gain" type="number" min="5" max="30" step="1" value="20"></label><label>Bước tăng xăng tối đa (%/lần)<input id="at333up" type="number" min="0.5" max="10" step="0.1" value="10"></label><label>Bước giảm xăng tối đa (%/lần)<input id="at333down" type="number" min="0.5" max="10" step="0.1" value="10"></label><label>Sai số AFR cho phép (±)<input id="at333deadband" type="number" min="0.10" max="0.30" step="0.01" value="0.15"></label><label>Chờ thêm sau chỉnh (ms)<input id="at333settle" type="number" min="100" max="3000" step="50" value="100"></label></div><p id="at337preview" aria-live="polite"></p><p>Gain là tỉ lệ áp dụng mức xăng cần bù (ví dụ gain 20% chỉ dùng khoảng 20% mức bù tính toán); bước tăng tối đa là trần cứng của một lần tăng (cho phép chọn đến 10%, mặc định vẫn 2%). Gain tự giảm khi gần mục tiêu. Bước thực tế không vượt giới hạn đã chọn; có thể nhỏ hơn hoặc không chỉnh nếu không đủ độ phân giải để xác minh. Thời gian chờ sau chỉnh = trễ Wideband + thời gian chờ thêm, tính riêng từng ô. Có thể chọn chờ thêm từ 100 ms nhưng phải đo đúng trễ Wideband thực tế; 100 ms không bảo đảm cảm biến đã phản hồi. Độ trễ cần hiệu chuẩn thực tế; thuật toán loại mẫu gần ranh giới và khi lịch sử quá thưa. Cài đặt được khóa khi đang thu thập/canh xăng hoặc có bước đang xác minh. Tạm dừng trước khi thay đổi.</p></div><div class="at-setting-box at-wide"><h3>Auto Tune thật · BENCH / DYNO</h3><p>1. Đọc 2 map và sao lưu map gốc. 2. Hiệu chuẩn PA0, dead time và trễ Wideband. 3. Bấm AUTO TUNE THẬT, xác nhận một lần. App tự canh và chốt map chính RAM nhanh, sau đó FRAM lưu nền và Tuner theo dõi xác nhận riêng. Phải nạp BIN AUTOTUNE PIPELINED đi kèm. Không cần bấm Lưu thử. Giữ đúng ô để xác minh bước vừa chỉnh; nếu quá 30 giây không xác minh được, hoàn tác riêng bước đó và tiếp tục thu thập. Khi đổi trang, ẩn app hoặc mất kết nối: dừng canh; chỉ bước chưa xác minh có thể bị hoàn tác, chỉ các bước có xác nhận FRAM mới chắc chắn bền vững.</p><p>Giữ giới hạn ECU hiện tại: chỉ RUN 720°, 1.000–10.000 RPM, TPS ≤60%, ECT ≥70°C, AFR 10–16; bước tăng 0,5–10%, giảm 0,5–10%; không dừng theo tổng % hay mốc 16 lần. Giữ dải map 0,10–15,00 ms, giới hạn xung/duty và xác minh trước khi lưu. Không cố chỉnh khi thiếu độ phân giải hoặc phản hồi không tin cậy. Không nới bảo vệ ECU hoặc tự chỉnh 360°. Dùng trên bàn thử/dyno, không thao tác khi điều khiển xe.</p><p>Bấm ô map xăng dưới trong chế độ 50/50 để xem Ban đầu / Sau tune / Chênh lệch. Mốc ban đầu là bản đồ lúc bắt đầu phiên; giữ khi tạm dừng/tiếp tục cùng phiên. Đọc lại hai map, xóa phiên hoặc tải lại trang sẽ xóa lịch sử so sánh trên app, không xóa map đã lưu ECU.</p><button id="at334reset">Xóa phiên thu thập</button></div></div>
  <span id="at333livevalue" hidden></span>
 </section>
 <script>
@@ -7753,13 +7966,21 @@ function node(rpm,tps){
 function cellValue(map,rpm,tps){const n=node(rpm,tps);return n?map[n.id]:NaN;}
 function calibrate(raw,c){return c.afr0+(raw-c.raw0)/(c.raw5-c.raw0)*(c.afr5-c.afr0);}
 function compatible(a,b){return a.mode===b.mode&&Math.abs(a.ect-b.ect)<=5&&Math.abs(a.iat-b.iat)<=5&&Math.abs(a.mv-b.mv)<=500;}
-function comparable(a,b,n){const g=Math.min(gap(n.i,a.tps),gap(n.i,b.tps));return compatible(a,b)&&Math.abs(a.rpm-b.rpm)<=500*.20&&Math.abs(a.tps-b.tps)<=g*.20&&Math.abs(a.map-b.map)<=2;}
+function comparable(a,b,n){const g=Math.min(gap(n.i,a.tps),gap(n.i,b.tps));return node(a.rpm,a.tps)?.id===n.id&&node(b.rpm,b.tps)?.id===n.id&&compatible(a,b)&&Math.abs(a.tps-b.tps)<=g*.20&&Math.abs(a.map-b.map)<=2;}
+function compareReason(a,b,n){
+ const tp=Math.abs(a.tps-b.tps),g=Math.min(gap(n.i,a.tps),gap(n.i,b.tps)),m=Math.abs(a.map-b.map);
+ if(node(a.rpm,a.tps)?.id!==n.id||node(b.rpm,b.tps)?.id!==n.id)return 'Con trỏ LIVE chuyển sang ô map khác; chỉ canh khi vẫn ở đúng ô';
+ if(tp>g*.20)return `TPS thay đổi ${tp.toFixed(1)}% (giới hạn ${(g*.20).toFixed(1)}%); chưa xác minh`;
+ if(m>2)return `MAP thay đổi ${m.toFixed(1)} kPa (giới hạn 2 kPa); chưa xác minh`;
+ if(!compatible(a,b))return 'Nhiệt độ, điện áp hoặc chế độ RUN đổi; chưa xác minh cùng tải';
+ return 'Giữ cùng tải và vị trí để xác minh';
+}
 function stable(a,n){
- if(a.length<5||a.at(-1).ms-a[0].ms<800||!n||a.some(s=>node(s.rpm,s.tps)?.id!==n.id))return false;
- return spread(a.map(s=>s.map))<=3&&spread(a.map(s=>s.ect))<=3&&spread(a.map(s=>s.iat))<=3&&spread(a.map(s=>s.mv))<=350&&spread(a.map(s=>s.afr))<=.45&&spread(a.map(s=>s.K))<=median(a.map(s=>s.K))*.06&&spread(a.map(s=>s.base))<=Math.max(30,median(a.map(s=>s.base))*.08)&&a.every(s=>s.mode===a[0].mode);
+ if(a.length<MV.minSamples||a.at(-1).ms-a[0].ms<MV.minMs||!n||a.some(s=>node(s.rpm,s.tps)?.id!==n.id))return false;
+ return spread(a.map(s=>s.map))<=3&&spread(a.map(s=>s.ect))<=3&&spread(a.map(s=>s.iat))<=3&&spread(a.map(s=>s.mv))<=350&&spread(a.map(s=>s.afr))<=.45&&spread(a.map(s=>s.base))<=Math.max(30,median(a.map(s=>s.base))*.08)&&a.every(s=>s.mode===a[0].mode);
 }
 function summarize(a){const v={};for(const k of ['rpm','tps','map','ect','iat','mv','afr','pw','base','eff','K','target'])v[k]=median(a.map(s=>s[k]));v.mode=a[0].mode;return v;}
-function record(v,old){const prev=old?.last,consistent=prev&&compatible(prev,v)&&Math.abs(prev.K/v.K-1)<=.05;return {last:v,count:consistent?Math.min(9,old.count+1):1,K:consistent?median([prev.K,v.K]):v.K,suspect:!!old?.suspect};}
+function record(v,old){const prev=old?.last,consistent=prev&&compatible(prev,v);return {last:v,count:consistent?Math.min(9,old.count+1):1,K:consistent?median([prev.K,v.K]):v.K,suspect:false};}
 // Fit an air-index plane in physical RPM/TPS coordinates at the measured point.
 // Never use the current cell as its own reference. Reject incoherent neighborhoods.
 function solve3(m){m=m.map(r=>r.slice());for(let c=0;c<3;c++){let k=c;for(let r=c+1;r<3;r++)if(Math.abs(m[r][c])>Math.abs(m[k][c]))k=r;if(Math.abs(m[k][c])<1e-8)return null;[m[c],m[k]]=[m[k],m[c]];const p=m[c][c];for(let j=c;j<4;j++)m[c][j]/=p;for(let r=0;r<3;r++)if(r!==c){const f=m[r][c];for(let j=c;j<4;j++)m[r][j]-=f*m[c][j];}}return m.map(r=>r[3]);}
@@ -7780,22 +8001,23 @@ function fit(records,n,v,radius){
  return {count,K:b[0],radius,edge,residual:median(residual)};
 }
 function predict(records,n,v){const a=fit(records,n,v,1);if(a.K||a.conflict)return a;return fit(records,n,v,2);}
-function spatial(records,n,v,threshold){const p=predict(records,n,v);if(!p.K)return {...p,expected:null,suspect:!!p.conflict};const dev=v.K/p.K-1;return {...p,expected:p.K/v.eff,dev,suspect:Math.abs(dev)>(p.edge?Math.min(threshold,.10):threshold),reason:Math.abs(dev)>(p.edge?Math.min(threshold,.10):threshold)?'K AFR/PW lệch lân cận':'K AFR/PW phù hợp lân cận'};}
+function spatial(records,n,v,threshold){const p=predict(records,n,v);if(!p.K)return {...p,expected:null,suspect:false};const dev=v.K/p.K-1;return {...p,expected:p.K/v.eff,dev,suspect:false,reason:Math.abs(dev)>(p.edge?Math.min(threshold,.10):threshold)?'K lân cận khác (chỉ tham khảo, không khóa)':'K lân cận phù hợp'};}
 function decide({v,n,records,target,old,original,gain,threshold,attempts=0,upBP=200,downBP=100,deadband=.15}){
  const p=spatial(records,n,v,threshold),result={...p,action:'HOLD'};
- if(p.suspect)return result;
- if(!Number.isInteger(upBP)||upBP<50||upBP>300||!Number.isInteger(downBP)||downBP<50||downBP>200||!Number.isFinite(deadband)||deadband<.10||deadband>.30)return {...result,limit:true,reason:'Cài đặt bước bù / sai số ngoài dải'};
+ // NOLOCK12: K lân cận chỉ để hiển thị; không ngăn canh xăng hoặc tạo dấu !.
+ if(!Number.isInteger(upBP)||upBP<50||upBP>1000||!Number.isInteger(downBP)||downBP<50||downBP>1000||!Number.isFinite(deadband)||deadband<.10||deadband>.30)return {...result,limit:true,reason:'Cài đặt bước bù / sai số ngoài dải'};
  if(!Number.isFinite(target)||target<10||target>16||!(old>=10&&old<=1500&&original>=10&&original<=1500)||!(n&&v.pw>0&&v.base>0&&v.eff>0&&Number.isFinite(v.K)))return {...result,reason:'Mục tiêu / PW / map ngoài dải bench'};
  const error=v.afr-target,ae=Math.abs(error);
  if(ae<=deadband+1e-9)return {...result,action:'OK',reason:p.K?'Đạt mục tiêu, K phù hợp':'Đạt mục tiêu, chờ lân cận'};
- if(attempts>=16)return {...result,limit:true,reason:'Đạt giới hạn 16 lần chỉnh'};
- // Missing spatial evidence is allowed only on a smaller, explicitly temporary trial.
- const lo=Math.ceil(original*(p.K ? .92 : .95)),hi=Math.floor(original*(p.K ? 1.15 : 1.10));
+ // CONVERGE: each confirmed step becomes the next ECU transaction baseline.
+ // Session baseline is immutable display/history only, not a lifetime trim cap.
+ // Keep the firmware's absolute map range, per-step caps and response checks.
+ const lo=10,hi=1500;
  const adaptive=Math.min(gain,ae>2?.30:ae>1?.25:ae>.5?.20:ae>.2?.10:.05);
  const perRaw=10*v.pw/v.base,need=(v.afr/target-1)*v.eff/perRaw;
  // A step smaller than the measured AFR resolution cannot be verified.
  // Prefer the minimum detectable step, without overshooting the exact solution.
- const minEff=error>0?v.eff*.08/(v.afr-.08):v.eff*.08/(v.afr+.08);
+ const minEff=error>0?v.eff*.07/(v.afr-.07):v.eff*.07/(v.afr+.07);
  const minStep=Math.max(1,Math.ceil(minEff/perRaw));
  const cap=error>0?Math.min(Math.floor(old*upBP/10000),hi-old):Math.min(Math.floor(old*downBP/10000),old-lo);
  const maxMag=Math.min(cap,Math.floor(Math.abs(need)+1e-8));
@@ -7805,20 +8027,27 @@ function decide({v,n,records,target,old,original,gain,threshold,attempts=0,upBP=
  if(magnitude<minStep||magnitude<=0)return {...result,limit:true,reason:'Chạm giới hạn / bước quá nhỏ để xác minh'};
  const next=old+Math.sign(error)*magnitude,candidateEff=v.eff+(next-old)*perRaw;
  if(next<10||next>1500||candidateEff<=0)return {...result,limit:true,reason:'PW ngoài giới hạn'};
- if(p.K){const required=p.K/target;if(Math.abs(candidateEff/required-1)>Math.max(.20,Math.abs(v.eff/required-1)+.002))return {...result,suspect:true,reason:'PW đề xuất lệch xu hướng lân cận'};}
- return {...result,action:'WRITE',next,adaptive,reason:p.K?'Canh theo K đã đối chiếu':'Canh thử giới hạn, chờ xác minh lân cận'};
+ // Mirror ATTRY's predicted pulse/duty margin; never bypass a firmware HOLD.
+ const predictedPw=Math.ceil(v.pw*(v.base+(next-old)*10)/v.base);
+ if(!(v.rpm>0)||predictedPw<100||predictedPw>15000||predictedPw>Math.floor(48000000/v.rpm))return {...result,limit:true,reason:'Giới hạn xung / duty ECU; không tăng tiếp'};
+ // NOLOCK12: không loại đề xuất theo mô hình K lân cận; các ngưỡng PW/duty và đo lại AFR vẫn giữ.
+ return {...result,action:'WRITE',next,adaptive,reason:'Tiếp tục từng bước, chỉ chốt khi AFR cải thiện và PW/duty hợp lệ'};
 }
 function response(prev,x,n){
- if(!comparable(prev,x,n))return {wait:true,reason:'Giữ lại cùng vị trí/tải để xác minh'};
+ if(!comparable(prev,x,n))return {wait:true,reason:compareReason(prev,x,n)};
+ if(!(prev.eff>100)||!(x.eff>100)||!Number.isFinite(prev.afr)||!Number.isFinite(x.afr))return {ok:false,retry:true,reason:'PW/AFR kh\u00f4ng h\u1ee3p l\u1ec7, ch\u1edd \u0111o l\u1ea1i'};
  const predicted=prev.afr*prev.eff/x.eff,exp=predicted-prev.afr,got=x.afr-prev.afr;
- if(!Number.isFinite(predicted)||Math.abs(x.K/prev.K-1)>.08)return {ok:false,reason:'K trước/sau không nhất quán'};
- if(Math.abs(exp)<.07)return {ok:false,reason:'PW chưa thay đổi đủ để xác minh'};
- if(got*exp<=0||Math.abs(got)<Math.max(.04,.25*Math.abs(exp))||Math.abs(x.afr-predicted)>Math.max(.12,.6*Math.abs(exp)))return {ok:false,reason:'AFR không đáp ứng phù hợp với PW'};
- return {ok:true,reason:'Đã xác minh AFR/PW trước-sau'};
+ if(!Number.isFinite(predicted))return {ok:false,retry:true,reason:'Thi\u1ebfu ph\u1ea3n h\u1ed3i PW h\u1ee3p l\u1ec7'};
+ if(Math.abs(exp)<.07)return {ok:false,retry:true,reason:'PW ch\u01b0a thay \u0111\u1ed5i \u0111\u1ee7 \u0111\u1ec3 x\u00e1c minh; ch\u1edd \u0111o l\u1ea1i'};
+ // NOLOCK12: reverse AFR and K disagreements do not permanently lock a cell or make a !.
+ // Never commit a trial that did not demonstrate AFR improvement: retry/rollback without a lock.
+ if(got*exp<=0)return {ok:false,retry:true,reason:'AFR ch\u01b0a c\u1ea3i thi\u1ec7n sau ch\u1ec9nh, t\u1ef1 \u0111o l\u1ea1i (kh\u00f4ng kh\u00f3a \u00f4)'};
+ if(Math.abs(got)<Math.max(.04,.25*Math.abs(exp)))return {ok:false,retry:true,reason:'AFR ph\u1ea3n h\u1ed3i ch\u01b0a r\u00f5; ch\u1edd c\u1eeda s\u1ed5 m\u1edbi'};
+ return {ok:true,reason:'AFR c\u1ea3i thi\u1ec7n v\u00e0 PW h\u1ee3p l\u1ec7; ch\u1edd x\u00e1c minh 2 c\u1eeda s\u1ed5'};
 }
 // V338: ECU-clock aligned AFR observations. Conservative support interval around
 // emission time; never blend neighboring fuel cells or different cell generations.
-const MV={guard:80,maxGap:250,maxAge:120000,minMs:800,minSamples:5,maxPending:4};
+const MV={guard:80,maxGap:250,maxAge:120000,minMs:100,minSamples:2,maxPending:4};
 function history(){return {points:[],queue:[],stamp:null,t:0,adc:null,visit:0,observed:[],why:"Chờ lịch sử",gap:0};}
 function ingest(h,v,c){
  h.observed=[];h.why='Chờ đủ lịch sử bù trễ';
@@ -7854,29 +8083,54 @@ function ingest(h,v,c){
  const cutoff=h.t-c.delay-MV.guard-2*MV.maxGap;while(h.points.length>2&&h.points[1].t<cutoff)h.points.shift();
  return results;
 }
-function bucket(){return {items:[],ms:0,visits:new Set(),last:0,gen:null};}
-function accumulate(b,v,n){
- if(!b.items.length||b.gen!==v.gen||v.ms-b.last>MV.maxAge||v.ms<b.last||!compatible(b.items[0],v)||Math.abs(b.items[0].map-v.map)>3||Math.abs(b.items[0].K/v.K-1)>.06||b.items[0].base!==v.base){Object.assign(b,bucket());b.gen=v.gen;}
- b.items.push(v);b.ms+=v.credit;b.visits.add(v.visit);b.last=v.ms;
- if(b.items.length<MV.minSamples||b.ms<MV.minMs)return null;
- // stable() must see effective exposure, not wall-clock time between visits.
- const items=b.items.map((x,i)=>({...x,ms:i*MV.minMs/(b.items.length-1)}));
- const result=stable(items,n)?{...summarize(items),ms:v.ms,gen:v.gen,exposure:b.ms,visits:b.visits.size}:null;
- Object.assign(b,bucket());return result;
+function bucket(){return {items:[],ms:0,visits:new Set(),last:0,gen:null,why:'',rejected:0};}
+function unstableReason(a,n){
+ if(!n||a.some(s=>node(s.rpm,s.tps)?.id!==n.id))return 'RPM/TPS ra khỏi cùng ô map';
+ const series=k=>a.map(s=>s[k]);
+ for(const [key,lim,label,unit] of [['map',3,'MAP',' kPa'],['ect',3,'ECT','°C'],['iat',3,'IAT','°C'],['mv',350,'Điện áp',' mV'],['afr',.45,'AFR','']]){
+  const delta=spread(series(key));if(delta>lim)return `${label} dao động ${delta.toFixed(key==='afr'?2:1)}${unit}, ngưỡng ${lim}${unit}`;
+ }
+ // K chỉ được ghi nhận để chẩn đoán, không loại mẫu đo / khóa ô.
+ const bases=series('base'),limit=Math.max(30,median(bases)*.08);if(spread(bases)>limit)return `PW base dao động ${spread(bases).toFixed(0)} us, ngưỡng ${limit.toFixed(0)} us`;
+ if(a.some(s=>s.mode!==a[0].mode))return 'Đổi chế độ RUN';
+ return 'Chưa có cửa sổ AFR đủ ổn định';
 }
-root.TLAutoTune333={MV,history,ingest,bucket,accumulate,parse,node,cellValue,gap,calibrate,stable,summarize,record,predict,spatial,decide,compatible,comparable,response,R,T};
+function trimFirst(b){
+ const first=b.items.shift();if(first)b.ms=Math.max(0,b.ms-first.credit);
+ b.visits=new Set(b.items.map(x=>x.visit));
+}
+function accumulate(b,v,n){
+ // A single unstable outlier must not discard 100ms of valid history.
+ // Never mix map generations, fuel bases, invalid timestamps or changed ECU mode.
+ if(!b.items.length||b.gen!==v.gen||v.ms-b.last>MV.maxAge||v.ms<b.last||b.items[0].base!==v.base||b.items[0].mode!==v.mode){Object.assign(b,bucket());b.gen=v.gen;}
+ b.items.push(v);b.ms+=v.credit;b.visits.add(v.visit);b.last=v.ms;
+ while(b.items.length>1&&(!compatible(b.items[0],v)||Math.abs(b.items[0].map-v.map)>3)){
+  b.why='Tải/AFR/PW thay đổi; đang thu lại các mẫu ổn định mới';b.rejected++;trimFirst(b);
+ }
+ while(b.items.length>=MV.minSamples&&b.ms>=MV.minMs){
+  // Require at least two distinct ADC readings and 100ms accepted exposure; keep other stability thresholds.
+  const items=b.items.map((x,i)=>({...x,ms:i*MV.minMs/(b.items.length-1)}));
+  if(stable(items,n)){
+   const result={...summarize(items),ms:v.ms,gen:v.gen,exposure:b.ms,visits:b.visits.size};
+   Object.assign(b,bucket());return result;
+  }
+  b.why=unstableReason(items,n);b.rejected++;trimFirst(b);
+ }
+ return null;
+}
+root.TLAutoTune333={MV,history,ingest,bucket,accumulate,parse,node,cellValue,gap,calibrate,stable,summarize,record,predict,spatial,decide,compatible,comparable,compareReason,unstableReason,response,R,T};
 })(globalThis);
 
 </script>
 <script>
-/* V337 integrated AFR workspace. Main map is not changed by trial edits. */
+/* V365 CONVERGE Auto Tune: one bounded staged step, verified response, automatic main-map + FRAM commit. Existing AT=337 protocol; no firmware changes. */
 (function(){
 'use strict';
 const A=TLAutoTune333,el=id=>document.getElementById(id),root=el('at334workspace');
 const say=s=>el('at333status').textContent=s,fields=['dead','delay','gain','threshold','up','down','deadband','settle'];
 const marks={live:'≈',observed:'○',sample:'○',waiting:'…',verified:'✓',anomaly:'!',proposal:'↗',pending:'◷',tested:'✓✓',provisional:'◇',locked:'✓✓',review:'!',limit:'!'};
 let session=null,busy=false,last=0,view='target',selected=null,liveNode=null,lastViewProfile=null,viewScroll=0,viewScrollY=0;
-let tables={measured:[],fuel:[]},syncing=false,uncertainUntil=0;
+let tables={measured:[],fuel:[]},syncing=false,uncertainUntil=0,queuedReal=false,queueTimer=0;
 const active=()=>state.active==='afr';
 const VREF=3.3,ADC_MAX=4095;
 let preview=null,previewBusy=false,previewLast=-Infinity;
@@ -7886,15 +8140,9 @@ function voltageCalibration(){const c={};for(const n of ['raw0','raw5','afr0','a
 function cfg(){const c=voltageCalibration();for(const n of fields){const x=el('at333'+n).value;if(x.trim()==='')throw Error('Nhập đủ hiệu chuẩn AFR, dead time và delay trong Cài đặt.');c[n]=Number(x);}
  if(!Number.isFinite(c.dead)||c.dead<0||c.dead>3)throw Error('Dead time kim phun: nhập 0–3 ms (500 µs = 0,5 ms).');
  if(!Number.isFinite(c.delay)||c.delay<0||c.delay>3000)throw Error('Trễ Wideband: nhập 0–3000 ms.');
- if(Object.values(c).some(x=>!Number.isFinite(x))||c.dead<0||c.dead>3||c.delay<0||c.delay>3000||c.gain<5||c.gain>30||c.threshold<8||c.threshold>30||c.up<.5||c.up>10||c.down<.5||c.down>10||c.deadband<.10||c.deadband>.30||c.settle<100||c.settle>3000||!Number.isInteger(c.settle)||Math.abs(c.up*10-Math.round(c.up*10))>1e-7||Math.abs(c.down*10-Math.round(c.down*10))>1e-7)throw Error('Hiệu chuẩn / giới hạn ngoài dải. Mức yêu cầu tăng/giảm 0,5–10%, bước hiệu lực AT=337 tối đa 3%/2%, sai số AFR 0,10–0,30, chờ thêm 100–3000 ms.');
- // Requested limits are not firmware capability. Never send ATBEGIN beyond the existing AT=337 envelope.
- c.upBP=Math.min(300,Math.round(c.up*100));c.downBP=Math.min(200,Math.round(c.down*100));c.gain/=100;c.threshold/=100;c.dead*=1000;return c;}
-function stepPreview(){
- const up=Number(el('at333up').value),down=Number(el('at333down').value);
- const valid=Number.isFinite(up)&&Number.isFinite(down)&&up>=.5&&up<=10&&down>=.5&&down<=10&&Math.abs(up*10-Math.round(up*10))<1e-7&&Math.abs(down*10-Math.round(down*10))<1e-7;
- const u=Math.min(3,up),d=Math.min(2,down);
- el('at337preview').textContent=valid?`Yêu cầu +${up}% / −${down}%; hiệu lực AT=337 +${u}% / −${d}% mỗi lần. Ví dụ ô 5,00 ms: tối đa +${(5*u/100).toFixed(3)} / −${(5*d/100).toFixed(3)} ms, trước giới hạn xác minh.`:'Mức yêu cầu ngoài dải 0,5–10%.';
-}
+ if(Object.values(c).some(x=>!Number.isFinite(x))||c.dead<0||c.dead>3||c.delay<0||c.delay>3000||c.gain<5||c.gain>30||c.threshold<8||c.threshold>30||c.up<.5||c.up>10||c.down<.5||c.down>10||c.deadband<.10||c.deadband>.30||c.settle<100||c.settle>3000||!Number.isInteger(c.settle)||Math.abs(c.up*10-Math.round(c.up*10))>1e-7||Math.abs(c.down*10-Math.round(c.down*10))>1e-7)throw Error('Hiệu chuẩn / giới hạn ngoài dải. Bước tăng 0,5–10%, giảm 0,5–10%, sai số AFR 0,10–0,30, chờ thêm 100–3000 ms.');
+ c.upBP=Math.round(c.up*100);c.downBP=Math.round(c.down*100);c.gain/=100;c.threshold/=100;c.dead*=1000;return c;}
+function stepPreview(){const up=Number(el('at333up').value),down=Number(el('at333down').value);el('at337preview').textContent=up>=.5&&up<=10&&down>=.5&&down<=10?`Ví dụ ô 5,00 ms: tối đa +${(5*up/100).toFixed(3)} / −${(5*down/100).toFixed(3)} ms mỗi lần, trước giới hạn độ phân giải và xác minh.`:'Bước bù ngoài phạm vi cho phép.';}
 for(const key of ['up','down'])el('at333'+key).addEventListener('input',stepPreview);stepPreview();
 function readMap(p){
  if(!hasReadTab('injVe',p)||!hasReadTab('afr',p))throw Error('Bấm Đọc 2 map để đọc Thời gian phun và AFR mục tiêu.');
@@ -7903,7 +8151,7 @@ function readMap(p){
  return {fuel:Array.from(flat.slice(0,420)),target:Array.from(flat.slice(1290,1710),v=>v/100)};
 }
 function linkReady(waiting=false){return benchUSB.connected&&benchUSB.isV110Run&&!redleoMap1Busy()&&!state.editing&&(waiting||!statusPending&&!benchUSB._wireJob&&!benchUSB._requests.length);}
-function require334(){if(!/(?:^| )AT=337(?: |$)/.test(benchUSB.buildInfo||''))throw Error('Cần nạp firmware V337 AT=337 cho chế độ thử RAM riêng.');}
+function require334(){if(!/(?:^| )AT=337(?: |$)/.test(benchUSB.buildInfo||''))throw Error('Firmware cần hỗ trợ giao thức Auto Tune AT=337.');}
 function rememberPreview(v){preview={v,epoch:benchUSB._epoch,ms:performance.now()};}
 function paintVoltagePreview(){
  const fresh=active()&&benchUSB.connected&&preview?.epoch===benchUSB._epoch&&performance.now()-preview.ms<=1800;
@@ -7927,14 +8175,14 @@ function paintVoltagePreview(){
  }
 }
 async function previewTick(){
- if(!active()||document.hidden||busy||session?.running||session?.token)return;
+ if(!active()||document.hidden||busy||queuedReal||session?.running||session?.token)return;
  if(!benchUSB.connected||!/(?:^| )AT=337(?: |$)/.test(benchUSB.buildInfo||'')){preview=null;paintVoltagePreview();return;}
  if(previewBusy||performance.now()-previewLast<350||!linkReady())return;
  previewBusy=true;previewLast=performance.now();const epoch=benchUSB._epoch;
  try{const v=A.parse(await benchUSB.request('ATSTAT'));if(active()&&benchUSB.connected&&epoch===benchUSB._epoch&&!session?.running&&!session?.token)rememberPreview(v);}catch(e){preview=null;}finally{previewBusy=false;if(active())paintVoltagePreview();}
 }
 for(const k of ['raw0','raw5','afr0','afr5'])el('at333'+k).addEventListener('input',paintVoltagePreview);
-function makeTable(which){const w=el('at334'+which),t=document.createElement('table');t.className='at-table';const h=t.createTHead().insertRow();const corner=document.createElement('th');corner.textContent='TPS/RPM';h.append(corner);for(const rpm of A.R){const th=document.createElement('th');th.textContent=rpm;h.append(th);}const b=t.createTBody();for(let i=0;i<14;i++){const tr=b.insertRow(),th=document.createElement('th');th.textContent=A.T[i]+'%';tr.append(th);for(let j=0;j<30;j++){const id=i*30+j,td=tr.insertCell(),v=document.createElement('span'),m=document.createElement('span');v.textContent='—';m.className='at-mark';td.append(v,m);td.dataset.id=id;td.addEventListener('click',()=>{selected=id;paint();});tables[which][id]={td,v,m};}}w.replaceChildren(t);w.addEventListener('scroll',()=>{if(syncing||!active()||!w.clientHeight||(view!=='split'&&(view!=='measured'||which!=='measured')))return;viewScroll=w.scrollLeft;viewScrollY=w.scrollTop;syncing=true;const other=el('at334'+(which==='fuel'?'measured':'fuel'));if(view==='split'){other.scrollLeft=w.scrollLeft;other.scrollTop=w.scrollTop;}syncing=false;});}
+function makeTable(which){const w=el('at334'+which),t=document.createElement('table');t.className='at-table';const h=t.createTHead().insertRow();const corner=document.createElement('th');corner.textContent='TPS/RPM';h.append(corner);for(const rpm of A.R){const th=document.createElement('th');th.textContent=rpm;h.append(th);}const b=t.createTBody();for(let i=0;i<14;i++){const tr=b.insertRow(),th=document.createElement('th');th.textContent=A.T[i]+'%';tr.append(th);for(let j=0;j<30;j++){const id=i*30+j,td=tr.insertCell(),v=document.createElement('span'),m=document.createElement('span');v.textContent='—';m.className='at-mark';td.append(v,m);td.dataset.id=id;td.tabIndex=0;const choose=()=>{selected=id;paint();scheduleMapLayout();};td.addEventListener('click',choose);td.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();choose();}});tables[which][id]={td,v,m};}}w.replaceChildren(t);w.addEventListener('scroll',()=>{if(syncing||!active()||!w.clientHeight||(view!=='split'&&(view!=='measured'||which!=='measured')))return;viewScroll=w.scrollLeft;viewScrollY=w.scrollTop;syncing=true;const other=el('at334'+(which==='fuel'?'measured':'fuel'));if(view==='split'){other.scrollLeft=w.scrollLeft;other.scrollTop=w.scrollTop;}syncing=false;});}
 makeTable('measured');makeTable('fuel');
 // UI2: only view geometry. Never change map values or Auto Tune state.
 let atLayoutFrame=0;
@@ -7956,6 +8204,26 @@ el('at334size').addEventListener('change',scheduleMapLayout);
 function setView(v){if(v!=='target'&&document.activeElement?.closest('#gridWrap'))document.activeElement.blur();view=v;document.body.classList.toggle('at334-split',active()&&v==='split');document.body.classList.toggle('at334-mapview',active()&&(v==='measured'||v==='split'||v==='settings'));el('at334size').hidden=el('at334sizeLabel').hidden=v!=='measured'&&v!=='split';scheduleMapLayout();for(const b of root.querySelectorAll('[data-atview]'))b.setAttribute('aria-pressed',String(b.dataset.atview===v));el('at334targetslot').hidden=v!=='target';el('at334maps').hidden=v!=='measured'&&v!=='split';el('at334fuelpane').hidden=v!=='split';el('at334settings').hidden=v!=='settings';if(active())el('gridTools').style.display=v==='target'&&!session?.running&&!session?.token?'':'none';if(v==='target')requestAnimationFrame(fitMapToViewport);else if(v==='split'||v==='measured')requestAnimationFrame(()=>{el('at334measured').scrollLeft=viewScroll;el('at334fuel').scrollLeft=viewScroll;el('at334measured').scrollTop=viewScrollY;el('at334fuel').scrollTop=viewScrollY;});paint();}
 function sessionForPage(){return session&&session.p===state.profile?session:null;}
 function stateOf(r,s,id){if(s?.pending?.has(id))return 'pending';if(s?.locks?.has(id))return s.locks.get(id);return r?.status||(s?.buckets[id]?.items.length?'waiting':s?.observed[id]?'observed':'');}
+function fuelComparison(s,id,mainMs){
+ const valid=!!(s&&s.real&&Number.isInteger(id)&&id>=0&&id<420),saving=valid&&s.saving?.id===id,waitingFram=valid&&s.unsaved?.some(q=>q.id===id),pending=valid&&(s.pending.has(id)||saving||waitingFram);
+ const before=valid?s.baseline[id]/100:null,committed=valid?(saving?s.saving.previous:s.original[id])/100:mainMs;
+ const after=valid&&!s.uncertain?s.fuel[id]/100:valid?null:mainMs;
+ const delta=Number.isFinite(before)&&Number.isFinite(after)?after-before:null;
+ const percent=delta!==null&&before>0?100*delta/before:null;
+ const status=s?.uncertain?'Trạng thái chưa xác nhận — đọc lại ECU':!valid?'Chưa có mốc đầu phiên':saving?'Đang chốt map RAM':waitingFram?'ĐÃ ÁP DỤNG VÀO RAM · FRAM CHƯA XÁC NHẬN':pending?'Đang thử, chưa chốt map RAM':s.savedCells.has(id)?'ĐÃ XÁC NHẬN FRAM':'Chưa chỉnh trong phiên';
+ return {before,after,committed,delta,percent,pending,saving,waitingFram,status};
+}
+function paintComparison(s,base){
+ const card=el('at365compare');card.hidden=view!=='split'||selected===null;
+ if(card.hidden)return;
+ const id=selected,c=fuelComparison(s,id,base?.[id]),fmt=v=>Number.isFinite(v)?v.toFixed(2)+' ms':'\u2014';
+ el('at365comparecell').textContent=A.R[id%30]+' RPM \u00b7 TPS '+A.T[Math.floor(id/30)]+'%';
+ el('at365before').textContent=fmt(c.before);el('at365after').textContent=fmt(c.after);
+ el('at365delta').textContent=c.delta===null?'\u2014':(c.delta>0?'+':'')+c.delta.toFixed(2)+' ms'+(c.percent===null?'':' ('+(c.percent>0?'+':'')+c.percent.toFixed(1)+'%)');
+ el('at365afterlabel').textContent=c.waitingFram?'Sau tune · RAM, chờ FRAM':c.saving?'Sau tune · chốt RAM':c.pending?'Sau tune · đang thử':'Sau tune';
+ el('at365comparestate').textContent=c.status+(c.pending?' \u00b7 Map ch\u00ednh: '+fmt(c.committed):'');
+ card.dataset.pending=String(c.pending);card.dataset.uncertain=String(!!s?.uncertain);
+}
 function afrColor(ratio){if(!Number.isFinite(ratio))return '#202d3b';const err=ratio-1;if(Math.abs(err)<=.012)return '#216c50';const sat=Math.min(1,Math.abs(err)/.20);return err>0?`hsl(${35-29*sat} 63% ${29+9*sat}%)`:`hsl(${199+13*sat} 60% ${28+10*sat}%)`;}
 // PB9: write the DOM only when the displayed value changes. No change to AFR math.
 const atPaintCache=new WeakMap();
@@ -7972,83 +8240,122 @@ function paint(){if(!active()||root.hidden)return;const s=sessionForPage(),loade
  if(!s?.running||!validSession(s)||!s.lastLive||performance.now()-s.lastLive>2000){el('at334rpm').textContent='—';el('at334afr').textContent='—';el('at334target').textContent='—';el('at334pw').textContent='—';liveNode=null;}
  paintVoltagePreview();
  let measured=0,verified=0,proposals=0,changed=0,tested=0;
- for(let id=0;id<420;id++){const r=s?.records[id],partial=s?.buckets[id]?.items,obs=s?.observed[id],overlay=s?.running&&s.rawLive?.id===id&&performance.now()-s.rawLive.ms<=1000?s.rawLive:null,a=partial?.length?partial.map(x=>x.afr).sort((a,b)=>a-b)[Math.floor(partial.length/2)]:r?.last?.afr??obs?.afr??overlay?.afr,t=r?.last?.target??s?.target[id]??targets?.[id],status=stateOf(r,s,id)||(overlay?'live':''),f=s?.token?s.fuel[id]/100:base?.[id],isChanged=!!s?.token&&s.fuel[id]!==s.original[id];if(r||obs||partial?.length)measured++;if(status==='locked')verified++;if(s?.locks.has(id))proposals++;if(isChanged){changed++;if(s.verified.has(id))tested++;}
+ for(let id=0;id<420;id++){const r=s?.records[id],partial=s?.buckets[id]?.items,obs=s?.observed[id],overlay=s?.running&&s.rawLive?.id===id&&performance.now()-s.rawLive.ms<=1000?s.rawLive:null,a=partial?.length?partial.map(x=>x.afr).sort((a,b)=>a-b)[Math.floor(partial.length/2)]:r?.last?.afr??obs?.afr??overlay?.afr,t=r?.last?.target??s?.target[id]??targets?.[id],status=stateOf(r,s,id)||(overlay?'live':''),f=s?.token?s.fuel[id]/100:base?.[id],isChanged=!!s?.real&&!s.uncertain&&s.fuel[id]!==s.baseline[id];if(r||obs||partial?.length)measured++;if(status==='locked')verified++;if(s?.locks.has(id))proposals++;if(isChanged){changed++;if(s.savedCells.has(id))tested++;}
   const m=tables.measured[id],u=tables.fuel[id],focus=liveNode===id,sel=selected===id;
   paintAtCell(m,Number.isFinite(a)?a.toFixed(2):'—',marks[status]||'',Number.isFinite(a)&&t>0?afrColor(a/t):'#202d3b',{state:status,active:focus,selected:sel},`${partial?.length?'Đang tích lũy · ':''}${A.R[id%30]} RPM / TPS ${A.T[Math.floor(id/30)]}% | AFR ${Number.isFinite(a)?a.toFixed(2):'—'} / mục tiêu ${Number.isFinite(t)?t.toFixed(2):'—'} | ${r?.reason||obs?.hold||(status==='live'?'LIVE chưa ghép, chỉ tham khảo':'Chưa đủ cửa sổ xác minh')}`);
-  paintAtCell(u,Number.isFinite(f)?f.toFixed(2):'—',s?.locks.has(id)?marks[status]:isChanged?(s.responseOK.has(id)?'↗':'◷'):'',isChanged?(s.fuel[id]>s.original[id]?'#205c47':'#245483'):'#253341',{active:focus,selected:sel,trial:isChanged},`${A.R[id%30]} RPM / TPS ${A.T[Math.floor(id/30)]}% | Đang chạy ${Number.isFinite(f)?f.toFixed(2):'—'} ms | Map chính ${Number.isFinite(base?.[id])?base[id].toFixed(2):'—'} ms${r?.proposal!=null?' | Đề xuất '+(r.proposal/100).toFixed(2)+' ms':''}`);
+  const comparison=fuelComparison(s,id,base?.[id]);paintAtCell(u,Number.isFinite(f)?f.toFixed(2):'—',(s?.pending.has(id)||s?.saving?.id===id||s?.unsaved?.some(q=>q.id===id))?'◷':s?.locks.has(id)?marks[status]:s?.savedCells.has(id)?'✓':isChanged?'↗':'',isChanged?(s.fuel[id]>s.baseline[id]?'#205c47':'#245483'):'#253341',{active:focus,selected:sel,trial:!!s?.pending.has(id)},`${A.R[id%30]} RPM / TPS ${A.T[Math.floor(id/30)]}% | Ban đầu ${Number.isFinite(comparison.before)?comparison.before.toFixed(2):'—'} ms | Sau tune ${Number.isFinite(comparison.after)?comparison.after.toFixed(2):'—'} ms | ${comparison.status} | Đang chạy ${Number.isFinite(f)?f.toFixed(2):'—'} ms | Map chính ${Number.isFinite(base?.[id])?base[id].toFixed(2):'—'} ms${r?.proposal!=null?' | Đề xuất '+(r.proposal/100).toFixed(2)+' ms':''}`);
  }
- const d=s?.diag;el('at338diag').textContent=d?`ATSTAT ${d.total} mẫu · ghép ${d.matched} · đủ lọc ${d.learned} · RTT ${d.rtt.toFixed(0)} ms · cách mẫu ${d.gap.toFixed(0)} ms · ECT ${d.ect.toFixed(1)}°C · ADC ${d.raw}/4095 · ECU gate ${d.ok} · ${d.why}${d.afr<10||d.afr>16?' · AFR ngoài 10–16: không ghi thử':''}${d.raw>=4085?' · PA0 gần trần ADC, đối chiếu Wideband':''}`:'Chưa thu thập. AFR LIVE chỉ là dữ liệu tức thời.';
- el('at334counts').textContent=`${measured} / ${proposals} / ${verified}`;el('at334trialcount').textContent=`${changed} / ${tested} / ${s?.pending.size||0}`;
- const mode=el('at334mode');mode.textContent=performance.now()<uncertainUntil?'RAM THỬ CHƯA XÁC NHẬN HỦY':s?.token?(s.running?'MULTI VISIT · RAM THỬ':'TẠM DỪNG · RAM THỬ'):s?.running?'CHỈ THU THẬP':s?.saved?'ĐÃ LƯU FRAM':s?'TẠM DỪNG':'CHƯA THU THẬP';mode.dataset.trial=!!s?.token;
- el('at334fuelheading').textContent=performance.now()<uncertainUntil?'Map chính tham chiếu · chờ xác nhận hủy thử':s?.token?'Map xăng đang chạy · RAM THỬ (ms)':benchUSB.connected?'Map xăng chính đã đọc (ms)':'Map xăng đã đọc · offline (ms)';
- const id=selected??liveNode;if(id!=null){const r=s?.records[id],obs=s?.observed[id],t=s?.target[id]??targets?.[id],f=s?.token?s.fuel[id]/100:base?.[id],a=r?.last;el('at334selected').textContent=`${A.R[id%30]} RPM · TPS ${A.T[Math.floor(id/30)]}%`;el('at333detail').textContent=`Mục tiêu ô ${Number.isFinite(t)?t.toFixed(2):'—'}${Number.isFinite(a?.target)?' / LIVE '+a.target.toFixed(2):''} | AFR cửa sổ gần nhất ${a?a.afr.toFixed(2):'—'} | AFR đã ghép ${obs?obs.afr.toFixed(2):'—'}${obs?.hold?' (chưa đủ điều kiện học)':''} | PW đo ${a?(a.pw/1000).toFixed(3):obs?(obs.pw/1000).toFixed(3):'—'} ms | Xăng chạy ${Number.isFinite(f)?f.toFixed(2):'—'} ms | Đề xuất ${r?.proposal!=null?(r.proposal/100).toFixed(2):'—'} ms | K ${a?(a.K/1000).toFixed(2):'—'} / dự kiến ${r?.refK?(r.refK/1000).toFixed(2):'—'} | AFR dự kiến ${r?.expected?r.expected.toFixed(2):'—'} | ${r?.count||0} cửa sổ · ${((s?.buckets[id]?.ms||0)/1000).toFixed(2)}/0,80 s · ${s?.buckets[id]?.visits.size||0} lượt · ${r?.neighbors||0} ô gần | ${r?.source==='trial'?'Dữ liệu đo RAM thử · ':''}${r?.reason||obs?.hold||'Chưa có dữ liệu xác minh'}`;}else{el('at334selected').textContent='Chạm ô để xem chi tiết';el('at333detail').textContent='Chưa có dữ liệu.';}
+ paintComparison(s,base);
+ const d=s?.diag;el('at338diag').textContent=d?`ATSTAT ${d.total} mẫu · ghép ${d.matched} · đủ lọc ${d.learned} · RTT ${d.rtt.toFixed(0)} ms · cách mẫu ${d.gap.toFixed(0)} ms · ECT ${d.ect.toFixed(1)}°C · ADC ${d.raw}/4095 · ECU gate ${d.ok} · ${d.why}${s?.pending.size?` · ĐANG XÁC MINH ${s.pending.values().next().value.good}/2, ${((performance.now()-s.pending.values().next().value.started)/1000).toFixed(1)}/30 giây`:''}${d.afr<10||d.afr>16?' · AFR ngoài 10–16: không chỉnh':''}${d.raw>=4085?' · PA0 gần trần ADC, đối chiếu Wideband':''}${s?.unsaved?.length?` · Đã chốt RAM ${s.ramSteps} bước; FRAM xác nhận ${s.savedSteps}, còn ${s.unsaved.length}`:''}`:'Chưa thu thập. AFR LIVE chỉ là dữ liệu tức thời.';
+ el('at334counts').textContent=`${measured} / ${proposals} / ${verified}`;el('at334trialcount').textContent=`${s?.savedCells.size||0} / ${s?.savedSteps||0} / ${(s?.pending.size||0)+(s?.unsaved?.length||0)}`;
+ const mode=el('at334mode');mode.textContent=s?.uncertain||performance.now()<uncertainUntil?'CẦN ĐỌC LẠI ECU':queuedReal?'CHỜ BẮT ĐẦU':s?.real?(s.running?(s.token?'AUTO TUNE · XÁC MINH':s.unsaved?.length?'AUTO TUNE · FRAM NỀN':'AUTO TUNE THẬT'):s.unsaved?.length?'TẠM DỪNG · FRAM NỀN':'AUTO TUNE · TẠM DỪNG'):s?.running?'CHỈ THU THẬP':s?'TẠM DỪNG':'CHƯA THU THẬP';mode.dataset.trial=!!s?.token;
+ el('at334fuelheading').textContent=s?.uncertain?'Chưa xác nhận trạng thái ECU':s?.token?'Map xăng đang chạy · xác minh 1 bước (ms)':benchUSB.connected?'Map xăng chính (ms)':'Map xăng đã đọc · offline (ms)';
+ const id=selected??liveNode;if(id!=null){const r=s?.records[id],obs=s?.observed[id],t=s?.target[id]??targets?.[id],f=s?.token?s.fuel[id]/100:base?.[id],a=r?.last;el('at334selected').textContent=`${A.R[id%30]} RPM · TPS ${A.T[Math.floor(id/30)]}%`;el('at333detail').textContent=`Mục tiêu ô ${Number.isFinite(t)?t.toFixed(2):'—'}${Number.isFinite(a?.target)?' / LIVE '+a.target.toFixed(2):''} | AFR cửa sổ gần nhất ${a?a.afr.toFixed(2):'—'} | AFR đã ghép ${obs?obs.afr.toFixed(2):'—'}${obs?.hold?' (chưa đủ điều kiện học)':''} | PW đo ${a?(a.pw/1000).toFixed(3):obs?(obs.pw/1000).toFixed(3):'—'} ms | Xăng chạy ${Number.isFinite(f)?f.toFixed(2):'—'} ms | Đề xuất ${r?.proposal!=null?(r.proposal/100).toFixed(2):'—'} ms | K ${a?(a.K/1000).toFixed(2):'—'} / dự kiến ${r?.refK?(r.refK/1000).toFixed(2):'—'} | AFR dự kiến ${r?.expected?r.expected.toFixed(2):'—'} | ${r?.count||0} cửa sổ · ${((s?.buckets[id]?.ms||0)/1000).toFixed(2)}/0,10 s · ${s?.buckets[id]?.visits.size||0} lượt · ${r?.neighbors||0} ô gần | ${s?.pending.has(id)?`BƯỚC ĐANG THỬ, CHƯA LƯU FRAM · ${(s.pending.get(id).good||0)}/2 xác minh · `:''}${s?.buckets[id]?.why?`Mẫu chưa ổn định: ${s.buckets[id].why} · `:''}${r?.source==='trial'?'Dữ liệu xác minh bước · ':''}${r?.reason||obs?.hold||'Chưa có dữ liệu xác minh'}`;}else{el('at334selected').textContent='Chạm ô để xem chi tiết';el('at333detail').textContent='Chưa có dữ liệu.';}
  ['raw0','raw5','afr0','afr5',...fields].forEach(n=>el('at333'+n).disabled=!!(s&&(s.running||s.token))||busy);
- el('at334read').disabled=busy||!!s?.running||!!s?.token;el('at333start').disabled=busy||!!s?.running||!!s?.uncertain;el('at333start').textContent=s&&!s.saved?'▶ Tiếp tục':'▶ Thu thập';el('at333stop').disabled=!s?.running||busy;el('at334try').disabled=busy||!s?.running||!!s?.token;el('at335unlock').disabled=busy||!s?.token||s.pending.has(selected??liveNode)||!s.locks.has(selected??liveNode);el('at334cancel').disabled=busy||!s?.token;el('at334save').disabled=busy||!s?.token||!changed||!!s.pending.size||tested!==changed;el('at334reset').disabled=busy||!!s?.token||!!s?.running;
+ el('at334read').disabled=busy||!!s?.running||!!s?.token;el('at333start').disabled=busy||!!s?.running||!!s?.uncertain||!!s?.real;el('at333start').textContent=s&&!s.saved?'▶ Tiếp tục':'▶ Thu thập';el('at333stop').disabled=!s?.running;el('at334try').disabled=queuedReal||!!s?.uncertain||!!(s?.real&&s.running)||!benchUSB.connected;el('at334try').textContent=s?.real&&!s.running?'▶ TIẾP TỤC AUTO TUNE':'▶ AUTO TUNE THẬT';el('at335unlock').disabled=busy||!s?.real||s.pending.has(selected??liveNode)||(!s.locks.has(selected??liveNode)&&!s.blocked.has(selected??liveNode));el('at334cancel').disabled=!s?.real||(!s.running&&!s.token);el('at334reset').disabled=busy||!!s?.token||!!s?.running;
  if(active())el('gridTools').style.display=view==='target'&&!s?.running&&!s?.token?'':'none';
 }
 function resetWindow(s){const visit=(s.history?.visit||0)+1;s.history=A.history();s.history.visit=visit;s.livePrev=null;}
 function clearCell(s,id){s.observed[id]=null;s.buckets[id]=A.bucket();s.candidates.delete(id);s.reached[id]=0;s.gen[id]++;}
 function resetEvidence(s){resetWindow(s);s.observed=Array(420).fill(null);s.rawLive=null;s.buckets=Array.from({length:420},A.bucket);s.candidates.clear();s.reached.fill(0);s.pending.clear();s.gen.fill(0);s.settleUntil.fill(0);}
 
-function newSession(c,p,m,seq){return {c,p,epoch:benchUSB._epoch,stopSeq:benchUSB._stopSeq,seq,original:m.fuel.slice(),fuel:m.fuel.slice(),target:m.target,records:Array(420).fill(null),observed:Array(420).fill(null),rawLive:null,diag:null,verified:new Set(),responseOK:new Set(),locks:new Map(),attempts:Array(420).fill(0),reached:Array(420).fill(0),history:A.history(),buckets:Array.from({length:420},A.bucket),candidates:new Map(),gen:Array(420).fill(0),settleUntil:Array(420).fill(0),livePrev:null,pending:new Map(),token:0,rev:0,keep:0,running:true,writes:0,saved:false};}
+function newSession(c,p,m,seq){return {c,p,epoch:benchUSB._epoch,stopSeq:benchUSB._stopSeq,seq,unsaved:[],nvPoll:0,nvLast:null,ramSteps:0,original:m.fuel.slice(),baseline:Object.freeze(m.fuel.slice()),fuel:m.fuel.slice(),real:false,savedCells:new Set(),savedSteps:0,blocked:new Set(),target:m.target,records:Array(420).fill(null),observed:Array(420).fill(null),rawLive:null,diag:null,verified:new Set(),responseOK:new Set(),locks:new Map(),attempts:Array(420).fill(0),reached:Array(420).fill(0),history:A.history(),buckets:Array.from({length:420},A.bucket),candidates:new Map(),gen:Array(420).fill(0),settleUntil:Array(420).fill(0),livePrev:null,pending:new Map(),token:0,rev:0,keep:0,running:true,writes:0,saved:false};}
 async function readBoth(){if(busy||session?.token||session?.running)return;busy=true;paint();try{if(!linkReady(true))throw Error('Kết nối ECU hoặc chờ thao tác khác kết thúc.');const p=state.profile;if(nvKnownChanges(p).length&&!await appConfirm('Đọc lại sẽ bỏ bản nháp AFR / xăng. Tiếp tục?'))return;nvBulkOperation=true;setUSBState();const epoch=benchUSB._epoch;for(const tab of ['afr','injVe']){const result=await benchUSB.readTab(p,tab,state.profiles[p]);if(benchUSB._epoch!==epoch||state.profile!==p)throw Error('Đổi phiên kết nối / profile.');state.profiles[p].maps[tab]=result.received.maps[tab];for(const row of result.rows)for(let i=row.start;i<row.start+row.count;i++){ecuSparseShadows.set(p+':'+i,result.rawCells[i]);if(ecuShadows.has(p))ecuShadows.get(p)[i]=result.rawCells[i];}nvReadTabComplete(p,tab);markTabsRead(p,[tab]);}session=null;uncertainUntil=0;state.history=[];state.redo=[];render();say('Đã đọc hai map thật. Mở Cài đặt để hiệu chuẩn rồi Thu thập.');}catch(e){say('ĐỌC CHƯA XÁC NHẬN: '+e.message);}finally{nvBulkOperation=false;busy=false;setUSBState();paint();}}
 function validSession(s){return benchUSB.connected&&benchUSB._epoch===s.epoch&&benchUSB._stopSeq===s.stopSeq&&state.profile===s.p;}
 async function start(){if(busy||session?.running)return;busy=true;paint();try{if(!linkReady(true))throw Error('ECU chưa kết nối / đang bận.');require334();const c=cfg(),p=state.profile,m=readMap(p),v=A.parse(await benchUSB.request('ATSTAT'));if(v.p!==p)throw Error('Chỉ thu thập profile đang chạy.');const q=(await benchUSB.request('ATSTATE')).match(/^ATSTATE (\d+) (\d+) (\d+)$/);if(!q||+q[3]!==v.seq)throw Error('Phiên RAM thay đổi; đọc lại.');if(session?.token&&(+q[1]!==session.token||+q[2]!==session.rev))throw Error('RAM thử đã hết hạn; hủy và đọc lại.');if(!session?.token&&+q[1])throw Error('ECU còn RAM thử; chờ hết hạn 10 giây rồi đọc lại.');
- const old=session;if(old?.uncertain)throw Error('Đọc lại 2 map để xác nhận trạng thái ECU trước phiên mới.');if(old&&!old.saved&&validSession(old)&&old.seq===v.seq&&old.original.every((x,i)=>x===m.fuel[i])&&old.target.every((x,i)=>x===m.target[i])&&JSON.stringify(old.c)===JSON.stringify(c)){old.running=true;resetWindow(old);session=old;}else {if(old?.token)throw Error('Map hoặc cấu hình đã thay đổi; hủy thử trước.');session=newSession(c,p,m,v.seq);selected=null;}
+ const old=session;if(old?.uncertain)throw Error('Đọc lại 2 map để xác nhận trạng thái ECU trước phiên mới.');if(old&&validSession(old)&&old.seq===v.seq&&old.original.every((x,i)=>x===m.fuel[i])&&old.target.every((x,i)=>x===m.target[i])&&JSON.stringify(old.c)===JSON.stringify(c)){old.running=true;resetWindow(old);session=old;}else {if(old?.token)throw Error('Map hoặc cấu hình đã thay đổi; hủy thử trước.');session=newSession(c,p,m,v.seq);selected=null;}
  if(view==='target'||view==='settings')setView('measured');say('Đang thu thập AFR/PW thật. Chưa tự ghi map chính.');}catch(e){say('CHƯA BẮT ĐẦU: '+e.message);}finally{busy=false;paint();}}
-function pause(){if(!session)return;session.running=false;resetWindow(session);say(session.token?'Tạm dừng học; giữ RAM thử khi còn kết nối. Có thể tiếp tục / hủy / lưu nếu đã xác minh.':'Tạm dừng thu thập; dữ liệu vẫn giữ để xem.');paint();}
-async function beginTrial(){const s=session;if(!s?.running||s.token||busy)return;if(!await appConfirm('BENCH/DYNO: Bật tự áp dụng từng bước đề xuất vào RAM thử. Map chính/FRAM không đổi. Hủy thử hoặc mất liên lạc 10 giây sẽ trở về map chính. Tiếp tục?'))return;busy=true;paint();try{if(!validSession(s)||!linkReady(true))throw Error('ECU đang bận / phiên thay đổi.');const n=await benchUSB.nvStatus();if(!benchUSB.nvClean(n)||n.ramSeq!==s.seq)throw Error('Map chính chưa đồng bộ FRAM hoặc sequence thay đổi.');const ack=(await benchUSB.request(`ATBEGIN ${s.p} ${s.seq} ${s.c.upBP} ${s.c.downBP}`)).match(/^OK ATBEGIN (\d+) (\d+) (\d+)$/);if(!ack||+ack[1]===0||+ack[2]!==s.c.upBP||+ack[3]!==s.c.downBP)throw Error('ECU chưa xác nhận RAM thử.');s.token=+ack[1];uncertainUntil=0;s.rev=0;s.keep=performance.now();resetEvidence(s);s.verified.clear();s.responseOK.clear();s.locks.clear();s.attempts.fill(0);s.fuel=s.original.slice();setView('split');say('RAM thử đã mở. Auto Tune chỉ áp dụng các ô đủ điều kiện, không lưu FRAM.');}catch(e){say('CHƯA MỞ THỬ: '+e.message);}finally{busy=false;paint();}}
-async function cancelTrial(message='Đã hủy thử; map chính không đổi.'){const s=session;if(!s)return;const token=s.token;s.running=false;resetWindow(s);if(token&&validSession(s)){try{if(await benchUSB.request(`ATCANCEL ${token}`)!=='OK ATCANCEL')throw Error('ACK');say(message);}catch(e){uncertainUntil=performance.now()+10000;s.uncertain=true;say('Chưa xác nhận hủy; ECU tự hết hạn RAM thử sau tối đa 10 giây không duy trì. Đọc lại map.');}}else {if(token){uncertainUntil=performance.now()+10000;s.uncertain=true;}say(token?'Mất phiên; RAM thử tự hết hạn nếu ECU còn chạy. Đọc lại map chính.':message);}s.token=0;resetEvidence(s);s.rev=0;s.verified.clear();s.responseOK.clear();s.locks.clear();s.attempts.fill(0);s.fuel=s.original.slice();s.records=Array(420).fill(null);paint();}
-async function cancelClick(){if(busy)return;busy=true;try{await cancelTrial();}finally{busy=false;paint();}}
-async function save(){const s=session;if(busy||!s?.token||s.pending.size)return;const changed=s.fuel.map((x,i)=>x!==s.original[i]?i:-1).filter(i=>i>=0);if(!changed.length||changed.some(i=>!s.verified.has(i)||s.locks.get(i)!=='locked'||!s.responseOK.has(i)))return;if(!await appConfirm(`Lưu ${changed.length} ô đã xác minh từ RAM thử vào bảng xăng chính và FRAM?`))return;busy=true;s.running=false;paint();let committed=false;try{if(!validSession(s)||!linkReady(true))throw Error('Phiên ECU thay đổi / đang bận.');nvBulkOperation=true;
- const expected=(s.seq+changed.length)>>>0,ack=await benchUSB.request(`ATSAVE ${s.token} ${s.rev}`);if(ack!==`OK ATSAVE ${expected}`)throw Error('ACK lưu chưa khớp; đọc lại map chính và NVSTAT, không gửi lại.');committed=true;s.token=0;s.seq=expected;s.pending.clear();
- for(const i of changed){if(await benchUSB.readCell(s.p,i)!==s.fuel[i])throw Error('Đọc lại map chính không khớp ô '+i);}
- for(const i of changed){state.profiles[s.p].maps.injVe[Math.floor(i/30)][i%30]=s.fuel[i]/100;confirmRamShadow(s.p,i,s.fuel[i]);}
- s.original=s.fuel.slice();say('Map chính đã đọc lại đúng. Đang lưu FRAM…');paintFramStatus(null,'Auto Tune: đang xác nhận lưu FRAM.');const nv=await benchUSB.nvCheckpoint();if(!benchUSB.nvClean(nv)||nv.ramSeq!==expected)throw Error('Chưa xác nhận FRAM.');s.saved=true;paintFramStatus(nv);say(`ĐÃ LƯU ${changed.length} ô vào bảng xăng chính + FRAM #${nv.savedSeq}.`);
- }catch(e){uncertainUntil=performance.now()+10000;s.uncertain=true;s.token=0;s.running=false;s.saved=false;s.pending.clear();s.verified.clear();say('LƯU CHƯA XÁC NHẬN: '+e.message+' '+(committed?'Map chính có thể đã đổi.':'RAM thử có thể còn hiệu lực tối đa 10 giây.')+' Đọc lại 2 map và NVSTAT.');}finally{nvBulkOperation=false;busy=false;setUSBState();paint();}}
-// Locking is distinct from measuring and from validating the last RAM edit.
-// All saves require both convergence and cross-cell evidence, not just a good AFR.
-function refreshLocks(s){
- for(const [id,status] of s.locks){if(status==='review'||s.pending.has(id))continue;const r=s.records[id];if(!r?.last)continue;
-  const n=A.node(r.last.rpm,r.last.tps);if(!n||n.id!==id){s.locks.set(id,'review');s.verified.delete(id);continue;}
-  const p=A.spatial(s.records,n,r.last,s.c.threshold);r.neighbors=p.count||0;r.refK=p.K;r.expected=p.expected;
-  if(p.suspect){s.locks.set(id,'review');s.verified.delete(id);r.suspect=true;r.reason=p.reason;continue;}
-  if(Math.abs(r.last.afr-r.last.target)>s.c.deadband+1e-9){s.locks.set(id,'review');s.verified.delete(id);r.reason='AFR lệch sau khi quay lại; mở khóa để canh lại';continue;}
-  const changed=s.fuel[id]!==s.original[id],ready=!!p.K&&r.count>=2&&(!changed||s.responseOK.has(id));
-  s.locks.set(id,ready?'locked':'provisional');r.status=ready?'locked':'provisional';r.reason=ready?'Đã khóa và xác minh chéo AFR/PW':'Đã khóa tạm, chờ xác minh lân cận';r.suspect=false;
-  if(ready)s.verified.add(id);else s.verified.delete(id);
+function pause(){queuedReal=false;clearTimeout(queueTimer);const s=session;if(!s)return;s.running=false;resetWindow(s);say(s.real?'Đã yêu cầu tạm dừng; giữ các bước đã lưu FRAM.':'Tạm dừng thu thập; dữ liệu vẫn giữ để xem.');paint();if(s.token&&!busy)void finishPause(s);}
+async function finishPause(s){if(busy||session!==s||!s.token)return;busy=true;try{await rollbackStep(s,'Tạm dừng; đã hoàn tác riêng bước chưa xác minh.');}catch(e){stopUncertain(s,e);}finally{busy=false;paint();}}
+function requestReal(){if(queuedReal||session?.uncertain||session?.real&&session.running)return;queuedReal=true;say('Đã nhận lệnh Auto Tune thật; chờ lượt đọc đang chạy.');paint();void drainReal();}
+async function drainReal(){if(!queuedReal)return;if(session?.real&&session.running){queuedReal=false;paint();return;}if(!active()||document.hidden){queuedReal=false;paint();return;}if(busy||previewBusy||!linkReady()){if(!benchUSB.connected){queuedReal=false;say('Chưa kết nối ECU.');paint();return;}queueTimer=setTimeout(drainReal,80);return;}
+ queuedReal=false;busy=true;paint();try{require334();let cap;try{cap=await benchUSB.request('ATPIPE');}catch(e){throw Error('BIN ECU chưa hỗ trợ ATPIPE; phải nạp BIN AUTOTUNE PIPELINED mới. '+e.message);}if(cap!=='ATPIPE 1 RAM_COMMIT FRAM_BACKGROUND'&&cap!=='ATPIPE 1 RAM_COMMIT FRAM_BACKGROUND UP10'&&cap!=='ATPIPE 1 RAM_COMMIT FRAM_BACKGROUND UP10 DOWN10')throw Error('Phải nạp BIN AUTOTUNE PIPELINED mới để dùng lưu FRAM nền; BIN DEAD1 cũ không hỗ trợ.');if(Number(el('at333up').value)>3&&cap!=='ATPIPE 1 RAM_COMMIT FRAM_BACKGROUND UP10'&&cap!=='ATPIPE 1 RAM_COMMIT FRAM_BACKGROUND UP10 DOWN10')throw Error('Mức tăng >3%/lần cần BIN hỗ trợ UP10 đi kèm.');if(Number(el('at333down').value)>2&&cap!=='ATPIPE 1 RAM_COMMIT FRAM_BACKGROUND UP10 DOWN10')throw Error('Mức giảm >2%/lần cần BIN AUTOTUNE PIPELINED UPDOWN10 đi kèm.');if(!await appConfirm('BENCH/DYNO: AUTO TUNE THẬT sẽ tự áp dụng, xác minh và lưu từng bước vào map xăng chính + FRAM. Hãy sao lưu map gốc, hiệu chuẩn Wideband và chỉ chạy trên bàn thử/dyno. Giữ nguyên giới hạn an toàn 720°. Tiếp tục?'))return;
+ const c=cfg(),p=state.profile,m=readMap(p),v=A.parse(await benchUSB.request('ATSTAT'));if(v.p!==p)throw Error('Chọn đúng profile ECU đang chạy.');if(!v.mode)throw Error('Cần RUN 720° (Auto Tune chưa hỗ trợ 360° hoặc đang đề).');
+ const q=await benchUSB.request('ATSTATE');if(q!==`ATSTATE 0 0 ${v.seq}`)throw Error('ECU còn phiên chưa kết thúc hoặc sequence thay đổi; đọc lại map.');const nv=await benchUSB.nvStatus();if(!benchUSB.nvClean(nv)||nv.ramSeq!==v.seq)throw Error('Map chưa đồng bộ FRAM; lưu và đọc lại trước.');
+ const old=session;if(old?.uncertain)throw Error('Đọc lại 2 map trước khi tiếp tục.');
+ if(old&&validSession(old)&&old.seq===v.seq&&old.original.every((x,i)=>x===m.fuel[i])&&old.target.every((x,i)=>x===m.target[i])){session=old;old.running=true;if(JSON.stringify(old.c)!==JSON.stringify(c)){old.c=c;resetEvidence(old);old.records.fill(null);old.verified.clear();old.locks.clear();}resetWindow(old);old.candidates.clear();}
+ else {session=newSession(c,p,m,v.seq);selected=null;}
+ session.real=true;session.running=true;setView('split');say('AUTO TUNE THẬT đang chạy; tự lưu từng bước đủ xác minh.');
+ }catch(e){say('CHƯA BẮT ĐẦU: '+e.message);}finally{busy=false;paint();}}
+function stopUncertain(s,e){s.running=false;s.uncertain=true;s.token=0;resetWindow(s);uncertainUntil=performance.now()+10000;say('DỪNG AN TOÀN: '+e.message+' · Không tự gửi lại lệnh ghi. Các bước đã xác nhận FRAM vẫn còn; đọc lại 2 map và NVSTAT.');}
+function pendingId(s){return s.pending.size?s.pending.keys().next().value:s.stageId;}
+async function rollbackStep(s,message,block=false){const id=pendingId(s);if(s.token){if(!validSession(s))throw Error('Mất phiên ECU, bước chưa xác minh sẽ tự hết hạn');if(await benchUSB.request(`ATCANCEL ${s.token}`)!=='OK ATCANCEL')throw Error('Chưa xác nhận hoàn tác');if(await benchUSB.request('ATSTATE')!==`ATSTATE 0 0 ${s.seq}`)throw Error('Trạng thái ECU sau hoàn tác chưa khớp');}
+ s.token=0;s.rev=0;s.stageId=null;s.commitReady=null;s.rollbackReason=null;s.rollbackBlock=false;
+ if(id!=null){s.fuel[id]=s.original[id];s.pending.delete(id);s.responseOK.delete(id);s.verified.delete(id);s.locks.delete(id);clearCell(s,id);s.records[id]=null;s.settleUntil[id]=performance.now()+Math.max(2000,s.c.settle);if(block){s.blocked.add(id);s.locks.set(id,'review');}}
+ resetWindow(s);say(message);}
+function seqReached(saved,seq){return ((saved-seq)>>>0)<0x80000000;}
+async function pollFram(s,force=false){
+ if(!s||!s.unsaved.length||!validSession(s))return;
+ const now=performance.now();if(!force&&now-s.nvPoll<800)return;s.nvPoll=now;
+ const nv=await benchUSB.nvStatus();
+ if(!nv.healthy||nv.error||nv.ramSeq!==s.seq)throw Error('FRAM không sẵn sàng hoặc sequence RAM đã thay đổi. Đọc NVSTAT, không ghi tiếp.');
+ s.nvLast=nv;
+ let confirmed=0;
+ while(s.unsaved.length&&seqReached(nv.savedSeq,s.unsaved[0].seq)){
+  const item=s.unsaved.shift();s.savedSteps++;s.savedCells.add(item.id);confirmed++;
+ }
+ if(confirmed){s.saved=true;paintFramStatus(nv);say(`FRAM XÁC NHẬN ${confirmed} bước · tổng ${s.savedSteps} bước đã lưu vĩnh viễn · ${s.unsaved.length} bước RAM còn chờ.`);}
+ if(s.unsaved.length&&now-s.unsaved[0].at>30000){
+  say(`FRAM CHẬM ${(now-s.unsaved[0].at)/1000|0} giây · ${s.unsaved.length} bước đang ở RAM, tự ngừng ghi mới cho đến khi FRAM theo kịp.`);
  }
 }
-function unlockCell(){const s=session,id=selected??liveNode;if(busy||!s?.token||s.pending.has(id)||!s.locks.has(id))return;s.locks.delete(id);s.verified.delete(id);s.records[id]=null;s.attempts[id]=0;clearCell(s,id);resetWindow(s);say('Đã mở khóa ô '+A.R[id%30]+' RPM / TPS '+A.T[Math.floor(id/30)]+'%; canh lại khi giữ ga.');paint();}
-function decision(s,x,n){return A.decide({v:x,n,records:s.records,target:x.target,old:s.fuel[n.id],original:s.original[n.id],gain:s.c.gain,threshold:s.c.threshold,attempts:s.attempts[n.id],upBP:s.c.upBP,downBP:s.c.downBP,deadband:s.c.deadband});}
-function measuredWindow(s,x,n){const id=n.id,old=s.fuel[id],pending=s.pending.get(id);
- if(pending){const q=A.response(pending.v,x,n);if(q.wait){say(q.reason+' · ô '+A.R[n.j]+'/'+A.T[n.i]+'%');return;}
-  if(!q.ok||Math.sign(x.eff-pending.v.eff)!==Math.sign(pending.delta)){if(++pending.attempts>=2)throw Error((q.ok?'PW không đổi đúng chiều':q.reason)+'; hủy RAM thử.');say('Chờ đo lại phản hồi của ô '+A.R[n.j]);return;}
-  s.pending.delete(id);s.responseOK.add(id);
+async function commitReal(s,id,x){const pending=s.pending.get(id);if(!pending||pending.good<2||s.pending.size!==1||s.stageId!==id||!s.token||!s.running||!active()||document.hidden||!validSession(s))return;
+ const old=s.original[id],next=s.fuel[id],expected=(s.seq+1)>>>0;if(next===old||s.fuel.some((v,i)=>i!==id&&v!==s.original[i]))throw Error('Phạm vi ghi bước tự động không hợp lệ');
+ s.saving={id,previous:old,value:next};
+ nvBulkOperation=true;try{
+  // The ATPIPE firmware accepts this RAM commit even if a previous FRAM
+  // copy-on-write transaction is active. This is NOT a durable-save ACK.
+  const ack=await benchUSB.request(`ATSAVE ${s.token} ${s.rev}`);
+  if(ack!==`OK ATSAVE ${expected}`)throw Error('ATSAVE chưa xác nhận map RAM / phiên hết hạn: '+ack+'. Đọc ATSTATE và NVSTAT.');
+  s.token=0;s.rev=0;s.seq=expected;s.stageId=null;s.commitReady=null;s.pending.delete(id);
+  if(!validSession(s))throw Error('Đổi phiên khi ghi RAM; trạng thái chưa chắc chắn.');
+  // The exact ATSAVE ACK proves the RAM commit; avoid redundant CELLGET and
+  // blocking NVCHECKSTEP. A background NVSTAT poll confirms durability.
+  state.profiles[s.p].maps.injVe[Math.floor(id/30)][id%30]=next/100;confirmRamShadow(s.p,id,next);s.original[id]=next;
+  s.ramSteps++;s.unsaved.push({id,previous:old,value:next,seq:expected,at:performance.now()});
+  s.saving=null;s.responseOK.add(id);clearCell(s,id);s.records[id]=null;resetWindow(s);s.settleUntil[id]=performance.now()+s.c.settle;
+  say(`MAP RAM ĐÃ ÁP DỤNG ${old/100} → ${next/100} ms · FRAM đang tự lưu nền (${s.unsaved.length} bước chờ); tiếp tục đo AFR.`);
+ }finally{nvBulkOperation=false;}
+}
+function unlockCell(){const s=session,id=selected??liveNode;if(busy||!s?.real||id==null||s.pending.has(id)||s.unsaved?.some(q=>q.id===id)||(!s.locks.has(id)&&!s.blocked.has(id)))return;s.blocked.delete(id);s.locks.delete(id);s.verified.delete(id);s.records[id]=null;clearCell(s,id);resetWindow(s);say('Đã mở ô để đo lại; tiếp tục từng bước trong giới hạn an toàn ECU.');paint();}
+
+function decision(s,x,n){return A.decide({v:x,n,records:s.records,target:x.target,old:s.fuel[n.id],original:s.baseline[n.id],gain:s.c.gain,threshold:s.c.threshold,attempts:s.attempts[n.id],upBP:s.c.upBP,downBP:s.c.downBP,deadband:s.c.deadband});}
+function measuredWindow(s,x,n){const id=n.id,pending=s.pending.get(id);
+ if(pending){const q=A.response(pending.v,x,n),improved=Math.abs(x.afr-x.target)<Math.abs(pending.v.afr-pending.v.target)-.02||Math.abs(x.afr-x.target)<=s.c.deadband;
+  if(q.wait){say(q.reason+' \u00b7 ch\u1edd x\u00e1c minh b\u01b0\u1edbc \u0111ang ch\u1ea1y');return;}
+  const unsafe=q.unsafe||!x.mode||x.afr<10||x.afr>16||x.rpm<1000||x.rpm>10000||x.tps>60||(Math.sign(x.eff-pending.v.eff)!==Math.sign(pending.delta)&&Math.abs(x.eff-pending.v.eff)>30);
+  if(unsafe){pending.good=0;pending.soft=0;pending.lastGood=null;s.commitReady=null;
+   if(++pending.bad>=3){s.rollbackReason='Ph\u1ea3n h\u1ed3i b\u1ea5t th\u01b0\u1eddng l\u1eb7p l\u1ea1i 3 c\u1eeda s\u1ed5; ho\u00e0n t\u00e1c b\u01b0\u1edbc v\u00e0 gi\u1eef \u00f4 \u0111\u1ec3 ki\u1ec3m tra.';s.rollbackBlock=true;}
+   else say('Ch\u1edd \u0111\u1ed1i chi\u1ebfu ph\u1ea3n h\u1ed3i b\u1ea5t th\u01b0\u1eddng '+pending.bad+'/3: '+(q.reason||p.reason));return;}
+  if(!q.ok||!improved||Math.sign(x.eff-pending.v.eff)!==Math.sign(pending.delta)){
+   pending.good=0;pending.bad=0;pending.lastGood=null;s.commitReady=null;pending.soft=(pending.soft||0)+1;
+   if(pending.soft>=3){s.rollbackReason='Ch\u01b0a \u0111\u1ee7 b\u1eb1ng ch\u1ee9ng ph\u1ea3n h\u1ed3i; ho\u00e0n t\u00e1c ri\u00eang b\u01b0\u1edbc, t\u1ef1 \u0111o v\u00e0 canh l\u1ea1i (kh\u00f4ng kh\u00f3a \u00f4).';s.rollbackBlock=false;}
+   else say('Ch\u1edd \u0111o l\u1ea1i '+pending.soft+'/3: '+(q.reason||'AFR ch\u01b0a g\u1ea7n m\u1ee5c ti\u00eau h\u01a1n'));return;}
+  if(pending.lastGood&&(!A.comparable(pending.lastGood,x,n)||Math.abs(pending.lastGood.afr-x.afr)>.35))pending.good=0;
+  pending.lastGood=x;pending.good++;pending.bad=0;pending.soft=0;if(pending.good>=2)s.commitReady={id,x};else say('X\u00e1c minh b\u01b0\u1edbc 1/2; ch\u1edd c\u1eeda s\u1ed5 AFR/PW ti\u1ebfp theo.');return;
  }
  const previous=s.records[id],same=previous?.gen===x.gen&&x.ms-previous.last.ms<=A.MV.maxAge&&A.comparable(previous.last,x,n)&&previous.last.base===x.base,rec=A.record(x,same?previous:null);if(rec.count<2)s.reached[id]=0;rec.gen=x.gen;s.records[id]=rec;
- const d=decision(s,x,n);rec.suspect=!!d.suspect||(!!rec.suspect&&!d.K);rec.neighbors=d.count||0;rec.refK=d.K;rec.expected=d.expected;rec.source=s.token?'trial':'main';rec.reason=d.reason;rec.status=rec.count<2?'sample':d.suspect?'anomaly':d.limit?'limit':d.action==='WRITE'?'proposal':d.action==='OK'?'verified':'waiting';rec.proposal=d.action==='WRITE'&&rec.count>=2?d.next:null;
- if(s.token&&s.locks.has(id)){
-  if(d.suspect||Math.abs(x.afr-x.target)>s.c.deadband+1e-9){s.locks.set(id,'review');s.verified.delete(id);s.reached[id]=0;rec.reason=d.suspect?d.reason:'AFR lệch mục tiêu; chọn Mở khóa ô nếu muốn canh lại';}
-  else if(++s.reached[id]>=2&&rec.count>=2)s.locks.set(id,'provisional');refreshLocks(s);say(s.locks.get(id)==='locked'?'Ô đã khóa xác minh.':s.locks.get(id)==='review'?rec.reason:'Ô khóa tạm / chờ lân cận.');return;
- }
- refreshLocks(s);s.candidates.delete(id);
- if(d.suspect||rec.suspect){s.reached[id]=0;say('HOLD: '+rec.reason);return;}
- if(d.action==='OK'){
-  s.reached[id]++;
-  if(s.token&&s.reached[id]>=2&&rec.count>=2&&(old===s.original[id]||s.responseOK.has(id))&&x.mode&&x.rpm>=1000&&x.rpm<=10000&&x.tps<=60&&x.afr>=10&&x.afr<=16){s.locks.set(id,'provisional');refreshLocks(s);say(s.locks.get(id)==='locked'?'ĐÃ KHÓA XÁC MINH - chuyển ga.':'ĐÃ KHÓA TẠM - chuyển ga, chờ lân cận.');}
-  else say(`AFR đạt mục tiêu: ${Math.min(s.reached[id],2)}/2 cửa sổ.`);return;
- }
- s.reached[id]=0;
- if(d.action==='WRITE'&&rec.count>=2){s.candidates.set(id,x);say(`Ô ${A.R[n.j]}/${A.T[n.i]}% đủ dữ liệu; chờ đúng vùng để thử.`);}else say(d.reason+(rec.count<2?' - cần hai cửa sổ lặp lại.':''));
+ const d=decision(s,x,n);rec.suspect=false;rec.neighbors=d.count||0;rec.refK=d.K;rec.expected=d.expected;rec.source='main';rec.reason=d.reason;rec.status=rec.count<2?'sample':d.limit?'limit':d.action==='WRITE'?'proposal':d.action==='OK'?'verified':'waiting';rec.proposal=d.action==='WRITE'&&rec.count>=2?d.next:null;
+ s.candidates.delete(id);
+ if(s.blocked.has(id)){rec.status='review';rec.reason='Ô cần kiểm tra phản hồi; mở khóa thủ công để đo lại.';return;}
+ if(d.action==='OK'){s.reached[id]++;if(s.real&&s.reached[id]>=2&&rec.count>=2&&x.mode&&x.rpm>=1000&&x.rpm<=10000&&x.tps<=60&&x.afr>=10&&x.afr<=16){s.locks.set(id,d.K?'locked':'provisional');if(d.K)s.verified.add(id);say('Ô đạt AFR mục tiêu; tiếp tục thu thập ô khác.');}else say(`AFR đạt mục tiêu: ${Math.min(s.reached[id],2)}/2 cửa sổ.`);return;}
+ s.reached[id]=0;if(rec.count>=2){s.locks.delete(id);s.verified.delete(id);}
+ if(d.action==='WRITE'&&rec.count>=2){s.candidates.set(id,x);say(`Ô ${A.R[n.j]}/${A.T[n.i]}% đủ dữ liệu; chờ điều kiện chỉnh.`);}else say(d.reason+(rec.count<2?' - cần hai cửa sổ lặp lại.':''));
 }
-async function tick(){const s=session;if(!s||busy||!s.running&&!s.token){if(!busy)await previewTick();if(active()&&s&&performance.now()-last>1000){last=performance.now();paint();}return;}const now=performance.now();if(now-last<100)return;
- if(!validSession(s)){if(s.token)uncertainUntil=performance.now()+10000;s.uncertain=true;s.running=false;s.token=0;resetEvidence(s);s.verified.clear();s.locks.clear();say('DỪNG: đổi kết nối/profile. RAM thử tự hết hạn; đọc lại 2 map.');paint();return;}
- if(!active()||document.hidden){s.running=false;resetWindow(s);return;}
+async function tick(){const s=session;
+ if(s&&!busy&&!s.running&&!s.token&&s.unsaved?.length&&active()&&!document.hidden&&linkReady()){
+  busy=true;try{await pollFram(s);}catch(e){stopUncertain(s,e);}finally{busy=false;paint();}return;
+ }
+ if(!s||busy||!s.running&&!s.token){if(!busy)await previewTick();if(active()&&s&&performance.now()-last>1000){last=performance.now();paint();}return;}const now=performance.now();if(now-last<100)return;
+ if(!validSession(s)){stopUncertain(s,Error('Đổi kết nối/profile'));paint();return;}
+ if(!active()||document.hidden){s.running=false;resetWindow(s);}
+ if(!s.running&&s.token){await finishPause(s);return;}if(queuedReal||!s.running)return;
  if(!linkReady())return;busy=true;last=now;
  try{const m=readMap(s.p);if(m.fuel.some((x,i)=>x!==s.original[i])||m.target.some((x,i)=>x!==s.target[i]))throw Error('Map chính thay đổi ngoài Auto Tune.');
- if(s.token&&now-s.keep>1800){if(await benchUSB.request(`ATKEEP ${s.token} ${s.rev}`)!=='OK ATKEEP')throw Error('RAM thử không còn hiệu lực.');s.keep=performance.now();}
+ if(s.token&&now-s.keep>1300){let keep;try{keep=await benchUSB.request(`ATKEEP ${s.token} ${s.rev}`);}catch(e){if(!String(e.message).includes('ERR ATKEEP_EXPIRED'))throw e;keep='ERR ATKEEP_EXPIRED';}if(keep!=='OK ATKEEP'){if(keep!=='ERR ATKEEP_EXPIRED'||await benchUSB.request('ATSTATE')!==`ATSTATE 0 0 ${s.seq}`)throw Error('Phiên xác minh không rõ trạng thái');s.token=0;await rollbackStep(s,'Bước chưa xác minh đã hết hạn; các ô đã lưu vẫn giữ, tiếp tục canh.');return;}s.keep=performance.now();}
+ if(s.token&&s.pending.size&&now-s.pending.values().next().value.started>30000){await rollbackStep(s,'Quá 30 giây chưa xác minh; hoàn tác bước chưa lưu, tiếp tục canh.');return;}
  if(!s.running)return;
+ if(!s.token&&s.unsaved?.length)await pollFram(s);
  const started=performance.now(),v=A.parse(await benchUSB.request('ATSTAT')),ms=performance.now();if(!validSession(s)||!active()||!s.running)return;if(v.seq!==s.seq||v.p!==s.p)throw Error('RAM sequence/profile thay đổi.');
  const n=A.node(v.rpm,v.tps);v.id=n?.id??-1;v.gen=s.gen[v.id];v.afr=A.calibrate(v.raw,s.c);v.eff=v.pw-s.c.dead;v.ms=ms;v.target=A.cellValue(s.target,v.rpm,v.tps);liveNode=n?.id??null;
  el('at334rpm').textContent=v.rpm+' / '+v.tps.toFixed(1)+'%';const usable=v.raw<=4095&&v.age<=100000&&Number.isFinite(v.afr);el('at334afr').textContent=usable?v.afr.toFixed(2):'—';el('at334target').textContent=n?v.target.toFixed(2):'—';el('at334pw').textContent=(v.pw/1000).toFixed(3);s.lastLive=ms;rememberPreview(v);
@@ -8057,6 +8364,7 @@ async function tick(){const s=session;if(!s||busy||!s.running&&!s.token){if(!bus
  if(!v.ok)holds.push('ECU gate=0 (điều kiện vận hành / AE / dữ liệu plan / cảm biến nguồn)');
  if(v.eff<=100||v.base<100)holds.push('PW hiệu dụng/base quá nhỏ');
  if(v.rpm<1000||v.rpm>11500)holds.push('RPM ngoài 1000–11500');
+ if(s.real&&(!v.mode||v.rpm>10000||v.tps>60||!usable||v.afr<10||v.afr>16))holds.push('Ngoài điều kiện canh 720° / RPM / TPS / AFR');
  if(v.ect<70)holds.push('ECT dưới 70°C');
  if(!n||v.base!==s.fuel[n.id]*10)holds.push('Base PW chưa khớp ô map');
  if(n&&ms<s.settleUntil[n.id])holds.push('Chờ ổn định sau chỉnh');
@@ -8071,47 +8379,60 @@ async function tick(){const s=session;if(!s||busy||!s.running&&!s.token){if(!bus
  for(const a of samples){const k=a.id;if(a.gen!==s.gen[k]||a.base!==s.fuel[k]*10||a.ms<s.settleUntil[k])continue;
   const nn=A.node(a.rpm,a.tps);if(!nn||nn.id!==k)continue;
   const candidate=s.candidates.get(k);
-  if(candidate&&(!A.comparable(candidate,a,nn)||Math.abs(a.K/candidate.K-1)>.05||Math.abs(a.afr-candidate.afr)>.35)){
+  if(candidate&&(!A.comparable(candidate,a,nn)||Math.abs(a.afr-candidate.afr)>.35)){
    s.candidates.delete(k);s.buckets[k]=A.bucket();s.reached[k]=0;
    if(s.records[k]){s.records[k].count=0;s.records[k].proposal=null;s.records[k].status='waiting';s.records[k].reason='Mẫu mới không phù hợp đề xuất cũ; thu thập lại.';}
   }
   const x=A.accumulate(s.buckets[k],a,nn);if(x)measuredWindow(s,x,nn);
  }
  if(!samples.length)say(s.history.observed.length?'Đã ghi AFR đo, chưa đủ điều kiện canh: '+diag.why:'CHỜ ghép AFR: '+diag.why);
- else if(!s.candidates.has(v.id)&&!s.locks.has(v.id)){const b=s.buckets[v.id];if(b?.items.length)say(`Tích lũy ô ${A.R[n.j]}/${A.T[n.i]}%: ${(b.ms/1000).toFixed(2)}/0,80 s · ${b.visits.size} lượt · chờ ${s.pending.size} ô phản hồi.`);}
- if(!s.token||!v.valid||!n||s.pending.has(n.id)||s.locks.has(n.id)||s.pending.size>=A.MV.maxPending)return;
+ else if(!s.candidates.has(v.id)&&!s.locks.has(v.id)){const b=s.buckets[v.id];if(b?.items.length){
+  const trial=s.pending.get(v.id),age=trial?((ms-trial.started)/1000).toFixed(1):null;
+  const extra=b.why?` · Chưa ổn định: ${b.why}`:'';
+  say(`Tích lũy ô ${A.R[n.j]}/${A.T[n.i]}%: ${(b.ms/1000).toFixed(2)}/0,10 s · ${b.visits.size} lượt${trial?` · XÁC MINH ${trial.good}/2, ${age}/30 giây`:` · chờ ${s.pending.size} ô phản hồi`}${extra}`);
+ }}
+ if(s.token){if(s.rollbackReason){await rollbackStep(s,s.rollbackReason,!!s.rollbackBlock);return;}if(s.commitReady){await commitReal(s,s.commitReady.id,s.commitReady.x);return;}return;}
+ if(!s.real||!v.valid||!n||s.blocked.has(n.id)||s.locks.has(n.id)||s.pending.size)return;
+ if(s.unsaved.length>=4){say(`FRAM đang ghi nền ${s.unsaved.length} bước; thu thập AFR vẫn tiếp tục, tạm giữ bước ghi mới.`);return;}
  const x=s.candidates.get(n.id);if(!x)return;
  if(ms-x.ms>A.MV.maxAge||x.gen!==s.gen[n.id]||x.base!==v.base){s.candidates.delete(n.id);return;}
  // Only write while the *current* ECU cell matches the accumulated emission cell.
  // Current live conditions must match the measured conditions; AFR can be delayed.
  if(!prior?.valid||prior.id!==n.id||prior.gen!==v.gen||ms-prior.ms>A.MV.maxGap||!A.comparable(v,prior,n)||!A.comparable(v,x,n)||!usable||!v.mode||v.rpm<1000||v.rpm>10000||v.tps>60||v.afr<10||v.afr>16||x.afr<10||x.afr>16)return;
- const d=decision(s,x,n),old=s.fuel[n.id];if(d.action!=='WRITE'||d.suspect){s.candidates.delete(n.id);say(d.reason);return;}
+ const d=decision(s,x,n),old=s.fuel[n.id];if(d.action!=='WRITE'){s.candidates.delete(n.id);say(d.reason);return;}
  if(!validSession(s)||!s.running||!active()||document.hidden||performance.now()-started>250||redleoMap1Busy()||state.editing)return;
- nvBulkOperation=true;try{const rev=(s.rev+1)>>>0;let ack;
+ nvBulkOperation=true;try{
+  if(s.unsaved.length>=4){say('Chờ tối đa 4 bước FRAM ghi nền.');return;}
+  if(!validSession(s)||!s.running||!active()||document.hidden)return;
+  let begin;try{begin=await benchUSB.request(`ATBEGIN ${s.p} ${s.seq} ${s.c.upBP} ${s.c.downBP}`);}catch(e){if(!String(e.message).includes('ERR ATBEGIN_HOLD'))throw e;if(await benchUSB.request('ATSTATE')!==`ATSTATE 0 0 ${s.seq}`)throw Error('ATBEGIN chưa xác nhận');say('ECU đang bận, chờ bước mới.');return;}
+  const b=begin.match(/^OK ATBEGIN (\d+) (\d+) (\d+)$/);if(!b||+b[1]===0||+b[2]!==s.c.upBP||+b[3]!==s.c.downBP)throw Error('ACK ATBEGIN không khớp');s.token=+b[1];s.rev=0;s.keep=performance.now();s.stageId=n.id;
+  if(!validSession(s)||!s.running||!active()||document.hidden||performance.now()-started>450){await rollbackStep(s,'Điều kiện mẫu đã thay đổi; chờ mẫu mới.');return;}
+  const rev=(s.rev+1)>>>0;let ack;
   try{ack=await benchUSB.request(`ATTRY ${s.token} ${s.rev} ${s.p} ${s.seq} ${v.stamp} ${n.id} ${old} ${d.next}`);}catch(e){if(!String(e.message).includes('ERR ATTRY_HOLD_OR_CONFLICT'))throw e;ack='ERR ATTRY_HOLD_OR_CONFLICT';}
   if(ack==='ERR ATTRY_HOLD_OR_CONFLICT'){
    // A cell can move during transit. Continue only after confirming no edit took place.
    const q=await benchUSB.request('ATSTATE');if(q!==`ATSTATE ${s.token} ${s.rev} ${s.seq}`||await benchUSB.request(`ATCELL ${s.token} ${n.id}`)!==`ATCELL ${n.id} ${old}`)throw Error('Trạng thái RAM thử thay đổi.');
-   s.candidates.delete(n.id);say('ECU từ chối bước thử (đổi ô / giới hạn); cần mẫu mới.');return;
+   await rollbackStep(s,'ECU giữ bảo vệ (đổi ô / giới hạn); tiếp tục thu thập.');return;
   }
   if(ack!==`OK ATTRY ${s.p} ${n.id} ${d.next} ${rev}`)throw Error('ACK RAM thử không khớp.');s.rev=rev;
-  if(await benchUSB.request(`ATCELL ${s.token} ${n.id}`)!==`ATCELL ${n.id} ${d.next}`)throw Error('Đọc lại RAM thử không khớp.');
-  s.fuel[n.id]=d.next;s.writes++;s.attempts[n.id]++;s.keep=performance.now();s.verified.delete(n.id);s.responseOK.delete(n.id);s.pending.set(n.id,{v:x,delta:d.next-old,attempts:0});clearCell(s,n.id);s.records[n.id].status='pending';s.records[n.id].count=0;s.records[n.id].reason='Đã ghi RAM thử; chờ phản hồi tại ô này';s.records[n.id].proposal=null;s.settleUntil[n.id]=performance.now()+s.c.settle;say('Đã thử ô '+A.R[n.j]+'/'+A.T[n.i]+'% · chờ phản hồi riêng; có thể chuyển ô.');
+  // ATTRY's exact profile/index/value/revision ACK already proves CAS RAM
+  // publication; a second ATCELL round trip adds no stronger guarantee.
+  s.fuel[n.id]=d.next;s.writes++;s.attempts[n.id]++;s.keep=performance.now();s.verified.delete(n.id);s.responseOK.delete(n.id);s.pending.set(n.id,{v:x,delta:d.next-old,good:0,bad:0,soft:0,lastGood:null,started:performance.now()});clearCell(s,n.id);s.records[n.id].status='pending';s.records[n.id].count=0;s.records[n.id].reason='Đã áp dụng bước vào RAM chạy; chờ 2 cửa sổ xác minh trước khi tự lưu';s.records[n.id].proposal=null;s.settleUntil[n.id]=performance.now()+s.c.settle;say('Đang chỉnh ô '+A.R[n.j]+'/'+A.T[n.i]+'% · giữ ga để xác minh và tự lưu FRAM.');
  }finally{nvBulkOperation=false;}
- }catch(e){await cancelTrial('DỪNG: '+e.message+' - Map chính không đổi.');}finally{busy=false;paint();}}
+ }catch(e){stopUncertain(s,e);}finally{busy=false;paint();if(!s.running&&s.token)void finishPause(s);}}
 for(const b of root.querySelectorAll('[data-atview]'))b.onclick=()=>setView(b.dataset.atview);
-el('at335unlock').onclick=unlockCell;el('at334read').onclick=readBoth;el('at333start').onclick=start;el('at333stop').onclick=pause;el('at334try').onclick=beginTrial;el('at334cancel').onclick=cancelClick;el('at334save').onclick=save;el('at334reset').onclick=()=>{if(!busy&&!session?.running&&!session?.token){session=null;selected=liveNode=null;say('Đã xóa dữ liệu phiên; map chính không đổi.');paint();}};
+el('at335unlock').onclick=unlockCell;el('at334read').onclick=readBoth;el('at333start').onclick=start;el('at333stop').onclick=pause;el('at334try').onclick=requestReal;el('at334cancel').onclick=pause;el('at334reset').onclick=()=>{if(!busy&&!session?.running&&!session?.token){session=null;selected=liveNode=null;say('Đã xóa dữ liệu phiên; map chính không đổi.');paint();}};
 window.tlAutoTune333Tick=tick;
-window.tlAutoTune333Priority=()=>!!(active()&&!document.hidden&&session?.running);
-// PB9: keep manual-edit lock when paused with a trial token or unresolved result.
-window.tlAutoTune333EditLocked=()=>!!(busy||session?.running||session?.token||session?.uncertain||performance.now()<uncertainUntil);
-window.tlAutoTune333ActiveLock=()=>!!(busy||session?.running||session?.token);
-window.tlAfr334Mount=(tab,content)=>{if(tab!=='afr'){document.body.classList.remove('at334-split','at334-mapview');if(session?.running)session.running=false;root.hidden=true;document.body.append(root);if(session?.token&&!busy){busy=true;void cancelTrial('Đã rời trang AFR: hủy RAM thử.').finally(()=>{busy=false;});}return;}if(lastViewProfile!==null&&lastViewProfile!==state.profile&&!session?.token){session=null;selected=liveNode=null;}lastViewProfile=state.profile;const wrap=content.querySelector('#gridWrap');root.hidden=false;content.append(root);if(wrap)el('at334targetslot').replaceChildren(wrap);setView(view);};
-window.addEventListener('pagehide',()=>{if(session)session.running=false;});
-document.addEventListener('visibilitychange',()=>{if(document.hidden&&session){session.running=false;resetWindow(session);}});
+window.tlAutoTune333Priority=()=>!!(active()&&!document.hidden&&(session?.running||session?.token||queuedReal));
+// PB11: prevent competing manual edits during automatic commit / pending FRAM.
+window.tlAutoTune333EditLocked=()=>!!(busy||queuedReal||session?.running||session?.token||session?.unsaved?.length||session?.uncertain||performance.now()<uncertainUntil);
+window.tlAutoTune333ActiveLock=()=>!!(busy||queuedReal||session?.running||session?.token||session?.unsaved?.length);
+window.tlAfr334Mount=(tab,content)=>{if(tab!=='afr'){document.body.classList.remove('at334-split','at334-mapview');if(session?.running)session.running=false;root.hidden=true;document.body.append(root);queuedReal=false;if(session?.token&&!busy)void finishPause(session);return;}if(lastViewProfile!==null&&lastViewProfile!==state.profile&&!session?.token){session=null;selected=liveNode=null;}lastViewProfile=state.profile;const wrap=content.querySelector('#gridWrap');root.hidden=false;content.append(root);if(wrap)el('at334targetslot').replaceChildren(wrap);setView(view);};
+window.addEventListener('pagehide',()=>{queuedReal=false;clearTimeout(queueTimer);if(session)session.running=false;});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&session){queuedReal=false;pause();}});
 window.tlAfr334Mount(state.active,el('tabContent'));
 })();
 </script>
-  <script src="./mobile.js?v=10"></script>
+  <script src="./mobile.js?v=11"></script>
 </body>
 </html>

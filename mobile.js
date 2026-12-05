@@ -257,7 +257,7 @@ window.addEventListener('tl-close-form-keypad',close);window.addEventListener('p
    doc.classList.toggle('tl-pb9-locked',locked);
    let scope=connected&&sharedMode()?(privateTabs.has(state.active)?'RIÊNG SỐ '+(state.profile+1):'DÙNG CHUNG 1–4'):'SỐ '+(state.profile+1);
    if(connected&&sharedMode()&&privateTabs.has(state.active))scope+=' · RPM riêng';
-   let text=scope+' · '+(locked?(active?'AUTO TUNE: KHÓA CHỈNH TAY':'CẦN ĐỌC 2 MAP ĐỂ XÁC MINH'):linkConnecting?'Đang kết nối':connected?(stale?(window.tlAutoTune333Priority?.()?'Ưu tiên AFR':'LIVE chưa mới'):'Đã kết nối'):lost?'MẤT KẾT NỐI · đọc lại ECU':'Chưa kết nối');
+   let text=scope+' · '+(locked?(active?'AUTO TUNE / FRAM: KHÓA CHỈNH TAY':'CẦN ĐỌC 2 MAP ĐỂ XÁC MINH'):linkConnecting?'Đang kết nối':connected?(stale?(window.tlAutoTune333Priority?.()?'Ưu tiên AFR':'LIVE chưa mới'):'Đã kết nối'):lost?'MẤT KẾT NỐI · đọc lại ECU':'Chưa kết nối');
    if(text!==lastCtx){lastCtx=text;context.textContent=text;context.dataset.warning=String(locked||lost||stale);}
    const s=$('framLiveStatus');if(s&&s.parentElement.title!==s.textContent)s.parentElement.title=s.textContent;
  }
