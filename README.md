@@ -93,3 +93,8 @@ Mọi bản phát hành dùng duy nhất https://letan99vl.github.io/App-tuner-E
 - Khi đang giữ một bước thử RAM chưa xác minh, hai mẫu vị trí ATSTAT mới liên tiếp (cùng ô mới, profile/sequence, RUN, RTT và khoảng mẫu tối đa 250 ms) kích hoạt hoàn tác bước cũ, không đợi 30 giây. Một lần nhảy ô hoặc mẫu trùng/ngắt quãng không đủ. Ô mới không cần đủ điều kiện ghi để được hoàn tác bước cũ.
 - Dùng ATCANCEL + ATSTATE gốc; ACK chưa chắc chắn vẫn dừng an toàn. Giữ map chính, lịch sử lưu, hàng chờ FRAM và bước đã đủ xác minh. Xóa bằng chứng ứng viên ô mới để đo lại sau hoàn tác. Giữ cooldown ô cũ, gate ECU, ADC, PW/duty và quy tắc xác minh. Timeout 30 giây vẫn áp dụng nếu không xác minh được mà chưa xác nhận chuyển ô.
 - QA: compile JS, 10 trường hợp không được chuyển, ưu tiên commit đã xác minh và rollback bất thường, mô phỏng ACK thành công/thất bại và bảo toàn FRAM. Không đổi lệnh ECU, hàm rollback/commit hoặc firmware. Chưa thử Bluefy/ECU thật; BENCH/DYNO ONLY.
+
+## PB15 — Khóa AFR độc lập từng ô
+- Khi một ô có AFR trong deadband qua hai cửa sổ hợp lệ, khóa ngay bằng ✓✓, không yêu cầu K lân cận. Không còn tạo trạng thái khóa tạm theo K. K vẫn là thông tin chẩn đoán.
+- Giữ nguyên phân biệt xác nhận FRAM (◷ khi đang thử/lưu nền), quy tắc mở khóa khi đo thấy lệch mục tiêu, khóa kiểm tra bất thường, giới hạn ECU, xác minh sau chỉnh, hoàn tác và chuyển ô PB14. Không đổi BIN.
+- QA: compile JS; mô phỏng ô duy nhất không có hàng xóm, một/hai cửa sổ, biên deadband, AFR lệch, thu thập chỉ đọc, ô bị chặn và ngoài RPM; đối chiếu handler giao dịch và PB14 không đổi. Chưa thử ECU thật; BENCH/DYNO ONLY.
