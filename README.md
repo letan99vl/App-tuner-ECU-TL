@@ -77,3 +77,9 @@ Mọi bản phát hành dùng duy nhất https://letan99vl.github.io/App-tuner-E
 - Auto Tune thật: giữ nguyên ATPIPE, xác minh hai cửa sổ, hoàn tác riêng bước, ATSAVE vào map RAM và FRAM nền, dừng khi trạng thái không chắc chắn. Không tắt bảo vệ; không thay BIN. BENCH/DYNO ONLY, sao lưu map gốc và kiểm tra hiệu chuẩn trước thử.
 - Mặc định 0 V = AFR 10; 3,230 V = AFR 20; dead 1 ms; trễ 50 ms; chờ thêm 100 ms; tăng/giảm 10% nếu BIN đáp ứng ATPIPE 1 RAM_COMMIT FRAM_BACKGROUND UP10 DOWN10. BIN không hỗ trợ bị từ chối theo code gốc.
 - QA: checksum nguồn, compile JS, đối chiếu script giao thức/thuật toán và toàn bộ handler ATPIPE/tick/commit/rollback giữ nguyên, mock cfg và render, ID mobile. Chưa thử Bluefy/ECU/động cơ thật.
+
+## PB12 — V365 AUTOTUNE FAST1S GAIN100
+- Nguồn ECU_TL_V365_AUTOTUNE_FAST1S_GAIN100_TUNER.html (CRC32 44EE22DA); áp dụng đủ 11 vùng thay đổi so với NOLOCK12, giữ nguyên bổ sung PB11 và mobile, nhãn PB12 và tài nguyên v=12.
+- Gain cho phép 5–100% (mặc định nguồn 20%); giữ giới hạn từng bước theo capability ECU. Tái sử dụng bằng chứng sau bước đã xác minh khi đủ điều kiện; kiểm tra mẫu ADC mới, kiểm tra FRAM theo nhịp thưa hoặc hàng chờ đầy, hạn chế vẽ heatmap khoảng 4 Hz. Khoảng một giây/bước là mục tiêu, chưa đo thực tế. Giữ kiểm tra an toàn và xác nhận FRAM.
+- Giữ mặc định PB11: 0 V = AFR 10; 3,230 V = AFR 20; dead 1 ms; delay 50 ms; chờ thêm 100 ms; tăng/giảm 10% khi BIN tương thích. BENCH/DYNO ONLY; không đổi firmware.
+- QA: so sánh đầy đủ hai file nguồn, checksum vùng thay đổi, tái tạo đúng đuôi nguồn mới từ 11 vùng diff, đảo patch về PB11, compile JS, thử cfg (gain 20/100/101), hiệu chuẩn và cửa sổ. Chưa thử Bluefy/ECU thật.
