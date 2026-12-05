@@ -98,3 +98,8 @@ Mọi bản phát hành dùng duy nhất https://letan99vl.github.io/App-tuner-E
 - Khi một ô có AFR trong deadband qua hai cửa sổ hợp lệ, khóa ngay bằng ✓✓, không yêu cầu K lân cận. Không còn tạo trạng thái khóa tạm theo K. K vẫn là thông tin chẩn đoán.
 - Giữ nguyên phân biệt xác nhận FRAM (◷ khi đang thử/lưu nền), quy tắc mở khóa khi đo thấy lệch mục tiêu, khóa kiểm tra bất thường, giới hạn ECU, xác minh sau chỉnh, hoàn tác và chuyển ô PB14. Không đổi BIN.
 - QA: compile JS; mô phỏng ô duy nhất không có hàng xóm, một/hai cửa sổ, biên deadband, AFR lệch, thu thập chỉ đọc, ô bị chặn và ngoài RPM; đối chiếu handler giao dịch và PB14 không đổi. Chưa thử ECU thật; BENCH/DYNO ONLY.
+
+## PB16 — Khóa cứng ô đạt AFR
+- Hai cửa sổ AFR đạt mục tiêu vẫn là điều kiện khóa ✓✓ độc lập. Sau khi khóa, các mẫu AFR hợp lệ tiếp tục cập nhật hiển thị và cảnh báo lệch, nhưng không tạo đề xuất, tự mở khóa hoặc ghi xăng lại cho ô đó. Ô khác vẫn canh bình thường. Mở khóa ô thủ công để cho phép canh lại.
+- Giữ khóa trong cùng phiên hợp lệ, kể cả khi nghỉ/đổi ô hoặc mất lịch sử đo cũ. Giữ nguyên cơ chế tạo lại phiên khi đọc map, xóa phiên, tải lại trang, đổi kết nối/profile hoặc thay đổi cấu hình khi bắt đầu lại; không lưu khóa vĩnh viễn ngoài phiên. Giữ mọi gate ECU, giới hạn xung, xác minh/rollback, FRAM và PB14. Không đổi firmware.
+- QA: compile JS; hai cửa sổ mới khóa, nhiều AFR lệch vẫn giữ ✓✓, cập nhật AFR, loại đề xuất cũ, reset lịch sử, ô khác vẫn canh, mở khóa thủ công và canh lại, ô review và chế độ chỉ đọc. Đối chiếu thuật toán và transaction gốc không đổi. Chưa thử ECU/Bluefy thật; BENCH/DYNO ONLY.
