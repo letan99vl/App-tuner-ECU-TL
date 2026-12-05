@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0b0d11">
   <meta name="description" content="ECU TL — giao diện tuner ECU tiếng Việt, phong cách đỏ đen, thử nghiệm trên Chrome.">
-  <title>ECU TL V365 AUTOTUNE FAST1S GAIN100 · PB12</title>
+  <title>ECU TL V365 AUTOTUNE FAST1S GAIN100 · PB13</title>
 <style>
 :root{color-scheme:dark;--bg:#080a0e;--panel:#12151c;--panel-2:#171b24;--panel-3:#1c202a;--line:#2a303c;--line-soft:#222733;--ink:#f4f5f8;--muted:#8e98a8;--muted-2:#6e788a;--red:#ed3045;--red-bright:#ff5062;--red-soft:#3b1921;--blue:#6da6e2;--amber:#ffc183;--success:#2fd79b;--radius:13px;--shadow:0 16px 70px #00000040}
 *{box-sizing:border-box}html{min-height:100%;height:100%;scroll-behavior:smooth}body{margin:0;min-height:100vh;height:100vh;overflow:hidden;background:var(--bg);color:var(--ink);font-family:Inter,"Segoe UI",Arial,sans-serif;font-size:13px;font-weight:400;line-height:1.5}button,input,select{font:inherit}button{cursor:pointer}.shell{min-height:100vh;height:100vh;display:flex;flex-direction:column}.main{flex:1;min-height:0;display:flex;flex-direction:column}.workspace{flex:1;min-height:0;display:flex;flex-direction:column}.tab-content{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column}button:focus-visible,[tabindex]:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #ff5e6e;outline-offset:2px}button:disabled{cursor:not-allowed;opacity:.45}h1,h2,h3,p{margin:0}b,strong{font-weight:700}.svg-sprite{position:absolute;width:0;height:0;overflow:hidden}::selection{background:#fd4b62;color:#fff}
@@ -714,7 +714,7 @@ body.at334-mapview .telemetry,body.at334-mapview .diagnostic-row,body.at334-mapv
  #at334workspace .at-fuel-compare{flex:0 0 auto}
 }
 </style>
-  <link rel="stylesheet" href="./mobile.css?v=12">
+  <link rel="stylesheet" href="./mobile.css?v=13">
 </head>
 <body>
   <svg class="svg-sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -761,7 +761,7 @@ body.at334-mapview .telemetry,body.at334-mapview .diagnostic-row,body.at334-mapv
     <header class="topbar">
       <div class="brand" aria-label="ECU TL">
         <div class="brand-icon"><svg viewBox="0 0 170 135"><use href="#logo-rabbit"/></svg></div>
-        <div class="brand-copy"><b>ECU <span>TL</span> <span id="tlAppPB" class="tl-app-pb" title="Phiên bản ứng dụng">PB12</span></b><small>TUNER STUDIO</small></div>
+        <div class="brand-copy"><b>ECU <span>TL</span> <span id="tlAppPB" class="tl-app-pb" title="Phiên bản ứng dụng">PB13</span></b><small>TUNER STUDIO</small></div>
         <span class="brand-separator"></span>
         <span class="build-tag">V365 · <b>SHARED4</b></span>
         <span class="build-tag" role="note" title="Ngõ ra được cấu hình như V365 gốc; chưa kiểm chứng trên phần cứng. Chỉ thử trên tải giả cách ly.">OUTPUT · CHƯA KIỂM CHỨNG PHẦN CỨNG</span>
@@ -7936,7 +7936,7 @@ window.addEventListener('load',()=>{setTimeout(()=>void autoConnectLastBle(),250
   <div class="at-legend"><span>≈ LIVE chưa ghép (không lưu)</span><span>○ Đã đo, chưa đủ điều kiện canh</span><span>… Tích lũy / chờ dữ liệu</span><span>↗ Đang canh</span><span>◷ Chờ phản hồi</span><span>◇ Khóa tạm</span><span>✓✓ Khóa xác minh</span><span>! Cần kiểm tra</span><span>Viền trắng: ô đang chạy</span></div>
   <div class="at-inspector"><strong id="at334selected">Chạm một ô để xem chi tiết</strong><span id="at333detail">Chưa có dữ liệu.</span></div>
  </div>
- <div id="at334settings" class="at-settings" hidden><div class="at-setting-box"><h3>Hiệu chuẩn Wideband · Analog PA0</h3><p>Nhập hai điện áp thực đo ngay tại chân PA0 và AFR tương ứng. Không nhập ADC thô hay điện áp 5 V trước mạch chia áp. Quy đổi ADC theo VREF danh định 3,3 V; PA0 chỉ nhận 0–3,3 V. Mặc định 0,000 V = AFR 10 và 3,230 V = AFR 20; đối chiếu thiết bị đo trước khi chạy thử.</p><div class="at-fields"><label>Điện áp PA0 điểm 1 (V)<input id="at333raw0" type="number" min="0" max="3.3" step="0.001" value="0.000"></label><label>Điện áp PA0 điểm 2 (V)<input id="at333raw5" type="number" min="0" max="3.3" step="0.001" value="3.230"></label><label>AFR tương ứng điểm 1<input id="at333afr0" type="number" step="any" value="10"></label><label>AFR tương ứng điểm 2<input id="at333afr5" type="number" step="any" value="20"></label></div><div class="at-voltlive" style="display:flex;gap:12px;flex-wrap:wrap;margin-top:12px"><div><small>PA0 LIVE (V)</small><br><strong id="at338volt" style="font-size:20px;color:#9ce0f9">—</strong></div><div><small>AFR LIVE</small><br><strong id="at338calafr" style="font-size:20px;color:#92e4bb">—</strong></div><div><small>ADC thô (tham khảo)</small><br><strong id="at338adc">—</strong></div></div><p id="at338calnote" role="status">Kết nối ECU để đọc PA0, không cần bắt đầu Thu thập.</p></div><div class="at-setting-box"><h3>Thu thập & xác minh</h3><div class="at-fields"><label>Dead time kim phun (ms; ví dụ 0,5)<input id="at333dead" type="number" min="0" max="3" step="0.01" value="1.00"></label><label>Trễ Wideband (ms)<input id="at333delay" type="number" step="any" value="50"></label><label>Ngưỡng K tham khảo (%; không khóa ô)<input id="at333threshold" type="number" step="any" value="15"></label></div><p>Auto Tune thật: chọn đúng một ô RPM/TPS theo firmware, ghép AFR theo timestamp ECU và trễ Wideband. Mỗi cửa sổ cần ít nhất 2 mẫu ADC mới và tối thiểu 100 ms dữ liệu hợp lệ; cần hai cửa sổ trước khi chỉnh. Con trỏ LIVE còn trong cùng ô RPM/TPS thì không chặn chỉ vì chênh hơn 100 rpm giữa hai lần đo; vẫn phải cùng tải MAP/TPS và đủ điều kiện an toàn ECU. Mỗi bước được thử trong RAM đang chạy; sau hai cửa sổ xác minh đạt, ECU chốt ngay vào map chính RAM và tự ghi FRAM nền. Hai cửa sổ AFR sau bước đã xác minh được tái dùng làm mốc trước bước kế tiếp nếu tải/PW không đổi, giúp giảm thời gian chờ; vẫn cần mẫu ADC mới, điều kiện ECU hợp lệ và đúng trễ Wideband. Tuner tiếp tục đo và chỉnh dù FRAM chưa xong (tối đa 4 bước chưa xác nhận). Chỉ khi NVSTAT xác nhận sequence lưu mới hiện ĐÃ LƯU FRAM. Ưu tiên ATSTAT thay vì đọc NVSTAT giữa các lần xác minh, FRAM được kiểm tra theo nhịp thưa hoặc lúc hàng chờ đầy. Mốc khoảng 1 giây/bước là mục tiêu ở điều kiện ổn định, không cam kết với mọi Wideband/Bluetooth. Không giới hạn tổng theo map đầu phiên hoặc số lần chỉnh: bước đã xác minh được lưu, rồi tiếp tục đo và chỉnh đến dải AFR mục tiêu. Phản hồi chưa rõ sẽ được đo lại/hoàn tác bước, không khóa ô chỉ vì chưa hội tụ. AFR phản hồi ngược hoặc K lệch không còn tạo dấu ! hoặc khóa ô; nếu AFR không cải thiện thì hoàn tác riêng bước thử và tự đo lại, không lưu bước chưa xác minh. Các bước đã lưu không mất. Không nội suy hoặc ghi các ô chưa đo. Chỉ một bước chưa xác minh cùng lúc.</p></div><div class="at-setting-box at-wide"><h3>Tốc độ & độ chính xác Auto Tune</h3><div class="at-fields at-step-fields"><label>Gain tối đa (%)<input id="at333gain" type="number" min="5" max="100" step="1" value="20"></label><label>Bước tăng xăng tối đa (%/lần)<input id="at333up" type="number" min="0.5" max="10" step="0.1" value="10"></label><label>Bước giảm xăng tối đa (%/lần)<input id="at333down" type="number" min="0.5" max="10" step="0.1" value="10"></label><label>Sai số AFR cho phép (±)<input id="at333deadband" type="number" min="0.10" max="0.30" step="0.01" value="0.15"></label><label>Chờ thêm sau chỉnh (ms)<input id="at333settle" type="number" min="100" max="3000" step="50" value="100"></label></div><p id="at337preview" aria-live="polite"></p><p>Gain là tỉ lệ áp dụng mức xăng cần bù (ví dụ gain 20% chỉ dùng khoảng 20% mức bù tính toán); bước tăng tối đa là trần cứng của một lần tăng (cho phép chọn đến 10%, mặc định 10%). Gain cho phép chọn tối đa 100% (mặc định 20%); khi chọn trên 30%, hệ số thích ứng được mở rộng dần theo sai số AFR. Gain vẫn tự giảm khi gần mục tiêu. Bước thực tế không vượt giới hạn đã chọn; có thể nhỏ hơn hoặc không chỉnh nếu không đủ độ phân giải để xác minh. Thời gian chờ sau chỉnh = trễ Wideband + thời gian chờ thêm, tính riêng từng ô. Có thể chọn chờ thêm từ 100 ms nhưng phải đo đúng trễ Wideband thực tế; 100 ms không bảo đảm cảm biến đã phản hồi. Độ trễ cần hiệu chuẩn thực tế; thuật toán loại mẫu gần ranh giới và khi lịch sử quá thưa. Gain lớn có thể làm hỗn hợp xăng thay đổi rất nhanh, chỉ thử trên bàn thử/dyno và đối chiếu Wideband. Cài đặt được khóa khi đang thu thập/canh xăng hoặc có bước đang xác minh. Tạm dừng trước khi thay đổi.</p></div><div class="at-setting-box at-wide"><h3>Auto Tune thật · BENCH / DYNO</h3><p>1. Đọc 2 map và sao lưu map gốc. 2. Hiệu chuẩn PA0, dead time và trễ Wideband. 3. Bấm AUTO TUNE THẬT, xác nhận một lần. App tự canh và chốt map chính RAM nhanh, sau đó FRAM lưu nền và Tuner theo dõi xác nhận riêng. Phải nạp BIN AUTOTUNE PIPELINED đi kèm. Không cần bấm Lưu thử. Giữ đúng ô để xác minh bước vừa chỉnh; nếu quá 30 giây không xác minh được, hoàn tác riêng bước đó và tiếp tục thu thập. Khi đổi trang, ẩn app hoặc mất kết nối: dừng canh; chỉ bước chưa xác minh có thể bị hoàn tác, chỉ các bước có xác nhận FRAM mới chắc chắn bền vững.</p><p>Giữ giới hạn ECU hiện tại: chỉ RUN 720°, 1.000–10.000 RPM, TPS ≤60%, ECT ≥70°C, AFR 10–16; bước tăng 0,5–10%, giảm 0,5–10%; không dừng theo tổng % hay mốc 16 lần. Giữ dải map 0,10–15,00 ms, giới hạn xung/duty và xác minh trước khi lưu. Không cố chỉnh khi thiếu độ phân giải hoặc phản hồi không tin cậy. Không nới bảo vệ ECU hoặc tự chỉnh 360°. Dùng trên bàn thử/dyno, không thao tác khi điều khiển xe.</p><p>Bấm ô map xăng dưới trong chế độ 50/50 để xem Ban đầu / Sau tune / Chênh lệch. Mốc ban đầu là bản đồ lúc bắt đầu phiên; giữ khi tạm dừng/tiếp tục cùng phiên. Đọc lại hai map, xóa phiên hoặc tải lại trang sẽ xóa lịch sử so sánh trên app, không xóa map đã lưu ECU.</p><button id="at334reset">Xóa phiên thu thập</button></div></div>
+ <div id="at334settings" class="at-settings" hidden><div class="at-setting-box"><h3>Hiệu chuẩn Wideband · Analog PA0</h3><p>Nhập hai điện áp thực đo ngay tại chân PA0 và AFR tương ứng. Không nhập ADC thô hay điện áp 5 V trước mạch chia áp. Quy đổi ADC theo VREF danh định 3,3 V; PA0 chỉ nhận 0–3,3 V. Mặc định 0,000 V = AFR 10 và 3,230 V = AFR 20; đối chiếu thiết bị đo trước khi chạy thử.</p><div class="at-fields"><label>Điện áp PA0 điểm 1 (V)<input id="at333raw0" type="number" min="0" max="3.3" step="0.001" value="0.000"></label><label>Điện áp PA0 điểm 2 (V)<input id="at333raw5" type="number" min="0" max="3.3" step="0.001" value="3.230"></label><label>AFR tương ứng điểm 1<input id="at333afr0" type="number" step="any" value="10"></label><label>AFR tương ứng điểm 2<input id="at333afr5" type="number" step="any" value="20"></label></div><div class="at-voltlive" style="display:flex;gap:12px;flex-wrap:wrap;margin-top:12px"><div><small>PA0 LIVE (V)</small><br><strong id="at338volt" style="font-size:20px;color:#9ce0f9">—</strong></div><div><small>AFR LIVE</small><br><strong id="at338calafr" style="font-size:20px;color:#92e4bb">—</strong></div><div><small>ADC thô (tham khảo)</small><br><strong id="at338adc">—</strong></div></div><p id="at338calnote" role="status">Kết nối ECU để đọc PA0, không cần bắt đầu Thu thập.</p></div><div class="at-setting-box"><h3>Thu thập & xác minh</h3><div class="at-fields"><label>Dead time kim phun (ms; ví dụ 0,5)<input id="at333dead" type="number" min="0" max="3" step="0.01" value="1.00"></label><label>Trễ Wideband (ms)<input id="at333delay" type="number" step="any" value="50"></label><label>Ngưỡng K tham khảo (%; không khóa ô)<input id="at333threshold" type="number" step="any" value="15"></label></div><p>Auto Tune thật: chọn đúng một ô RPM/TPS theo firmware, ghép AFR theo timestamp ECU và trễ Wideband. Mỗi cửa sổ cần ít nhất 2 mẫu ADC mới và tối thiểu 100 ms dữ liệu hợp lệ; cần hai cửa sổ trước khi chỉnh. Tuner không đặt thêm trần TPS 60%, ngưỡng ECT 70°C hoặc ngưỡng dao động TPS, AFR, MAP, ECT, IAT, điện áp bình. Vẫn phải đúng ô RPM/TPS, có mẫu ADC mới, PW phù hợp và ECU cho phép; BIN có thể giữ các giới hạn riêng. Thay đổi tải/nhiệt độ/điện áp có thể làm kết quả AFR không đại diện, chỉ thử ở điều kiện tải ổn định trên bàn thử/dyno. Mỗi bước được thử trong RAM đang chạy; sau hai cửa sổ xác minh đạt, ECU chốt ngay vào map chính RAM và tự ghi FRAM nền. Hai cửa sổ AFR sau bước đã xác minh được tái dùng làm mốc trước bước kế tiếp nếu vẫn đúng ô, PW hợp lệ và có mẫu mới, giúp giảm thời gian chờ; vẫn cần mẫu ADC mới, điều kiện ECU hợp lệ và đúng trễ Wideband. Tuner tiếp tục đo và chỉnh dù FRAM chưa xong (tối đa 4 bước chưa xác nhận). Chỉ khi NVSTAT xác nhận sequence lưu mới hiện ĐÃ LƯU FRAM. Ưu tiên ATSTAT thay vì đọc NVSTAT giữa các lần xác minh, FRAM được kiểm tra theo nhịp thưa hoặc lúc hàng chờ đầy. Mốc khoảng 1 giây/bước là mục tiêu ở điều kiện ổn định, không cam kết với mọi Wideband/Bluetooth. Không giới hạn tổng theo map đầu phiên hoặc số lần chỉnh: bước đã xác minh được lưu, rồi tiếp tục đo và chỉnh đến dải AFR mục tiêu. Phản hồi chưa rõ sẽ được đo lại/hoàn tác bước, không khóa ô chỉ vì chưa hội tụ. AFR phản hồi ngược hoặc K lệch không còn tạo dấu ! hoặc khóa ô; nếu AFR không cải thiện thì hoàn tác riêng bước thử và tự đo lại, không lưu bước chưa xác minh. Các bước đã lưu không mất. Không nội suy hoặc ghi các ô chưa đo. Chỉ một bước chưa xác minh cùng lúc.</p></div><div class="at-setting-box at-wide"><h3>Tốc độ & độ chính xác Auto Tune</h3><div class="at-fields at-step-fields"><label>Gain tối đa (%)<input id="at333gain" type="number" min="5" max="100" step="1" value="20"></label><label>Bước tăng xăng tối đa (%/lần)<input id="at333up" type="number" min="0.5" max="10" step="0.1" value="10"></label><label>Bước giảm xăng tối đa (%/lần)<input id="at333down" type="number" min="0.5" max="10" step="0.1" value="10"></label><label>Sai số AFR cho phép (±)<input id="at333deadband" type="number" min="0.10" max="0.30" step="0.01" value="0.15"></label><label>Chờ thêm sau chỉnh (ms)<input id="at333settle" type="number" min="100" max="3000" step="50" value="100"></label></div><p id="at337preview" aria-live="polite"></p><p>Gain là tỉ lệ áp dụng mức xăng cần bù (ví dụ gain 20% chỉ dùng khoảng 20% mức bù tính toán); bước tăng tối đa là trần cứng của một lần tăng (cho phép chọn đến 10%, mặc định 10%). Gain cho phép chọn tối đa 100% (mặc định 20%); khi chọn trên 30%, hệ số thích ứng được mở rộng dần theo sai số AFR. Gain vẫn tự giảm khi gần mục tiêu. Bước thực tế không vượt giới hạn đã chọn; có thể nhỏ hơn hoặc không chỉnh nếu không đủ độ phân giải để xác minh. Thời gian chờ sau chỉnh = trễ Wideband + thời gian chờ thêm, tính riêng từng ô. Có thể chọn chờ thêm từ 100 ms nhưng phải đo đúng trễ Wideband thực tế; 100 ms không bảo đảm cảm biến đã phản hồi. Độ trễ cần hiệu chuẩn thực tế; thuật toán loại mẫu gần ranh giới và khi lịch sử quá thưa. Gain lớn có thể làm hỗn hợp xăng thay đổi rất nhanh, chỉ thử trên bàn thử/dyno và đối chiếu Wideband. Cài đặt được khóa khi đang thu thập/canh xăng hoặc có bước đang xác minh. Tạm dừng trước khi thay đổi.</p></div><div class="at-setting-box at-wide"><h3>Auto Tune thật · BENCH / DYNO</h3><p>1. Đọc 2 map và sao lưu map gốc. 2. Hiệu chuẩn PA0, dead time và trễ Wideband. 3. Bấm AUTO TUNE THẬT, xác nhận một lần. App tự canh và chốt map chính RAM nhanh, sau đó FRAM lưu nền và Tuner theo dõi xác nhận riêng. Phải nạp BIN AUTOTUNE PIPELINED đi kèm. Không cần bấm Lưu thử. Giữ đúng ô để xác minh bước vừa chỉnh; nếu quá 30 giây không xác minh được, hoàn tác riêng bước đó và tiếp tục thu thập. Khi đổi trang, ẩn app hoặc mất kết nối: dừng canh; chỉ bước chưa xác minh có thể bị hoàn tác, chỉ các bước có xác nhận FRAM mới chắc chắn bền vững.</p><p>Tuner giữ RUN 720°, 1.000–10.000 RPM, AFR 10–16; bỏ các ngưỡng phụ TPS/ECT/dao động theo yêu cầu. ECU vẫn phải xác nhận điều kiện vận hành và có quyền từ chối bước chỉnh; bước tăng 0,5–10%, giảm 0,5–10%; không dừng theo tổng % hay mốc 16 lần. Giữ dải map 0,10–15,00 ms, giới hạn xung/duty và xác minh trước khi lưu. Không cố chỉnh khi thiếu độ phân giải hoặc phản hồi không tin cậy. Không nới bảo vệ ECU hoặc tự chỉnh 360°. Dùng trên bàn thử/dyno, không thao tác khi điều khiển xe.</p><p>Bấm ô map xăng dưới trong chế độ 50/50 để xem Ban đầu / Sau tune / Chênh lệch. Mốc ban đầu là bản đồ lúc bắt đầu phiên; giữ khi tạm dừng/tiếp tục cùng phiên. Đọc lại hai map, xóa phiên hoặc tải lại trang sẽ xóa lịch sử so sánh trên app, không xóa map đã lưu ECU.</p><button id="at334reset">Xóa phiên thu thập</button></div></div>
  <span id="at333livevalue" hidden></span>
 </section>
 <script>
@@ -7965,19 +7965,19 @@ function node(rpm,tps){
 }
 function cellValue(map,rpm,tps){const n=node(rpm,tps);return n?map[n.id]:NaN;}
 function calibrate(raw,c){return c.afr0+(raw-c.raw0)/(c.raw5-c.raw0)*(c.afr5-c.afr0);}
-function compatible(a,b){return a.mode===b.mode&&Math.abs(a.ect-b.ect)<=5&&Math.abs(a.iat-b.iat)<=5&&Math.abs(a.mv-b.mv)<=500;}
-function comparable(a,b,n){const g=Math.min(gap(n.i,a.tps),gap(n.i,b.tps));return node(a.rpm,a.tps)?.id===n.id&&node(b.rpm,b.tps)?.id===n.id&&compatible(a,b)&&Math.abs(a.tps-b.tps)<=g*.20&&Math.abs(a.map-b.map)<=2;}
+// PB13: do not use extra TPS, temperature, MAP, battery or AFR-spread gates
+// in the app. ECU gate and correct cell / RUN / PW / fresh ADC remain required.
+function compatible(a,b){return a.mode===b.mode;}
+function referenceCompatible(a,b){return compatible(a,b)&&Math.abs(a.ect-b.ect)<=5&&Math.abs(a.iat-b.iat)<=5&&Math.abs(a.mv-b.mv)<=500;}
+function comparable(a,b,n){return !!n&&node(a.rpm,a.tps)?.id===n.id&&node(b.rpm,b.tps)?.id===n.id&&compatible(a,b);}
 function compareReason(a,b,n){
- const tp=Math.abs(a.tps-b.tps),g=Math.min(gap(n.i,a.tps),gap(n.i,b.tps)),m=Math.abs(a.map-b.map);
- if(node(a.rpm,a.tps)?.id!==n.id||node(b.rpm,b.tps)?.id!==n.id)return 'Con trỏ LIVE chuyển sang ô map khác; chỉ canh khi vẫn ở đúng ô';
- if(tp>g*.20)return `TPS thay đổi ${tp.toFixed(1)}% (giới hạn ${(g*.20).toFixed(1)}%); chưa xác minh`;
- if(m>2)return `MAP thay đổi ${m.toFixed(1)} kPa (giới hạn 2 kPa); chưa xác minh`;
- if(!compatible(a,b))return 'Nhiệt độ, điện áp hoặc chế độ RUN đổi; chưa xác minh cùng tải';
- return 'Giữ cùng tải và vị trí để xác minh';
+ if(!n||node(a.rpm,a.tps)?.id!==n.id||node(b.rpm,b.tps)?.id!==n.id)return 'Con trỏ LIVE chuyển sang ô map khác; chỉ canh khi vẫn ở đúng ô';
+ if(!compatible(a,b))return 'Chế độ RUN thay đổi; chưa xác minh';
+ return 'Giữ đúng ô để xác minh';
 }
 function stable(a,n){
  if(a.length<MV.minSamples||a.at(-1).ms-a[0].ms<MV.minMs||!n||a.some(s=>node(s.rpm,s.tps)?.id!==n.id))return false;
- return spread(a.map(s=>s.map))<=3&&spread(a.map(s=>s.ect))<=3&&spread(a.map(s=>s.iat))<=3&&spread(a.map(s=>s.mv))<=350&&spread(a.map(s=>s.afr))<=.45&&spread(a.map(s=>s.base))<=Math.max(30,median(a.map(s=>s.base))*.08)&&a.every(s=>s.mode===a[0].mode);
+ return spread(a.map(s=>s.base))<=Math.max(30,median(a.map(s=>s.base))*.08)&&a.every(s=>s.mode===a[0].mode);
 }
 function summarize(a){const v={};for(const k of ['rpm','tps','map','ect','iat','mv','afr','pw','base','eff','K','target'])v[k]=median(a.map(s=>s[k]));v.mode=a[0].mode;return v;}
 function record(v,old){const prev=old?.last,consistent=prev&&compatible(prev,v);return {last:v,count:consistent?Math.min(9,old.count+1):1,K:consistent?median([prev.K,v.K]):v.K,suspect:false};}
@@ -7987,7 +7987,7 @@ function solve3(m){m=m.map(r=>r.slice());for(let c=0;c<3;c++){let k=c;for(let r=
 function fit(records,n,v,radius){
  const g=gap(n.i,v.tps),pts=[];
  for(let di=-radius;di<=radius;di++)for(let dj=-radius;dj<=radius;dj++){
-  const i=n.i+di,j=n.j+dj;if((!di&&!dj)||i<0||i>=14||j<0||j>=30)continue;const r=records[i*30+j];if(!r||r.count<2||r.suspect||r.status==='pending'||!compatible(r.last,v)||!Number.isFinite(r.K)||r.K<=0)continue;
+  const i=n.i+di,j=n.j+dj;if((!di&&!dj)||i<0||i>=14||j<0||j>=30)continue;const r=records[i*30+j];if(!r||r.count<2||r.suspect||r.status==='pending'||!referenceCompatible(r.last,v)||!Number.isFinite(r.K)||r.K<=0)continue;
   const x=(r.last.rpm-v.rpm)/500,y=(r.last.tps-v.tps)/g;pts.push({x,y,k:r.K,w:Math.min(r.count,4)/(1+x*x+y*y)});
  }
  const count=pts.length,edge=n.i===0||n.i===13||n.j===0||n.j===29;
@@ -8083,7 +8083,7 @@ function ingest(h,v,c){
    h.why=support.find(p=>!p.valid)?.hold||'ECU chưa đủ điều kiện học';
    if(rawOK)h.observed.push({...x,hold:h.why});continue;
   }
-  if(support.some(p=>!compatible(a,p)||Math.abs(a.map-p.map)>3||Math.abs(a.pw-p.pw)>Math.max(30,a.pw*.03))){h.why='MAP / PW / nhiệt độ / điện áp thay đổi trong cửa sổ bù trễ';if(rawOK)h.observed.push({...x,hold:h.why});continue;}
+  if(support.some(p=>!compatible(a,p)||Math.abs(a.pw-p.pw)>Math.max(30,a.pw*.03))){h.why='PW hoặc chế độ RUN thay đổi trong cửa sổ bù trễ';if(rawOK)h.observed.push({...x,hold:h.why});continue;}
   if(x.eff>100&&Number.isFinite(x.K)){results.push(x);if(rawOK)h.observed.push({...x,hold:''});h.why='Đã ghép mẫu đúng ô';}
  }
  const cutoff=h.t-c.delay-MV.guard-2*MV.maxGap;while(h.points.length>2&&h.points[1].t<cutoff)h.points.shift();
@@ -8093,9 +8093,6 @@ function bucket(){return {items:[],ms:0,visits:new Set(),last:0,gen:null,why:'',
 function unstableReason(a,n){
  if(!n||a.some(s=>node(s.rpm,s.tps)?.id!==n.id))return 'RPM/TPS ra khỏi cùng ô map';
  const series=k=>a.map(s=>s[k]);
- for(const [key,lim,label,unit] of [['map',3,'MAP',' kPa'],['ect',3,'ECT','°C'],['iat',3,'IAT','°C'],['mv',350,'Điện áp',' mV'],['afr',.45,'AFR','']]){
-  const delta=spread(series(key));if(delta>lim)return `${label} dao động ${delta.toFixed(key==='afr'?2:1)}${unit}, ngưỡng ${lim}${unit}`;
- }
  // K chỉ được ghi nhận để chẩn đoán, không loại mẫu đo / khóa ô.
  const bases=series('base'),limit=Math.max(30,median(bases)*.08);if(spread(bases)>limit)return `PW base dao động ${spread(bases).toFixed(0)} us, ngưỡng ${limit.toFixed(0)} us`;
  if(a.some(s=>s.mode!==a[0].mode))return 'Đổi chế độ RUN';
@@ -8110,9 +8107,6 @@ function accumulate(b,v,n){
  // Never mix map generations, fuel bases, invalid timestamps or changed ECU mode.
  if(!b.items.length||b.gen!==v.gen||v.ms-b.last>MV.maxAge||v.ms<b.last||b.items[0].base!==v.base||b.items[0].mode!==v.mode){Object.assign(b,bucket());b.gen=v.gen;}
  b.items.push(v);b.ms+=v.credit;b.visits.add(v.visit);b.last=v.ms;
- while(b.items.length>1&&(!compatible(b.items[0],v)||Math.abs(b.items[0].map-v.map)>3)){
-  b.why='Tải/AFR/PW thay đổi; đang thu lại các mẫu ổn định mới';b.rejected++;trimFirst(b);
- }
  while(b.items.length>=MV.minSamples&&b.ms>=MV.minMs){
   // Require at least two distinct ADC readings and 100ms accepted exposure; keep other stability thresholds.
   const items=b.items.map((x,i)=>({...x,ms:i*MV.minMs/(b.items.length-1)}));
@@ -8275,7 +8269,7 @@ function pause(){queuedReal=false;clearTimeout(queueTimer);const s=session;if(!s
 async function finishPause(s){if(busy||session!==s||!s.token)return;busy=true;try{await rollbackStep(s,'Tạm dừng; đã hoàn tác riêng bước chưa xác minh.');}catch(e){stopUncertain(s,e);}finally{busy=false;paint();}}
 function requestReal(){if(queuedReal||session?.uncertain||session?.real&&session.running)return;queuedReal=true;say('Đã nhận lệnh Auto Tune thật; chờ lượt đọc đang chạy.');paint();void drainReal();}
 async function drainReal(){if(!queuedReal)return;if(session?.real&&session.running){queuedReal=false;paint();return;}if(!active()||document.hidden){queuedReal=false;paint();return;}if(busy||previewBusy||!linkReady()){if(!benchUSB.connected){queuedReal=false;say('Chưa kết nối ECU.');paint();return;}queueTimer=setTimeout(drainReal,80);return;}
- queuedReal=false;busy=true;paint();try{require334();let cap;try{cap=await benchUSB.request('ATPIPE');}catch(e){throw Error('BIN ECU chưa hỗ trợ ATPIPE; phải nạp BIN AUTOTUNE PIPELINED mới. '+e.message);}if(cap!=='ATPIPE 1 RAM_COMMIT FRAM_BACKGROUND'&&cap!=='ATPIPE 1 RAM_COMMIT FRAM_BACKGROUND UP10'&&cap!=='ATPIPE 1 RAM_COMMIT FRAM_BACKGROUND UP10 DOWN10')throw Error('Phải nạp BIN AUTOTUNE PIPELINED mới để dùng lưu FRAM nền; BIN DEAD1 cũ không hỗ trợ.');if(Number(el('at333up').value)>3&&cap!=='ATPIPE 1 RAM_COMMIT FRAM_BACKGROUND UP10'&&cap!=='ATPIPE 1 RAM_COMMIT FRAM_BACKGROUND UP10 DOWN10')throw Error('Mức tăng >3%/lần cần BIN hỗ trợ UP10 đi kèm.');if(Number(el('at333down').value)>2&&cap!=='ATPIPE 1 RAM_COMMIT FRAM_BACKGROUND UP10 DOWN10')throw Error('Mức giảm >2%/lần cần BIN AUTOTUNE PIPELINED UPDOWN10 đi kèm.');if(!await appConfirm('BENCH/DYNO: AUTO TUNE THẬT sẽ tự áp dụng, xác minh và lưu từng bước vào map xăng chính + FRAM. Hãy sao lưu map gốc, hiệu chuẩn Wideband và chỉ chạy trên bàn thử/dyno. Giữ nguyên giới hạn an toàn 720°. Tiếp tục?'))return;
+ queuedReal=false;busy=true;paint();try{require334();let cap;try{cap=await benchUSB.request('ATPIPE');}catch(e){throw Error('BIN ECU chưa hỗ trợ ATPIPE; phải nạp BIN AUTOTUNE PIPELINED mới. '+e.message);}if(cap!=='ATPIPE 1 RAM_COMMIT FRAM_BACKGROUND'&&cap!=='ATPIPE 1 RAM_COMMIT FRAM_BACKGROUND UP10'&&cap!=='ATPIPE 1 RAM_COMMIT FRAM_BACKGROUND UP10 DOWN10')throw Error('Phải nạp BIN AUTOTUNE PIPELINED mới để dùng lưu FRAM nền; BIN DEAD1 cũ không hỗ trợ.');if(Number(el('at333up').value)>3&&cap!=='ATPIPE 1 RAM_COMMIT FRAM_BACKGROUND UP10'&&cap!=='ATPIPE 1 RAM_COMMIT FRAM_BACKGROUND UP10 DOWN10')throw Error('Mức tăng >3%/lần cần BIN hỗ trợ UP10 đi kèm.');if(Number(el('at333down').value)>2&&cap!=='ATPIPE 1 RAM_COMMIT FRAM_BACKGROUND UP10 DOWN10')throw Error('Mức giảm >2%/lần cần BIN AUTOTUNE PIPELINED UPDOWN10 đi kèm.');if(!await appConfirm('BENCH/DYNO: AUTO TUNE THẬT sẽ tự áp dụng, xác minh và lưu từng bước vào map xăng chính + FRAM. Hãy sao lưu map gốc, hiệu chuẩn Wideband và chỉ chạy trên bàn thử/dyno. Tuner đã bỏ ngưỡng phụ TPS, nhiệt độ, MAP, AFR dao động và điện áp; kết quả có thể sai nếu tải hoặc cảm biến thay đổi. Chỉ thử trên bàn/dyno ở tải ổn định. Vẫn giữ ECU gate, đúng ô, RUN 720° và xác minh phản hồi trước lưu. Tiếp tục?'))return;
  const c=cfg(),p=state.profile,m=readMap(p),v=A.parse(await benchUSB.request('ATSTAT'));if(v.p!==p)throw Error('Chọn đúng profile ECU đang chạy.');if(!v.mode)throw Error('Cần RUN 720° (Auto Tune chưa hỗ trợ 360° hoặc đang đề).');
  const q=await benchUSB.request('ATSTATE');if(q!==`ATSTATE 0 0 ${v.seq}`)throw Error('ECU còn phiên chưa kết thúc hoặc sequence thay đổi; đọc lại map.');const nv=await benchUSB.nvStatus();if(!benchUSB.nvClean(nv)||nv.ramSeq!==v.seq)throw Error('Map chưa đồng bộ FRAM; lưu và đọc lại trước.');
  const old=session;if(old?.uncertain)throw Error('Đọc lại 2 map trước khi tiếp tục.');
@@ -8346,7 +8340,7 @@ function decision(s,x,n){return A.decide({v:x,n,records:s.records,target:x.targe
 function measuredWindow(s,x,n){const id=n.id,pending=s.pending.get(id);
  if(pending){const q=A.response(pending.v,x,n),improved=Math.abs(x.afr-x.target)<Math.abs(pending.v.afr-pending.v.target)-.02||Math.abs(x.afr-x.target)<=s.c.deadband;
   if(q.wait){say(q.reason+' \u00b7 ch\u1edd x\u00e1c minh b\u01b0\u1edbc \u0111ang ch\u1ea1y');return;}
-  const unsafe=q.unsafe||!x.mode||x.afr<10||x.afr>16||x.rpm<1000||x.rpm>10000||x.tps>60||(Math.sign(x.eff-pending.v.eff)!==Math.sign(pending.delta)&&Math.abs(x.eff-pending.v.eff)>30);
+  const unsafe=q.unsafe||!x.mode||x.afr<10||x.afr>16||x.rpm<1000||x.rpm>10000||(Math.sign(x.eff-pending.v.eff)!==Math.sign(pending.delta)&&Math.abs(x.eff-pending.v.eff)>30);
   if(unsafe){pending.good=0;pending.soft=0;pending.lastGood=null;s.commitReady=null;
    if(++pending.bad>=3){s.rollbackReason='Ph\u1ea3n h\u1ed3i b\u1ea5t th\u01b0\u1eddng l\u1eb7p l\u1ea1i 3 c\u1eeda s\u1ed5; ho\u00e0n t\u00e1c b\u01b0\u1edbc v\u00e0 gi\u1eef \u00f4 \u0111\u1ec3 ki\u1ec3m tra.';s.rollbackBlock=true;}
    else say('Ch\u1edd \u0111\u1ed1i chi\u1ebfu ph\u1ea3n h\u1ed3i b\u1ea5t th\u01b0\u1eddng '+pending.bad+'/3: '+(q.reason||p.reason));return;}
@@ -8354,14 +8348,14 @@ function measuredWindow(s,x,n){const id=n.id,pending=s.pending.get(id);
    pending.good=0;pending.bad=0;pending.lastGood=null;s.commitReady=null;pending.soft=(pending.soft||0)+1;
    if(pending.soft>=3){s.rollbackReason='Ch\u01b0a \u0111\u1ee7 b\u1eb1ng ch\u1ee9ng ph\u1ea3n h\u1ed3i; ho\u00e0n t\u00e1c ri\u00eang b\u01b0\u1edbc, t\u1ef1 \u0111o v\u00e0 canh l\u1ea1i (kh\u00f4ng kh\u00f3a \u00f4).';s.rollbackBlock=false;}
    else say('Ch\u1edd \u0111o l\u1ea1i '+pending.soft+'/3: '+(q.reason||'AFR ch\u01b0a g\u1ea7n m\u1ee5c ti\u00eau h\u01a1n'));return;}
-  if(pending.lastGood&&(!A.comparable(pending.lastGood,x,n)||Math.abs(pending.lastGood.afr-x.afr)>.35))pending.good=0;
+  if(pending.lastGood&&!A.comparable(pending.lastGood,x,n))pending.good=0;
   pending.lastGood=x;pending.good++;pending.bad=0;pending.soft=0;if(pending.good>=2)s.commitReady={id,x};else say('X\u00e1c minh b\u01b0\u1edbc 1/2; ch\u1edd c\u1eeda s\u1ed5 AFR/PW ti\u1ebfp theo.');return;
  }
  const previous=s.records[id],same=previous?.gen===x.gen&&x.ms-previous.last.ms<=A.MV.maxAge&&A.comparable(previous.last,x,n)&&previous.last.base===x.base,rec=A.record(x,same?previous:null);if(rec.count<2)s.reached[id]=0;rec.gen=x.gen;s.records[id]=rec;
  const d=decision(s,x,n);rec.suspect=false;rec.neighbors=d.count||0;rec.refK=d.K;rec.expected=d.expected;rec.source='main';rec.reason=d.reason;rec.status=rec.count<2?'sample':d.limit?'limit':d.action==='WRITE'?'proposal':d.action==='OK'?'verified':'waiting';rec.proposal=d.action==='WRITE'&&rec.count>=2?d.next:null;
  s.candidates.delete(id);
  if(s.blocked.has(id)){rec.status='review';rec.reason='Ô cần kiểm tra phản hồi; mở khóa thủ công để đo lại.';return;}
- if(d.action==='OK'){s.reached[id]++;if(s.real&&s.reached[id]>=2&&rec.count>=2&&x.mode&&x.rpm>=1000&&x.rpm<=10000&&x.tps<=60&&x.afr>=10&&x.afr<=16){s.locks.set(id,d.K?'locked':'provisional');if(d.K)s.verified.add(id);say('Ô đạt AFR mục tiêu; tiếp tục thu thập ô khác.');}else say(`AFR đạt mục tiêu: ${Math.min(s.reached[id],2)}/2 cửa sổ.`);return;}
+ if(d.action==='OK'){s.reached[id]++;if(s.real&&s.reached[id]>=2&&rec.count>=2&&x.mode&&x.rpm>=1000&&x.rpm<=10000&&x.afr>=10&&x.afr<=16){s.locks.set(id,d.K?'locked':'provisional');if(d.K)s.verified.add(id);say('Ô đạt AFR mục tiêu; tiếp tục thu thập ô khác.');}else say(`AFR đạt mục tiêu: ${Math.min(s.reached[id],2)}/2 cửa sổ.`);return;}
  s.reached[id]=0;if(rec.count>=2){s.locks.delete(id);s.verified.delete(id);}
  if(d.action==='WRITE'&&rec.count>=2){s.candidates.set(id,x);say(`Ô ${A.R[n.j]}/${A.T[n.i]}% đủ dữ liệu; chờ điều kiện chỉnh.`);}else say(d.reason+(rec.count<2?' - cần hai cửa sổ lặp lại.':''));
 }
@@ -8390,8 +8384,7 @@ async function tick(){const s=session;
  if(!v.ok)holds.push('ECU gate=0 (điều kiện vận hành / AE / dữ liệu plan / cảm biến nguồn)');
  if(v.eff<=100||v.base<100)holds.push('PW hiệu dụng/base quá nhỏ');
  if(v.rpm<1000||v.rpm>11500)holds.push('RPM ngoài 1000–11500');
- if(s.real&&(!v.mode||v.rpm>10000||v.tps>60||!usable||v.afr<10||v.afr>16))holds.push('Ngoài điều kiện canh 720° / RPM / TPS / AFR');
- if(v.ect<70)holds.push('ECT dưới 70°C');
+ if(s.real&&(!v.mode||v.rpm>10000||!usable||v.afr<10||v.afr>16))holds.push('Ngoài điều kiện canh 720° / RPM / AFR');
  if(!n||v.base!==s.fuel[n.id]*10)holds.push('Base PW chưa khớp ô map');
  if(n&&ms<s.settleUntil[n.id])holds.push('Chờ ổn định sau chỉnh');
  v.valid=holds.length===0;v.hold=holds.join(' / ');
@@ -8405,7 +8398,7 @@ async function tick(){const s=session;
  for(const a of samples){const k=a.id;if(a.gen!==s.gen[k]||a.base!==s.fuel[k]*10||a.ms<s.settleUntil[k])continue;
   const nn=A.node(a.rpm,a.tps);if(!nn||nn.id!==k)continue;
   const candidate=s.candidates.get(k);
-  if(candidate&&(!A.comparable(candidate,a,nn)||Math.abs(a.afr-candidate.afr)>.35)){
+  if(candidate&&!A.comparable(candidate,a,nn)){
    s.candidates.delete(k);s.buckets[k]=A.bucket();s.reached[k]=0;
    if(s.records[k]){s.records[k].count=0;s.records[k].proposal=null;s.records[k].status='waiting';s.records[k].reason='Mẫu mới không phù hợp đề xuất cũ; thu thập lại.';}
   }
@@ -8427,7 +8420,7 @@ async function tick(){const s=session;
  if(ms-x.ms>A.MV.maxAge||x.gen!==s.gen[n.id]||x.base!==v.base){s.candidates.delete(n.id);return;}
  // Only write while the *current* ECU cell matches the accumulated emission cell.
  // Current live conditions must match the measured conditions; AFR can be delayed.
- if(!prior?.valid||prior.id!==n.id||prior.gen!==v.gen||ms-prior.ms>A.MV.maxGap||((v.stamp-v.age)>>>0)===((prior.stamp-prior.age)>>>0)||!A.comparable(v,prior,n)||!A.comparable(v,x,n)||!usable||!v.mode||v.rpm<1000||v.rpm>10000||v.tps>60||v.afr<10||v.afr>16||x.afr<10||x.afr>16)return;
+ if(!prior?.valid||prior.id!==n.id||prior.gen!==v.gen||ms-prior.ms>A.MV.maxGap||((v.stamp-v.age)>>>0)===((prior.stamp-prior.age)>>>0)||!A.comparable(v,prior,n)||!A.comparable(v,x,n)||!usable||!v.mode||v.rpm<1000||v.rpm>10000||v.afr<10||v.afr>16||x.afr<10||x.afr>16)return;
  const d=decision(s,x,n),old=s.fuel[n.id];if(d.action!=='WRITE'){s.candidates.delete(n.id);say(d.reason);return;}
  if(!validSession(s)||!s.running||!active()||document.hidden||performance.now()-started>250||redleoMap1Busy()||state.editing)return;
  nvBulkOperation=true;try{
@@ -8468,6 +8461,6 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden&&session){q
 window.tlAfr334Mount(state.active,el('tabContent'));
 })();
 </script>
-  <script src="./mobile.js?v=12"></script>
+  <script src="./mobile.js?v=13"></script>
 </body>
 </html>
