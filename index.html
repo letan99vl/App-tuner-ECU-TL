@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0b0d11">
   <meta name="description" content="ECU TL — giao diện tuner ECU tiếng Việt, phong cách đỏ đen, thử nghiệm trên Chrome.">
-  <title>ECU TL V365 CELLLOCK CLUSTER200 POST1 BLE500 · PB19</title>
+  <title>ECU TL V365 CELLLOCK CLUSTER200 POST1 BLE500 · PB20</title>
 <style>
 :root{color-scheme:dark;--bg:#080a0e;--panel:#12151c;--panel-2:#171b24;--panel-3:#1c202a;--line:#2a303c;--line-soft:#222733;--ink:#f4f5f8;--muted:#8e98a8;--muted-2:#6e788a;--red:#ed3045;--red-bright:#ff5062;--red-soft:#3b1921;--blue:#6da6e2;--amber:#ffc183;--success:#2fd79b;--radius:13px;--shadow:0 16px 70px #00000040}
 *{box-sizing:border-box}html{min-height:100%;height:100%;scroll-behavior:smooth}body{margin:0;min-height:100vh;height:100vh;overflow:hidden;background:var(--bg);color:var(--ink);font-family:Inter,"Segoe UI",Arial,sans-serif;font-size:13px;font-weight:400;line-height:1.5}button,input,select{font:inherit}button{cursor:pointer}.shell{min-height:100vh;height:100vh;display:flex;flex-direction:column}.main{flex:1;min-height:0;display:flex;flex-direction:column}.workspace{flex:1;min-height:0;display:flex;flex-direction:column}.tab-content{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column}button:focus-visible,[tabindex]:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #ff5e6e;outline-offset:2px}button:disabled{cursor:not-allowed;opacity:.45}h1,h2,h3,p{margin:0}b,strong{font-weight:700}.svg-sprite{position:absolute;width:0;height:0;overflow:hidden}::selection{background:#fd4b62;color:#fff}
@@ -714,7 +714,7 @@ body.at334-mapview .telemetry,body.at334-mapview .diagnostic-row,body.at334-mapv
  #at334workspace .at-fuel-compare{flex:0 0 auto}
 }
 </style>
-  <link rel="stylesheet" href="./mobile.css?v=19">
+  <link rel="stylesheet" href="./mobile.css?v=20">
 </head>
 <body>
   <svg class="svg-sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -761,7 +761,7 @@ body.at334-mapview .telemetry,body.at334-mapview .diagnostic-row,body.at334-mapv
     <header class="topbar">
       <div class="brand" aria-label="ECU TL">
         <div class="brand-icon"><svg viewBox="0 0 170 135"><use href="#logo-rabbit"/></svg></div>
-        <div class="brand-copy"><b>ECU <span>TL</span> <span id="tlAppPB" class="tl-app-pb" title="Phiên bản ứng dụng">PB18</span></b><small>TUNER STUDIO</small></div>
+        <div class="brand-copy"><b>ECU <span>TL</span> <span id="tlAppPB" class="tl-app-pb" title="Phiên bản ứng dụng">PB20</span></b><small>TUNER STUDIO</small></div>
         <span class="brand-separator"></span>
         <span class="build-tag">V365 · <b>SHARED4</b></span>
         <span class="build-tag" role="note" title="Ngõ ra được cấu hình như V365 gốc; chưa kiểm chứng trên phần cứng. Chỉ thử trên tải giả cách ly.">OUTPUT · CHƯA KIỂM CHỨNG PHẦN CỨNG</span>
@@ -836,8 +836,8 @@ body.at334-mapview .telemetry,body.at334-mapview .diagnostic-row,body.at334-mapv
             <div class="live-item"><span>NHIỆT ĐỘ MÁY</span><strong id="ectLive">24.0<small>°C</small></strong><small id="ectVoltLive" class="live-sub">Điện áp: —</small><div class="signal-bar"><i style="width:35%"></i></div></div>
             <div class="live-item"><span>NHIỆT ĐỘ KHÍ</span><strong id="iatLive">26.0<small>°C</small></strong><small id="iatVoltLive" class="live-sub">Điện áp: —</small><div class="signal-bar"><i style="width:42%"></i></div></div>
             <div class="live-item"><span>MAP · kPa theo bảng hiệu chỉnh (chưa kiểm chuẩn)</span><strong id="mapLive">30.0<small>kPa</small></strong><small id="mapVoltLive" class="live-sub">Điện áp: —</small><div class="signal-bar"><i style="width:25%"></i></div></div>
-            <div class="live-item"><span>GÓC LỬA CUỐI · LỆNH ECU</span><strong id="ignLive">0.0<small>°</small></strong><div id="ignCompDetail" class="comp-detail ign-comp-detail" aria-label="Chi tiết bù lửa từ ECU"><span>Chờ ECU</span></div><div class="signal-bar"><i style="width:35%"></i></div></div>
-            <div class="live-item"><span>THỜI GIAN PHUN SAU BÙ · LỆNH ECU</span><strong id="injLive">0.00<small>ms</small></strong><div id="fuelCompDetail" class="comp-detail" aria-label="Chi tiết bù xăng từ ECU"><span>Chờ ECU</span></div><div class="signal-bar"><i style="width:15%"></i></div></div>
+            <div class="live-item"><span>GÓC LỬA CUỐI · LỆNH ECU</span><span class="tl-comp-heading">BÙ LỬA</span><strong id="ignLive">0.0<small>°</small></strong><div id="ignCompDetail" class="comp-detail ign-comp-detail" aria-label="Chi tiết bù lửa từ ECU"><span>Chờ ECU</span></div><div class="signal-bar"><i style="width:35%"></i></div></div>
+            <div class="live-item"><span>THỜI GIAN PHUN SAU BÙ · LỆNH ECU</span><span class="tl-comp-heading">BÙ XĂNG</span><strong id="injLive">0.00<small>ms</small></strong><div id="fuelCompDetail" class="comp-detail" aria-label="Chi tiết bù xăng từ ECU"><span>Chờ ECU</span></div><div class="signal-bar"><i style="width:15%"></i></div></div>
             <div class="live-item"><span>ĐIỆN ÁP BÌNH</span><strong id="batLive">12.5<small>V</small></strong><small id="deadTimeLive" class="live-sub" title="Giá trị INJDT trả về từ firmware STM32, không phải tính mô phỏng">DT trên ECU: —</small><div class="signal-bar"><i style="width:69%"></i></div></div>
             <div class="live-item live-ae-item" id="aeQuickCard" data-ae-state="unknown" role="group" aria-label="Trạng thái bù xăng tăng tốc">
               <div class="ae-quick-meta"><span>BÙ XĂNG TĂNG TỐC</span><small id="aeQuickDetail">Chưa kết nối ECU</small></div>
@@ -8612,6 +8612,6 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden&&session){q
 window.tlAfr334Mount(state.active,el('tabContent'));
 })();
 </script>
-  <script src="./mobile.js?v=18"></script>
+  <script src="./mobile.js?v=20"></script>
 </body>
 </html>

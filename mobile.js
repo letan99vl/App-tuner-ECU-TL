@@ -2,9 +2,9 @@
 (function(){
 'use strict';
 const $m=id=>document.getElementById(id),root=document.documentElement;
-const mq=matchMedia('(max-width:950px), (max-height:520px) and (pointer:coarse)');
+const mq=matchMedia('(max-width:950px), (max-width:1280px) and (pointer:coarse), (max-height:520px) and (pointer:coarse)');
 const nav=document.querySelector('.topbar-actions'),toolbar=document.querySelector('.map-toolbar'),rail=$m('tabRail');
-// PB18: ordinary touch maps use fixed A1 dimensions in mobile.css.
+// PB20: A1 is the responsive size baseline; no size-picker state.
 let mobile=false,scan=false,selected=false,corner=false,gesture=null,context='',lastTap=0,autoFollow=false,pauseUntil=0,followKey='',keypadKey='',draft='',oldHost=null,readyLast=false;
 function btn(id,label,title,fn){const b=document.createElement('button');b.id=id;b.type='button';b.textContent=label;b.title=title;b.setAttribute('aria-label',title);b.addEventListener('click',fn);return b;}
 function orig(id){const b=$m(id);if(b&&!b.disabled&&!b.hidden){b.click();return true}return false}

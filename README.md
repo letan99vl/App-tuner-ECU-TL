@@ -112,3 +112,6 @@ Mọi bản phát hành dùng duy nhất https://letan99vl.github.io/App-tuner-E
 
 ## PB18 — Cố định cỡ ô A1
 - Map cảm ứng và AFR/xăng dùng cỡ A1 mặc định, bỏ nút chọn A1–A4 và không khôi phục cỡ ô cũ. Desktop giữ bố cục map thường tự thích ứng; AFR dùng chế độ Toàn bảng. Giữ SỐ 1–4, LIVE, quét, bàn phím, đọc/ghi và Auto Tune. Không sửa firmware hoặc giao thức ECU.
+
+## PB20 — Responsive mobile
+- A1 remains the baseline, with CSS-only bounded sizing by viewport width and height; no manual size selector. Adaptive telemetry grid for fuel/ignition compensation and AE; full text wraps rather than ellipsizes. Other diagnostics stay hidden by default and are available via the existing LIVE+ menu; AFR retains its existing LIVE toggle. Mobile mode includes wider touch/foldable displays. Scroll fallback keeps map controls reachable on short screens. Safe-area-aware menu/keypad. No ECU protocol, firmware, calibration values or tune algorithm changes.

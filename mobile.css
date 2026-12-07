@@ -294,10 +294,118 @@
 .tl-mobile #at334workspace .at-settings{flex:1 0 160px!important;overflow:auto!important}
 @media(min-width:650px) and (max-height:550px){.tl-mobile #at334workspace .at-actions{grid-template-columns:repeat(6,minmax(0,1fr))!important}.tl-mobile #at334workspace #at334maps:not([hidden]){flex:1 0 140px!important;min-height:140px!important}}
 
-/* PB19: show only requested ECU compensation details and AE status on mobile. */
-.tl-mobile .live-stats{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:4px!important;margin-top:4px;max-height:none!important;overflow:visible!important}
-.tl-mobile .live-stats>.live-item{display:none!important}
-.tl-mobile .live-stats>.live-item:has(#fuelCompDetail),.tl-mobile .live-stats>.live-item:has(#ignCompDetail){display:block!important;grid-column:span 1;min-height:91px!important;padding:5px 6px!important}
-.tl-mobile .live-stats>.live-ae-item{display:flex!important;grid-column:1/-1!important;min-height:46px!important;padding:5px 7px!important}
-.tl-mobile .live-stats .comp-detail{grid-template-columns:repeat(3,minmax(0,1fr));gap:3px 4px;margin:4px 0 2px}
-.tl-mobile .live-stats .comp-detail span{font-size:10px!important}
+/* PB20: responsive A1 baseline; all changes are presentation only. */
+.tl-comp-heading{display:none}
+.tl-mobile{
+ --tl-cell-w:clamp(39px,calc(28px + 3.85vw),54px);
+ --tl-cell-h:clamp(23px,3.35dvh,32px);
+ --tl-cell-font:clamp(10px,calc(8px + .78vw),13px);
+ --tl-axis-w:clamp(45px,calc(32px + 4.4vw),64px);
+ --tl-pad-w:clamp(44px,12vw,54px);
+}
+.tl-mobile .shell{min-width:0;max-width:100%;overflow:hidden}
+.tl-mobile .main,.tl-mobile .workspace,.tl-mobile .tab-content{min-width:0;max-width:100%}
+.tl-mobile .main,.tl-mobile.tl-afr-active .main{min-height:0!important;overflow-x:hidden!important;overflow-y:auto!important;overscroll-behavior-y:contain}
+.tl-mobile .workspace,.tl-mobile.tl-afr-active .workspace{flex:1 0 clamp(220px,45dvh,380px)!important;min-height:220px!important}
+.tl-mobile .topbar{flex:0 0 auto;min-width:0}
+.tl-mobile .topbar-connections{min-width:0;max-width:100%;flex-wrap:wrap}
+.tl-mobile .topbar-actions:not(.tl-more-open){grid-auto-columns:minmax(0,1fr)!important}
+.tl-mobile .topbar-actions:not(.tl-more-open)>.topbtn{overflow-wrap:anywhere}
+.tl-mobile #tlPicker{grid-template-columns:minmax(0,1fr) clamp(65px,19vw,86px) 35px}
+.tl-mobile #tlPicker select{max-width:100%;min-width:0}
+.tl-mobile #gridWrap .map-table thead tr{height:var(--tl-cell-h)!important}
+.tl-mobile #gridWrap .map-table th:first-child{font-size:var(--tl-cell-font)!important}
+.tl-mobile #gridWrap{min-width:0;max-width:100%}
+.tl-mobile .metric-cards .metric-card{min-width:0;gap:2px;padding:3px 5px!important}
+.tl-mobile .metric-cards .metric-label{font-size:clamp(8px,2.25vw,10px)!important;letter-spacing:0}
+.tl-mobile .metric-cards .metric-value,.tl-mobile .shell.map-focus .metric-cards .metric-value{font-size:clamp(14px,4.6vw,20px)!important}
+.tl-mobile .metric-cards .tl-extra-metric .metric-value{font-size:clamp(12px,3.7vw,17px)!important}
+.tl-mobile .telemetry{flex:0 0 auto;min-width:0;min-height:0;max-height:clamp(88px,30dvh,240px);overflow-x:hidden!important;overflow-y:auto!important;scrollbar-width:thin}
+.tl-mobile .telemetry-content{min-width:0;max-width:100%}
+.tl-mobile .live-stats,.tl-mobile .shell.map-focus .live-stats{
+ display:grid!important;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)!important;align-items:stretch;
+ width:100%;min-width:0;max-width:none;gap:3px!important;margin-top:3px;max-height:none!important;overflow:visible!important
+}
+.tl-mobile .live-stats>.live-item{display:none!important;min-width:0;max-width:100%}
+.tl-mobile .live-stats>.live-item:has(#fuelCompDetail),.tl-mobile .live-stats>.live-item:has(#ignCompDetail){
+ display:block!important;min-height:0!important;grid-column:auto;min-width:0;padding:4px 5px!important
+}
+.tl-mobile .live-stats>.live-item:has(#fuelCompDetail){order:0}
+.tl-mobile .live-stats>.live-item:has(#ignCompDetail){order:1}
+.tl-mobile .live-stats>.live-item:has(.comp-detail)>span:not(.tl-comp-heading),
+.tl-mobile .live-stats>.live-item:has(.comp-detail)>strong,
+.tl-mobile .live-stats>.live-item:has(.comp-detail)>.signal-bar{display:none!important}
+.tl-mobile .live-stats>.live-item>.tl-comp-heading{display:block!important;font-size:10px!important;font-weight:800;letter-spacing:.2px;line-height:1.2}
+.tl-mobile .live-stats #fuelCompDetail,.tl-mobile .live-stats #ignCompDetail{
+ grid-template-columns:repeat(2,minmax(0,1fr));min-height:0;margin:2px 0 0;gap:2px 4px;line-height:1.2
+}
+.tl-mobile .live-stats .comp-detail span{font-size:clamp(10px,2.6vw,12px)!important;white-space:normal;overflow:visible;overflow-wrap:anywhere;text-overflow:clip;min-width:0}
+.tl-mobile .live-stats>.live-ae-item{display:flex!important;order:2;grid-column:1/-1!important;min-height:0!important;padding:4px 6px!important;gap:4px;flex-wrap:wrap}
+.tl-mobile .live-ae-item .ae-quick-meta{flex:1 1 110px;min-width:0}
+.tl-mobile .live-ae-item .ae-quick-meta>span,.tl-mobile .live-ae-item .ae-quick-meta>small{letter-spacing:0;font-size:10px!important;white-space:normal;overflow-wrap:anywhere;line-height:1.2;margin-top:1px}
+.tl-mobile .live-ae-item .ae-quick-line{flex:0 1 auto;flex-wrap:wrap;gap:3px;min-width:0}
+.tl-mobile .live-ae-item .ae-quick-pill{min-width:38px;padding:3px 5px;font-size:13px!important;letter-spacing:0}
+.tl-mobile .live-ae-item .ae-quick-activity{font-size:10px;white-space:normal;overflow:visible;overflow-wrap:anywhere;text-overflow:clip}
+/* The existing LIVE+ menu remains optional; no unrelated telemetry is shown by default. */
+.tl-mobile.tl-live-expanded .live-stats>.live-item:not(:has(.comp-detail)):not(.live-ae-item):not([hidden]){display:block!important;order:3;min-height:40px!important}
+.tl-mobile.tl-live-expanded .live-stats>.live-item:not(:has(.comp-detail)):not(.live-ae-item)>span{white-space:normal;overflow-wrap:anywhere}
+.tl-mobile #at334workspace[data-tl-afr-size=overview]{
+ --at-row:clamp(19px,2.4dvh,24px)!important;
+ --at-col:clamp(36px,calc(25px + 3.6vw),49px)!important;
+ --at-axis:clamp(45px,calc(32px + 4.4vw),64px)!important;
+ --at-font:var(--tl-cell-font)!important;
+ --at-head-font:clamp(9px,2.2vw,11px)!important;
+ --at-mark-font:clamp(8px,2vw,10px)!important
+}
+.tl-mobile #at334workspace .at-actions{grid-template-columns:repeat(auto-fit,minmax(min(100%,92px),1fr))!important}
+.tl-mobile #at334workspace .at-settings,.tl-mobile .v059-page,.tl-mobile .settings-container{min-width:0;max-width:100%}
+.tl-mobile #at334workspace .at-compare-values>div{min-width:0;overflow-wrap:anywhere}
+.tl-mobile .topbar-actions.tl-more-open,.tl-mobile #tlFormKeypad:not([hidden]),.tl-mobile #tlKeypad:not([hidden]){
+ left:calc(var(--tl-vx) + max(4px,env(safe-area-inset-left,0px)))!important;
+ width:calc(var(--tl-vw) - max(4px,env(safe-area-inset-left,0px)) - max(4px,env(safe-area-inset-right,0px)))!important;
+ max-height:calc(var(--tl-vh) - max(4px,env(safe-area-inset-top,0px)) - max(4px,env(safe-area-inset-bottom,0px)))!important
+}
+.tl-mobile .topbar-actions.tl-more-open{top:calc(var(--tl-vy) + max(4px,env(safe-area-inset-top,0px)))!important}
+.tl-mobile #tlFormKeypad:not([hidden]),.tl-mobile #tlKeypad:not([hidden]){bottom:calc(100vh - var(--tl-vy) - var(--tl-vh) + max(4px,env(safe-area-inset-bottom,0px)))!important}
+@media(max-width:360px){
+ .tl-mobile .topbar>.brand .brand-icon{width:26px;height:26px}
+ .tl-mobile .topbar>.brand .brand-icon svg{width:23px;height:22px}
+ .tl-mobile .brand-copy small{display:none}
+ .tl-mobile .topbar-connections{max-width:62vw}
+ .tl-mobile .metric-cards .metric-card{padding:2px 3px!important;gap:2px}
+ .tl-mobile .metric-cards .metric-value,.tl-mobile .shell.map-focus .metric-cards .metric-value{font-size:clamp(13px,4.4vw,16px)!important}
+ .tl-mobile .metric-cards .tl-extra-metric .metric-value{font-size:12px!important}
+ .tl-mobile .live-stats #ignCompDetail{grid-template-columns:1fr}
+ .tl-mobile #at334workspace .at-actions{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+}
+@media(min-width:430px){
+ .tl-mobile .live-stats #fuelCompDetail{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(min-width:600px){
+ .tl-mobile .metric-cards{grid-template-columns:repeat(6,minmax(0,1fr))!important}
+ .tl-mobile .live-stats,.tl-mobile .shell.map-focus .live-stats{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr) minmax(0,1fr)!important}
+ .tl-mobile .live-stats>.live-ae-item{grid-column:auto!important}
+ .tl-mobile #at334workspace .at-stats{grid-template-columns:repeat(6,minmax(0,1fr))!important}
+ .tl-mobile #at334workspace .at-actions{grid-template-columns:repeat(auto-fit,minmax(84px,1fr))!important}
+ .tl-mobile #tlTouchBar:not([hidden]){grid-template-columns:repeat(8,minmax(0,1fr))}
+}
+@media(orientation:landscape) and (max-height:550px){
+ .tl-mobile{--tl-cell-w:clamp(40px,6vw,50px);--tl-cell-h:clamp(22px,6dvh,27px);--tl-cell-font:clamp(10px,1.4vw,12px)}
+ .tl-mobile .telemetry{max-height:clamp(70px,29dvh,145px)}
+ .tl-mobile .metric-cards .metric-card,.tl-mobile .metric-cards .tl-extra-metric{min-height:24px!important;padding:2px 3px!important}
+ .tl-mobile .metric-cards .metric-value,.tl-mobile .shell.map-focus .metric-cards .metric-value{font-size:clamp(12px,2.2vw,17px)!important}
+ .tl-mobile .metric-cards .tl-extra-metric .metric-value{font-size:clamp(12px,1.9vw,16px)!important}
+ .tl-mobile .live-stats .comp-detail span{font-size:10px!important}
+ .tl-mobile .workspace,.tl-mobile.tl-afr-active .workspace{flex-basis:220px!important}
+ .tl-mobile #at334workspace #at334targetslot:not([hidden]){min-height:140px!important}
+ .tl-mobile #at334workspace[data-tl-afr-size=overview]{--at-row:clamp(18px,5dvh,22px)!important;--at-col:clamp(36px,5.5vw,45px)!important}
+}
+@media(min-width:701px) and (orientation:landscape) and (max-height:550px){
+ .tl-mobile{--tl-pad-w:78px}
+ .tl-mobile #tlSelectionPad:not([hidden]){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:35px;gap:3px;padding:3px;align-content:safe center;justify-items:center}
+ .tl-mobile #tlSelectionPad button{width:35px;height:35px;font-size:21px}
+}
+@media(min-width:900px) and (min-height:551px){
+ .tl-mobile .v059-page .v059-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .tl-mobile .v059-page .v059-grid>.span-two{grid-column:1/-1!important}
+}
