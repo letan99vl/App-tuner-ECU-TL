@@ -295,18 +295,19 @@
 @media(min-width:650px) and (max-height:550px){.tl-mobile #at334workspace .at-actions{grid-template-columns:repeat(6,minmax(0,1fr))!important}.tl-mobile #at334workspace #at334maps:not([hidden]){flex:1 0 140px!important;min-height:140px!important}}
 
 /* PB20: responsive A1 baseline; all changes are presentation only. */
-.tl-comp-heading{display:none}
+.live-item>.tl-comp-heading{display:none!important}
 .tl-mobile{
  --tl-cell-w:clamp(39px,calc(28px + 3.85vw),54px);
  --tl-cell-h:clamp(23px,3.35dvh,32px);
  --tl-cell-font:clamp(10px,calc(8px + .78vw),13px);
  --tl-axis-w:clamp(45px,calc(32px + 4.4vw),64px);
- --tl-pad-w:clamp(44px,12vw,54px);
+ --tl-pad-w:clamp(46px,12vw,54px);
 }
 .tl-mobile .shell{min-width:0;max-width:100%;overflow:hidden}
 .tl-mobile .main,.tl-mobile .workspace,.tl-mobile .tab-content{min-width:0;max-width:100%}
 .tl-mobile .main,.tl-mobile.tl-afr-active .main{min-height:0!important;overflow-x:hidden!important;overflow-y:auto!important;overscroll-behavior-y:contain}
-.tl-mobile .workspace,.tl-mobile.tl-afr-active .workspace{flex:1 0 clamp(220px,45dvh,380px)!important;min-height:220px!important}
+.tl-mobile .workspace,.tl-mobile.tl-afr-active .workspace{flex:1 0 clamp(220px,45dvh,380px)!important;min-height:220px!important;overflow-y:auto!important;overscroll-behavior-y:contain}
+.tl-mobile .tab-content,.tl-mobile.tl-afr-active .tab-content{min-height:108px!important}
 .tl-mobile .topbar{flex:0 0 auto;min-width:0}
 .tl-mobile .topbar-connections{min-width:0;max-width:100%;flex-wrap:wrap}
 .tl-mobile .topbar-actions:not(.tl-more-open){grid-auto-columns:minmax(0,1fr)!important}
@@ -322,7 +323,7 @@
 .tl-mobile .metric-cards .tl-extra-metric .metric-value{font-size:clamp(12px,3.7vw,17px)!important}
 .tl-mobile .telemetry{flex:0 0 auto;min-width:0;min-height:0;max-height:clamp(88px,30dvh,240px);overflow-x:hidden!important;overflow-y:auto!important;scrollbar-width:thin}
 .tl-mobile .telemetry-content{min-width:0;max-width:100%}
-.tl-mobile .live-stats,.tl-mobile .shell.map-focus .live-stats{
+.tl-mobile .live-stats,.tl-mobile.tl-live-expanded .live-stats,.tl-mobile .shell.map-focus .live-stats{
  display:grid!important;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)!important;align-items:stretch;
  width:100%;min-width:0;max-width:none;gap:3px!important;margin-top:3px;max-height:none!important;overflow:visible!important
 }
@@ -383,7 +384,7 @@
 }
 @media(min-width:600px){
  .tl-mobile .metric-cards{grid-template-columns:repeat(6,minmax(0,1fr))!important}
- .tl-mobile .live-stats,.tl-mobile .shell.map-focus .live-stats{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr) minmax(0,1fr)!important}
+ .tl-mobile .live-stats,.tl-mobile.tl-live-expanded .live-stats,.tl-mobile .shell.map-focus .live-stats{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr) minmax(0,1fr)!important}
  .tl-mobile .live-stats>.live-ae-item{grid-column:auto!important}
  .tl-mobile #at334workspace .at-stats{grid-template-columns:repeat(6,minmax(0,1fr))!important}
  .tl-mobile #at334workspace .at-actions{grid-template-columns:repeat(auto-fit,minmax(84px,1fr))!important}
