@@ -1,6 +1,6 @@
 /* ECU TL mobile v1. Layout only; map cells and ECU protocol remain original. */
 #tlMore,#tlLiveToggle,#tlTouchBar,#tlMobileNotice{display:none}
-.tl-mobile{--tl-cell-w:57px;--tl-cell-h:33px;--tl-cell-font:13px;--tl-axis-w:58px}
+.tl-mobile{--tl-cell-w:43px;--tl-cell-h:28px;--tl-cell-font:11px;--tl-axis-w:58px}
 .tl-mobile .shell{height:100vh;height:100dvh;padding-top:env(safe-area-inset-top,0px);padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px);padding-bottom:env(safe-area-inset-bottom,0px);box-sizing:border-box}
 .tl-mobile .topbar{display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;grid-template-areas:'brand connections' 'actions actions'!important;gap:4px;padding:5px 7px!important;align-items:center;min-height:0!important}
 .tl-mobile .brand{grid-area:brand;align-self:center;gap:6px}.tl-mobile .brand-icon{flex:none}.tl-mobile .brand-separator,.tl-mobile .build-tag{display:none!important}.tl-mobile .brand-copy b{font-size:16px}.tl-mobile .safe-top-tag{display:none!important}
@@ -30,7 +30,7 @@
 .tl-mobile .topbar-actions:not(.tl-more-open)>.topbtn:not(#tlMore):not(#btnReadCurrent):not(#btnSaveCurrent):not(#btnApplyLive):not(#btnEngineStop){display:none!important}
 /* V2: touch map editor, no overlay toast, no horizontal overflow in main controls. */
 #tlPicker,#tlSelectionPad,#tlKeypad,#tlStatus{display:none}
-.tl-mobile{--tl-cell-w:54px;--tl-cell-h:32px;--tl-cell-font:12px;--tl-axis-w:49px;--tl-pad-w:48px}
+.tl-mobile{--tl-cell-w:43px;--tl-cell-h:28px;--tl-cell-font:11px;--tl-axis-w:49px;--tl-pad-w:48px}
 .tl-mobile .topbar{padding:4px 5px!important;gap:3px 5px!important}
 .tl-mobile .topbar-connections .topbtn{min-height:35px!important;padding:5px 7px!important;font-size:11px!important}
 .tl-mobile .topbar-actions{display:grid!important;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px!important;overflow:visible!important}
@@ -217,8 +217,6 @@
 .tl-mobile #at334workspace #at334save{grid-column:span 2}
 .tl-mobile #at334workspace #at334cancel:not(:disabled){border-color:#e27779;background:#77333a;color:white}
 .tl-mobile #at334workspace .at-display{display:flex;align-items:center;gap:3px!important;flex-wrap:wrap;width:100%;margin:0!important;min-width:0;flex:none!important}
-.tl-mobile #at334size,.tl-mobile #at334sizeLabel{display:none!important}
-.tl-mobile #tlAfrSizes:not([hidden]){display:flex!important;gap:2px;flex:0 0 auto}
 .tl-mobile #at334workspace .tl-afr-mobile-only:not([hidden]){display:inline-flex!important;align-items:center;justify-content:center}
 .tl-mobile #at334workspace .tl-afr-mobile-only button,.tl-mobile #at334workspace button.tl-afr-mobile-only{border:1px solid #52677c;border-radius:5px;background:#243443;color:#dce8f1;font-size:10px;font-weight:750;min-height:29px;min-width:25px;padding:3px 4px;line-height:1.1;white-space:nowrap;touch-action:manipulation}
 .tl-mobile #at334workspace .tl-afr-mobile-only button[aria-pressed=true],.tl-mobile #at334workspace button.tl-afr-mobile-only[aria-pressed=true]{border-color:#67c5ea;background:#254d63;color:#fff}
@@ -245,9 +243,6 @@
 .tl-mobile #at334workspace .at-tablewrap{scrollbar-gutter:auto!important;min-height:0!important;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y}
 .tl-mobile #at334workspace .at-tablewrap::-webkit-scrollbar{width:5px;height:5px}
 .tl-mobile #at334workspace[data-tl-afr-size=overview]{--at-row:20px!important;--at-col:39px!important;--at-axis:48px!important;--at-font:11px!important;--at-head-font:9px!important;--at-mark-font:8px!important}
-.tl-mobile #at334workspace[data-tl-afr-size=fit]{--at-row:24px!important;--at-col:45px!important;--at-axis:54px!important;--at-font:12px!important;--at-head-font:10px!important;--at-mark-font:9px!important}
-.tl-mobile #at334workspace[data-tl-afr-size=large]{--at-row:29px!important;--at-col:57px!important;--at-axis:62px!important;--at-font:14px!important;--at-head-font:11px!important;--at-mark-font:10px!important}
-.tl-mobile #at334workspace[data-tl-afr-size=xl]{--at-row:36px!important;--at-col:72px!important;--at-axis:74px!important;--at-font:16px!important;--at-head-font:13px!important;--at-mark-font:11px!important}
 .tl-mobile #at334workspace .at-settings{min-height:150px!important}
 .tl-mobile #at334workspace[data-tl-afr-view=settings] .at-stats{display:none!important}
 .tl-mobile.tl-afr-active #tlTouchBar:has(#tlScan:disabled)>span,.tl-mobile.tl-afr-active #tlTouchBar:has(#tlScan:disabled)>button:disabled{display:none!important}

@@ -4,10 +4,8 @@
 const $m=id=>document.getElementById(id),root=document.documentElement;
 const mq=matchMedia('(max-width:950px), (max-height:520px) and (pointer:coarse)');
 const nav=document.querySelector('.topbar-actions'),toolbar=document.querySelector('.map-toolbar'),rail=$m('tabRail');
-function uiGet(k,fallback){try{return JSON.parse(sessionStorage.getItem('tl-pb9-ui:'+k)??'null')??fallback}catch{return fallback}}
-function uiSet(k,v){try{sessionStorage.setItem('tl-pb9-ui:'+k,JSON.stringify(v))}catch{}}
-const sizes=[[43,28,11],[54,32,12],[67,38,14],[84,45,16]];
-let mobile=false,scan=false,selected=false,corner=false,gesture=null,context='',lastTap=0,zoom=Math.max(0,Math.min(3,Number.isInteger(uiGet('zoom',1))?uiGet('zoom',1):1)),autoFollow=false,pauseUntil=0,followKey='',keypadKey='',draft='',oldHost=null,readyLast=false;
+// PB18: ordinary touch maps use fixed A1 dimensions in mobile.css.
+let mobile=false,scan=false,selected=false,corner=false,gesture=null,context='',lastTap=0,autoFollow=false,pauseUntil=0,followKey='',keypadKey='',draft='',oldHost=null,readyLast=false;
 function btn(id,label,title,fn){const b=document.createElement('button');b.id=id;b.type='button';b.textContent=label;b.title=title;b.setAttribute('aria-label',title);b.addEventListener('click',fn);return b;}
 function orig(id){const b=$m(id);if(b&&!b.disabled&&!b.hidden){b.click();return true}return false}
 function show(el,on){if(el.hidden===on)el.hidden=!on}
@@ -43,9 +41,7 @@ const unit=btn('tlUnit','Unit','Cộng trừ theo đơn vị gốc',()=>setUnit(
 function setUnit(v){$m('stepUnit').value=v;if(v==='absolute'&&storagePrecision()===0&&Number($m('stepSize').value)<1)$m('stepSize').value='1';sync()}
 const scanBtn=btn('tlScan','▦ Quét','Bật quét chọn; tắt để chạm hai góc và cuộn',()=>{scan=!scan;corner=false;cancelGesture();sync()});
 const follow=btn('tlFollow','◎ LIVE','Bật hoặc tắt tự cuộn theo con trỏ LIVE',()=>{autoFollow=!autoFollow;pauseUntil=0;followKey='';sync();followLive()});
-const zoomButtons=sizes.map((_,i)=>btn('tlZoom'+(i+1),'A'+(i+1),'Cỡ ô map A'+(i+1),()=>{zoom=i;setZoom();}));
-bar.append(unit,pct,scanBtn,follow,...zoomButtons);
-function setZoom(){uiSet('zoom',zoom);const [w,h,f]=sizes[zoom];root.style.setProperty('--tl-cell-w',w+'px');root.style.setProperty('--tl-cell-h',h+'px');root.style.setProperty('--tl-cell-font',f+'px');zoomButtons.forEach((b,i)=>pressed(b,i===zoom));requestAnimationFrame(()=>{paintLiveCursor();if(selected){const w=$m('gridWrap'),s=state.selection,td=w?.querySelector('td[data-r="'+s.r2+'"][data-c="'+s.c2+'"]');if(td&&w){const a=td.getBoundingClientRect(),b=w.getBoundingClientRect(),h=w.querySelector('thead')?.getBoundingClientRect().height||0,x=w.querySelector('thead th')?.getBoundingClientRect().width||0;if(a.left<b.left+x)w.scrollLeft+=a.left-b.left-x;else if(a.right>b.right)w.scrollLeft+=a.right-b.right;if(a.top<b.top+h)w.scrollTop+=a.top-b.top-h;else if(a.bottom>b.bottom)w.scrollTop+=a.bottom-b.bottom;}}})}
+bar.append(unit,pct,scanBtn,follow);
 // Right-hand selection pad, matching Blink actions without covering any cells.
 const pad=document.createElement('aside');pad.id='tlSelectionPad';pad.hidden=true;
 const save=btn('tlPadSave','↓','Lưu ngay qua xác nhận RAM / FRAM gốc',()=>{pause();orig('btnSaveCurrent')});
@@ -85,7 +81,7 @@ for(const type of ['dblclick','contextmenu'])document.addEventListener(type,e=>{
 $m('btnBluetooth').addEventListener('click',e=>{if(mobile&&(!navigator.bluetooth||!window.isSecureContext)){e.preventDefault();e.stopImmediatePropagation();showModal('Mở bằng Bluefy','<p>Mở địa chỉ HTTPS bằng Bluefy – Web BLE Browser và cấp quyền Bluetooth.</p>')}},true);
 new MutationObserver(()=>{requestAnimationFrame(sync)}).observe($m('tabContent'),{childList:true});
 if(mq.addEventListener)mq.addEventListener('change',setMobile);else mq.addListener(setMobile);
-setMobile();setZoom();window.addEventListener('pagehide',()=>closeKeypad());window.addEventListener('orientationchange',()=>setTimeout(()=>{setMobile();sync()},250));setInterval(()=>{sync();followLive()},250);
+setMobile();window.addEventListener('pagehide',()=>closeKeypad());window.addEventListener('orientationchange',()=>setTimeout(()=>{setMobile();sync()},250));setInterval(()=>{sync();followLive()},250);
 })();
 
 /* Mobile V3: mirror existing verified display values (including missing/stale values). */
@@ -196,28 +192,21 @@ window.addEventListener('tl-close-form-keypad',close);window.addEventListener('p
 /* PB8: layout controls only. No ECU commands, no calibration changes. */
 (function(){
  'use strict';
- const doc=document.documentElement,afr=document.getElementById('at334workspace'),size=document.getElementById('at334size'),mode=document.getElementById('at334mode');
- if(!afr||!size||!mode||document.getElementById('tlAfrSizes'))return;
+ const doc=document.documentElement,afr=document.getElementById('at334workspace'),mode=document.getElementById('at334mode');
+ if(!afr||!mode||document.getElementById('tlAfrLive'))return;
  const display=mode.parentElement;
  const button=(id,label,desc,fn)=>{const b=document.createElement('button');b.id=id;b.type='button';b.textContent=label;b.title=desc;b.setAttribute('aria-label',desc);b.setAttribute('aria-pressed','false');b.addEventListener('click',fn);return b;};
- const sizes=document.createElement('div');sizes.id='tlAfrSizes';sizes.className='tl-afr-mobile-only';sizes.setAttribute('role','group');sizes.setAttribute('aria-label','Cỡ ô AFR và xăng');
- const keys=['overview','fit','large','xl'];
- try{const remembered=sessionStorage.getItem('tl-pb9-ui:afr-size');if(keys.includes(remembered)){size.value=remembered;size.dispatchEvent(new Event('change',{bubbles:true}));}}catch{}
- const buttons=keys.map((key,i)=>{const b=button('tlAfrA'+(i+1),'A'+(i+1),'Cỡ ô AFR A'+(i+1),()=>{if(size.value!==key){size.value=key;size.dispatchEvent(new Event('change',{bubbles:true}));}sync();});sizes.append(b);return b;});
  const live=button('tlAfrLive','LIVE +','Hiện hoặc ẩn đồng hồ LIVE đầy đủ',()=>{const on=doc.classList.toggle('tl-afr-dashboard');live.textContent=on?'LIVE −':'LIVE +';live.setAttribute('aria-pressed',String(on));});
  const detail=button('tlAfrDetail','Chi tiết','Hiện hoặc thu gọn chú giải, chẩn đoán và chi tiết ô',()=>{const on=afr.classList.toggle('tl-afr-details');detail.textContent=on?'Thu gọn':'Chi tiết';detail.setAttribute('aria-pressed',String(on));});
- live.className=detail.className='tl-afr-mobile-only';display.insertBefore(sizes,mode);display.append(live,detail);
+ live.className=detail.className='tl-afr-mobile-only';display.append(live,detail);
  function sync(){
   const active=!afr.hidden;doc.classList.toggle('tl-afr-active',active);
   const view=afr.querySelector('[data-atview][aria-pressed="true"]')?.dataset.atview||'target';
-  afr.dataset.tlAfrView=view;afr.dataset.tlAfrSize=size.value;
-  sizes.hidden=view!=='measured'&&view!=='split';
-  buttons.forEach((b,i)=>{const v=String(keys[i]===size.value);if(b.getAttribute('aria-pressed')!==v)b.setAttribute('aria-pressed',v);});
+  afr.dataset.tlAfrView=view;afr.dataset.tlAfrSize='overview';
  }
  // Only observe the source view selectors, not the 840 cells repainted by Auto Tune.
  const observer=new MutationObserver(sync);observer.observe(afr,{attributes:true,attributeFilter:['hidden']});
  for(const b of afr.querySelectorAll('[data-atview]'))observer.observe(b,{attributes:true,attributeFilter:['aria-pressed']});
- size.addEventListener('change',()=>{try{sessionStorage.setItem('tl-pb9-ui:afr-size',size.value)}catch{}sync();});
  const diag=document.getElementById('at338diag');if(diag){const warn=()=>diag.classList.toggle('tl-afr-warning',/không ghi thử|gần trần ADC/i.test(diag.textContent));new MutationObserver(warn).observe(diag,{childList:true,characterData:true,subtree:true});warn();}
  sync();
 })();

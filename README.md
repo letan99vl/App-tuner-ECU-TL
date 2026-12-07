@@ -109,3 +109,6 @@ Mọi bản phát hành dùng duy nhất https://letan99vl.github.io/App-tuner-E
 - Đồng bộ Cài đặt, mặc định gain 100%, sai số ±0,20 AFR, tăng/giảm 10%, PA0 0 V=10 AFR và 3,230 V=20 AFR, dead time 1 ms, delay 50 ms, settle 100 ms; đồng hồ chính lấy PA0 hiệu chuẩn, hết hạn 2 s. Không đổi firmware.
 - Giữ mobile.js/css, cache DOM theo ô, khóa chỉnh tay PB16, bảo vệ ECU và xác nhận giao dịch. Bổ sung kiểm tra mẫu LIVE mới/sequence khi đổi ô, chỉ commit khi còn đúng ô hợp lệ, giữ review với phản hồi thực sự không an toàn 3 lần như PB16, không khóa với phản hồi chưa cải thiện thông thường. Chưa thử ECU/Bluefy thật; kiểm tra Wideband, sao lưu map trước khi thử bàn/dyno.
 - QA: CRC nguồn, compile JS, cụm ±3%, mẫu lạc/trùng/thưa/đổi lượt, khóa 1 cửa sổ, giữ khóa khi drift, ô khác, biên sai số, chỉ đọc, review, POST1 đúng/sai chiều, đổi ô 200 ms; đối chiếu 3 khối protocol/transport/calc, DOM IDs, khóa chỉnh tay và Cài đặt.
+
+## PB18 — Cố định cỡ ô A1
+- Map cảm ứng và AFR/xăng dùng cỡ A1 mặc định, bỏ nút chọn A1–A4 và không khôi phục cỡ ô cũ. Desktop giữ bố cục map thường tự thích ứng; AFR dùng chế độ Toàn bảng. Giữ SỐ 1–4, LIVE, quét, bàn phím, đọc/ghi và Auto Tune. Không sửa firmware hoặc giao thức ECU.
