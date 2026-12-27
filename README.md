@@ -123,3 +123,10 @@ Mọi bản phát hành dùng duy nhất https://letan99vl.github.io/App-tuner-E
 - Android: mở bằng Chrome, cài ra màn hình chính được. Đã mở một lần thì mất mạng vẫn mở được; có mạng thì luôn lấy bản mới nhất.
 - Mọi thứ nằm trong index.html, không còn mobile.css và mobile.js riêng. Bản PB20 cũ giữ ở thư mục `pb20/`.
 - QA: Chrome cảm ứng 360×600, 390×760, 800×360, 820×1100 và WebKit 2.52.6, nối với chương trình ECU thật của cả hai xe chạy giả lập: kết nối, đọc, sửa, lưu, đổi xe, cập nhật firmware Exciter. Chưa thử trên iPhone/Bluefy, điện thoại Android và ECU thật.
+
+## PB22 — Giao diện điện thoại của Vario FIX37D cho cả hai xe
+- Phần Vario lấy từ tuner FIX37D (trước là FIX37): một ô GIỚI HẠN RPM duy nhất, bảng Vario nằm trong trang Thiết lập với tên Cài đặt nâng cao.
+- Giao diện điện thoại của FIX37D thay cho PB20, dùng cho cả Vario và Exciter: thanh Xăng / Lửa / AFR / Garanti ở dưới, bàn phím số riêng, chọn vùng bằng hai góc, Auto Tune một bảng mỗi lần.
+- Dòng trên cùng ghi tên xe đang mở. Đổi xe bằng tay, cập nhật firmware Exciter, cài ra màn hình chính: trong menu ba chấm.
+- Đổi so với FIX37D: câu "Đang gửi … ô" hiện trên dòng trạng thái, không che RPM và TPS nữa. Số ngoài giới hạn thì bàn phím ở lại để sửa.
+- QA: Chrome cảm ứng 360×600, 390×760, 412×915, 667×375, 800×360, 932×430 và WebKit 2.52.6, nối với chương trình ECU thật của cả hai xe chạy giả lập (Vario FIX37, Exciter R11 và R12): kết nối, đọc, sửa, lưu, giới hạn RPM, đổi map, đổi xe, cập nhật firmware Exciter khi mất Bluetooth. Chưa thử trên iPhone/Bluefy, điện thoại Android và ECU thật.
