@@ -10,14 +10,15 @@
 <link rel="apple-touch-icon" href="./icon-180.png">
 <meta name="description" content="Chỉnh map ECU TL cho Exciter 150 và Vario 150 qua Bluetooth">
 <style>
-html,body{margin:0;height:100%;background:#080a0e;overflow:hidden}
-iframe{position:fixed;inset:0;width:100%;height:100%;border:0;background:#080a0e}
+html,body{margin:0;height:100%;background:#080a0e;overflow:hidden;overscroll-behavior:none}
+#stage{position:fixed;left:0;top:0;width:100%;height:100%;transform-origin:0 0;overflow:hidden}
+iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#080a0e}
 iframe[hidden]{display:none}
-#note{position:fixed;inset:0;z-index:9;display:flex;align-items:center;justify-content:center;background:rgba(8,10,14,.92);color:#f4f5f8;font:600 18px/1.5 system-ui,"Segoe UI",sans-serif;text-align:center;padding:24px}
+#note{position:absolute;inset:0;z-index:9;display:flex;align-items:center;justify-content:center;background:rgba(8,10,14,.92);color:#f4f5f8;font:600 18px/1.5 system-ui,"Segoe UI",sans-serif;text-align:center;padding:24px}
 #note[hidden]{display:none}
 #note b{color:#ff5a6c}
 #note small{display:block;margin-top:8px;font-weight:400;font-size:14px;color:#a9b4c3}
-#help{position:fixed;inset:0;z-index:10;overflow:auto;background:#0b0e14;color:#f0f3f8;font:400 17px/1.55 system-ui,"Segoe UI",sans-serif}
+#help{position:absolute;inset:0;z-index:10;overflow:auto;background:#0b0e14;color:#f0f3f8;font:400 17px/1.55 system-ui,"Segoe UI",sans-serif}
 #help[hidden]{display:none}
 #help>div{box-sizing:border-box;max-width:520px;margin:0 auto;padding:28px 20px 32px}
 #help h1{margin:0 0 10px;font-size:25px;line-height:1.25}
@@ -30,8 +31,8 @@ iframe[hidden]{display:none}
 </style>
 </head>
 <body>
-<div id="note" role="status" aria-live="assertive" hidden></div>
-<div id="help" role="dialog" aria-modal="true" aria-labelledby="helpTitle" hidden><div></div></div>
+<div id="stage"><div id="note" role="status" aria-live="assertive" hidden></div>
+<div id="help" role="dialog" aria-modal="true" aria-labelledby="helpTitle" hidden><div></div></div></div>
 <noscript style="color:#fff">Cần bật JavaScript.</noscript>
 <!-- The two tuners, whole. Only the one for the bike at hand is opened. -->
 <script type="text/plain" id="page-exciter"><!doctype html>
@@ -980,28 +981,83 @@ html.tlp #at334workspace .at-setting-box>p{font-size:14px;line-height:1.5;color:
 html.tlp #pTune .go #pGo.start{background:#17815a}html.tlp #pTune .go #pGo.hold{background:#fff;color:#10151d}
 #pSheet .sw{display:inline-block;width:16px;height:16px;border-radius:4px;vertical-align:-3px;margin:0 6px 0 10px}#pSheet .tech{font-size:13px;color:var(--pmut)}
 
-@media (max-width:374px){#pLive div:nth-child(5){display:none}#pLive{grid-template-columns:1.45fr 1fr 1fr 1fr}html.tlp #pMaps button{min-width:33px}#pMaps em{display:none}html.tlp #pEdit .info button span{display:none}}
+html.tl-turned *{touch-action:none!important}
+/* PB23: fields and lists are answered by the app, not by the phone */
+html.tlp :is(input[type=number],input[inputmode=decimal],input[inputmode=numeric],select){pointer-events:none}
+html.tlp :is(.settings-container,.at-settings,.modal,dialog,#gridWrap){cursor:pointer;-webkit-tap-highlight-color:transparent}
+html.tlp dialog[data-tl]{position:fixed;inset:0;margin:0;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;border:0!important;border-radius:0!important;z-index:800;box-sizing:border-box;overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+html.tlp #pState #pLimit{padding:0 10px;line-height:1.15;font-size:15px;font-weight:700}html.tlp #pLimit small{display:block;font-size:11px;font-weight:500;color:var(--pmut)}#pLimit b{font-weight:700}
+html.tlp #pState #pTurn{padding:0 8px;min-width:42px}
+html.tlp #pEdit #pUndo{background:#2a3a4e}html.tlp #pEdit #pRedo{padding:0 9px}
+#pKeys .what{flex:1;min-width:0;margin:0 4px}#pKeys .top .what p{margin:0;font-size:15px;line-height:1.25;color:var(--pink);font-weight:600;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}#pKeys .hint{display:block;font-size:13px;color:var(--pmut);line-height:1.3}#pKeys .hint:empty{display:none}#pKeys .hint[data-bad]{color:#ff9aa6;font-weight:700}
+#pKeys output{display:flex;align-items:baseline}#pKeys output span{padding:1px 6px;border-radius:6px}#pKeys output.old{color:#fff}#pKeys output.old span{background:#2d6fc4}
+html.tlp.tlp-over #pKeys:not([hidden]){position:fixed;left:0;right:0;bottom:0;z-index:950;box-shadow:0 -12px 40px #000a}
+html.tlp-over :is(.modal,dialog[data-tl]){padding-bottom:340px}
+.tl-onoff{display:inline-flex;align-items:center;gap:10px;min-height:34px;padding:4px 10px;border:1px solid #465262;border-radius:8px;background:#1c242d;color:#dbe4ee;font:inherit;font-weight:750;cursor:pointer}
+.tl-onoff i{width:42px;height:24px;border-radius:12px;background:#4a5666;position:relative;flex:none}.tl-onoff i::after{content:"";position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:left .12s}
+.tl-onoff[aria-pressed="true"]{border-color:#63edb3}.tl-onoff[aria-pressed="true"] i{background:#1f9d6b}.tl-onoff[aria-pressed="true"] i::after{left:21px}.tl-onoff:disabled{opacity:.5;cursor:default}
+dialog.tl-ask{width:min(440px,calc(100vw - 28px));max-height:calc(100dvh - 24px);overflow:auto;box-sizing:border-box;padding:20px;border:1px solid #3a4a5f;border-radius:16px;background:#141c27;color:#eef2f7;font:400 16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}dialog.tl-ask::backdrop{background:#04070cd9}
+dialog.tl-ask p{margin:0 0 18px;white-space:pre-wrap}dialog.tl-ask div{display:grid;grid-template-columns:1fr 1fr;gap:10px}dialog.tl-ask button{min-height:50px;border:0;border-radius:10px;background:#2a3a4e;color:#fff;font:inherit;font-weight:750;cursor:pointer}dialog.tl-ask .yes{background:#17815a}
 
-/* phone on its side: pages on the left edge, one line on top, number pad on the right */
-@media (orientation:landscape) and (max-height:500px){
- html.tlp body .shell{grid-template:auto minmax(0,1fr) auto/64px minmax(0,1fr) auto}
- html.tlp #pHead{flex-direction:row;grid-area:1/2/2/4;align-items:stretch;background:var(--pbar);border-bottom:1px solid var(--pline)}
- html.tlp body .main{grid-area:2/2/3/3}html.tlp #pBar{grid-area:3/2/4/3;padding:5px 8px calc(5px + env(safe-area-inset-bottom))}
- html.tlp #pNav{grid-area:1/1/4/2;flex-direction:column;border-top:0;border-right:1px solid var(--pline);padding:2px}html.tlp #pNav button{min-height:0;font-size:11px}
- html.tlp.tlp-keys #pNav{display:flex}html.tlp #pKeys:not([hidden]){grid-area:2/3/4/4;width:270px;border-top:0;border-left:1px solid var(--pline);display:flex;flex-direction:column}
- #pKeys .pad{flex:1}html.tlp #pKeys .pad button{min-height:0}#pKeys .top{margin-bottom:5px}#pKeys .top p{font-size:13px}#pKeys output{font-size:22px}html.tlp #pKeys .top button{padding:0 9px}
- #pState{order:3;padding:3px 4px}#pState .txt span{display:none}#pState .txt{flex:none;padding:0 4px}
- html.tlp #pLive{order:2;flex:1;border:0;border-inline:1px solid var(--pline)}#pLive div{padding:4px 0 0 8px}#pLive b{font-size:17px}#pLive div:first-child b{font-size:20px;line-height:1.05}#pLive small{font-size:11px}
- #pPageRow{order:1;border:0;padding:3px 6px;max-width:44%}html.tlp #pPageRow #pPage{font-size:15px}#pMaps em{display:none}html.tlp #pMaps button{min-width:33px;min-height:38px}
- html.tlp #pHead:has(#pLive[hidden]) #pPageRow{flex:1;max-width:none}
- #pEdit{display:flex;gap:8px;align-items:center}#pEdit .info{flex:1;margin:0;min-width:0}#pEdit .nums{flex:none;grid-template-columns:52px 96px 52px auto auto}html.tlp #pEdit .nums button{min-height:44px}html.tlp #pEdit .info button span{display:none}
- html.tlp #pAt{display:flex}#pAt .tabs{flex:1.2}html.tlp #pAt #pAtMsg{flex:1;padding:3px 10px}#pAtMsg small{-webkit-line-clamp:1}html.tlp #pAt button{min-height:40px}#pTune{display:flex;gap:10px}#pTune .info{flex:1;margin:0}#pTune .go{flex:1.3}html.tlp #pTune .go button{min-height:44px}html.tlp body #at334workspace{--at-row:32px!important}
- #pAsk{flex-wrap:nowrap}#pAsk p{flex:1;align-self:center}html.tlp #pAsk button{flex:none;min-height:44px}
- html.tlp #gridWrap .map-table :is(th,td){height:32px!important}html.tlp #gridWrap .map-table thead th{height:27px!important}html.tlp #gridWrap .map-table thead tr{height:27px!important}
- html.tlp .toast{top:4px;left:72px}
- #pSheet .box{max-height:94dvh;width:min(620px,100%);margin:0 auto}#pSheet .list{grid-template-columns:1fr 1fr}
+@media (orientation:portrait){
+ html.tlp .settings-container table.tl-flip{display:grid!important;grid-auto-flow:column;grid-template-rows:repeat(var(--n),minmax(46px,auto));grid-auto-columns:minmax(0,1fr);width:100%!important;min-width:0!important}
+ html.tlp .tl-flip :is(thead,tbody,tr){display:contents!important}
+ html.tlp .tl-flip :is(th,td){display:flex!important;align-items:center;justify-content:center;width:auto!important;min-width:0!important;max-width:none!important;height:auto!important;position:static!important;padding:2px 8px!important;font-size:15px!important;text-align:center;white-space:normal!important;border:0!important;border-bottom:1px solid var(--pline)!important}
+ html.tlp .tl-flip td input{width:100%!important;min-width:0!important;text-align:center!important}
 }
-@media (orientation:landscape) and (max-height:500px) and (max-width:760px){#pLive div:is(:nth-child(3),:nth-child(5)){display:none}#pLive{grid-template-columns:1.4fr 1fr 1fr!important}#pLive div{padding-left:5px}#pLive b,#pLive div:first-child b{font-size:15px;line-height:1.3}#pPageRow{max-width:41%;padding-inline:4px}html.tlp #pState #pLimit{padding:0 8px;font-size:13px}}
+html.tlp .settings-container table.group-table:not(.tl-flip) :is(td,th){min-width:52px}
+
+@media (max-width:374px){#pLive div:nth-child(5){display:none}#pLive{grid-template-columns:1.45fr 1fr 1fr 1fr}html.tlp #pMaps button{min-width:33px}#pMaps em{display:none}html.tlp #pEdit #pHere span{display:none}}
+
+/* phone on its side: a rail of icons on the left, one line on top, one line below, and between
+ * them the whole map: phone.js works out how large a cell can be so that none is left out */
+@media (orientation:landscape) and (max-height:500px){
+ html.tlp body .shell{grid-template:38px minmax(0,1fr) auto/42px minmax(0,1fr) auto}
+ html.tlp :is(#pHead,#pBar,#pNav) button{min-height:34px;border-radius:7px}
+ html.tlp #pHead{flex-direction:row;grid-area:1/2/2/4;align-items:stretch;background:var(--pbar);border-bottom:1px solid var(--pline)}
+ html.tlp body .main{grid-area:2/2/3/3}html.tlp #pBar{grid-area:3/2/4/4;padding:3px 6px calc(3px + env(safe-area-inset-bottom))}
+ html.tlp #pNav{grid-area:1/1/4/2;flex-direction:column;border-top:0;border-right:1px solid var(--pline);padding:2px 1px}html.tlp #pNav button{min-height:0;min-width:0;font-size:0;gap:0;padding:0}
+ html.tlp.tlp-keys #pNav{display:flex}html.tlp.tlp-keys #pBar:not([hidden]){display:block}
+ html.tlp #pKeys:not([hidden]){z-index:30;grid-area:2/2/4/4;justify-self:end;width:248px;border-top:0;border:1px solid var(--pline);border-width:0 0 0 1px;display:flex;flex-direction:column;padding:6px;box-shadow:0 0 30px #000b}
+ html.tlp #pKeys[data-side="left"]:not([hidden]){justify-self:start;border-width:0 1px 0 0}
+ html.tlp.tlp-field:not(.tlp-over) #pKeys:not([hidden]){grid-area:2/3/4/4;box-shadow:none}html.tlp.tlp-field:not(.tlp-over) #pBar{display:none}
+ html.tlp.tlp-over #pKeys:not([hidden]){left:auto;top:0;width:262px}html.tlp-over :is(.modal,dialog[data-tl]){padding-bottom:0;padding-right:270px}
+ #pKeys .pad{flex:1;gap:5px}html.tlp #pKeys .pad button{min-height:0;font-size:19px}#pKeys .top{margin-bottom:5px;gap:5px;display:grid;grid-template-columns:1fr auto}#pKeys .what{grid-column:1/3;margin:0 2px}#pKeys .top .what p{font-size:13px;-webkit-line-clamp:2}#pKeys .hint{font-size:12px}#pKeys output{font-size:22px;flex:1}html.tlp #pKeys .top button{padding:0 9px;min-height:34px}
+ #pState{order:3;padding:2px 4px;gap:4px}#pState .txt span{max-width:98px;font-size:12px!important;white-space:normal;line-height:1.15;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}#pState .txt{flex:none;padding:0 2px;gap:6px}
+ html.tlp #pState #pLimit{font-size:13px;padding:0 7px}html.tlp #pLimit small{font-size:10px}html.tlp #pState #pMenu,html.tlp #pState #pTurn{min-width:36px;padding:0 6px}
+ html.tlp #pLive{order:2;flex:1;border:0;border-inline:1px solid var(--pline);grid-template-columns:1.25fr 1fr .9fr .8fr .9fr}#pLive div{padding:3px 0 0 6px}#pLive b,#pLive div:first-child b{font-size:15px;line-height:1.15}#pLive small{font-size:10px;line-height:1.1}
+ #pPageRow{order:1;border:0;padding:2px 5px;gap:4px;flex:none}html.tlp #pPageRow #pPage{font-size:14px;padding:0 2px;gap:3px}#pMaps em{display:none}html.tlp #pMaps button{min-width:28px;min-height:30px}
+ html.tlp #pHead:has(#pLive[hidden]) #pPageRow{flex:1}
+ html.tlp #pBar button{min-height:36px}
+ #pEdit{display:flex;gap:6px;align-items:center}#pEdit .info{flex:1;margin:0;min-width:0;gap:5px}#pEdit .info p{font-size:12px;line-height:1.2}#pEdit .nums{flex:none;grid-template-columns:54px 92px 54px auto auto;gap:5px}html.tlp #pEdit .nums button,html.tlp #pEdit .info button{min-height:36px}html.tlp #pEdit #pHere span{display:none}html.tlp #pEdit .info button{padding:0 9px;font-size:13px}
+ html.tlp #pEdit .nums .adj{font-size:24px}html.tlp #pEdit #pVal{font-size:17px}html.tlp #pEdit #pStep{font-size:12px;line-height:1.1}#pStep small{font-size:10px}
+ html.tlp #pAt{display:flex}#pAt .tabs{flex:1.2}html.tlp #pAt #pAtMsg{flex:1;padding:1px 10px}#pAtMsg small{-webkit-line-clamp:1;font-size:11px}#pAtMsg b{font-size:12px;line-height:1.15}html.tlp #pAt button{min-height:30px;font-size:13px}html.tlp #pAt .tabs button{border-bottom-width:2px}
+ #pTune{display:flex;gap:10px}#pTune .info{flex:1;margin:0;min-height:0}#pTune .info p{font-size:12px;line-height:1.25}#pTune .info p b{font-size:13px}#pTune .go{flex:1.3}html.tlp #pTune .go button,html.tlp #pTune .go #pGo{min-height:36px;font-size:14px}
+ #pAsk{flex-wrap:nowrap}#pAsk p{flex:1;align-self:center;font-size:13px}html.tlp #pAsk button{flex:none;min-height:38px}
+ html.tlp .toast{top:4px;left:48px}
+ #pSheet .box{max-height:96dvh;width:min(640px,100%);margin:0 auto}#pSheet .list,#pSheet dl{grid-template-columns:1fr 1fr}#pSheet dl{display:grid;column-gap:18px}
+ html.tlp .map-toolbar:has(#compSwitchBar:not([hidden])){padding:3px 6px}html.tlp .comp-switch-button{min-height:30px;padding:2px 10px}html.tlp .comp-switch-button small{display:none}
+
+ /* the whole map */
+ html.tlp #gridWrap.map-wrap,html.tlp #at334workspace .at-tablewrap{overflow:hidden!important}
+ html.tlp #gridWrap .map-canvas{width:100%;min-width:0!important}
+ html.tlp #gridWrap .map-table{table-layout:fixed;width:100%!important;min-width:0!important}
+ html.tlp #gridWrap .map-table tr{height:var(--fh,18px)!important}
+ html.tlp #gridWrap .map-table :is(th,td){height:var(--fh,18px)!important;max-height:var(--fh,18px);min-width:0!important;width:var(--fw,24px)!important;padding:0!important;font-size:var(--ff,10px)!important;line-height:1!important;letter-spacing:-.02em;overflow:hidden;white-space:nowrap}
+ html.tlp #gridWrap .map-table thead :is(tr,th){height:var(--fd,16px)!important}
+ html.tlp #gridWrap .map-table :is(thead th:first-child,tbody th){width:var(--fa,32px)!important;min-width:0!important;font-size:var(--fb,10px)!important}
+ html.tlp :is(#gridWrap .map-table,#at334workspace .at-table) thead th[data-k]{font-size:0!important}
+ html.tlp :is(#gridWrap .map-table,#at334workspace .at-table) thead th[data-k]::after{content:attr(data-k);font-size:var(--fg,9px)}
+ html.tlp :is(#gridWrap .map-table,#at334workspace .at-table) thead th:first-child{font-size:0!important}
+ html.tlp :is(#gridWrap .map-table,#at334workspace .at-table) thead th:first-child::after{content:"×1000"!important;font-size:8px!important}
+ html.tlp #gridWrap .map-table td.selected{background:#fff!important;color:#10151d!important;box-shadow:none;text-shadow:none}html.tlp #gridWrap .map-table td.anchor{box-shadow:inset 0 0 0 2px var(--pred)}
+ html.tlp body #at334workspace{--at-row:var(--fh,18px)!important;--at-col:var(--fw,24px)!important;--at-axis:var(--fa,32px)!important;--at-font:var(--ff,10px)!important;--at-head-font:var(--fb,10px)!important;--at-mark-font:6px!important}
+ html.tlp #at334workspace .at-table{table-layout:fixed;width:100%!important;min-width:0!important}
+ html.tlp #at334workspace .at-table :is(th,td){padding:0!important;min-width:0!important;max-height:var(--fh,18px);position:relative;letter-spacing:-.02em}html.tlp #at334workspace .at-table thead :is(tr,th){height:var(--fd,16px)!important}
+ html.tlp #at334workspace .at-table .at-mark{position:absolute;right:0;bottom:0;margin:0;padding:0 1px!important;font-size:6px!important;line-height:1}
+}
+@media (orientation:landscape) and (max-height:500px) and (max-width:899px){html.tlp #pHead:has(#pLimit:not([hidden])) #pLive{grid-template-columns:1.2fr 1fr .9fr}#pHead:has(#pLimit:not([hidden])) #pLive div:nth-child(n+4){display:none}}
+@media (orientation:landscape) and (max-height:500px) and (max-width:720px){html.tlp body .shell{grid-template-columns:34px minmax(0,1fr) auto}html.tlp #pHead #pLive{grid-template-columns:1.2fr 1fr!important}#pLive div:nth-child(n+3){display:none}#pState .txt span{max-width:78px;font-size:11px!important}html.tlp #pMaps button{min-width:25px}}
 </style>
 <style id="tl-shared-css">
 /* PB22: the little the shared tuner adds to both pages */
@@ -1009,6 +1065,13 @@ html.tlp #pTune .go #pGo.start{background:#17815a}html.tlp #pTune .go #pGo.hold{
 html.tlp #fwDialog{width:calc(100vw - 20px);max-width:none}
 html.tlp #pState .txt span{font-size:15px}
 </style>
+<script>/* One question of the app, above everything else that may be open. */
+function TLASK(text){return new Promise(done=>{
+ const d=document.createElement('dialog');d.className='tl-ask';d.dataset.top='1';d.innerHTML='<p></p><div><button type="button">Hủy</button><button type="button" class="yes">Đồng ý</button></div>';d.firstChild.textContent=String(text);
+ const [no,yes]=d.querySelectorAll('button'),end=ok=>{if(d.open)d.close();d.remove();done(ok);};no.onclick=()=>end(false);yes.onclick=()=>end(true);d.addEventListener('cancel',e=>{e.preventDefault();end(false);});
+ document.body.append(d);d.showModal();no.focus();
+});}
+<\/script>
 </head>
 <body>
   <svg class="svg-sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -1068,7 +1131,7 @@ html.tlp #pState .txt span{font-size:15px}
     <header class="topbar">
       <div class="brand" aria-label="ECU TL">
         <div class="brand-icon"><svg viewBox="0 0 170 135"><use href="#logo-rabbit"/></svg></div>
-        <div class="brand-copy"><b>ECU <span>TL</span> <span id="tlAppPB" class="tl-app-pb" title="Phiên bản ứng dụng">PB22</span></b><small>TUNER STUDIO</small></div>
+        <div class="brand-copy"><b>ECU <span>TL</span> <span id="tlAppPB" class="tl-app-pb" title="Phiên bản ứng dụng">PB23</span></b><small>TUNER STUDIO</small></div>
         <span class="brand-separator"></span>
         <span class="build-tag">V365 · <b>TUNER CHUNG</b></span>
         <span class="build-tag" role="note" title="Ngõ ra được cấu hình như V365 gốc; chưa kiểm chứng trên phần cứng. Chỉ thử trên tải giả cách ly.">OUTPUT · CHƯA KIỂM CHỨNG PHẦN CỨNG</span>
@@ -10096,19 +10159,19 @@ const G=id=>document.getElementById(id),root=document.documentElement,shell=docu
 const icon=d=>`<svg class="pi" viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
 const I={fuel:'M12 3.2c3.4 4.1 5.6 7 5.6 10.1a5.6 5.6 0 0 1-11.2 0C6.4 10.2 8.6 7.300 12 3.200z',spark:'M13.300 3 6 13.500h5L10 21l7.500-10.800h-5.200z',afr:'M4 17a8 8 0 1 1 16 0M12 17l4-5.500',
  idle:'M5 8.500h6l2-3h6v13h-6l-2-3H5zM2.500 12H5',all:'M4 6h16M4 12h16M4 18h16',menu:'M12 5.500v.01M12 12v.01M12 18.500v.01',down:'m6 9 6 6 6-6',x:'m6 6 12 12M18 6 6 18',
- undo:'M9 7 4.500 11.500 9 16M5 11.500h9a5 5 0 0 1 0 10h-2',area:'M4 9V4h5M20 15v5h-5M9 9h6v6H9z',here:'M12 3v4M12 17v4M3 12h4M17 12h4M12 9.500a2.500 2.500 0 1 0 0 5 2.500 2.500 0 0 0 0-5',tool:'M5 12h.01M12 12h.01M19 12h.01',del:'M9 6h11v12H9l-6-6zM12.500 9.500l5 5M17.500 9.500l-5 5'};
+ undo:'M9 7 4.500 11.500 9 16M5 11.500h9a5 5 0 0 1 0 10h-2',area:'M4 9V4h5M20 15v5h-5M9 9h6v6H9z',here:'M12 3v4M12 17v4M3 12h4M17 12h4M12 9.500a2.500 2.500 0 1 0 0 5 2.500 2.500 0 0 0 0-5',turn:'M8.500 3.500h7a1.500 1.500 0 0 1 1.500 1.500v6.500M8.500 3.500A1.500 1.500 0 0 0 7 5v14a1.500 1.500 0 0 0 1.500 1.500H11M14 15.500h6.500V20H14zM3.500 9.500a6 6 0 0 1 1-3',redo:'M15 7l4.500 4.500L15 16M19.500 11.500h-9a5 5 0 0 0 0 10h2',tool:'M5 12h.01M12 12h.01M19 12h.01',del:'M9 6h11v12H9l-6-6zM12.500 9.500l5 5M17.500 9.500l-5 5'};
 const head=document.createElement('div');head.id='pHead';head.innerHTML=`
-<div id="pState"><div class="txt" role="status"><i></i><span id="pStateText"></span></div><button type="button" id="pLimit" hidden></button><button type="button" id="pLink">Kết nối</button><button type="button" id="pMenu" aria-label="Mở danh sách chức năng">${icon(I.menu).replace('1.8','3')}</button></div>
+<div id="pState"><div class="txt" role="status"><i></i><span id="pStateText"></span></div><button type="button" id="pLimit" hidden aria-label="Đổi giới hạn vòng tua"><small>Giới hạn</small><b></b></button><button type="button" id="pTurn" aria-label="Xoay màn hình" hidden>${icon(I.turn)}</button><button type="button" id="pLink">Kết nối</button><button type="button" id="pMenu" aria-label="Mở danh sách chức năng">${icon(I.menu).replace('1.8','3')}</button></div>
 <button type="button" id="pLive" aria-label="Xem tất cả thông số" hidden><div><small>RPM</small><b data-of="rpmVal">—</b></div><div><small>Ga</small><b data-of="tpsVal">—</b></div><div><small>AFR</small><b data-of="afrVal">—</b></div><div><small>Nước</small><b data-of="ectLive">—</b></div><div><small>Bình V</small><b data-of="batLive">—</b></div></button>
 <div id="pPageRow"><button type="button" id="pPage" aria-haspopup="dialog"><span></span>${icon(I.down)}</button><div id="pMaps" role="group" aria-label="Chọn map"><em>Map</em>${[1,2,3,4].map(n=>`<button type="button" aria-pressed="false">${n}</button>`).join('')}</div></div>`;
 const bar=document.createElement('div');bar.id='pBar';bar.innerHTML=`
 <div id="pAsk"><p></p><button type="button" id="pAskMain" class="first"></button><button type="button" id="pAskAll">Đọc cả 4 map</button></div>
 <div id="pTune" hidden><div class="info"><p id="pTuneCell"></p><button type="button" id="pUnlock" hidden>Mở khóa ô</button></div><div class="go"><button type="button" id="pGo" class="first"></button><button type="button" id="pGo2"></button></div></div>
-<div id="pEdit" hidden><div class="info"><p id="pCell"></p><button type="button" id="pHere" aria-label="Chọn ô đang chạy">${icon(I.here)}<span>Ô chạy</span></button><button type="button" id="pArea" aria-pressed="false" aria-label="Chọn nhiều ô">${icon(I.area)}<span>Vùng</span></button><button type="button" id="pUndo" aria-label="Hoàn tác">${icon(I.undo)}</button></div>
+<div id="pEdit" hidden><div class="info"><p id="pCell"></p><button type="button" id="pHere" aria-label="Chọn ô đang chạy">${icon(I.here)}<span>Ô chạy</span></button><button type="button" id="pUndo" aria-label="Quay về số cũ">${icon(I.undo)}<span>Số cũ</span></button><button type="button" id="pRedo" aria-label="Lấy lại số mới">${icon(I.redo)}</button></div>
 <div class="nums"><button type="button" class="adj" id="pMinus" aria-label="Giảm">−</button><button type="button" id="pVal" aria-label="Nhập số"></button><button type="button" class="adj up" id="pPlus" aria-label="Tăng">+</button><button type="button" id="pStep"></button><button type="button" id="pTools" aria-label="Công cụ map">${icon(I.tool).replace('1.8','3')}</button></div></div>`;
 const NAV=[['injVe','Xăng',I.fuel],['ignDegree','Lửa',I.spark],['afr','AFR',I.afr],['idle','Garanti',I.idle],['','Trang khác',I.all]];
 const nav=document.createElement('nav');nav.id='pNav';nav.setAttribute('aria-label','Trang chính');nav.innerHTML=NAV.map(([id,t,i])=>`<button type="button" data-page="${id}">${icon(i)}${t}</button>`).join('');
-const keys=document.createElement('div');keys.id='pKeys';keys.hidden=true;keys.innerHTML=`<div class="top"><p></p><output></output><button type="button" data-k="x">Hủy</button></div><div class="pad">
+const keys=document.createElement('div');keys.id='pKeys';keys.hidden=true;keys.innerHTML=`<div class="top"><div class="what"><p></p><small class="hint" role="status"></small></div><output></output><button type="button" data-k="x">Hủy</button></div><div class="pad">
 ${['7','8','9','del','4','5','6','sg','1','2','3','ok','C','0','.'].map(k=>`<button type="button" data-k="${k}" class="${k==='ok'?'ok':/^\d$/.test(k)?'':'fn'}" ${k==='del'?'aria-label="Xóa một số"':k==='sg'?'aria-label="Đổi dấu"':''}>${k==='del'?icon(I.del):k==='sg'?'±':k==='ok'?'Ghi':k==='C'?'Xóa':k}</button>`).join('')}</div>`;
 const sheet=document.createElement('div');sheet.id='pSheet';sheet.hidden=true;sheet.innerHTML=`<div class="box" role="dialog" aria-modal="true" aria-labelledby="pSheetTitle"><div class="head"><h2 id="pSheetTitle"></h2><button type="button" id="pSheetX" aria-label="Đóng">${icon(I.x)}</button></div><div class="body"></div></div>`;
 // Auto Tune page: four short tabs and one status line; the desktop rows are hidden by the style sheet.
@@ -10134,6 +10197,29 @@ const SHORT={accel:'Tăng tốc',sensors:'Cảm biến',info:'Thiết lập',opt
 const STEP={injVe:'p1',ignDegree:'a0.5',injDegree:'a5',afr:'a0.1',ectInj:'a1',ectIgn:'a1',mapInj:'a1'};
 const phone=()=>root.classList.contains('tlp');
 const gridShown=()=>activeTab().type==='grid'&&state.active!=='ignTime'&&!!G('gridWrap')?.offsetParent;
+
+/* ---- a finger on the turned page: browsers scroll along the glass, not along the turned page, so
+ * the page moves its own lists and maps, with a little run-out ---- */
+const turned=()=>!!TLSHELL?.turned&&phone();
+let drag=null,glide=0;
+const roll=(l,dx,dy)=>{for(const [d,p,s,c] of [[dx,'scrollLeft','scrollWidth','clientWidth'],[dy,'scrollTop','scrollHeight','clientHeight']])if(d)for(const e of l){if(e[s]-e[c]<2)continue;const o=e[p];e[p]=o-d;if(e[p]!==o)break;}};
+addEventListener('touchstart',e=>{
+ glide++;drag=null;if(!turned()||e.touches.length!==1)return;const t=e.touches[0];
+ const l=e.composedPath().filter(x=>x instanceof Element&&/(auto|scroll)/.test((s=>s.overflowX+s.overflowY)(getComputedStyle(x))));
+ drag={l,x:t.clientX,y:t.clientY,sx:t.clientX,sy:t.clientY,on:false,v:[]};
+},{capture:true,passive:true});
+addEventListener('touchmove',e=>{
+ if(!drag)return;const t=e.touches[0];if(e.touches.length>1){drag=null;return;}
+ if(!drag.on&&Math.hypot(t.clientX-drag.sx,t.clientY-drag.sy)<9)return;
+ if(e.cancelable)e.preventDefault();drag.on=true;touched=Date.now();const dx=t.clientX-drag.x,dy=t.clientY-drag.y;drag.x=t.clientX;drag.y=t.clientY;
+ drag.v.push([performance.now(),dx,dy]);if(drag.v.length>6)drag.v.shift();roll(drag.l,dx,dy);
+},{capture:true,passive:false});
+addEventListener('touchend',()=>{
+ const d=drag;drag=null;if(!d?.on||d.v.length<3)return;const a=d.v[0][0],n=performance.now();if(n-d.v.at(-1)[0]>60)return;
+ let vx=0,vy=0;for(const q of d.v.slice(1)){vx+=q[1];vy+=q[2];}const dt=Math.max(16,d.v.at(-1)[0]-a)/16;vx/=dt;vy/=dt;const me=glide;
+ (function go(){if(me!==glide||Math.hypot(vx,vy)<.4)return;touched=Date.now();roll(d.l,vx,vy);vx*=.95;vy*=.95;requestAnimationFrame(go);})();
+},{capture:true,passive:true});
+addEventListener('touchcancel',()=>{drag=null;},true);
 
 /* ---- which face ---- */
 const KEY='TL_TUNER_LAYOUT',meta=(TLSHELL?window.parent.document:document).querySelector('meta[name=viewport]');
@@ -10168,7 +10254,7 @@ function menuSheet(){
  <h3>Map trong ECU</h3><div class="list">${r('btnReadCurrent','Đọc trang này')}${r('btnRead','Đọc cả 4 map')}${r('btnSaveCurrent','Lưu ngay','Sửa xong đã tự lưu, nút này chỉ để chắc thêm')}</div>
  <h3>File</h3><div class="list">${row('btnImport','Mở file map')}${row('btnSave','Lưu map ra file')}${r('btnWrite','Ghi toàn bộ map vào ECU','Dùng sau khi mở file')}</div>
  <h3>Kiểm tra</h3><div class="list">${row('btnAiAllLog','Xuất log','Một file để gửi khi có lỗi','go')}${row('btnEcuLog','Nhật ký lỗi ECU')}${EXC?row('btnFirmware','Cập nhật firmware','Qua Bluetooth, không cần tháo ECU')+row('btnIoTest','Thử ngõ ra','Kim phun, lửa, bơm'):row('adv','Cài đặt nâng cao','Cập nhật firmware, thử kim, lửa, bơm, van')}${r('btnFramDiag','Kiểm tra bộ nhớ FRAM')}</div>
- <h3>Khác</h3><div class="list">${on?(G('btnEngineStop').hidden?'':row('btnEngineStop','Dừng ngõ ra, tắt máy','Ngắt xăng, lửa, bơm. Muốn nổ lại phải tắt rồi mở khóa','stop'))+row(EXC?'btnBluetooth':'btnConnect','Ngắt kết nối'):(TLSHELL?row('bike','Đổi sang trang '+TLNAME[OTHER],'Đang ở trang '+BIKE+'. Khi kết nối, tuner tự mở đúng xe'):'')+(EXC?'':(TLNAV.serial?row('usb','Kết nối bằng dây USB'):'')+row('btnDemo',demoEnabled?'Tắt số liệu giả lập':'Chạy thử số liệu giả lập'))}${G('btnInstall').hidden?'':row('btnInstall','Cài ra màn hình chính','Mở như một app, mất mạng vẫn mở được')}${row('desk','Dùng giao diện máy tính')}</div><p class="tech">ECU TL, bản PB22, trang ${BIKE}</p>`,
+ <h3>Khác</h3><div class="list">${on?(G('btnEngineStop').hidden?'':row('btnEngineStop','Dừng ngõ ra, tắt máy','Ngắt xăng, lửa, bơm. Muốn nổ lại phải tắt rồi mở khóa','stop'))+row(EXC?'btnBluetooth':'btnConnect','Ngắt kết nối'):(TLSHELL?row('bike','Đổi sang trang '+TLNAME[OTHER],'Đang ở trang '+BIKE+'. Khi kết nối, tuner tự mở đúng xe'):'')+(EXC?'':(TLNAV.serial?row('usb','Kết nối bằng dây USB'):'')+row('btnDemo',demoEnabled?'Tắt số liệu giả lập':'Chạy thử số liệu giả lập'))}${G('btnInstall').hidden?'':row('btnInstall','Cài ra màn hình chính','Mở như một app, mất mạng vẫn mở được')}${row('desk','Dùng giao diện máy tính')}</div><p class="tech">ECU TL, bản PB23, trang ${BIKE}</p>`,
  bindActs({bike:()=>TLSHELL.show(OTHER),link:connect,usb:usbSheet,adv:()=>window.ECUTLAdvanced(),desk:()=>pick(true)}));
 }
 function usbSheet(){openSheet('Kết nối bằng dây USB',`<div class="list">${row('btnConnect','Cắm vào cổng Type-C của STM32')}${row('btnUartBridge','Cắm qua ESP32')}</div>`,bindActs({}));}
@@ -10192,14 +10278,15 @@ function stepSheet(){
  b=>b.querySelectorAll('[data-s]').forEach(x=>{x.onclick=()=>{STEP[state.active]=x.dataset.s;useStep();closeSheet();};}));
 }
 function useStep(){const k=STEP[state.active],s=G('stepUnit');if(!k)return;s.value=k[0]==='p'?'percent':'absolute';s.dispatchEvent(new Event('change'));G('stepSize').value=k.slice(1);sync();}
+let clip='';
 function toolsSheet(){
  const t=[];
  if(state.active==='injVe'){t.push(row('interpolateBtn','Nội suy vùng đang chọn','Làm mượt các ô ở giữa, giữ nguyên các góc'));if(!EXC)t.push(row('stockFuelBtn','Nạp map xăng zin'));}
  if(!EXC&&state.active==='ignDegree')t.push(row('stockIgnBtn','Nạp map lửa zin'));
  if(!EXC&&state.active==='ectInj')t.push(row('zinEctBtn','Nạp bảng bù nhiệt zin'));
- openSheet('Công cụ map',`<div class="list">${t.join('')}${row('all','Chọn cả bảng')}${row('copy','Sao chép ô đang chọn')}${row('paste','Dán vào đây')}${row('redoBtn','Làm lại thao tác vừa hoàn tác')}${row('follow',follow?'Tắt tự cuộn theo xe':'Bật tự cuộn theo xe','Bảng tự chạy tới ô máy đang dùng')}${row('resetTabBtn','Khôi phục trang này','','stop')}</div>`,
- bindActs({all(){area=0;state.selection={r:0,c:0,r2:activeTab().rows.length-1,c2:activeTab().cols.length-1};paintSelection();updateStatus();},copy:()=>void copySelection(),
-  async paste(){try{const s=await navigator.clipboard.readText();if(s)pasteCells(s);else toast('Chưa có gì để dán.');}catch(e){toast('Điện thoại không cho đọc bộ nhớ tạm. Hãy cấp quyền rồi thử lại.');}},follow(){follow=!follow;toast(follow?'Bảng sẽ tự cuộn theo ô đang chạy.':'Đã tắt tự cuộn.');}}));
+ openSheet('Công cụ map',`<div class="list">${t.join('')}${row('all','Chọn cả bảng')}${row('back','Quay về số cũ','Trả về số của những lần đọc trước')}${row('copy','Sao chép ô đang chọn')}${row('paste','Dán vào đây')}${row('follow',follow?'Tắt tự cuộn theo xe':'Bật tự cuộn theo xe','Bảng tự chạy tới ô máy đang dùng')}${row('resetTabBtn','Khôi phục trang này','','stop')}</div>`,
+ bindActs({all(){from=false;state.selection={r:0,c:0,r2:activeTab().rows.length-1,c2:activeTab().cols.length-1};paintSelection();updateStatus();},back:backSheet,copy(){clip=getSelectedTSV();void copySelection();},
+  paste(){if(clip)pasteCells(clip);else toast('Chưa có gì để dán. Chọn ô rồi bấm Sao chép trước.');},follow(){follow=!follow;toast(follow?'Bảng sẽ tự cuộn theo ô đang chạy.':'Đã tắt tự cuộn.');}}));
 }
 
 /* ---- Auto Tune ---- */
@@ -10239,29 +10326,135 @@ AT.addEventListener('touchmove',()=>{touched=Date.now();},{passive:true});
 AT.addEventListener('click',e=>{const p=phone()&&e.target.closest('.at-setting-box>p:not([role])');if(p)p.classList.toggle('open');});
 
 /* ---- number pad ---- */
+// Every number of the app is typed here, never on the phone's own keyboard. The old number
+// stands there marked, the first digit replaces it.
 let pad=null;
-function openKeys(o){closeSheet();pad={...o,text:'',fresh:true};keys.querySelector('p').textContent=o.title;keys.querySelector('[data-k=sg]').disabled=!o.sign;keys.querySelector('[data-k="."]').disabled=!!o.whole;keys.hidden=false;root.classList.add('tlp-keys');drawKeys();requestAnimationFrame(showAnchor);}
-function closeKeys(){if(!pad)return;pad=null;keys.hidden=true;root.classList.remove('tlp-keys');}
-function drawKeys(){const o=keys.querySelector('output');o.className=pad.text?'':'old';o.innerHTML=`${(pad.text||String(pad.old)).replace('-','−')}<small>${pad.unit}</small>`;}
+function openKeys(o){closeSheet();closeKeys();pad={...o,text:'',empty:false};keys.querySelector('p').textContent=o.title;const h=keys.querySelector('.hint');h.textContent=o.hint||'';delete h.dataset.bad;
+ keys.querySelector('[data-k=sg]').disabled=!o.sign;keys.querySelector('[data-k="."]').disabled=!!o.whole;
+ root.classList.toggle('tlp-over',!!o.over);root.classList.toggle('tlp-field',!!o.field);keys.dataset.side=o.side||'right';
+ keys.hidden=false;root.classList.add('tlp-keys');drawKeys();requestAnimationFrame(o.field?()=>o.field.scrollIntoView({block:'center'}):showAnchor);}
+function closeKeys(){if(!pad)return;const f=pad.field;pad=null;keys.hidden=true;root.classList.remove('tlp-keys','tlp-over','tlp-field');if(f)f.style.outline=f.style.outlineOffset='';}
+function drawKeys(){const o=keys.querySelector('output'),t=pad.empty?'trống':pad.text||String(pad.old===''||pad.old==null?'—':pad.old);o.className=pad.text||pad.empty?'':'old';o.innerHTML=`<span>${safeText(t).replace('-','−')}</span><small>${safeText(pad.unit||'')}</small>`;}
+function badKeys(m){const h=keys.querySelector('.hint');h.textContent=m;h.dataset.bad='1';return false;}
 keys.onclick=e=>{const k=e.target.closest('[data-k]')?.dataset.k;if(!k||!pad)return;let t=pad.text;
  if(k==='x'){closeKeys();return;}
- if(k==='ok'){const p=pad;if(!t||t==='-'||t==='.'){closeKeys();return;}if(p.done(t)!==false)closeKeys();else pad=p;return;}
- if(k==='del')t=t.slice(0,-1);else if(k==='C')t='';else if(k==='sg')t=t?(t[0]==='-'?t.slice(1):'-'+t):String(-Number(pad.old)||'-');
- else if(k==='.'){if(!t.includes('.'))t=(t===''||t==='-'?t+'0':t)+'.';}else if(t.replace(/\D/g,'').length<6)t+=k;
+ if(k==='ok'){const p=pad;if(p.empty&&p.canEmpty){if(p.done('')!==false&&pad===p)closeKeys();return;}if(!t||t==='-'||t==='.'){closeKeys();return;}if(p.done(t)!==false&&pad===p)closeKeys();return;}
+ if(k==='del'||k==='C'){if(!t&&pad.canEmpty)pad.empty=true;t=k==='C'?'':t.slice(0,-1);}else{pad.empty=false;if(k==='sg')t=t?(t[0]==='-'?t.slice(1):'-'+t):String(-Number(pad.old)||'-');
+ else if(k==='.'){if(!t.includes('.'))t=(t===''||t==='-'?t+'0':t)+'.';}else if(t.replace(/\D/g,'').length<7)t+=k;}
  pad.text=t;drawKeys();};
 function editValue(){
  if(pb9ManualEditBlocked())return;const n=selectedCellCount(),t=activeTab();
- openKeys({title:n>1?`Số mới cho ${n} ô`:'Số mới',old:shown(),unit:t.unit,sign:state.active!=='injVe'&&state.active!=='afr',whole:storagePrecision()===0,done:v=>applySelectedValueAndEnterRam(v)});
+ openKeys({title:n>1?`Số mới cho ${n} ô`:'Số mới',old:shown(),unit:t.unit,sign:state.active!=='injVe'&&state.active!=='afr',whole:storagePrecision()===0,side:state.selection.c2>activeTab().cols.length/2-1?'left':'right',done(v){const ok=applySelectedValueAndEnterRam(v);if(ok!==false)from=false;return ok;}});
 }
 function shown(){const g=getSelectedRange(),v=currentMap()[state.selection.r2]?.[state.selection.c2]??currentMap()[g.minR][g.minC];return fmtGrid(v,activeTab());}
 function limitPad(){
  const i=G('revLimitRpm');if(i.disabled){toast('Bấm Đọc trang này trước, rồi mới sửa giới hạn.');return;}
- openKeys({title:`Giới hạn vòng tua map ${state.profile+1}`,old:i.value,unit:'v/p',sign:false,whole:true,done(v){if(Number(v)<2000||Number(v)>15000){toast('Giới hạn phải từ 2.000 đến 15.000 vòng/phút.');return false;}i.value=v;i.dispatchEvent(new Event('change',{bubbles:true}));}});
+ openKeys({title:`Giới hạn vòng tua map ${state.profile+1}`,old:i.value,unit:'v/p',sign:false,whole:true,hint:'Từ 2.000 đến 15.000',done(v){if(Number(v)<2000||Number(v)>15000)return badKeys('Phải từ 2.000 đến 15.000');i.value=v;i.dispatchEvent(new Event('change',{bubbles:true}));}});
+}
+
+/* ---- fields and choice lists: the style sheet lets the finger through, so the phone never
+ * brings up its own keyboard or list; the tap lands here instead ---- */
+const FIELD='input[type=number],input[inputmode=decimal],input[inputmode=numeric],select';
+function fieldAt(e){
+ const p=e.composedPath()[0];if(!(p instanceof Element)||!e.detail||p.closest('button,a,summary,#pHead,#pBar,#pNav,#pSheet,#pKeys'))return null;const lab=p.closest('label');
+ // not beyond the list it stands in: a field scrolled out of sight still has a place behind the buttons
+ for(let k=0,q=p;q&&k<4&&!q.matches('.settings-container,.at-settings,.tab-content,.modal,main,dialog');k++,q=q.parentElement)for(const f of q.querySelectorAll(FIELD)){const b=f.getBoundingClientRect();if(b.width&&e.clientX>=b.left&&e.clientX<=b.right&&e.clientY>=b.top&&e.clientY<=b.bottom)return f;}
+ return lab?.control?.matches(FIELD)&&lab.control.getClientRects().length?lab.control:null;
+}
+const own=e=>e?[...e.childNodes].filter(n=>n.nodeType===3||n.nodeType===1&&/^(STRONG|B|SPAN)$/.test(n.tagName)&&!n.querySelector(FIELD)&&!n.classList.contains('unit')).map(n=>n.textContent).join(' ').replace(/\s+/g,' ').trim():'';
+function fieldName(f){
+ const td=f.closest('td'),tr=td?.parentElement,tb=td?.closest('table');
+ if(tb){const row=tr.cells[0]!==td?tr.cells[0].textContent.trim():'',col=tb.querySelector('tr')!==tr?tb.querySelector('tr')?.cells[td.cellIndex]?.textContent.trim()||'':'';if(row||col)return [row,col].filter(Boolean).join(', ');}
+ return own(f.closest('.setting-row')?.querySelector('label'))||own(f.labels?.[0])||f.getAttribute('aria-label')||'Số mới';
+}
+function fieldPad(f){
+ const lo=f.min===''||f.min===undefined?-Infinity:+f.min,hi=f.max===''||f.max===undefined?Infinity:+f.max,name=fieldName(f).replace(/\s*[(·]\s*(?:trống|bỏ trống)[^)]*\)?/,''),empty=/trống/i.test(fieldName(f)),n=x=>Number(x).toLocaleString('vi-VN',{maximumFractionDigits:4});
+ const range=lo>-Infinity&&hi<Infinity?`Từ ${n(lo)} đến ${n(hi)}`:lo>-Infinity?`Từ ${n(lo)}`:hi<Infinity?`Tối đa ${n(hi)}`:'';
+ openKeys({title:name,hint:range+(empty?(range?'. ':'')+'Xóa rồi Ghi là để trống':''),old:f.value,unit:f.parentElement.querySelector('.unit')?.textContent||'',sign:lo<0,whole:f.step==='1'&&Number.isInteger(Number(f.value||0)),canEmpty:empty,field:f,over:!!(f.closest('dialog,.modal,.modal-backdrop')||f.getRootNode()!==document),
+  done(v){
+   if(v!==''&&(!Number.isFinite(+v)||+v<lo||+v>hi))return badKeys(range?'Phải '+range[0].toLowerCase()+range.slice(1):'Số không hợp lệ');
+   if(!f.isConnected||f.disabled){toast('Ô này vừa đổi hoặc đang khóa. Bấm lại ô đó.');return true;}
+   closeKeys();f.value=v;f.dispatchEvent(new Event('input',{bubbles:true}));f.dispatchEvent(new Event('change',{bubbles:true}));
+   if(f.dataset.sensorCal)f.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',bubbles:true}));return true;}});
+ f.style.outline='3px solid #5fb0ff';f.style.outlineOffset='1px';
+}
+function choiceSheet(f){
+ const o=[...f.options];
+ openSheet(own(f.closest('.setting-row')?.querySelector('label'))||own(f.labels?.[0])||f.getAttribute('aria-label')||'Chọn',`<div class="list">${o.map((x,i)=>x.disabled?'':`<button type="button" data-i="${i}" class="${x.selected?'on':''}">${safeText(x.textContent)}</button>`).join('')}</div>`,
+ b=>b.querySelectorAll('[data-i]').forEach(x=>{x.onclick=()=>{closeSheet();if(f.disabled||!f.isConnected||f.selectedIndex===+x.dataset.i)return;f.selectedIndex=+x.dataset.i;f.dispatchEvent(new Event('input',{bubbles:true}));f.dispatchEvent(new Event('change',{bubbles:true}));};}));
+}
+addEventListener('click',e=>{
+ if(!phone())return;const f=fieldAt(e);if(!f){if(pad?.field&&!keys.contains(e.target))closeKeys();return;}
+ e.preventDefault();e.stopPropagation();if(pad?.field===f)return;
+ if(f.disabled||f.readOnly){closeKeys();toast(benchUSB.connected?'Ô này đang khóa. Đọc trang này từ ECU rồi thử lại.':'Kết nối ECU trước rồi mới sửa được ô này.');return;}
+ f.tagName==='SELECT'?choiceSheet(f):fieldPad(f);
+},true);
+
+/* ---- dialogs belong to the page, so the number pad and the lists can lie on top of them ---- */
+const modal0=HTMLDialogElement.prototype.showModal;
+HTMLDialogElement.prototype.showModal=function(){if(!phone()||this.dataset.top)return modal0.call(this);this.dataset.tl='1';this.show();};
+const shadow=()=>G('tl-r07')?.shadowRoot;
+if(shadow()){const st=document.createElement('style');st.textContent=`:host(.tlp) :is(input[type=number],select){pointer-events:none}:host(.tlp) main{cursor:pointer;-webkit-tap-highlight-color:transparent}
+:host(.tlp) dialog[data-tl]{position:fixed;inset:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;border:0;border-radius:0;z-index:800;box-sizing:border-box;overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+:host(.tl-turned) *{touch-action:none!important}
+:host(.tlp.tlp-over) dialog main{padding-bottom:360px}`;shadow().append(st);}
+new MutationObserver(()=>{const h=G('tl-r07');if(h)for(const c of ['tlp','tlp-over','tl-turned'])h.classList.toggle(c,root.classList.contains(c));}).observe(root,{attributes:true,attributeFilter:['class']});
+// What the back button closes first, topmost first. true: something was there.
+function closeTop(){
+ if(pad){closeKeys();return true;}if(!sheet.hidden){closeSheet();return true;}
+ const m=[...document.querySelectorAll('.modal-backdrop:not([hidden])')].pop();if(m){m.querySelector('.modal-close')?.click();return true;}
+ for(const d of [...document.querySelectorAll('dialog[open]'),...(shadow()?.querySelectorAll('dialog[open]')||[])]){(d.querySelector('#fwClose,#close')||{click:()=>d.close()}).click();return true;}
+ return false;
+}
+
+/* ---- numbers of before: what each page held when it was read, kept on this phone ---- */
+const BACKS=8,backKey=(p,t)=>`TL_BACK:${TLBIKE}:${benchUSB.port?.device?.id||'usb'}:${p}:${t}`;
+let backCache={};
+function backs(p=state.profile,t=state.active){const k=backKey(p,t);if(!backCache[k]){let l=[];try{l=JSON.parse(localStorage.getItem(k))||[];}catch(e){}backCache[k]=l;}return backCache[k];}
+function keepBack(p,t){
+ const map=state.profiles[p]?.maps?.[t];if(!map||!hasReadTab(t,p))return;const now=JSON.stringify(map),l=backs(p,t);if(l.length&&JSON.stringify(l[0].m)===now)return;
+ l.unshift({at:Date.now(),m:JSON.parse(now)});l.length=Math.min(l.length,BACKS);const k=backKey(p,t),v=JSON.stringify(l);
+ try{localStorage.setItem(k,v);}catch(e){try{for(const x of Object.keys(localStorage))if(x.startsWith('TL_BACK:')&&x!==k)localStorage.removeItem(x);localStorage.setItem(k,v);}catch(_){}}
+}
+const marks0=markTabsRead;markTabsRead=function(p,ids){marks0(p,ids);if(benchUSB.connected)setTimeout(()=>{for(const t of ids)if(TAB_BY_ID[t]?.type==='grid'&&t!=='ignTime'&&!state.history.length)keepBack(p,t);},0);};
+const when=ms=>{const d=new Date(ms),n=new Date(),day=x=>new Date(x.getFullYear(),x.getMonth(),x.getDate()).getTime(),k=Math.round((day(n)-day(d))/864e5),h=d.toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit'});return k===0?`${h} hôm nay`:k===1?`${h} hôm qua`:`${h} ngày ${d.getDate()}/${d.getMonth()+1}`;};
+function backSheet(){
+ const g=getSelectedRange(),n=selectedCellCount(g),part=n>1,l=backs(),map=currentMap(),inside=(r,c)=>!part||r>=g.minR&&r<=g.maxR&&c>=g.minC&&c<=g.maxC;
+ const diff=m=>map.reduce((k,row,r)=>k+row.filter((v,c)=>inside(r,c)&&m[r]?.[c]!==undefined&&m[r][c]!==v).length,0),d=l.map(x=>diff(x.m));
+ openSheet('Quay về số cũ',`<p>${part?`Chỉ trả <b>${n} ô đang chọn</b>. Muốn trả cả bảng thì chạm một ô lẻ trước.`:'Trả <b>cả bảng này</b>. Muốn trả một vùng thì chọn vùng đó trước.'}</p>
+ <div class="list">${l.length?l.map((x,i)=>`<button type="button" data-b="${i}" ${d[i]?'':'disabled'}>Số lúc ${when(x.at)}<small>${d[i]?`Khác ${d[i]} ô so với bây giờ`:'Đang giống bây giờ'}</small></button>`).join(''):'<p>Chưa có. Mỗi lần đọc trang này từ ECU, app tự giữ lại số lúc đó.</p>'}</div>`,
+ b=>b.querySelectorAll('[data-b]').forEach(x=>{x.onclick=()=>{
+  closeSheet();const m=l[+x.dataset.b].m,before=deepClone(currentMap()),after=before.map((row,r)=>row.map((v,c)=>inside(r,c)&&m[r]?.[c]!==undefined?m[r][c]:v));
+  if(recordMapChange(before,after)){from=false;renderGridPreservingView(true);toast(`Đã trả ${d[+x.dataset.b]} ô về số lúc ${when(l[+x.dataset.b].at)}. Bấm Số cũ nếu muốn bỏ bước này.`,5000);}
+ };}));
+}
+
+// A long row of numbers cannot be read or hit on an upright phone: such a table stands up, one point to a line.
+function flipTables(){for(const t of document.querySelectorAll('.settings-container table.group-table')){const c=t.rows[0]?.cells.length||0,r=t.rows.length;if(c>5&&r<=3){t.classList.add('tl-flip');t.style.setProperty('--n',c);}}}
+/* ---- on its side every map shows all its cells ---- */
+const pen=document.createElement('canvas').getContext('2d');
+const wide=(t,b=700)=>{pen.font=`${b} 100px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif`;return pen.measureText(t).width/100;};
+const longest=(l,b)=>l.reduce((m,t)=>Math.max(m,wide(t,b)),0);
+let fitted='';
+function fitAll(){
+ if(!phone()||!matchMedia('(orientation:landscape)').matches){fitted='';return;}
+ const tune=atOn()&&atView()!=='target'&&atView()!=='settings',w=tune?G(atView()==='split'?'at334fuel':'at334measured'):G('gridWrap'),tb=w?.querySelector('table')||(w?.tagName==='TABLE'?w:null);if(!w||!tb||!w.clientWidth)return;
+ const box=tb.closest('.at-tablewrap,#gridWrap')||w,W=box.clientWidth,H=box.clientHeight,head=[...tb.tHead.rows[0].cells],rows=[...tb.tBodies[0].rows];if(!rows.length||H<60)return;
+ const ax0=longest(rows.map(x=>x.cells[0].textContent.trim()),700),hd=Math.max(12,Math.min(20,H*.07)),rh=Math.floor((H-hd)/rows.length*100)/100,af=Math.min(12,rh*.72),ax=Math.ceil(ax0*af)+5,cw=(W-ax)/(head.length-1);
+ const vals=[];for(const x of rows)for(let c=1;c<x.cells.length;c++)vals.push((x.cells[c].firstElementChild||x.cells[c]).textContent.trim());
+ const cf=Math.min(15,rh*.74,(cw-3.4)/Math.max(.6,longest([...new Set(vals)],700)));
+ for(const h of head.slice(1)){const k=String(Number(h.textContent.replace(/\D/g,''))/1000);if(h.dataset.k!==k)h.dataset.k=k;}
+ const hf=Math.min(12,hd*.8,(cw-4)/wide('10.5'));
+ const v=[W,H,cw,rh,cf,ax,hd,hf,af].map(x=>x.toFixed(2)).join();if(v===fitted)return;fitted=v;
+ for(const [k,x] of Object.entries({'--fw':cw,'--fh':rh,'--ff':cf,'--fa':ax,'--fd':hd,'--fg':hf,'--fb':af}))root.style.setProperty(k,x.toFixed(2)+'px');
+ requestAnimationFrame(paintLiveCursor);
 }
 
 /* ---- touch on the map: tap picks, drag only scrolls ---- */
-// Area: press Vùng, tap one corner, tap the opposite one. The next tap anywhere is a single cell again.
-let area=0,follow=true,touched=0; // 1 waits for the first corner, 2 for the second
+// Area: tap one cell, tap the opposite corner. The next tap, or the first one after an edit, picks a single cell again.
+let from=false,follow=true,touched=0; // from: the picked cell is waiting for its opposite corner
+let tips=0;try{tips=+localStorage.getItem('TL_TIP_CORNER')||0;}catch(e){}
+function tip(){if(tips>=4)return;tips++;try{localStorage.setItem('TL_TIP_CORNER',tips);}catch(e){}said='Chạm ô chéo để tô vùng';saidAt=Date.now()+1500;}
 const box=G('tabContent'),cellOf=e=>e.target.closest?.('#gridWrap td[data-r],#gridWrap th');
 box.addEventListener('pointerdown',e=>{if(!phone()||!cellOf(e))return;touched=Date.now();e.stopPropagation();},true);
 box.addEventListener('touchmove',()=>{touched=Date.now();},{passive:true});
@@ -10269,8 +10462,9 @@ box.addEventListener('dblclick',e=>{if(phone()&&cellOf(e))e.stopPropagation();},
 box.addEventListener('click',e=>{
  const c=phone()&&!state.editing&&hasReadTab()&&cellOf(e);if(!c||state.active==='ignTime')return;
  touched=Date.now();const t=activeTab(),R=t.rows.length-1,C=t.cols.length-1;
- if(c.tagName==='TD'){if(area){closeKeys();setSelection(+c.dataset.r,+c.dataset.c,area===2);area=area===1?2:0;sync();return;}const same=selectedCellCount()===1&&state.selection.r===+c.dataset.r&&state.selection.c===+c.dataset.c;if(same&&!pad)editValue();else{closeKeys();setSelection(+c.dataset.r,+c.dataset.c);}return;}
- closeKeys();area=0;const col=c.cellIndex-1,rw=c.closest('tbody')?c.parentNode.rowIndex-1:-1; // a heading takes the whole line
+ if(c.tagName==='TD'){const y=+c.dataset.r,x=+c.dataset.c,one=selectedCellCount()===1,same=one&&state.selection.r===y&&state.selection.c===x;if(same&&!pad){editValue();return;}
+  const corner=from&&one&&!same&&!pad;closeKeys();setSelection(y,x,corner);from=!corner;if(from)tip();sync();return;}
+ closeKeys();from=false;const col=c.cellIndex-1,rw=c.closest('tbody')?c.parentNode.rowIndex-1:-1; // a heading takes the whole line
  state.selection=rw>=0?{r:rw,c:0,r2:rw,c2:C}:col>=0?{r:0,c:col,r2:R,c2:col}:{r:0,c:0,r2:R,c2:C};paintSelection();updateStatus();
 });
 function reveal(x,y,w,h,g=G('gridWrap')){if(!g)return;const L=54,T=34,l=x-w/2,t=y-h/2;let sx=g.scrollLeft,sy=g.scrollTop;
@@ -10281,7 +10475,7 @@ function running(){const m=G('liveMapMarker');if(!m||m.hidden)return null;const 
 function pickRunning(){
  const m=running();if(!m){toast('Chưa thấy ô đang chạy. Nổ máy và kết nối ECU trước.');return;}
  let best=null,far=1e9;for(const d of G('gridWrap').querySelectorAll('td[data-r]')){const q=Math.abs(d.offsetLeft+d.offsetWidth/2-m.x)+Math.abs(d.offsetTop+d.offsetHeight/2-m.y);if(q<far){far=q;best=d;}}
- if(best){area=0;setSelection(+best.dataset.r,+best.dataset.c);showAnchor();}
+ if(best){from=false;setSelection(+best.dataset.r,+best.dataset.c);showAnchor();}
 }
 
 /* ---- keep both faces in step ---- */
@@ -10299,53 +10493,54 @@ function sync(){
  const f=text('framLiveStatus'),ts=G('mapTransferStrip');ts.dataset.mode=lastMapTransfer.mode||'';root.style.setProperty('--phead',head.offsetHeight+'px');
  put('pStateText',linkConnecting?'Đang kết nối…':nvBulkOperation?'Đang truyền map…':on?Date.now()-saidAt<2500?said:(/lỗi|LỖI|thất bại/i.test(f)?f:/chờ|đang|chưa/i.test(f)?SHORTBIKE+' · đang lưu…':SHORTBIKE+' · đã lưu'):demoEnabled?'Số liệu giả lập':BIKE+' · chưa nối');
  G('pLink').hidden=on;G('pLink').disabled=linkConnecting;
- const rl=G('revLimitControl'),lim=G('pLimit');lim.hidden=!on||rl.hidden;if(!lim.hidden)put('pLimit',G('revLimitRpm').value?`Giới hạn ${vn(G('revLimitRpm').value)}`:'Giới hạn —');
- G('pLive').hidden=!live();
+ const rl=G('revLimitControl'),lim=G('pLimit');lim.hidden=!on||rl.hidden;if(!lim.hidden)put2(lim.lastElementChild,G('revLimitRpm').value?vn(G('revLimitRpm').value):'—');
+ root.classList.toggle('tl-turned',turned());G('pLive').hidden=!live();G('pTurn').hidden=!TLSHELL?.canTurn;
  put2(G('pPage').firstElementChild,SHORT[tab.id]||tab.label);
  [...G('pMaps').querySelectorAll('button')].forEach((b,i)=>{b.setAttribute('aria-pressed',String(i===state.profile));});
  nav.querySelectorAll('button').forEach(b=>{const me=b.dataset.page===state.active||(!b.dataset.page&&!NAV.some(n=>n[0]===state.active));me?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current');});
  const tune=syncTune(),edit=!tune&&loaded&&gridShown(),ask=!tune&&!loaded;G('pEdit').hidden=!edit;G('pAsk').hidden=!ask;if(!tune)G('pTune').hidden=true;bar.hidden=!edit&&!ask&&tune!=='tune';
  if(ask){
-  G('pAsk').firstElementChild.textContent=on?'Trang này còn trống, số liệu vẫn nằm trong ECU.':'Nối với ECU để xem và sửa map. Bản PB22.';
+  G('pAsk').firstElementChild.textContent=on?'Trang này còn trống, số liệu vẫn nằm trong ECU.':'Nối với ECU để xem và sửa map. Bản PB23.';
   put('pAskMain',on?(state.active==='afr'?'Đọc AFR và map xăng':'Đọc trang này'):'Kết nối Bluetooth');G('pAskMain').disabled=busy;
   G('pAskAll').hidden=!on;G('pAskAll').disabled=busy;
  }
  if(edit){
   const g=getSelectedRange(),n=selectedCellCount(g),deg=state.active==='injDegree',pc=!deg&&G('stepUnit').value==='percent',u=tab.unit;
-  const place=area?`<b>Chọn vùng</b>`:n>1?`<b>${n} ô</b>`:`<b>${tab.short==='TPS'?'Ga ':''}${axesLabel(tab.rows[g.minR])}</b>`;
-  const tip=area===1?'Chạm góc thứ nhất':area===2?'Chạm góc chéo':n>1?`${g.maxR-g.minR+1} hàng, ${g.maxC-g.minC+1} cột`:vn(tab.cols[g.minC])+' vòng';
-  const h=place+'<br>'+safeText(tip);if(G('pCell').dataset.h!==h){G('pCell').dataset.h=h;G('pCell').innerHTML=h;}
+  const place=n>1?`<b>${n} ô</b>`:`<b>${tab.short==='TPS'?'Ga ':''}${axesLabel(tab.rows[g.minR])}</b>`;
+  const size=n>1?`${g.maxR-g.minR+1} hàng, ${g.maxC-g.minC+1} cột`:vn(tab.cols[g.minC])+' vòng';
+  const h=place+'<br>'+safeText(size);if(G('pCell').dataset.h!==h){G('pCell').dataset.h=h;G('pCell').innerHTML=h;}
   const v=`${safeText(shown())}<small>${u}</small>`;if(G('pVal').dataset.h!==v){G('pVal').dataset.h=v;G('pVal').innerHTML=v;}
   const s=`${G('stepSize').value} ${pc?'%':u==='%'?'điểm':u}<small>mỗi lần</small>`;if(G('pStep').dataset.h!==s){G('pStep').dataset.h=s;G('pStep').innerHTML=s;}
-  G('pArea').setAttribute('aria-pressed',String(!!area));G('pUndo').disabled=!state.history.length;
+  G('pUndo').disabled=!state.history.length&&!backs().length;G('pRedo').disabled=!state.redo.length;
  }
 }
 let last={tab:null,p:-1};
-const render0=render;render=function(){render0();if(!phone())return;if(last.tab!==state.active||last.p!==state.profile){const t=last.tab!==state.active;last={tab:state.active,p:state.profile};area=0;closeKeys();if(t)useStep();}sync();};
+const render0=render;render=function(){render0();if(!phone())return;if(last.tab!==state.active||last.p!==state.profile){const t=last.tab!==state.active;last={tab:state.active,p:state.profile};from=false;closeKeys();if(t)useStep();}flipTables();fitAll();sync();};
 const status0=updateStatus;updateStatus=function(){status0();sync();};
 const fit0=fitMapToViewport;fitMapToViewport=function(){if(phone()){requestAnimationFrame(paintLiveCursor);return;}fit0();};
-const cursor0=paintLiveCursor;paintLiveCursor=function(){cursor0();if(!phone()||!follow||pad||area||!sheet.hidden||Date.now()-touched<6000||!gridShown())return;const m=running();if(m)reveal(m.x,m.y,m.w,m.h);};
-setInterval(()=>{if(!phone())return;sync();if(!G('pLive').hidden)mirror(G('pLive'));if(atOn())followTune();if(sheetTick&&!sheet.hidden)sheetTick(sheet.querySelector('.body'));},250);
+const cursor0=paintLiveCursor;paintLiveCursor=function(){cursor0();if(!phone()||!follow||pad||!sheet.hidden||Date.now()-touched<(from?20000:6000)||!gridShown())return;const m=running();if(m)reveal(m.x,m.y,m.w,m.h);};
+addEventListener('resize',()=>{fitted='';requestAnimationFrame(fitAll);});
+setInterval(()=>{if(!phone())return;fitAll();sync();if(!G('pLive').hidden)mirror(G('pLive'));if(atOn())followTune();if(sheetTick&&!sheet.hidden)sheetTick(sheet.querySelector('.body'));},250);
 
 G('pLink').onclick=connect;G('pMenu').onclick=menuSheet;G('pLive').onclick=gaugesSheet;G('pPage').onclick=pagesSheet;G('pLimit').onclick=limitPad;
 G('pAskMain').onclick=()=>benchUSB.connected?press(state.active==='afr'?'at334read':'btnReadCurrent'):connect();
 bar.addEventListener('click',e=>{const id=e.target.closest('[data-go]')?.dataset.go;if(id)id==='link'?connect():press(id);});G('pUnlock').onclick=()=>press('at335unlock');G('pAskAll').onclick=()=>press('btnRead');
 G('pMaps').onclick=e=>{const b=e.target.closest('button');if(b)G('presetButtons').children[[...G('pMaps').querySelectorAll('button')].indexOf(b)]?.click();};
 nav.onclick=e=>{const b=e.target.closest('button');if(b)b.dataset.page?goPage(b.dataset.page):pagesSheet();};
-G('pMinus').onclick=()=>{touched=Date.now();adjustCells(-1);};G('pPlus').onclick=()=>{touched=Date.now();adjustCells(1);};
-G('pVal').onclick=editValue;G('pStep').onclick=stepSheet;G('pTools').onclick=toolsSheet;G('pUndo').onclick=()=>undo();G('pHere').onclick=pickRunning;
-G('pArea').onclick=()=>{area=area?0:1;touched=Date.now();sync();};
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&phone()){closeSheet();closeKeys();}});
+G('pMinus').onclick=()=>{touched=Date.now();from=false;adjustCells(-1);};G('pPlus').onclick=()=>{touched=Date.now();from=false;adjustCells(1);};
+G('pTurn').onclick=()=>{closeSheet();closeKeys();TLSHELL.turn();};
+G('pVal').onclick=editValue;G('pStep').onclick=stepSheet;G('pTools').onclick=toolsSheet;G('pUndo').onclick=()=>{touched=Date.now();from=false;closeKeys();if(state.history.length)undo();else backSheet();};G('pRedo').onclick=()=>{touched=Date.now();from=false;closeKeys();redo();};G('pHere').onclick=pickRunning;
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&phone())closeTop();});
 
 /* the phone must not sleep or slip off the page while an ECU is connected */
 let lock=null;async function awake(){try{if(phone()&&benchUSB.connected&&!document.hidden){if(!lock||lock.released)lock=await TLNAV.wakeLock?.request('screen');}else if(lock){const l=lock;lock=null;await l.release();}}catch(e){}}
 setInterval(awake,4000);document.addEventListener('visibilitychange',awake);
 let left=0;const guard=()=>{try{history.pushState({tl:1},'');}catch(e){}};
-addEventListener('popstate',()=>{if(!phone())return;if(!sheet.hidden){closeSheet();guard();}else if(pad){closeKeys();guard();}else if(benchUSB.connected&&Date.now()-left>3000){left=Date.now();toast('Bấm quay lại lần nữa để thoát Tuner.');guard();}else history.back();});
+addEventListener('popstate',()=>{if(!phone())return;if(closeTop()){guard();}else if(benchUSB.connected&&Date.now()-left>3000){left=Date.now();toast('Bấm quay lại lần nữa để thoát Tuner.');guard();}else history.back();});
 addEventListener('pointerdown',function once(){if(!phone())return;removeEventListener('pointerdown',once,true);guard();},true);
 
 face();sync();
-window.TLPhone={sync,face};
+window.TLPhone={sync,face,fitAll,closeTop};
 })();
 <\/script>
 <script>
@@ -11248,28 +11443,83 @@ html.tlp #at334workspace .at-setting-box>p{font-size:14px;line-height:1.5;color:
 html.tlp #pTune .go #pGo.start{background:#17815a}html.tlp #pTune .go #pGo.hold{background:#fff;color:#10151d}
 #pSheet .sw{display:inline-block;width:16px;height:16px;border-radius:4px;vertical-align:-3px;margin:0 6px 0 10px}#pSheet .tech{font-size:13px;color:var(--pmut)}
 
-@media (max-width:374px){#pLive div:nth-child(5){display:none}#pLive{grid-template-columns:1.45fr 1fr 1fr 1fr}html.tlp #pMaps button{min-width:33px}#pMaps em{display:none}html.tlp #pEdit .info button span{display:none}}
+html.tl-turned *{touch-action:none!important}
+/* PB23: fields and lists are answered by the app, not by the phone */
+html.tlp :is(input[type=number],input[inputmode=decimal],input[inputmode=numeric],select){pointer-events:none}
+html.tlp :is(.settings-container,.at-settings,.modal,dialog,#gridWrap){cursor:pointer;-webkit-tap-highlight-color:transparent}
+html.tlp dialog[data-tl]{position:fixed;inset:0;margin:0;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;border:0!important;border-radius:0!important;z-index:800;box-sizing:border-box;overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+html.tlp #pState #pLimit{padding:0 10px;line-height:1.15;font-size:15px;font-weight:700}html.tlp #pLimit small{display:block;font-size:11px;font-weight:500;color:var(--pmut)}#pLimit b{font-weight:700}
+html.tlp #pState #pTurn{padding:0 8px;min-width:42px}
+html.tlp #pEdit #pUndo{background:#2a3a4e}html.tlp #pEdit #pRedo{padding:0 9px}
+#pKeys .what{flex:1;min-width:0;margin:0 4px}#pKeys .top .what p{margin:0;font-size:15px;line-height:1.25;color:var(--pink);font-weight:600;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}#pKeys .hint{display:block;font-size:13px;color:var(--pmut);line-height:1.3}#pKeys .hint:empty{display:none}#pKeys .hint[data-bad]{color:#ff9aa6;font-weight:700}
+#pKeys output{display:flex;align-items:baseline}#pKeys output span{padding:1px 6px;border-radius:6px}#pKeys output.old{color:#fff}#pKeys output.old span{background:#2d6fc4}
+html.tlp.tlp-over #pKeys:not([hidden]){position:fixed;left:0;right:0;bottom:0;z-index:950;box-shadow:0 -12px 40px #000a}
+html.tlp-over :is(.modal,dialog[data-tl]){padding-bottom:340px}
+.tl-onoff{display:inline-flex;align-items:center;gap:10px;min-height:34px;padding:4px 10px;border:1px solid #465262;border-radius:8px;background:#1c242d;color:#dbe4ee;font:inherit;font-weight:750;cursor:pointer}
+.tl-onoff i{width:42px;height:24px;border-radius:12px;background:#4a5666;position:relative;flex:none}.tl-onoff i::after{content:"";position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:left .12s}
+.tl-onoff[aria-pressed="true"]{border-color:#63edb3}.tl-onoff[aria-pressed="true"] i{background:#1f9d6b}.tl-onoff[aria-pressed="true"] i::after{left:21px}.tl-onoff:disabled{opacity:.5;cursor:default}
+dialog.tl-ask{width:min(440px,calc(100vw - 28px));max-height:calc(100dvh - 24px);overflow:auto;box-sizing:border-box;padding:20px;border:1px solid #3a4a5f;border-radius:16px;background:#141c27;color:#eef2f7;font:400 16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}dialog.tl-ask::backdrop{background:#04070cd9}
+dialog.tl-ask p{margin:0 0 18px;white-space:pre-wrap}dialog.tl-ask div{display:grid;grid-template-columns:1fr 1fr;gap:10px}dialog.tl-ask button{min-height:50px;border:0;border-radius:10px;background:#2a3a4e;color:#fff;font:inherit;font-weight:750;cursor:pointer}dialog.tl-ask .yes{background:#17815a}
 
-/* phone on its side: pages on the left edge, one line on top, number pad on the right */
-@media (orientation:landscape) and (max-height:500px){
- html.tlp body .shell{grid-template:auto minmax(0,1fr) auto/64px minmax(0,1fr) auto}
- html.tlp #pHead{flex-direction:row;grid-area:1/2/2/4;align-items:stretch;background:var(--pbar);border-bottom:1px solid var(--pline)}
- html.tlp body .main{grid-area:2/2/3/3}html.tlp #pBar{grid-area:3/2/4/3;padding:5px 8px calc(5px + env(safe-area-inset-bottom))}
- html.tlp #pNav{grid-area:1/1/4/2;flex-direction:column;border-top:0;border-right:1px solid var(--pline);padding:2px}html.tlp #pNav button{min-height:0;font-size:11px}
- html.tlp.tlp-keys #pNav{display:flex}html.tlp #pKeys:not([hidden]){grid-area:2/3/4/4;width:270px;border-top:0;border-left:1px solid var(--pline);display:flex;flex-direction:column}
- #pKeys .pad{flex:1}html.tlp #pKeys .pad button{min-height:0}#pKeys .top{margin-bottom:5px}#pKeys .top p{font-size:13px}#pKeys output{font-size:22px}html.tlp #pKeys .top button{padding:0 9px}
- #pState{order:3;padding:3px 4px}#pState .txt span{display:none}#pState .txt{flex:none;padding:0 4px}
- html.tlp #pLive{order:2;flex:1;border:0;border-inline:1px solid var(--pline)}#pLive div{padding:4px 0 0 8px}#pLive b{font-size:17px}#pLive div:first-child b{font-size:20px;line-height:1.05}#pLive small{font-size:11px}
- #pPageRow{order:1;border:0;padding:3px 6px;max-width:44%}html.tlp #pPageRow #pPage{font-size:15px}#pMaps em{display:none}html.tlp #pMaps button{min-width:33px;min-height:38px}
- html.tlp #pHead:has(#pLive[hidden]) #pPageRow{flex:1;max-width:none}
- #pEdit{display:flex;gap:8px;align-items:center}#pEdit .info{flex:1;margin:0;min-width:0}#pEdit .nums{flex:none;grid-template-columns:52px 96px 52px auto auto}html.tlp #pEdit .nums button{min-height:44px}html.tlp #pEdit .info button span{display:none}
- html.tlp #pAt{display:flex}#pAt .tabs{flex:1.2}html.tlp #pAt #pAtMsg{flex:1;padding:3px 10px}#pAtMsg small{-webkit-line-clamp:1}html.tlp #pAt button{min-height:40px}#pTune{display:flex;gap:10px}#pTune .info{flex:1;margin:0}#pTune .go{flex:1.3}html.tlp #pTune .go button{min-height:44px}html.tlp body #at334workspace{--at-row:32px!important}
- #pAsk{flex-wrap:nowrap}#pAsk p{flex:1;align-self:center}html.tlp #pAsk button{flex:none;min-height:44px}
- html.tlp #gridWrap .map-table :is(th,td){height:32px!important}html.tlp #gridWrap .map-table thead th{height:27px!important}html.tlp #gridWrap .map-table thead tr{height:27px!important}
- html.tlp .toast{top:4px;left:72px}
- #pSheet .box{max-height:94dvh;width:min(620px,100%);margin:0 auto}#pSheet .list{grid-template-columns:1fr 1fr}
+@media (orientation:portrait){
+ html.tlp .settings-container table.tl-flip{display:grid!important;grid-auto-flow:column;grid-template-rows:repeat(var(--n),minmax(46px,auto));grid-auto-columns:minmax(0,1fr);width:100%!important;min-width:0!important}
+ html.tlp .tl-flip :is(thead,tbody,tr){display:contents!important}
+ html.tlp .tl-flip :is(th,td){display:flex!important;align-items:center;justify-content:center;width:auto!important;min-width:0!important;max-width:none!important;height:auto!important;position:static!important;padding:2px 8px!important;font-size:15px!important;text-align:center;white-space:normal!important;border:0!important;border-bottom:1px solid var(--pline)!important}
+ html.tlp .tl-flip td input{width:100%!important;min-width:0!important;text-align:center!important}
 }
-@media (orientation:landscape) and (max-height:500px) and (max-width:760px){#pLive div:is(:nth-child(3),:nth-child(5)){display:none}#pLive{grid-template-columns:1.4fr 1fr 1fr!important}#pLive div{padding-left:5px}#pLive b,#pLive div:first-child b{font-size:15px;line-height:1.3}#pPageRow{max-width:41%;padding-inline:4px}html.tlp #pState #pLimit{padding:0 8px;font-size:13px}}
+html.tlp .settings-container table.group-table:not(.tl-flip) :is(td,th){min-width:52px}
+
+@media (max-width:374px){#pLive div:nth-child(5){display:none}#pLive{grid-template-columns:1.45fr 1fr 1fr 1fr}html.tlp #pMaps button{min-width:33px}#pMaps em{display:none}html.tlp #pEdit #pHere span{display:none}}
+
+/* phone on its side: a rail of icons on the left, one line on top, one line below, and between
+ * them the whole map: phone.js works out how large a cell can be so that none is left out */
+@media (orientation:landscape) and (max-height:500px){
+ html.tlp body .shell{grid-template:38px minmax(0,1fr) auto/42px minmax(0,1fr) auto}
+ html.tlp :is(#pHead,#pBar,#pNav) button{min-height:34px;border-radius:7px}
+ html.tlp #pHead{flex-direction:row;grid-area:1/2/2/4;align-items:stretch;background:var(--pbar);border-bottom:1px solid var(--pline)}
+ html.tlp body .main{grid-area:2/2/3/3}html.tlp #pBar{grid-area:3/2/4/4;padding:3px 6px calc(3px + env(safe-area-inset-bottom))}
+ html.tlp #pNav{grid-area:1/1/4/2;flex-direction:column;border-top:0;border-right:1px solid var(--pline);padding:2px 1px}html.tlp #pNav button{min-height:0;min-width:0;font-size:0;gap:0;padding:0}
+ html.tlp.tlp-keys #pNav{display:flex}html.tlp.tlp-keys #pBar:not([hidden]){display:block}
+ html.tlp #pKeys:not([hidden]){z-index:30;grid-area:2/2/4/4;justify-self:end;width:248px;border-top:0;border:1px solid var(--pline);border-width:0 0 0 1px;display:flex;flex-direction:column;padding:6px;box-shadow:0 0 30px #000b}
+ html.tlp #pKeys[data-side="left"]:not([hidden]){justify-self:start;border-width:0 1px 0 0}
+ html.tlp.tlp-field:not(.tlp-over) #pKeys:not([hidden]){grid-area:2/3/4/4;box-shadow:none}html.tlp.tlp-field:not(.tlp-over) #pBar{display:none}
+ html.tlp.tlp-over #pKeys:not([hidden]){left:auto;top:0;width:262px}html.tlp-over :is(.modal,dialog[data-tl]){padding-bottom:0;padding-right:270px}
+ #pKeys .pad{flex:1;gap:5px}html.tlp #pKeys .pad button{min-height:0;font-size:19px}#pKeys .top{margin-bottom:5px;gap:5px;display:grid;grid-template-columns:1fr auto}#pKeys .what{grid-column:1/3;margin:0 2px}#pKeys .top .what p{font-size:13px;-webkit-line-clamp:2}#pKeys .hint{font-size:12px}#pKeys output{font-size:22px;flex:1}html.tlp #pKeys .top button{padding:0 9px;min-height:34px}
+ #pState{order:3;padding:2px 4px;gap:4px}#pState .txt span{max-width:98px;font-size:12px!important;white-space:normal;line-height:1.15;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}#pState .txt{flex:none;padding:0 2px;gap:6px}
+ html.tlp #pState #pLimit{font-size:13px;padding:0 7px}html.tlp #pLimit small{font-size:10px}html.tlp #pState #pMenu,html.tlp #pState #pTurn{min-width:36px;padding:0 6px}
+ html.tlp #pLive{order:2;flex:1;border:0;border-inline:1px solid var(--pline);grid-template-columns:1.25fr 1fr .9fr .8fr .9fr}#pLive div{padding:3px 0 0 6px}#pLive b,#pLive div:first-child b{font-size:15px;line-height:1.15}#pLive small{font-size:10px;line-height:1.1}
+ #pPageRow{order:1;border:0;padding:2px 5px;gap:4px;flex:none}html.tlp #pPageRow #pPage{font-size:14px;padding:0 2px;gap:3px}#pMaps em{display:none}html.tlp #pMaps button{min-width:28px;min-height:30px}
+ html.tlp #pHead:has(#pLive[hidden]) #pPageRow{flex:1}
+ html.tlp #pBar button{min-height:36px}
+ #pEdit{display:flex;gap:6px;align-items:center}#pEdit .info{flex:1;margin:0;min-width:0;gap:5px}#pEdit .info p{font-size:12px;line-height:1.2}#pEdit .nums{flex:none;grid-template-columns:54px 92px 54px auto auto;gap:5px}html.tlp #pEdit .nums button,html.tlp #pEdit .info button{min-height:36px}html.tlp #pEdit #pHere span{display:none}html.tlp #pEdit .info button{padding:0 9px;font-size:13px}
+ html.tlp #pEdit .nums .adj{font-size:24px}html.tlp #pEdit #pVal{font-size:17px}html.tlp #pEdit #pStep{font-size:12px;line-height:1.1}#pStep small{font-size:10px}
+ html.tlp #pAt{display:flex}#pAt .tabs{flex:1.2}html.tlp #pAt #pAtMsg{flex:1;padding:1px 10px}#pAtMsg small{-webkit-line-clamp:1;font-size:11px}#pAtMsg b{font-size:12px;line-height:1.15}html.tlp #pAt button{min-height:30px;font-size:13px}html.tlp #pAt .tabs button{border-bottom-width:2px}
+ #pTune{display:flex;gap:10px}#pTune .info{flex:1;margin:0;min-height:0}#pTune .info p{font-size:12px;line-height:1.25}#pTune .info p b{font-size:13px}#pTune .go{flex:1.3}html.tlp #pTune .go button,html.tlp #pTune .go #pGo{min-height:36px;font-size:14px}
+ #pAsk{flex-wrap:nowrap}#pAsk p{flex:1;align-self:center;font-size:13px}html.tlp #pAsk button{flex:none;min-height:38px}
+ html.tlp .toast{top:4px;left:48px}
+ #pSheet .box{max-height:96dvh;width:min(640px,100%);margin:0 auto}#pSheet .list,#pSheet dl{grid-template-columns:1fr 1fr}#pSheet dl{display:grid;column-gap:18px}
+ html.tlp .map-toolbar:has(#compSwitchBar:not([hidden])){padding:3px 6px}html.tlp .comp-switch-button{min-height:30px;padding:2px 10px}html.tlp .comp-switch-button small{display:none}
+
+ /* the whole map */
+ html.tlp #gridWrap.map-wrap,html.tlp #at334workspace .at-tablewrap{overflow:hidden!important}
+ html.tlp #gridWrap .map-canvas{width:100%;min-width:0!important}
+ html.tlp #gridWrap .map-table{table-layout:fixed;width:100%!important;min-width:0!important}
+ html.tlp #gridWrap .map-table tr{height:var(--fh,18px)!important}
+ html.tlp #gridWrap .map-table :is(th,td){height:var(--fh,18px)!important;max-height:var(--fh,18px);min-width:0!important;width:var(--fw,24px)!important;padding:0!important;font-size:var(--ff,10px)!important;line-height:1!important;letter-spacing:-.02em;overflow:hidden;white-space:nowrap}
+ html.tlp #gridWrap .map-table thead :is(tr,th){height:var(--fd,16px)!important}
+ html.tlp #gridWrap .map-table :is(thead th:first-child,tbody th){width:var(--fa,32px)!important;min-width:0!important;font-size:var(--fb,10px)!important}
+ html.tlp :is(#gridWrap .map-table,#at334workspace .at-table) thead th[data-k]{font-size:0!important}
+ html.tlp :is(#gridWrap .map-table,#at334workspace .at-table) thead th[data-k]::after{content:attr(data-k);font-size:var(--fg,9px)}
+ html.tlp :is(#gridWrap .map-table,#at334workspace .at-table) thead th:first-child{font-size:0!important}
+ html.tlp :is(#gridWrap .map-table,#at334workspace .at-table) thead th:first-child::after{content:"×1000"!important;font-size:8px!important}
+ html.tlp #gridWrap .map-table td.selected{background:#fff!important;color:#10151d!important;box-shadow:none;text-shadow:none}html.tlp #gridWrap .map-table td.anchor{box-shadow:inset 0 0 0 2px var(--pred)}
+ html.tlp body #at334workspace{--at-row:var(--fh,18px)!important;--at-col:var(--fw,24px)!important;--at-axis:var(--fa,32px)!important;--at-font:var(--ff,10px)!important;--at-head-font:var(--fb,10px)!important;--at-mark-font:6px!important}
+ html.tlp #at334workspace .at-table{table-layout:fixed;width:100%!important;min-width:0!important}
+ html.tlp #at334workspace .at-table :is(th,td){padding:0!important;min-width:0!important;max-height:var(--fh,18px);position:relative;letter-spacing:-.02em}html.tlp #at334workspace .at-table thead :is(tr,th){height:var(--fd,16px)!important}
+ html.tlp #at334workspace .at-table .at-mark{position:absolute;right:0;bottom:0;margin:0;padding:0 1px!important;font-size:6px!important;line-height:1}
+}
+@media (orientation:landscape) and (max-height:500px) and (max-width:899px){html.tlp #pHead:has(#pLimit:not([hidden])) #pLive{grid-template-columns:1.2fr 1fr .9fr}#pHead:has(#pLimit:not([hidden])) #pLive div:nth-child(n+4){display:none}}
+@media (orientation:landscape) and (max-height:500px) and (max-width:720px){html.tlp body .shell{grid-template-columns:34px minmax(0,1fr) auto}html.tlp #pHead #pLive{grid-template-columns:1.2fr 1fr!important}#pLive div:nth-child(n+3){display:none}#pState .txt span{max-width:78px;font-size:11px!important}html.tlp #pMaps button{min-width:25px}}
 </style>
 <style id="tl-shared-css">
 /* PB22: the little the shared tuner adds to both pages */
@@ -11277,6 +11527,13 @@ html.tlp #pTune .go #pGo.start{background:#17815a}html.tlp #pTune .go #pGo.hold{
 html.tlp #fwDialog{width:calc(100vw - 20px);max-width:none}
 html.tlp #pState .txt span{font-size:15px}
 </style>
+<script>/* One question of the app, above everything else that may be open. */
+function TLASK(text){return new Promise(done=>{
+ const d=document.createElement('dialog');d.className='tl-ask';d.dataset.top='1';d.innerHTML='<p></p><div><button type="button">Hủy</button><button type="button" class="yes">Đồng ý</button></div>';d.firstChild.textContent=String(text);
+ const [no,yes]=d.querySelectorAll('button'),end=ok=>{if(d.open)d.close();d.remove();done(ok);};no.onclick=()=>end(false);yes.onclick=()=>end(true);d.addEventListener('cancel',e=>{e.preventDefault();end(false);});
+ document.body.append(d);d.showModal();no.focus();
+});}
+<\/script>
 </head>
 <body>
   <svg class="svg-sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -11323,7 +11580,7 @@ html.tlp #pState .txt span{font-size:15px}
     <header class="topbar">
       <div class="brand" aria-label="ECU TL">
         <div class="brand-icon"><svg viewBox="0 0 170 135"><use href="#logo-rabbit"/></svg></div>
-        <div class="brand-copy"><b>ECU <span>TL</span> <span id="tlAppPB" class="tl-app-pb" title="Phiên bản ứng dụng">PB22</span></b><small>TUNER STUDIO</small></div>
+        <div class="brand-copy"><b>ECU <span>TL</span> <span id="tlAppPB" class="tl-app-pb" title="Phiên bản ứng dụng">PB23</span></b><small>TUNER STUDIO</small></div>
         <span class="brand-separator"></span>
         <span class="build-tag">V365 · <b>TUNER CHUNG</b></span>
         <span class="build-tag" role="note" title="Ngõ ra được cấu hình như V365 gốc; chưa kiểm chứng trên phần cứng. Chỉ thử trên tải giả cách ly.">OUTPUT · CHƯA KIỂM CHỨNG PHẦN CỨNG</span>
@@ -14191,8 +14448,8 @@ function bindValveFuel(){
 }
 // FIX30: exhaust pops, two cards on the Garanti page. The ECU does it all; here only numbers and a button.
 const POP_FIELDS=[ // index in D7POP, label, unit, min, max
- [[1,'Lửa trễ sau điểm chết trên','°',0,20],[2,'Thêm xăng','%',0,150],[4,'Nổ tối đa mỗi lần thả ga','× 0,1 giây',5,50],[5,'Chỉ khi thả ga từ','vòng',3000,9000],[6,'Thôi khi xuống dưới','vòng',2000,8500],[7,'Trước đó ga phải mở từ','%',5,80],[8,'Mở van garanti lúc nổ (1 = mở)','',0,1]],
- [[9,'Lửa trễ của lần ngay sau khi bỏ (0 = không trễ)','°',0,20],[10,'Thêm xăng','%',0,100],[12,'Tự dừng sau (0 = không tự dừng)','giây',0,600],[13,'Dưới mức này thì cho máy gượng lại','vòng',1000,2000],[14,'Không cho tua lên quá','vòng',1400,3000],[15,'Mở van garanti cho thêm gió (1 = mở)','',0,1]]];
+ [[1,'Lửa trễ sau điểm chết trên','°',0,20],[2,'Thêm xăng','%',0,150],[4,'Nổ tối đa mỗi lần thả ga','× 0,1 giây',5,50],[5,'Chỉ khi thả ga từ','vòng',3000,9000],[6,'Thôi khi xuống dưới','vòng',2000,8500],[7,'Trước đó ga phải mở từ','%',5,80],[8,'Mở van garanti lúc nổ','',0,1]],
+ [[9,'Lửa trễ của lần ngay sau khi bỏ (0 = không trễ)','°',0,20],[10,'Thêm xăng','%',0,100],[12,'Tự dừng sau (0 = không tự dừng)','giây',0,600],[13,'Dưới mức này thì cho máy gượng lại','vòng',1000,2000],[14,'Không cho tua lên quá','vòng',1400,3000],[15,'Mở van garanti cho thêm gió','',0,1]]];
 const POP_SKIP=[[3,'Bỏ lửa: cứ mấy lần bỏ 1','lần',0,20],[11,'Bỏ lửa: cứ mấy lần bỏ 1','lần',0,20]]; // in front, not folded away
 const POP_LEVELS=[{Nhẹ:{1:10,2:15,3:5,4:15,8:0},Vừa:{1:15,2:25,3:4,4:20,8:0},Mạnh:{1:20,2:40,3:3,4:30,8:1}},{Nhẹ:{9:8,10:10,11:6,12:0},Vừa:{9:12,10:20,11:5,12:0},Mạnh:{9:15,10:30,11:4,12:0}}];
 const POP_WHY=['','hết giờ','có lên ga','tua thấp quá','tua cao quá','máy chưa nóng, cần từ 60 °C','máy nóng quá 105 °C','chưa đọc được nhiệt độ nước','pô cần nguội, chờ một chút','bấm Dừng','ECU ngắt giữa chừng','máy tắt'];
@@ -14201,7 +14458,7 @@ let pop={epoch:-1,live:null,values:null},popBusy=false,popPress=0;
 const popOn=()=>benchUSB.connected&&/\bFIX32=1\b/.test(benchUSB.buildInfo||'');
 function popCards(){
  const skip=k=>`<div class="setting-row pop-skip"><label for="pop${POP_SKIP[k][0]}">Cứ mấy lần thì bỏ 1 lần lửa<small>Số càng nhỏ nổ càng dày. 0 là không bỏ.${k?' Chỉ lần đánh lửa ngay sau lần bỏ mới trễ.':''}</small></label><span class="input-pack"><input class="setting-input" type="number" id="pop${POP_SKIP[k][0]}" data-pop="${POP_SKIP[k][0]}" min="0" max="20" step="1" disabled><span class="unit">lần</span></span></div>`;
- const rows=k=>`<details><summary>Chỉnh từng số</summary><div class="vfuel-rows">${POP_FIELDS[k].map(([i,label,unit,a,b])=>`<div class="setting-row"><label for="pop${i}">${label}</label><span class="input-pack"><input class="setting-input" type="number" id="pop${i}" data-pop="${i}" min="${a}" max="${b}" step="1" disabled>${unit?`<span class="unit">${unit}</span>`:''}</span></div>`).join('')}</div></details>`;
+ const rows=k=>`<details><summary>Chỉnh từng số</summary><div class="vfuel-rows">${POP_FIELDS[k].map(([i,label,unit,a,b])=>b===1?`<div class="setting-row"><label for="popsw${i}">${label}</label><input type="hidden" data-pop="${i}"><button type="button" class="tl-onoff" id="popsw${i}" data-pop-switch="${i}" aria-pressed="false" disabled><i></i><span>Tắt</span></button></div>`:`<div class="setting-row"><label for="pop${i}">${label}</label><span class="input-pack"><input class="setting-input" type="number" id="pop${i}" data-pop="${i}" min="${a}" max="${b}" step="1" disabled>${unit?`<span class="unit">${unit}</span>`:''}</span></div>`).join('')}</div></details>`;
  const levels=(k,off)=>`<span class="valve-buttons pop-levels">${off?'<button type="button" data-pop-level="0:Tắt" disabled>Tắt</button>':''}${Object.keys(POP_LEVELS[k]).map(n=>`<button type="button" data-pop-level="${k}:${n}" disabled>${n}</button>`).join('')}</span>`;
  return createCard('Backfire · nổ khi thả ga',levels(0,true)+'<p class="pop-state" id="popState0">—</p>'+skip(0)+rows(0))+
   createCard('Nổ garanti · bụp bụp',`<div class="pop-line">${levels(1,false)}<span class="valve-buttons"><button type="button" id="popGo" class="pop-go" disabled>Nổ garanti</button></span></div><p class="pop-state" id="popState1">—</p>`+skip(1)+rows(1))+
@@ -14215,6 +14472,7 @@ function paintPops(){
  if(!$('popGo'))return;
  const ok=popOn()&&pop.epoch===benchUSB._epoch&&pop.values,v=pop.values,l=pop.live;
  for(const e of document.querySelectorAll('[data-pop]')){e.disabled=!ok;if(!ok)e.value='';else if(document.activeElement!==e)e.value=v[+e.dataset.pop];}
+ for(const b of document.querySelectorAll('[data-pop-switch]')){const on=!!ok&&v[+b.dataset.popSwitch]===1;b.disabled=!ok;b.setAttribute('aria-pressed',String(on));b.lastElementChild.textContent=on?'Bật':'Tắt';}
  for(const b of document.querySelectorAll('[data-pop-level]')){const [k,n]=b.dataset.popLevel.split(':');b.disabled=!ok;b.setAttribute('aria-pressed',String(!!ok&&popLevel(+k)===n));}
  const go=$('popGo'),idle=ok&&l.on===1;go.disabled=!ok;go.textContent=idle?'Dừng':'Nổ garanti';go.setAttribute('aria-pressed',String(!!idle));
  const s=[$('popState0'),$('popState1')],wait=!benchUSB.connected?'Chưa kết nối ECU.':popOn()?'Đang đọc ECU.':'Cần firmware bản 32.';
@@ -14260,6 +14518,7 @@ function bindPops(){
   if(n==='Tắt')v[0]=0;else{Object.assign(v,POP_LEVELS[k][n]);if(k==='0')v[0]=1;}
   void popSend('D7POP '+v.join(' '),true);
  });
+ for(const b of document.querySelectorAll('[data-pop-switch]'))b.addEventListener('click',()=>{if(!pop.values)return;const v=[...pop.values],i=+b.dataset.popSwitch;v[i]=v[i]===1?0:1;pop.values=v;paintPops();void popSend('D7POP '+v.join(' '),true);});
  for(const e of document.querySelectorAll('[data-pop]'))e.addEventListener('change',()=>{
   if(!pop.values)return;const v=[...pop.values],i=+e.dataset.pop,x=Number(e.value),f=[...POP_FIELDS.flat(),...POP_SKIP].find(q=>q[0]===i);
   const bad=e.value.trim()===''||!Number.isInteger(x)||x<f[3]||x>f[4]?`${f[1]}: nhập số nguyên từ ${f[3]} đến ${f[4]}.`:(i===3||i===11)&&x===1?'Bỏ lửa: nhập 0 (không bỏ) hoặc từ 2 trở lên.':i===12&&(x===1||x===2)?'Tự dừng: nhập 0 (không tự dừng) hoặc từ 3 giây trở lên.':(v[i]=x,v[6]+500>v[5]?'"Thôi khi xuống dưới" phải thấp hơn "Chỉ khi thả ga từ" ít nhất 500 vòng.':v[14]<v[13]+400?'"Không cho tua lên quá" phải cao hơn mức gượng lại ít nhất 400 vòng.':'');
@@ -19893,8 +20152,8 @@ $('mask').value=s[19];$('offset').value=(s[18]/10).toFixed(1);
 $('status').textContent=[`ARM=${a[0]} · cho phép xung=${a[1]} · bơm yêu cầu=${a[20]}`,`RPM=${s[1]} / tức thời ${s[2]} · chiều ${['?','thuận','ngược'][s[0]]||'?'}`,`Sync360=${s[3]} · pha720=${s[4]} · vote=${s[16]} · Δ=${s[17]}${oem?" (đơn vị tốc độ)":"‰"}`, `Hall stage=${s[6]} raw=${s[7]} · P=${s[10]} bước · lỗi=${s[14]} · mất sync=${s[13]}`,`Góc 360=${s[22]<0?'?':(s[22]/10).toFixed(1)}° / 720=${s[23]<0?'?':(s[23]/10).toFixed(1)}°`, `TDC=${s[18]/10}° · mask=${s[19]} · Side ADC=${a[2]} (${a[3]}–${a[4]})`, `Giới hạn ${a[6]} rpm · dwell cap=${a[7]} µs · PW cap=${a[18]} µs`,`IGN start/end/miss/abort: ${a.slice(9,13).join('/')}`,`INJ start/end/miss/clamp/abort: ${a.slice(13,18).join('/')}`,`Map=${a[21]} SPI=${a[22]} ADC=${a[23]} ECT=${a[24]} sensorOK=${a[26]}`,`VBAT=${(a[25]/1000).toFixed(2)} V · CPU ${a[27]} MHz · error=${a[28]}`].concat(oem?[`Honda: index=${oem[0]} · mẫu=${oem[1]} · cửa sổ=${oem[2]} µs`, `V trước/hiện=${oem[3]}/${oem[4]} · giảm=${oem[5]} · tăng=${oem[6]} · vote=${oem[7]}`, `Đảo pha=${oem[8]} · kiểm tra=${oem[9]} · stage360=${oem[10]}`, `FRAM ACG: ${['mặc định','đã lưu','đang ghi — đọc lại trước ARM','lỗi ghi'][oem[11]]||'?'}`]:[]).concat(mode?[`Chế độ xăng lửa: ${mode[0]?mode[0]+'°':'OFF'} · đang chuyển=${mode[1]} · lần chuyển=${mode[2]}`,`Pha giữ=${mode[3]} · bước 72=${mode[4]} · khôi phục=${mode[5]} · chờ đề lại=${mode[6]}`,`Dead-time 360°=${mode[7]} µs · trần chưa biết pha=${mode[8]} RPM`]:[]).concat(start?[`Đề ${isR06()?'R06':'R05'}: ${start[0]?'đã cấu hình':'chưa hiệu chuẩn'} · lửa cố định=${start[1]/10}° · EOI=${start[2]/10}°`,`Phun ban đầu ${start[3]} RPM / ${start[4]} µs · trạng thái=${['chờ','đã dùng','bỏ qua vì có pha'][start[5]]||'?'} · active=${start[6]} · số lần=${start[7]} · PW thực yêu cầu=${start[8]} µs`]:[]).join('\n');}
 async function task(fn){if(busy||!available())return;busy=true;for(const b of root.querySelectorAll('button'))b.disabled=true;try{await fn();}catch(e){msg(e.message+' — nếu đang thử, dùng ngắt nguồn động cơ vật lý khi cần.');}finally{busy=false;for(const b of root.querySelectorAll('button'))b.disabled=false;}}
 $('read').onclick=()=>task(async()=>{await read();msg('Đã đọc. Đây là ảnh chụp trạng thái, không tự động cập nhật.');});
-$('config').onclick=()=>task(async()=>{const m=int('mask',0,15),o=int('offset',0,600,10);if(!confirm('Động cơ đã dừng? Áp dụng sẽ DISARM và mất đồng bộ hiện tại.'))return;msg(await benchUSB.request(`ACGCFG ${m} ${o}`,4000));await read();});
-$('arm').onclick=()=>task(async()=>{const lim=int('limit',2000,15000),d=int('dwell',500,6000),lo=int('side-lo',0,4095),hi=int('side-hi',0,4095),s=($('map').checked?1:0)|($('iat').checked?2:0);if(hi<lo||hi-lo>1000)throw Error('Khoảng ADC chân chống phải đúng trạng thái an toàn, rộng tối đa 1000 counts.');if(!confirm('Xác nhận đã kiểm chứng TDC và pha nén trên xe, map Vario, cực tính, chân chống, dây công suất và dwell. Động cơ đang dừng, khu vực Dyno an toàn và có ngắt nguồn vật lý. ARM sẽ cấp quyền bơm, kim phun và đánh lửa khi đồng bộ.'))return;const dead=isR04()?' '+int('dead',0,3000):'';const start=isR05()?`${isR06()?'':' '+(int('startsp',-200,200,10)+200)} ${int('starteo',-1800,1800,10)+1800} ${int('startrpm',80,2000)} ${int('startpw',100,15000)}`:'';if(isR05()&&!confirm(isR06()?'R06 cố định lửa đề 5° BTDC theo lựa chọn của người dùng, chưa xác nhận là góc đề OEM. Đã kiểm chứng TDC, EOI, ngưỡng RPM và lượng phun ban đầu?':'R05 dùng góc đề riêng, phun ban đầu một lần. Đã đo/hiệu chuẩn bốn thông số đề? Đây không phải số mặc định Honda.'))return;if(isR04()&&!isR05()&&!confirm('R04 sẽ có xung xăng/lửa ngay khi đồng bộ 360°. Đã đo dead-time kim phun và hiệu chuẩn map đề?'))return;msg(await benchUSB.request(`ACGARM ${lim} ${d} ${lo} ${hi} ${s}${dead}${start} CONFIRM`,4000));await read();});
+$('config').onclick=()=>task(async()=>{const m=int('mask',0,15),o=int('offset',0,600,10);if(!await TLASK('Động cơ đã dừng? Áp dụng sẽ DISARM và mất đồng bộ hiện tại.'))return;msg(await benchUSB.request(`ACGCFG ${m} ${o}`,4000));await read();});
+$('arm').onclick=()=>task(async()=>{const lim=int('limit',2000,15000),d=int('dwell',500,6000),lo=int('side-lo',0,4095),hi=int('side-hi',0,4095),s=($('map').checked?1:0)|($('iat').checked?2:0);if(hi<lo||hi-lo>1000)throw Error('Khoảng ADC chân chống phải đúng trạng thái an toàn, rộng tối đa 1000 counts.');if(!await TLASK('Xác nhận đã kiểm chứng TDC và pha nén trên xe, map Vario, cực tính, chân chống, dây công suất và dwell. Động cơ đang dừng, khu vực Dyno an toàn và có ngắt nguồn vật lý. ARM sẽ cấp quyền bơm, kim phun và đánh lửa khi đồng bộ.'))return;const dead=isR04()?' '+int('dead',0,3000):'';const start=isR05()?`${isR06()?'':' '+(int('startsp',-200,200,10)+200)} ${int('starteo',-1800,1800,10)+1800} ${int('startrpm',80,2000)} ${int('startpw',100,15000)}`:'';if(isR05()&&!confirm(isR06()?'R06 cố định lửa đề 5° BTDC theo lựa chọn của người dùng, chưa xác nhận là góc đề OEM. Đã kiểm chứng TDC, EOI, ngưỡng RPM và lượng phun ban đầu?':'R05 dùng góc đề riêng, phun ban đầu một lần. Đã đo/hiệu chuẩn bốn thông số đề? Đây không phải số mặc định Honda.'))return;if(isR04()&&!isR05()&&!confirm('R04 sẽ có xung xăng/lửa ngay khi đồng bộ 360°. Đã đo dead-time kim phun và hiệu chuẩn map đề?'))return;msg(await benchUSB.request(`ACGARM ${lim} ${d} ${lo} ${hi} ${s}${dead}${start} CONFIRM`,4000));await read();});
 $('off').onclick=()=>task(async()=>{msg(await benchUSB.request('ACGDISARM',4000));await read();});
 setInterval(()=>{const show=available();root.hidden=!show;root.style.display=show?'':'none';$('deadwrap').hidden=!isR04();$('startspwrap').hidden=!isR05()||isR06();$('fixedwrap').hidden=!isR06();for(const k of ['starteo','startrpm','startpw'])$(k+'wrap').hidden=!isR05();if(epoch!==benchUSB._epoch||!show){epoch=benchUSB._epoch;$('status').textContent='Chưa đọc trạng thái';}},500);
 })();
@@ -19974,7 +20233,7 @@ ${input('dtemp','Ngắt khi nước nóng tới · °C (bỏ trống = không ng
 <section id="fwup">
 <div class="bar spread"><h3>Cập nhật firmware qua Bluetooth</h3><strong id="fwstate"></strong></div>
 <p>Chọn file <b>.tlfw</b>, bấm Cập nhật rồi chờ đến 100%. Không cần tháo ECU. Map và thông số trong FRAM giữ nguyên.</p>
-<div class="bar"><input type="file" id="fwfile" accept=".tlfw,.bin"><button id="fwgo" class="primary" disabled>Cập nhật firmware</button></div>
+<div class="bar"><label class="fwpick" style="display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:9px;background:#1d3a4d;border:1px solid var(--edge);font-weight:750;cursor:pointer">Chọn file<input type="file" id="fwfile" accept=".tlfw,.bin" style="display:none"></label><span style="overflow-wrap:anywhere">Chưa chọn file</span><button id="fwgo" class="primary" disabled>Cập nhật firmware</button></div>
 <div id="fwbar" hidden style="height:12px;border-radius:7px;background:#1b3344;overflow:hidden;margin-top:12px"><div id="fwfill" style="height:100%;width:0;background:#66e6c4;transition:width .2s"></div></div>
 <p id="fwmsg" role="status" style="white-space:pre-wrap"></p>
 <p class="warn">Tắt máy trước khi cập nhật. Giữ màn hình sáng, đứng gần xe và không tắt khóa cho tới khi xong. Lỡ mất kết nối hoặc mất điện, ECU vẫn giữ một bản chạy được.</p>
@@ -20096,7 +20355,7 @@ task('save',async()=>{
  if(now[3]===2||now[22])throw Error('FRAM đang ghi. Chờ vài giây rồi lưu lại.');
  if(now[3]===3)throw Error('FRAM chưa sẵn sàng, chưa lưu được hồ sơ.');
  const target=[model,...st,...ect],id=now.slice(0,3);
- if(!confirm('Lưu hồ sơ '+db[model-1].model+' vào map A'+(id[0]+1)+'?'+(st[2]?' Phát phun đầu dùng số tự nhập.':' Lúc đề phun theo map.')+(ect[0]||fix26()?'':' ECU sẽ không dùng nhiệt độ nước và không tự ngắt khi quá nóng.')))return;
+ if(!await TLASK('Lưu hồ sơ '+db[model-1].model+' vào map A'+(id[0]+1)+'?'+(st[2]?' Phát phun đầu dùng số tự nhập.':' Lúc đề phun theo map.')+(ect[0]||fix26()?'':' ECU sẽ không dùng nhiệt độ nước và không tự ngắt khi quá nóng.')))return;
  const reply=await req('R7SET '+[...id,...target].join(' '));
  if(!/^OK R7SET (PENDING|UNCHANGED)$/.test(reply))throw Error('Không nhận được xác nhận ghi.');
  profile=null;note('Đang xác minh FRAM…');
@@ -20112,7 +20371,7 @@ task('sense',async()=>{const a=await read('R7SENS','R7SENS',20);
  $('sensors').textContent=a[15]?'PA5 '+a[10]+' mV · '+(a[16]?((a[17]-400)/10).toFixed(1)+' °C':'chưa đổi ra °C')+' · chân chống ADC '+a[13]:'Chưa có dữ liệu cảm biến mới';
  note('Đã đọc điện áp cảm biến.');});
 task('readhall',async()=>{const a=await read('ACGSTAT','ACGSTAT',25);$('mask').value=a[19];$('offset').value=a[18]/10;note('Giá trị trong ECU cần đối chiếu với ĐCT và kỳ nén.');});
-task('hall',async()=>{const m=num('mask',0,15),o=num('offset',0,600,10);if(!confirm('Lưu mốc W và cực tính dùng chung cho tất cả hồ sơ?'))return;
+task('hall',async()=>{const m=num('mask',0,15),o=num('offset',0,600,10);if(!await TLASK('Lưu mốc W và cực tính dùng chung cho tất cả hồ sơ?'))return;
  await req('ACGCFG '+m+' '+o);
  for(let j=0;j<20;j++){await wait(300);let v=await read('ACGOEM','ACGOEM',12);if(v[11]===1){const a=await read('ACGSTAT','ACGSTAT',25);if(a[19]===m&&a[18]===o){note('Đã xác nhận mốc Hall trong FRAM.');return;}}}
  throw Error('Chưa xác nhận được mốc Hall.');});
@@ -20262,7 +20521,7 @@ $('darm').onclick=async()=>{
   const ven=$('dsolen').value==='1'?1:0,vo=500,vc=600; // used up to FIX26 only
   solv='D7SOLV '+[ven,vo+400,vc+400].join(' ');
  }catch(e){note(e.message);return;}
- if(!confirm('Ngõ ra thật có thể hoạt động ngay. Đã hoàn tất kiểm tra độc lập và sẵn sàng ngắt khẩn cấp?'))return;
+ if(!await TLASK('Ngõ ra thật có thể hoạt động ngay. Đã hoàn tất kiểm tra độc lập và sẵn sàng ngắt khẩn cấp?'))return;
  const gen=++dgen,token=ticket[0];
  invalidate();pending=true;updateButtons();
  try{
@@ -20299,7 +20558,7 @@ task('dautosave',async()=>{
  const en=$('dauto').checked?1:0,sens=num('dextra',0,3),[dw,max]=dwellForm(),[lo,hi]=sideForm();
  const sp=num('dsp',-200,150,10)+200;
  const g=await read('R7GET','R7GET',24),hot=(fix26()?$('dtemp').value.trim():g[10])?num('dtemp',1,1260,10):1260;
- if(!confirm(en?'BẬT tự chạy và lưu các số này: mỗi lần bật khóa, ECU tự sẵn sàng đánh lửa, phun và chạy bơm, không cần Tuner. Đã kiểm chứng map, góc lửa, ĐCT và có cách tắt máy độc lập?':'TẮT tự chạy và lưu vào ECU?'))return;
+ if(!await TLASK(en?'BẬT tự chạy và lưu các số này: mỗi lần bật khóa, ECU tự sẵn sàng đánh lửa, phun và chạy bơm, không cần Tuner. Đã kiểm chứng map, góc lửa, ĐCT và có cách tắt máy độc lập?':'TẮT tự chạy và lưu vào ECU?'))return;
  await framFirst();const h=await read('R7GET','R7GET',24);
  if(h[0]!==g[0])throw Error('ECU đã chuyển sang map A'+(h[0]+1)+'. Đọc lại rồi lưu.');
  const lim=Math.min((await read('D7AUTO','D7AUTO',12))[3]||4000,num0((await req('ACGRUN')).split(/ +/)[8]));
@@ -20353,7 +20612,7 @@ async function tread(){
 }
 task('trun',async()=>{
  const k=Number($('tkind').value),c=num('tcount',1,50),on=num('ton',100,3000000,1000),per=num('tper',20,10000);
- if(!confirm(twarn[k]))return;
+ if(!await TLASK(twarn[k]))return;
  const r=(await benchUSB.request('D7TEST '+[k,c,on,per].join(' '),1100)).trim();
  if(!r.startsWith('D7TEST 1'))throw Error(r==='ERR D7TEST_LIMITS'?'Thông số ngoài giới hạn cho '+tname[k]:r==='ERR D7TEST_NOT_READY'?'Chưa đủ điều kiện: máy phải dừng, chưa ARM, nguồn 9–16,5 V':r);
  note('Đang thử '+tname[k]+'.');$('tpin').textContent='';
@@ -20620,6 +20879,7 @@ function fwRefresh(){
  if(!fwBusy)$('fwstate').textContent=online()?(v?'ECU đang chạy bản '+v[1]:'ECU chưa có tính năng này'):'';
 }
 setInterval(fwRefresh,300);
+$('fwfile').addEventListener('change',e=>{e.target.parentElement.nextElementSibling.textContent=e.target.files[0]?.name||'Chưa chọn file';});
 $('fwfile').onchange=async()=>{
  fwImage=null;$('fwbar').hidden=true;
  const f=$('fwfile').files[0];if(!f){fwSay('');fwRefresh();return;}
@@ -20669,7 +20929,7 @@ async function fwOpen(){
 }
 $('fwgo').onclick=async()=>{
  if(fwBusy||!fwImage)return;
- if(!confirm('Cập nhật firmware bản '+fwImage.version+'? Máy đã tắt và khóa đang bật?'))return;
+ if(!await TLASK('Cập nhật firmware bản '+fwImage.version+'? Máy đã tắt và khóa đang bật?'))return;
  fwBusy=true;fwRefresh();$('fwbar').hidden=false;
  let lock=null,io=null,last=0,t0=performance.now();
  const show=(t,p)=>{last=Math.max(last,p);$('fwfill').style.width=Math.round(last*100)+'%';$('fwstate').textContent=Math.round(last*100)+'%';fwSay(t);};
@@ -20804,19 +21064,19 @@ const G=id=>document.getElementById(id),root=document.documentElement,shell=docu
 const icon=d=>`<svg class="pi" viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
 const I={fuel:'M12 3.2c3.4 4.1 5.6 7 5.6 10.1a5.6 5.6 0 0 1-11.2 0C6.4 10.2 8.6 7.300 12 3.200z',spark:'M13.300 3 6 13.500h5L10 21l7.500-10.800h-5.200z',afr:'M4 17a8 8 0 1 1 16 0M12 17l4-5.500',
  idle:'M5 8.500h6l2-3h6v13h-6l-2-3H5zM2.500 12H5',all:'M4 6h16M4 12h16M4 18h16',menu:'M12 5.500v.01M12 12v.01M12 18.500v.01',down:'m6 9 6 6 6-6',x:'m6 6 12 12M18 6 6 18',
- undo:'M9 7 4.500 11.500 9 16M5 11.500h9a5 5 0 0 1 0 10h-2',area:'M4 9V4h5M20 15v5h-5M9 9h6v6H9z',here:'M12 3v4M12 17v4M3 12h4M17 12h4M12 9.500a2.500 2.500 0 1 0 0 5 2.500 2.500 0 0 0 0-5',tool:'M5 12h.01M12 12h.01M19 12h.01',del:'M9 6h11v12H9l-6-6zM12.500 9.500l5 5M17.500 9.500l-5 5'};
+ undo:'M9 7 4.500 11.500 9 16M5 11.500h9a5 5 0 0 1 0 10h-2',area:'M4 9V4h5M20 15v5h-5M9 9h6v6H9z',here:'M12 3v4M12 17v4M3 12h4M17 12h4M12 9.500a2.500 2.500 0 1 0 0 5 2.500 2.500 0 0 0 0-5',turn:'M8.500 3.500h7a1.500 1.500 0 0 1 1.500 1.500v6.500M8.500 3.500A1.500 1.500 0 0 0 7 5v14a1.500 1.500 0 0 0 1.500 1.500H11M14 15.500h6.500V20H14zM3.500 9.500a6 6 0 0 1 1-3',redo:'M15 7l4.500 4.500L15 16M19.500 11.500h-9a5 5 0 0 0 0 10h2',tool:'M5 12h.01M12 12h.01M19 12h.01',del:'M9 6h11v12H9l-6-6zM12.500 9.500l5 5M17.500 9.500l-5 5'};
 const head=document.createElement('div');head.id='pHead';head.innerHTML=`
-<div id="pState"><div class="txt" role="status"><i></i><span id="pStateText"></span></div><button type="button" id="pLimit" hidden></button><button type="button" id="pLink">Kết nối</button><button type="button" id="pMenu" aria-label="Mở danh sách chức năng">${icon(I.menu).replace('1.8','3')}</button></div>
+<div id="pState"><div class="txt" role="status"><i></i><span id="pStateText"></span></div><button type="button" id="pLimit" hidden aria-label="Đổi giới hạn vòng tua"><small>Giới hạn</small><b></b></button><button type="button" id="pTurn" aria-label="Xoay màn hình" hidden>${icon(I.turn)}</button><button type="button" id="pLink">Kết nối</button><button type="button" id="pMenu" aria-label="Mở danh sách chức năng">${icon(I.menu).replace('1.8','3')}</button></div>
 <button type="button" id="pLive" aria-label="Xem tất cả thông số" hidden><div><small>RPM</small><b data-of="rpmVal">—</b></div><div><small>Ga</small><b data-of="tpsVal">—</b></div><div><small>AFR</small><b data-of="afrVal">—</b></div><div><small>Nước</small><b data-of="ectLive">—</b></div><div><small>Bình V</small><b data-of="batLive">—</b></div></button>
 <div id="pPageRow"><button type="button" id="pPage" aria-haspopup="dialog"><span></span>${icon(I.down)}</button><div id="pMaps" role="group" aria-label="Chọn map"><em>Map</em>${[1,2,3,4].map(n=>`<button type="button" aria-pressed="false">${n}</button>`).join('')}</div></div>`;
 const bar=document.createElement('div');bar.id='pBar';bar.innerHTML=`
 <div id="pAsk"><p></p><button type="button" id="pAskMain" class="first"></button><button type="button" id="pAskAll">Đọc cả 4 map</button></div>
 <div id="pTune" hidden><div class="info"><p id="pTuneCell"></p><button type="button" id="pUnlock" hidden>Mở khóa ô</button></div><div class="go"><button type="button" id="pGo" class="first"></button><button type="button" id="pGo2"></button></div></div>
-<div id="pEdit" hidden><div class="info"><p id="pCell"></p><button type="button" id="pHere" aria-label="Chọn ô đang chạy">${icon(I.here)}<span>Ô chạy</span></button><button type="button" id="pArea" aria-pressed="false" aria-label="Chọn nhiều ô">${icon(I.area)}<span>Vùng</span></button><button type="button" id="pUndo" aria-label="Hoàn tác">${icon(I.undo)}</button></div>
+<div id="pEdit" hidden><div class="info"><p id="pCell"></p><button type="button" id="pHere" aria-label="Chọn ô đang chạy">${icon(I.here)}<span>Ô chạy</span></button><button type="button" id="pUndo" aria-label="Quay về số cũ">${icon(I.undo)}<span>Số cũ</span></button><button type="button" id="pRedo" aria-label="Lấy lại số mới">${icon(I.redo)}</button></div>
 <div class="nums"><button type="button" class="adj" id="pMinus" aria-label="Giảm">−</button><button type="button" id="pVal" aria-label="Nhập số"></button><button type="button" class="adj up" id="pPlus" aria-label="Tăng">+</button><button type="button" id="pStep"></button><button type="button" id="pTools" aria-label="Công cụ map">${icon(I.tool).replace('1.8','3')}</button></div></div>`;
 const NAV=[['injVe','Xăng',I.fuel],['ignDegree','Lửa',I.spark],['afr','AFR',I.afr],['idle','Garanti',I.idle],['','Trang khác',I.all]];
 const nav=document.createElement('nav');nav.id='pNav';nav.setAttribute('aria-label','Trang chính');nav.innerHTML=NAV.map(([id,t,i])=>`<button type="button" data-page="${id}">${icon(i)}${t}</button>`).join('');
-const keys=document.createElement('div');keys.id='pKeys';keys.hidden=true;keys.innerHTML=`<div class="top"><p></p><output></output><button type="button" data-k="x">Hủy</button></div><div class="pad">
+const keys=document.createElement('div');keys.id='pKeys';keys.hidden=true;keys.innerHTML=`<div class="top"><div class="what"><p></p><small class="hint" role="status"></small></div><output></output><button type="button" data-k="x">Hủy</button></div><div class="pad">
 ${['7','8','9','del','4','5','6','sg','1','2','3','ok','C','0','.'].map(k=>`<button type="button" data-k="${k}" class="${k==='ok'?'ok':/^\d$/.test(k)?'':'fn'}" ${k==='del'?'aria-label="Xóa một số"':k==='sg'?'aria-label="Đổi dấu"':''}>${k==='del'?icon(I.del):k==='sg'?'±':k==='ok'?'Ghi':k==='C'?'Xóa':k}</button>`).join('')}</div>`;
 const sheet=document.createElement('div');sheet.id='pSheet';sheet.hidden=true;sheet.innerHTML=`<div class="box" role="dialog" aria-modal="true" aria-labelledby="pSheetTitle"><div class="head"><h2 id="pSheetTitle"></h2><button type="button" id="pSheetX" aria-label="Đóng">${icon(I.x)}</button></div><div class="body"></div></div>`;
 // Auto Tune page: four short tabs and one status line; the desktop rows are hidden by the style sheet.
@@ -20842,6 +21102,29 @@ const SHORT={accel:'Tăng tốc',sensors:'Cảm biến',info:'Thiết lập',opt
 const STEP={injVe:'p1',ignDegree:'a0.5',injDegree:'a5',afr:'a0.1',ectInj:'a1',ectIgn:'a1',mapInj:'a1'};
 const phone=()=>root.classList.contains('tlp');
 const gridShown=()=>activeTab().type==='grid'&&state.active!=='ignTime'&&!!G('gridWrap')?.offsetParent;
+
+/* ---- a finger on the turned page: browsers scroll along the glass, not along the turned page, so
+ * the page moves its own lists and maps, with a little run-out ---- */
+const turned=()=>!!TLSHELL?.turned&&phone();
+let drag=null,glide=0;
+const roll=(l,dx,dy)=>{for(const [d,p,s,c] of [[dx,'scrollLeft','scrollWidth','clientWidth'],[dy,'scrollTop','scrollHeight','clientHeight']])if(d)for(const e of l){if(e[s]-e[c]<2)continue;const o=e[p];e[p]=o-d;if(e[p]!==o)break;}};
+addEventListener('touchstart',e=>{
+ glide++;drag=null;if(!turned()||e.touches.length!==1)return;const t=e.touches[0];
+ const l=e.composedPath().filter(x=>x instanceof Element&&/(auto|scroll)/.test((s=>s.overflowX+s.overflowY)(getComputedStyle(x))));
+ drag={l,x:t.clientX,y:t.clientY,sx:t.clientX,sy:t.clientY,on:false,v:[]};
+},{capture:true,passive:true});
+addEventListener('touchmove',e=>{
+ if(!drag)return;const t=e.touches[0];if(e.touches.length>1){drag=null;return;}
+ if(!drag.on&&Math.hypot(t.clientX-drag.sx,t.clientY-drag.sy)<9)return;
+ if(e.cancelable)e.preventDefault();drag.on=true;touched=Date.now();const dx=t.clientX-drag.x,dy=t.clientY-drag.y;drag.x=t.clientX;drag.y=t.clientY;
+ drag.v.push([performance.now(),dx,dy]);if(drag.v.length>6)drag.v.shift();roll(drag.l,dx,dy);
+},{capture:true,passive:false});
+addEventListener('touchend',()=>{
+ const d=drag;drag=null;if(!d?.on||d.v.length<3)return;const a=d.v[0][0],n=performance.now();if(n-d.v.at(-1)[0]>60)return;
+ let vx=0,vy=0;for(const q of d.v.slice(1)){vx+=q[1];vy+=q[2];}const dt=Math.max(16,d.v.at(-1)[0]-a)/16;vx/=dt;vy/=dt;const me=glide;
+ (function go(){if(me!==glide||Math.hypot(vx,vy)<.4)return;touched=Date.now();roll(d.l,vx,vy);vx*=.95;vy*=.95;requestAnimationFrame(go);})();
+},{capture:true,passive:true});
+addEventListener('touchcancel',()=>{drag=null;},true);
 
 /* ---- which face ---- */
 const KEY='TL_TUNER_LAYOUT',meta=(TLSHELL?window.parent.document:document).querySelector('meta[name=viewport]');
@@ -20876,7 +21159,7 @@ function menuSheet(){
  <h3>Map trong ECU</h3><div class="list">${r('btnReadCurrent','Đọc trang này')}${r('btnRead','Đọc cả 4 map')}${r('btnSaveCurrent','Lưu ngay','Sửa xong đã tự lưu, nút này chỉ để chắc thêm')}</div>
  <h3>File</h3><div class="list">${row('btnImport','Mở file map')}${row('btnSave','Lưu map ra file')}${r('btnWrite','Ghi toàn bộ map vào ECU','Dùng sau khi mở file')}</div>
  <h3>Kiểm tra</h3><div class="list">${row('btnAiAllLog','Xuất log','Một file để gửi khi có lỗi','go')}${row('btnEcuLog','Nhật ký lỗi ECU')}${EXC?row('btnFirmware','Cập nhật firmware','Qua Bluetooth, không cần tháo ECU')+row('btnIoTest','Thử ngõ ra','Kim phun, lửa, bơm'):row('adv','Cài đặt nâng cao','Cập nhật firmware, thử kim, lửa, bơm, van')}${r('btnFramDiag','Kiểm tra bộ nhớ FRAM')}</div>
- <h3>Khác</h3><div class="list">${on?(G('btnEngineStop').hidden?'':row('btnEngineStop','Dừng ngõ ra, tắt máy','Ngắt xăng, lửa, bơm. Muốn nổ lại phải tắt rồi mở khóa','stop'))+row(EXC?'btnBluetooth':'btnConnect','Ngắt kết nối'):(TLSHELL?row('bike','Đổi sang trang '+TLNAME[OTHER],'Đang ở trang '+BIKE+'. Khi kết nối, tuner tự mở đúng xe'):'')+(EXC?'':(TLNAV.serial?row('usb','Kết nối bằng dây USB'):'')+row('btnDemo',demoEnabled?'Tắt số liệu giả lập':'Chạy thử số liệu giả lập'))}${G('btnInstall').hidden?'':row('btnInstall','Cài ra màn hình chính','Mở như một app, mất mạng vẫn mở được')}${row('desk','Dùng giao diện máy tính')}</div><p class="tech">ECU TL, bản PB22, trang ${BIKE}</p>`,
+ <h3>Khác</h3><div class="list">${on?(G('btnEngineStop').hidden?'':row('btnEngineStop','Dừng ngõ ra, tắt máy','Ngắt xăng, lửa, bơm. Muốn nổ lại phải tắt rồi mở khóa','stop'))+row(EXC?'btnBluetooth':'btnConnect','Ngắt kết nối'):(TLSHELL?row('bike','Đổi sang trang '+TLNAME[OTHER],'Đang ở trang '+BIKE+'. Khi kết nối, tuner tự mở đúng xe'):'')+(EXC?'':(TLNAV.serial?row('usb','Kết nối bằng dây USB'):'')+row('btnDemo',demoEnabled?'Tắt số liệu giả lập':'Chạy thử số liệu giả lập'))}${G('btnInstall').hidden?'':row('btnInstall','Cài ra màn hình chính','Mở như một app, mất mạng vẫn mở được')}${row('desk','Dùng giao diện máy tính')}</div><p class="tech">ECU TL, bản PB23, trang ${BIKE}</p>`,
  bindActs({bike:()=>TLSHELL.show(OTHER),link:connect,usb:usbSheet,adv:()=>window.ECUTLAdvanced(),desk:()=>pick(true)}));
 }
 function usbSheet(){openSheet('Kết nối bằng dây USB',`<div class="list">${row('btnConnect','Cắm vào cổng Type-C của STM32')}${row('btnUartBridge','Cắm qua ESP32')}</div>`,bindActs({}));}
@@ -20900,14 +21183,15 @@ function stepSheet(){
  b=>b.querySelectorAll('[data-s]').forEach(x=>{x.onclick=()=>{STEP[state.active]=x.dataset.s;useStep();closeSheet();};}));
 }
 function useStep(){const k=STEP[state.active],s=G('stepUnit');if(!k)return;s.value=k[0]==='p'?'percent':'absolute';s.dispatchEvent(new Event('change'));G('stepSize').value=k.slice(1);sync();}
+let clip='';
 function toolsSheet(){
  const t=[];
  if(state.active==='injVe'){t.push(row('interpolateBtn','Nội suy vùng đang chọn','Làm mượt các ô ở giữa, giữ nguyên các góc'));if(!EXC)t.push(row('stockFuelBtn','Nạp map xăng zin'));}
  if(!EXC&&state.active==='ignDegree')t.push(row('stockIgnBtn','Nạp map lửa zin'));
  if(!EXC&&state.active==='ectInj')t.push(row('zinEctBtn','Nạp bảng bù nhiệt zin'));
- openSheet('Công cụ map',`<div class="list">${t.join('')}${row('all','Chọn cả bảng')}${row('copy','Sao chép ô đang chọn')}${row('paste','Dán vào đây')}${row('redoBtn','Làm lại thao tác vừa hoàn tác')}${row('follow',follow?'Tắt tự cuộn theo xe':'Bật tự cuộn theo xe','Bảng tự chạy tới ô máy đang dùng')}${row('resetTabBtn','Khôi phục trang này','','stop')}</div>`,
- bindActs({all(){area=0;state.selection={r:0,c:0,r2:activeTab().rows.length-1,c2:activeTab().cols.length-1};paintSelection();updateStatus();},copy:()=>void copySelection(),
-  async paste(){try{const s=await navigator.clipboard.readText();if(s)pasteCells(s);else toast('Chưa có gì để dán.');}catch(e){toast('Điện thoại không cho đọc bộ nhớ tạm. Hãy cấp quyền rồi thử lại.');}},follow(){follow=!follow;toast(follow?'Bảng sẽ tự cuộn theo ô đang chạy.':'Đã tắt tự cuộn.');}}));
+ openSheet('Công cụ map',`<div class="list">${t.join('')}${row('all','Chọn cả bảng')}${row('back','Quay về số cũ','Trả về số của những lần đọc trước')}${row('copy','Sao chép ô đang chọn')}${row('paste','Dán vào đây')}${row('follow',follow?'Tắt tự cuộn theo xe':'Bật tự cuộn theo xe','Bảng tự chạy tới ô máy đang dùng')}${row('resetTabBtn','Khôi phục trang này','','stop')}</div>`,
+ bindActs({all(){from=false;state.selection={r:0,c:0,r2:activeTab().rows.length-1,c2:activeTab().cols.length-1};paintSelection();updateStatus();},back:backSheet,copy(){clip=getSelectedTSV();void copySelection();},
+  paste(){if(clip)pasteCells(clip);else toast('Chưa có gì để dán. Chọn ô rồi bấm Sao chép trước.');},follow(){follow=!follow;toast(follow?'Bảng sẽ tự cuộn theo ô đang chạy.':'Đã tắt tự cuộn.');}}));
 }
 
 /* ---- Auto Tune ---- */
@@ -20947,29 +21231,135 @@ AT.addEventListener('touchmove',()=>{touched=Date.now();},{passive:true});
 AT.addEventListener('click',e=>{const p=phone()&&e.target.closest('.at-setting-box>p:not([role])');if(p)p.classList.toggle('open');});
 
 /* ---- number pad ---- */
+// Every number of the app is typed here, never on the phone's own keyboard. The old number
+// stands there marked, the first digit replaces it.
 let pad=null;
-function openKeys(o){closeSheet();pad={...o,text:'',fresh:true};keys.querySelector('p').textContent=o.title;keys.querySelector('[data-k=sg]').disabled=!o.sign;keys.querySelector('[data-k="."]').disabled=!!o.whole;keys.hidden=false;root.classList.add('tlp-keys');drawKeys();requestAnimationFrame(showAnchor);}
-function closeKeys(){if(!pad)return;pad=null;keys.hidden=true;root.classList.remove('tlp-keys');}
-function drawKeys(){const o=keys.querySelector('output');o.className=pad.text?'':'old';o.innerHTML=`${(pad.text||String(pad.old)).replace('-','−')}<small>${pad.unit}</small>`;}
+function openKeys(o){closeSheet();closeKeys();pad={...o,text:'',empty:false};keys.querySelector('p').textContent=o.title;const h=keys.querySelector('.hint');h.textContent=o.hint||'';delete h.dataset.bad;
+ keys.querySelector('[data-k=sg]').disabled=!o.sign;keys.querySelector('[data-k="."]').disabled=!!o.whole;
+ root.classList.toggle('tlp-over',!!o.over);root.classList.toggle('tlp-field',!!o.field);keys.dataset.side=o.side||'right';
+ keys.hidden=false;root.classList.add('tlp-keys');drawKeys();requestAnimationFrame(o.field?()=>o.field.scrollIntoView({block:'center'}):showAnchor);}
+function closeKeys(){if(!pad)return;const f=pad.field;pad=null;keys.hidden=true;root.classList.remove('tlp-keys','tlp-over','tlp-field');if(f)f.style.outline=f.style.outlineOffset='';}
+function drawKeys(){const o=keys.querySelector('output'),t=pad.empty?'trống':pad.text||String(pad.old===''||pad.old==null?'—':pad.old);o.className=pad.text||pad.empty?'':'old';o.innerHTML=`<span>${safeText(t).replace('-','−')}</span><small>${safeText(pad.unit||'')}</small>`;}
+function badKeys(m){const h=keys.querySelector('.hint');h.textContent=m;h.dataset.bad='1';return false;}
 keys.onclick=e=>{const k=e.target.closest('[data-k]')?.dataset.k;if(!k||!pad)return;let t=pad.text;
  if(k==='x'){closeKeys();return;}
- if(k==='ok'){const p=pad;if(!t||t==='-'||t==='.'){closeKeys();return;}if(p.done(t)!==false)closeKeys();else pad=p;return;}
- if(k==='del')t=t.slice(0,-1);else if(k==='C')t='';else if(k==='sg')t=t?(t[0]==='-'?t.slice(1):'-'+t):String(-Number(pad.old)||'-');
- else if(k==='.'){if(!t.includes('.'))t=(t===''||t==='-'?t+'0':t)+'.';}else if(t.replace(/\D/g,'').length<6)t+=k;
+ if(k==='ok'){const p=pad;if(p.empty&&p.canEmpty){if(p.done('')!==false&&pad===p)closeKeys();return;}if(!t||t==='-'||t==='.'){closeKeys();return;}if(p.done(t)!==false&&pad===p)closeKeys();return;}
+ if(k==='del'||k==='C'){if(!t&&pad.canEmpty)pad.empty=true;t=k==='C'?'':t.slice(0,-1);}else{pad.empty=false;if(k==='sg')t=t?(t[0]==='-'?t.slice(1):'-'+t):String(-Number(pad.old)||'-');
+ else if(k==='.'){if(!t.includes('.'))t=(t===''||t==='-'?t+'0':t)+'.';}else if(t.replace(/\D/g,'').length<7)t+=k;}
  pad.text=t;drawKeys();};
 function editValue(){
  if(pb9ManualEditBlocked())return;const n=selectedCellCount(),t=activeTab();
- openKeys({title:n>1?`Số mới cho ${n} ô`:'Số mới',old:shown(),unit:t.unit,sign:state.active!=='injVe'&&state.active!=='afr',whole:storagePrecision()===0,done:v=>applySelectedValueAndEnterRam(v)});
+ openKeys({title:n>1?`Số mới cho ${n} ô`:'Số mới',old:shown(),unit:t.unit,sign:state.active!=='injVe'&&state.active!=='afr',whole:storagePrecision()===0,side:state.selection.c2>activeTab().cols.length/2-1?'left':'right',done(v){const ok=applySelectedValueAndEnterRam(v);if(ok!==false)from=false;return ok;}});
 }
 function shown(){const g=getSelectedRange(),v=currentMap()[state.selection.r2]?.[state.selection.c2]??currentMap()[g.minR][g.minC];return fmtGrid(v,activeTab());}
 function limitPad(){
  const i=G('revLimitRpm');if(i.disabled){toast('Bấm Đọc trang này trước, rồi mới sửa giới hạn.');return;}
- openKeys({title:`Giới hạn vòng tua map ${state.profile+1}`,old:i.value,unit:'v/p',sign:false,whole:true,done(v){if(Number(v)<2000||Number(v)>15000){toast('Giới hạn phải từ 2.000 đến 15.000 vòng/phút.');return false;}i.value=v;i.dispatchEvent(new Event('change',{bubbles:true}));}});
+ openKeys({title:`Giới hạn vòng tua map ${state.profile+1}`,old:i.value,unit:'v/p',sign:false,whole:true,hint:'Từ 2.000 đến 15.000',done(v){if(Number(v)<2000||Number(v)>15000)return badKeys('Phải từ 2.000 đến 15.000');i.value=v;i.dispatchEvent(new Event('change',{bubbles:true}));}});
+}
+
+/* ---- fields and choice lists: the style sheet lets the finger through, so the phone never
+ * brings up its own keyboard or list; the tap lands here instead ---- */
+const FIELD='input[type=number],input[inputmode=decimal],input[inputmode=numeric],select';
+function fieldAt(e){
+ const p=e.composedPath()[0];if(!(p instanceof Element)||!e.detail||p.closest('button,a,summary,#pHead,#pBar,#pNav,#pSheet,#pKeys'))return null;const lab=p.closest('label');
+ // not beyond the list it stands in: a field scrolled out of sight still has a place behind the buttons
+ for(let k=0,q=p;q&&k<4&&!q.matches('.settings-container,.at-settings,.tab-content,.modal,main,dialog');k++,q=q.parentElement)for(const f of q.querySelectorAll(FIELD)){const b=f.getBoundingClientRect();if(b.width&&e.clientX>=b.left&&e.clientX<=b.right&&e.clientY>=b.top&&e.clientY<=b.bottom)return f;}
+ return lab?.control?.matches(FIELD)&&lab.control.getClientRects().length?lab.control:null;
+}
+const own=e=>e?[...e.childNodes].filter(n=>n.nodeType===3||n.nodeType===1&&/^(STRONG|B|SPAN)$/.test(n.tagName)&&!n.querySelector(FIELD)&&!n.classList.contains('unit')).map(n=>n.textContent).join(' ').replace(/\s+/g,' ').trim():'';
+function fieldName(f){
+ const td=f.closest('td'),tr=td?.parentElement,tb=td?.closest('table');
+ if(tb){const row=tr.cells[0]!==td?tr.cells[0].textContent.trim():'',col=tb.querySelector('tr')!==tr?tb.querySelector('tr')?.cells[td.cellIndex]?.textContent.trim()||'':'';if(row||col)return [row,col].filter(Boolean).join(', ');}
+ return own(f.closest('.setting-row')?.querySelector('label'))||own(f.labels?.[0])||f.getAttribute('aria-label')||'Số mới';
+}
+function fieldPad(f){
+ const lo=f.min===''||f.min===undefined?-Infinity:+f.min,hi=f.max===''||f.max===undefined?Infinity:+f.max,name=fieldName(f).replace(/\s*[(·]\s*(?:trống|bỏ trống)[^)]*\)?/,''),empty=/trống/i.test(fieldName(f)),n=x=>Number(x).toLocaleString('vi-VN',{maximumFractionDigits:4});
+ const range=lo>-Infinity&&hi<Infinity?`Từ ${n(lo)} đến ${n(hi)}`:lo>-Infinity?`Từ ${n(lo)}`:hi<Infinity?`Tối đa ${n(hi)}`:'';
+ openKeys({title:name,hint:range+(empty?(range?'. ':'')+'Xóa rồi Ghi là để trống':''),old:f.value,unit:f.parentElement.querySelector('.unit')?.textContent||'',sign:lo<0,whole:f.step==='1'&&Number.isInteger(Number(f.value||0)),canEmpty:empty,field:f,over:!!(f.closest('dialog,.modal,.modal-backdrop')||f.getRootNode()!==document),
+  done(v){
+   if(v!==''&&(!Number.isFinite(+v)||+v<lo||+v>hi))return badKeys(range?'Phải '+range[0].toLowerCase()+range.slice(1):'Số không hợp lệ');
+   if(!f.isConnected||f.disabled){toast('Ô này vừa đổi hoặc đang khóa. Bấm lại ô đó.');return true;}
+   closeKeys();f.value=v;f.dispatchEvent(new Event('input',{bubbles:true}));f.dispatchEvent(new Event('change',{bubbles:true}));
+   if(f.dataset.sensorCal)f.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',bubbles:true}));return true;}});
+ f.style.outline='3px solid #5fb0ff';f.style.outlineOffset='1px';
+}
+function choiceSheet(f){
+ const o=[...f.options];
+ openSheet(own(f.closest('.setting-row')?.querySelector('label'))||own(f.labels?.[0])||f.getAttribute('aria-label')||'Chọn',`<div class="list">${o.map((x,i)=>x.disabled?'':`<button type="button" data-i="${i}" class="${x.selected?'on':''}">${safeText(x.textContent)}</button>`).join('')}</div>`,
+ b=>b.querySelectorAll('[data-i]').forEach(x=>{x.onclick=()=>{closeSheet();if(f.disabled||!f.isConnected||f.selectedIndex===+x.dataset.i)return;f.selectedIndex=+x.dataset.i;f.dispatchEvent(new Event('input',{bubbles:true}));f.dispatchEvent(new Event('change',{bubbles:true}));};}));
+}
+addEventListener('click',e=>{
+ if(!phone())return;const f=fieldAt(e);if(!f){if(pad?.field&&!keys.contains(e.target))closeKeys();return;}
+ e.preventDefault();e.stopPropagation();if(pad?.field===f)return;
+ if(f.disabled||f.readOnly){closeKeys();toast(benchUSB.connected?'Ô này đang khóa. Đọc trang này từ ECU rồi thử lại.':'Kết nối ECU trước rồi mới sửa được ô này.');return;}
+ f.tagName==='SELECT'?choiceSheet(f):fieldPad(f);
+},true);
+
+/* ---- dialogs belong to the page, so the number pad and the lists can lie on top of them ---- */
+const modal0=HTMLDialogElement.prototype.showModal;
+HTMLDialogElement.prototype.showModal=function(){if(!phone()||this.dataset.top)return modal0.call(this);this.dataset.tl='1';this.show();};
+const shadow=()=>G('tl-r07')?.shadowRoot;
+if(shadow()){const st=document.createElement('style');st.textContent=`:host(.tlp) :is(input[type=number],select){pointer-events:none}:host(.tlp) main{cursor:pointer;-webkit-tap-highlight-color:transparent}
+:host(.tlp) dialog[data-tl]{position:fixed;inset:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;border:0;border-radius:0;z-index:800;box-sizing:border-box;overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+:host(.tl-turned) *{touch-action:none!important}
+:host(.tlp.tlp-over) dialog main{padding-bottom:360px}`;shadow().append(st);}
+new MutationObserver(()=>{const h=G('tl-r07');if(h)for(const c of ['tlp','tlp-over','tl-turned'])h.classList.toggle(c,root.classList.contains(c));}).observe(root,{attributes:true,attributeFilter:['class']});
+// What the back button closes first, topmost first. true: something was there.
+function closeTop(){
+ if(pad){closeKeys();return true;}if(!sheet.hidden){closeSheet();return true;}
+ const m=[...document.querySelectorAll('.modal-backdrop:not([hidden])')].pop();if(m){m.querySelector('.modal-close')?.click();return true;}
+ for(const d of [...document.querySelectorAll('dialog[open]'),...(shadow()?.querySelectorAll('dialog[open]')||[])]){(d.querySelector('#fwClose,#close')||{click:()=>d.close()}).click();return true;}
+ return false;
+}
+
+/* ---- numbers of before: what each page held when it was read, kept on this phone ---- */
+const BACKS=8,backKey=(p,t)=>`TL_BACK:${TLBIKE}:${benchUSB.port?.device?.id||'usb'}:${p}:${t}`;
+let backCache={};
+function backs(p=state.profile,t=state.active){const k=backKey(p,t);if(!backCache[k]){let l=[];try{l=JSON.parse(localStorage.getItem(k))||[];}catch(e){}backCache[k]=l;}return backCache[k];}
+function keepBack(p,t){
+ const map=state.profiles[p]?.maps?.[t];if(!map||!hasReadTab(t,p))return;const now=JSON.stringify(map),l=backs(p,t);if(l.length&&JSON.stringify(l[0].m)===now)return;
+ l.unshift({at:Date.now(),m:JSON.parse(now)});l.length=Math.min(l.length,BACKS);const k=backKey(p,t),v=JSON.stringify(l);
+ try{localStorage.setItem(k,v);}catch(e){try{for(const x of Object.keys(localStorage))if(x.startsWith('TL_BACK:')&&x!==k)localStorage.removeItem(x);localStorage.setItem(k,v);}catch(_){}}
+}
+const marks0=markTabsRead;markTabsRead=function(p,ids){marks0(p,ids);if(benchUSB.connected)setTimeout(()=>{for(const t of ids)if(TAB_BY_ID[t]?.type==='grid'&&t!=='ignTime'&&!state.history.length)keepBack(p,t);},0);};
+const when=ms=>{const d=new Date(ms),n=new Date(),day=x=>new Date(x.getFullYear(),x.getMonth(),x.getDate()).getTime(),k=Math.round((day(n)-day(d))/864e5),h=d.toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit'});return k===0?`${h} hôm nay`:k===1?`${h} hôm qua`:`${h} ngày ${d.getDate()}/${d.getMonth()+1}`;};
+function backSheet(){
+ const g=getSelectedRange(),n=selectedCellCount(g),part=n>1,l=backs(),map=currentMap(),inside=(r,c)=>!part||r>=g.minR&&r<=g.maxR&&c>=g.minC&&c<=g.maxC;
+ const diff=m=>map.reduce((k,row,r)=>k+row.filter((v,c)=>inside(r,c)&&m[r]?.[c]!==undefined&&m[r][c]!==v).length,0),d=l.map(x=>diff(x.m));
+ openSheet('Quay về số cũ',`<p>${part?`Chỉ trả <b>${n} ô đang chọn</b>. Muốn trả cả bảng thì chạm một ô lẻ trước.`:'Trả <b>cả bảng này</b>. Muốn trả một vùng thì chọn vùng đó trước.'}</p>
+ <div class="list">${l.length?l.map((x,i)=>`<button type="button" data-b="${i}" ${d[i]?'':'disabled'}>Số lúc ${when(x.at)}<small>${d[i]?`Khác ${d[i]} ô so với bây giờ`:'Đang giống bây giờ'}</small></button>`).join(''):'<p>Chưa có. Mỗi lần đọc trang này từ ECU, app tự giữ lại số lúc đó.</p>'}</div>`,
+ b=>b.querySelectorAll('[data-b]').forEach(x=>{x.onclick=()=>{
+  closeSheet();const m=l[+x.dataset.b].m,before=deepClone(currentMap()),after=before.map((row,r)=>row.map((v,c)=>inside(r,c)&&m[r]?.[c]!==undefined?m[r][c]:v));
+  if(recordMapChange(before,after)){from=false;renderGridPreservingView(true);toast(`Đã trả ${d[+x.dataset.b]} ô về số lúc ${when(l[+x.dataset.b].at)}. Bấm Số cũ nếu muốn bỏ bước này.`,5000);}
+ };}));
+}
+
+// A long row of numbers cannot be read or hit on an upright phone: such a table stands up, one point to a line.
+function flipTables(){for(const t of document.querySelectorAll('.settings-container table.group-table')){const c=t.rows[0]?.cells.length||0,r=t.rows.length;if(c>5&&r<=3){t.classList.add('tl-flip');t.style.setProperty('--n',c);}}}
+/* ---- on its side every map shows all its cells ---- */
+const pen=document.createElement('canvas').getContext('2d');
+const wide=(t,b=700)=>{pen.font=`${b} 100px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif`;return pen.measureText(t).width/100;};
+const longest=(l,b)=>l.reduce((m,t)=>Math.max(m,wide(t,b)),0);
+let fitted='';
+function fitAll(){
+ if(!phone()||!matchMedia('(orientation:landscape)').matches){fitted='';return;}
+ const tune=atOn()&&atView()!=='target'&&atView()!=='settings',w=tune?G(atView()==='split'?'at334fuel':'at334measured'):G('gridWrap'),tb=w?.querySelector('table')||(w?.tagName==='TABLE'?w:null);if(!w||!tb||!w.clientWidth)return;
+ const box=tb.closest('.at-tablewrap,#gridWrap')||w,W=box.clientWidth,H=box.clientHeight,head=[...tb.tHead.rows[0].cells],rows=[...tb.tBodies[0].rows];if(!rows.length||H<60)return;
+ const ax0=longest(rows.map(x=>x.cells[0].textContent.trim()),700),hd=Math.max(12,Math.min(20,H*.07)),rh=Math.floor((H-hd)/rows.length*100)/100,af=Math.min(12,rh*.72),ax=Math.ceil(ax0*af)+5,cw=(W-ax)/(head.length-1);
+ const vals=[];for(const x of rows)for(let c=1;c<x.cells.length;c++)vals.push((x.cells[c].firstElementChild||x.cells[c]).textContent.trim());
+ const cf=Math.min(15,rh*.74,(cw-3.4)/Math.max(.6,longest([...new Set(vals)],700)));
+ for(const h of head.slice(1)){const k=String(Number(h.textContent.replace(/\D/g,''))/1000);if(h.dataset.k!==k)h.dataset.k=k;}
+ const hf=Math.min(12,hd*.8,(cw-4)/wide('10.5'));
+ const v=[W,H,cw,rh,cf,ax,hd,hf,af].map(x=>x.toFixed(2)).join();if(v===fitted)return;fitted=v;
+ for(const [k,x] of Object.entries({'--fw':cw,'--fh':rh,'--ff':cf,'--fa':ax,'--fd':hd,'--fg':hf,'--fb':af}))root.style.setProperty(k,x.toFixed(2)+'px');
+ requestAnimationFrame(paintLiveCursor);
 }
 
 /* ---- touch on the map: tap picks, drag only scrolls ---- */
-// Area: press Vùng, tap one corner, tap the opposite one. The next tap anywhere is a single cell again.
-let area=0,follow=true,touched=0; // 1 waits for the first corner, 2 for the second
+// Area: tap one cell, tap the opposite corner. The next tap, or the first one after an edit, picks a single cell again.
+let from=false,follow=true,touched=0; // from: the picked cell is waiting for its opposite corner
+let tips=0;try{tips=+localStorage.getItem('TL_TIP_CORNER')||0;}catch(e){}
+function tip(){if(tips>=4)return;tips++;try{localStorage.setItem('TL_TIP_CORNER',tips);}catch(e){}said='Chạm ô chéo để tô vùng';saidAt=Date.now()+1500;}
 const box=G('tabContent'),cellOf=e=>e.target.closest?.('#gridWrap td[data-r],#gridWrap th');
 box.addEventListener('pointerdown',e=>{if(!phone()||!cellOf(e))return;touched=Date.now();e.stopPropagation();},true);
 box.addEventListener('touchmove',()=>{touched=Date.now();},{passive:true});
@@ -20977,8 +21367,9 @@ box.addEventListener('dblclick',e=>{if(phone()&&cellOf(e))e.stopPropagation();},
 box.addEventListener('click',e=>{
  const c=phone()&&!state.editing&&hasReadTab()&&cellOf(e);if(!c||state.active==='ignTime')return;
  touched=Date.now();const t=activeTab(),R=t.rows.length-1,C=t.cols.length-1;
- if(c.tagName==='TD'){if(area){closeKeys();setSelection(+c.dataset.r,+c.dataset.c,area===2);area=area===1?2:0;sync();return;}const same=selectedCellCount()===1&&state.selection.r===+c.dataset.r&&state.selection.c===+c.dataset.c;if(same&&!pad)editValue();else{closeKeys();setSelection(+c.dataset.r,+c.dataset.c);}return;}
- closeKeys();area=0;const col=c.cellIndex-1,rw=c.closest('tbody')?c.parentNode.rowIndex-1:-1; // a heading takes the whole line
+ if(c.tagName==='TD'){const y=+c.dataset.r,x=+c.dataset.c,one=selectedCellCount()===1,same=one&&state.selection.r===y&&state.selection.c===x;if(same&&!pad){editValue();return;}
+  const corner=from&&one&&!same&&!pad;closeKeys();setSelection(y,x,corner);from=!corner;if(from)tip();sync();return;}
+ closeKeys();from=false;const col=c.cellIndex-1,rw=c.closest('tbody')?c.parentNode.rowIndex-1:-1; // a heading takes the whole line
  state.selection=rw>=0?{r:rw,c:0,r2:rw,c2:C}:col>=0?{r:0,c:col,r2:R,c2:col}:{r:0,c:0,r2:R,c2:C};paintSelection();updateStatus();
 });
 function reveal(x,y,w,h,g=G('gridWrap')){if(!g)return;const L=54,T=34,l=x-w/2,t=y-h/2;let sx=g.scrollLeft,sy=g.scrollTop;
@@ -20989,7 +21380,7 @@ function running(){const m=G('liveMapMarker');if(!m||m.hidden)return null;const 
 function pickRunning(){
  const m=running();if(!m){toast('Chưa thấy ô đang chạy. Nổ máy và kết nối ECU trước.');return;}
  let best=null,far=1e9;for(const d of G('gridWrap').querySelectorAll('td[data-r]')){const q=Math.abs(d.offsetLeft+d.offsetWidth/2-m.x)+Math.abs(d.offsetTop+d.offsetHeight/2-m.y);if(q<far){far=q;best=d;}}
- if(best){area=0;setSelection(+best.dataset.r,+best.dataset.c);showAnchor();}
+ if(best){from=false;setSelection(+best.dataset.r,+best.dataset.c);showAnchor();}
 }
 
 /* ---- keep both faces in step ---- */
@@ -21007,53 +21398,54 @@ function sync(){
  const f=text('framLiveStatus'),ts=G('mapTransferStrip');ts.dataset.mode=lastMapTransfer.mode||'';root.style.setProperty('--phead',head.offsetHeight+'px');
  put('pStateText',linkConnecting?'Đang kết nối…':nvBulkOperation?'Đang truyền map…':on?Date.now()-saidAt<2500?said:(/lỗi|LỖI|thất bại/i.test(f)?f:/chờ|đang|chưa/i.test(f)?SHORTBIKE+' · đang lưu…':SHORTBIKE+' · đã lưu'):demoEnabled?'Số liệu giả lập':BIKE+' · chưa nối');
  G('pLink').hidden=on;G('pLink').disabled=linkConnecting;
- const rl=G('revLimitControl'),lim=G('pLimit');lim.hidden=!on||rl.hidden;if(!lim.hidden)put('pLimit',G('revLimitRpm').value?`Giới hạn ${vn(G('revLimitRpm').value)}`:'Giới hạn —');
- G('pLive').hidden=!live();
+ const rl=G('revLimitControl'),lim=G('pLimit');lim.hidden=!on||rl.hidden;if(!lim.hidden)put2(lim.lastElementChild,G('revLimitRpm').value?vn(G('revLimitRpm').value):'—');
+ root.classList.toggle('tl-turned',turned());G('pLive').hidden=!live();G('pTurn').hidden=!TLSHELL?.canTurn;
  put2(G('pPage').firstElementChild,SHORT[tab.id]||tab.label);
  [...G('pMaps').querySelectorAll('button')].forEach((b,i)=>{b.setAttribute('aria-pressed',String(i===state.profile));});
  nav.querySelectorAll('button').forEach(b=>{const me=b.dataset.page===state.active||(!b.dataset.page&&!NAV.some(n=>n[0]===state.active));me?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current');});
  const tune=syncTune(),edit=!tune&&loaded&&gridShown(),ask=!tune&&!loaded;G('pEdit').hidden=!edit;G('pAsk').hidden=!ask;if(!tune)G('pTune').hidden=true;bar.hidden=!edit&&!ask&&tune!=='tune';
  if(ask){
-  G('pAsk').firstElementChild.textContent=on?'Trang này còn trống, số liệu vẫn nằm trong ECU.':'Nối với ECU để xem và sửa map. Bản PB22.';
+  G('pAsk').firstElementChild.textContent=on?'Trang này còn trống, số liệu vẫn nằm trong ECU.':'Nối với ECU để xem và sửa map. Bản PB23.';
   put('pAskMain',on?(state.active==='afr'?'Đọc AFR và map xăng':'Đọc trang này'):'Kết nối Bluetooth');G('pAskMain').disabled=busy;
   G('pAskAll').hidden=!on;G('pAskAll').disabled=busy;
  }
  if(edit){
   const g=getSelectedRange(),n=selectedCellCount(g),deg=state.active==='injDegree',pc=!deg&&G('stepUnit').value==='percent',u=tab.unit;
-  const place=area?`<b>Chọn vùng</b>`:n>1?`<b>${n} ô</b>`:`<b>${tab.short==='TPS'?'Ga ':''}${axesLabel(tab.rows[g.minR])}</b>`;
-  const tip=area===1?'Chạm góc thứ nhất':area===2?'Chạm góc chéo':n>1?`${g.maxR-g.minR+1} hàng, ${g.maxC-g.minC+1} cột`:vn(tab.cols[g.minC])+' vòng';
-  const h=place+'<br>'+safeText(tip);if(G('pCell').dataset.h!==h){G('pCell').dataset.h=h;G('pCell').innerHTML=h;}
+  const place=n>1?`<b>${n} ô</b>`:`<b>${tab.short==='TPS'?'Ga ':''}${axesLabel(tab.rows[g.minR])}</b>`;
+  const size=n>1?`${g.maxR-g.minR+1} hàng, ${g.maxC-g.minC+1} cột`:vn(tab.cols[g.minC])+' vòng';
+  const h=place+'<br>'+safeText(size);if(G('pCell').dataset.h!==h){G('pCell').dataset.h=h;G('pCell').innerHTML=h;}
   const v=`${safeText(shown())}<small>${u}</small>`;if(G('pVal').dataset.h!==v){G('pVal').dataset.h=v;G('pVal').innerHTML=v;}
   const s=`${G('stepSize').value} ${pc?'%':u==='%'?'điểm':u}<small>mỗi lần</small>`;if(G('pStep').dataset.h!==s){G('pStep').dataset.h=s;G('pStep').innerHTML=s;}
-  G('pArea').setAttribute('aria-pressed',String(!!area));G('pUndo').disabled=!state.history.length;
+  G('pUndo').disabled=!state.history.length&&!backs().length;G('pRedo').disabled=!state.redo.length;
  }
 }
 let last={tab:null,p:-1};
-const render0=render;render=function(){render0();if(!phone())return;if(last.tab!==state.active||last.p!==state.profile){const t=last.tab!==state.active;last={tab:state.active,p:state.profile};area=0;closeKeys();if(t)useStep();}sync();};
+const render0=render;render=function(){render0();if(!phone())return;if(last.tab!==state.active||last.p!==state.profile){const t=last.tab!==state.active;last={tab:state.active,p:state.profile};from=false;closeKeys();if(t)useStep();}flipTables();fitAll();sync();};
 const status0=updateStatus;updateStatus=function(){status0();sync();};
 const fit0=fitMapToViewport;fitMapToViewport=function(){if(phone()){requestAnimationFrame(paintLiveCursor);return;}fit0();};
-const cursor0=paintLiveCursor;paintLiveCursor=function(){cursor0();if(!phone()||!follow||pad||area||!sheet.hidden||Date.now()-touched<6000||!gridShown())return;const m=running();if(m)reveal(m.x,m.y,m.w,m.h);};
-setInterval(()=>{if(!phone())return;sync();if(!G('pLive').hidden)mirror(G('pLive'));if(atOn())followTune();if(sheetTick&&!sheet.hidden)sheetTick(sheet.querySelector('.body'));},250);
+const cursor0=paintLiveCursor;paintLiveCursor=function(){cursor0();if(!phone()||!follow||pad||!sheet.hidden||Date.now()-touched<(from?20000:6000)||!gridShown())return;const m=running();if(m)reveal(m.x,m.y,m.w,m.h);};
+addEventListener('resize',()=>{fitted='';requestAnimationFrame(fitAll);});
+setInterval(()=>{if(!phone())return;fitAll();sync();if(!G('pLive').hidden)mirror(G('pLive'));if(atOn())followTune();if(sheetTick&&!sheet.hidden)sheetTick(sheet.querySelector('.body'));},250);
 
 G('pLink').onclick=connect;G('pMenu').onclick=menuSheet;G('pLive').onclick=gaugesSheet;G('pPage').onclick=pagesSheet;G('pLimit').onclick=limitPad;
 G('pAskMain').onclick=()=>benchUSB.connected?press(state.active==='afr'?'at334read':'btnReadCurrent'):connect();
 bar.addEventListener('click',e=>{const id=e.target.closest('[data-go]')?.dataset.go;if(id)id==='link'?connect():press(id);});G('pUnlock').onclick=()=>press('at335unlock');G('pAskAll').onclick=()=>press('btnRead');
 G('pMaps').onclick=e=>{const b=e.target.closest('button');if(b)G('presetButtons').children[[...G('pMaps').querySelectorAll('button')].indexOf(b)]?.click();};
 nav.onclick=e=>{const b=e.target.closest('button');if(b)b.dataset.page?goPage(b.dataset.page):pagesSheet();};
-G('pMinus').onclick=()=>{touched=Date.now();adjustCells(-1);};G('pPlus').onclick=()=>{touched=Date.now();adjustCells(1);};
-G('pVal').onclick=editValue;G('pStep').onclick=stepSheet;G('pTools').onclick=toolsSheet;G('pUndo').onclick=()=>undo();G('pHere').onclick=pickRunning;
-G('pArea').onclick=()=>{area=area?0:1;touched=Date.now();sync();};
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&phone()){closeSheet();closeKeys();}});
+G('pMinus').onclick=()=>{touched=Date.now();from=false;adjustCells(-1);};G('pPlus').onclick=()=>{touched=Date.now();from=false;adjustCells(1);};
+G('pTurn').onclick=()=>{closeSheet();closeKeys();TLSHELL.turn();};
+G('pVal').onclick=editValue;G('pStep').onclick=stepSheet;G('pTools').onclick=toolsSheet;G('pUndo').onclick=()=>{touched=Date.now();from=false;closeKeys();if(state.history.length)undo();else backSheet();};G('pRedo').onclick=()=>{touched=Date.now();from=false;closeKeys();redo();};G('pHere').onclick=pickRunning;
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&phone())closeTop();});
 
 /* the phone must not sleep or slip off the page while an ECU is connected */
 let lock=null;async function awake(){try{if(phone()&&benchUSB.connected&&!document.hidden){if(!lock||lock.released)lock=await TLNAV.wakeLock?.request('screen');}else if(lock){const l=lock;lock=null;await l.release();}}catch(e){}}
 setInterval(awake,4000);document.addEventListener('visibilitychange',awake);
 let left=0;const guard=()=>{try{history.pushState({tl:1},'');}catch(e){}};
-addEventListener('popstate',()=>{if(!phone())return;if(!sheet.hidden){closeSheet();guard();}else if(pad){closeKeys();guard();}else if(benchUSB.connected&&Date.now()-left>3000){left=Date.now();toast('Bấm quay lại lần nữa để thoát Tuner.');guard();}else history.back();});
+addEventListener('popstate',()=>{if(!phone())return;if(closeTop()){guard();}else if(benchUSB.connected&&Date.now()-left>3000){left=Date.now();toast('Bấm quay lại lần nữa để thoát Tuner.');guard();}else history.back();});
 addEventListener('pointerdown',function once(){if(!phone())return;removeEventListener('pointerdown',once,true);guard();},true);
 
 face();sync();
-window.TLPhone={sync,face};
+window.TLPhone={sync,face,fitAll,closeTop};
 })();
 <\/script>
 <script>
@@ -21070,7 +21462,7 @@ if(/iPhone|iPad|iPod/.test(navigator.userAgent)||/Macintosh/.test(navigator.user
 </html>
 </script>
 <script>
-/* ECU TL, one tuner for both bikes, version PB22.
+/* ECU TL, one tuner for both bikes, version PB23.
  * The page that is open connects as always. If another ECU answers than the one it was made
  * for, it lets go and hands the Bluetooth device or USB port over; the right page takes it. */
 (()=>{
@@ -21108,6 +21500,15 @@ let install=null;
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();install=e;offer();});
 addEventListener('appinstalled',()=>{install=null;offer();});
 function offer(){for(const b in frames){const x=frames[b].contentDocument?.getElementById('btnInstall');if(x)x.hidden=!install||!matchMedia('(pointer:coarse)').matches;}}
+/* The app turns by its own button, not with the phone: on a phone the stage is laid out for the
+ * chosen side and turned against whatever the phone's own rotation did. */
+const stage=document.getElementById('stage'),TURN='TL_TUNER_TURN',small=()=>matchMedia('(pointer:coarse)').matches&&Math.min(screen.width,screen.height)<=600;
+let turn='P';try{turn=localStorage.getItem(TURN)==='L'?'L':'P';}catch(_){}
+function lay(){
+ const W=innerWidth,H=innerHeight,s=stage.style,on=small();TLSHELL.canTurn=on;
+ const a=(((screen.orientation?.angle??window.orientation??0)%360)+360)%360,side=(a===90||a===270)&&W>H,t=!on?0:turn==='L'&&!side?90:turn==='P'&&side?(a===90?-90:90):0;
+ s.width=t?H+'px':'';s.height=t?W+'px':'';s.transform=t===90?`translate(${W}px,0) rotate(90deg)`:t===-90?`translate(0,${H}px) rotate(-90deg)`:'';stage.dataset.turn=t;TLSHELL.turned=!!t;
+}
 const store=b=>{try{localStorage.setItem(KEY,b);}catch(_){}};
 const say=(t,s)=>{note.hidden=!t;note.innerHTML='';if(!t)return;const d=document.createElement('div');d.textContent=t;if(s){const x=document.createElement('small');x.textContent=s;d.append(x);}note.append(d);};
 const app=b=>frames[b]?.contentWindow?.TLAPP;
@@ -21125,7 +21526,7 @@ function open(bike,quiet){
   f.allow='bluetooth; serial; clipboard-read; clipboard-write; screen-wake-lock; fullscreen';
   frames[bike]=f;TLSHELL.quiet=quiet;TLSHELL.ready=()=>{TLSHELL.ready=()=>{};TLSHELL.quiet=false;show();};
   f.srcdoc=document.getElementById('page-'+bike).textContent.replaceAll('<\\/script','</'+'script').replaceAll('<\\!--','<!'+'--');
-  document.body.append(f);
+  stage.append(f);
   for(const b in frames)frames[b].hidden=b!==bike;
  });
 }
@@ -21134,7 +21535,7 @@ function open(bike,quiet){
 window.TLNAV={
  get bluetooth(){const b=navigator.bluetooth;return b&&{requestDevice:o=>b.requestDevice(JSON.parse(JSON.stringify(o))),getDevices:b.getDevices?()=>b.getDevices():undefined,getAvailability:b.getAvailability?()=>b.getAvailability():undefined};},
  get serial(){return navigator.serial;},get wakeLock(){return navigator.wakeLock;}};
-window.TLSHELL={quiet:false,ready(){},help,async install(){const e=install;if(!e)return;install=null;await e.prompt();offer();},bytes:b=>new Uint8Array(b),
+window.TLSHELL={quiet:false,canTurn:false,turned:false,ready(){},help,turn(){turn=turn==='L'?'P':'L';try{localStorage.setItem(TURN,turn);}catch(_){}lay();},async install(){const e=install;if(!e)return;install=null;await e.prompt();offer();},bytes:b=>new Uint8Array(b),
  seen(bike){handing=0;store(bike);say('');},
  async show(bike){await open(bike,true);store(bike);},
  async other(bike,link){
@@ -21150,6 +21551,9 @@ window.TLSHELL={quiet:false,ready(){},help,async install(){const e=install;if(!e
    else await a.connect();
   }finally{say('');handing=0;}
  }};
+addEventListener('resize',lay);addEventListener('orientationchange',()=>setTimeout(lay,60));screen.orientation?.addEventListener?.('change',lay);lay();
+// an installed app can hold the phone's own rotation still; a page in the browser is refused and turns back by itself
+if(small()&&matchMedia('(display-mode:standalone)').matches)screen.orientation?.lock?.('portrait').catch(()=>{});
 // F1/F2 also when the focus is on the frame itself, not in it
 addEventListener('keydown',e=>{if(e.key==='F1'||e.key==='F2'){e.preventDefault();app(now)?.step(e);frames[now]?.contentWindow.focus();}},true);
 // the desktop app calls this at the top

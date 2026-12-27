@@ -130,3 +130,13 @@ Mọi bản phát hành dùng duy nhất https://letan99vl.github.io/App-tuner-E
 - Dòng trên cùng ghi tên xe đang mở. Đổi xe bằng tay, cập nhật firmware Exciter, cài ra màn hình chính: trong menu ba chấm.
 - Đổi so với FIX37D: câu "Đang gửi … ô" hiện trên dòng trạng thái, không che RPM và TPS nữa. Số ngoài giới hạn thì bàn phím ở lại để sửa.
 - QA: Chrome cảm ứng 360×600, 390×760, 412×915, 667×375, 800×360, 932×430 và WebKit 2.52.6, nối với chương trình ECU thật của cả hai xe chạy giả lập (Vario FIX37, Exciter R11 và R12): kết nối, đọc, sửa, lưu, giới hạn RPM, đổi map, đổi xe, cập nhật firmware Exciter khi mất Bluetooth. Chưa thử trên iPhone/Bluefy, điện thoại Android và ECU thật.
+
+## PB23 — Chỉnh trên điện thoại nhanh hơn, xoay bằng nút của app
+- Chọn vùng luôn bật: chạm một ô, chạm ô chéo là tô vùng; chạm ô khác để bỏ. Không còn nút Vùng.
+- Mọi ô số của mọi trang (kể cả Cài đặt nâng cao) dùng bàn phím số của app, số đang có tô sẵn, gõ là thay. Số ngoài giới hạn không nhận và nói rõ khoảng cho phép. Danh sách chọn và câu hỏi xác nhận cũng là của app.
+- Mở van garanti lúc nổ / cho thêm gió: nút Bật/Tắt thay cho nhập 0 hoặc 1.
+- Nút Số cũ và nút lấy lại số mới ngay dưới map. Hết bước để lùi thì hiện các lần đọc trước (tối đa 8 lần mỗi trang, giữ trên điện thoại), trả cả trang hoặc chỉ vùng đang chọn.
+- Nút xoay màn hình trên dòng đầu. App không xoay theo con quay của điện thoại. Màn ngang hiện đủ mọi ô của tất cả map, hàng RPM ghi theo nghìn vòng.
+- Sửa từ bản trước: các bảng hiệu chuẩn nhỏ (AFR, ECT, IAT, MAP, TPSdot) trên màn dọc bị dồn số chồng nhau, nay đứng thành từng dòng.
+- Còn của trình duyệt: bảng chọn thiết bị Bluetooth, bảng chọn file, câu hỏi khi đóng trang giữa lúc cập nhật firmware.
+- QA: Chrome cảm ứng 360×600, 390×760, 412×915; xoay ngang 600×360, 760×390, 840×412, 932×430; WebKit 2.52.6; chương trình ECU thật của hai xe chạy giả lập. Chạm đủ 165 ô của Exciter, 170 ô của Vario và 29 ô của Cài đặt nâng cao. Chưa thử trên điện thoại và ECU thật.
