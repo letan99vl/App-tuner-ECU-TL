@@ -988,7 +988,7 @@ html.tlp :is(.settings-container,.at-settings,.modal,dialog,#gridWrap){cursor:po
 html.tlp dialog[data-tl]{position:fixed;inset:0;margin:0;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;border:0!important;border-radius:0!important;z-index:800;box-sizing:border-box;overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 html.tlp #pState #pLimit{padding:0 10px;line-height:1.15;font-size:15px;font-weight:700}html.tlp #pLimit small{display:block;font-size:11px;font-weight:500;color:var(--pmut)}#pLimit b{font-weight:700}
 html.tlp #pState #pTurn{padding:0 8px;min-width:42px}
-html.tlp #pEdit #pUndo{background:#2a3a4e}html.tlp #pEdit #pRedo{padding:0 9px}
+html.tlp #pEdit #pUndo{background:#2a3a4e;min-width:58px;justify-content:center}
 #pKeys .what{flex:1;min-width:0;margin:0 4px}#pKeys .top .what p{margin:0;font-size:15px;line-height:1.25;color:var(--pink);font-weight:600;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}#pKeys .hint{display:block;font-size:13px;color:var(--pmut);line-height:1.3}#pKeys .hint:empty{display:none}#pKeys .hint[data-bad]{color:#ff9aa6;font-weight:700}
 #pKeys output{display:flex;align-items:baseline}#pKeys output span{padding:1px 6px;border-radius:6px}#pKeys output.old{color:#fff}#pKeys output.old span{background:#2d6fc4}
 html.tlp.tlp-over #pKeys:not([hidden]){position:fixed;left:0;right:0;bottom:0;z-index:950;box-shadow:0 -12px 40px #000a}
@@ -1131,7 +1131,7 @@ function TLASK(text){return new Promise(done=>{
     <header class="topbar">
       <div class="brand" aria-label="ECU TL">
         <div class="brand-icon"><svg viewBox="0 0 170 135"><use href="#logo-rabbit"/></svg></div>
-        <div class="brand-copy"><b>ECU <span>TL</span> <span id="tlAppPB" class="tl-app-pb" title="Phiên bản ứng dụng">PB23</span></b><small>TUNER STUDIO</small></div>
+        <div class="brand-copy"><b>ECU <span>TL</span> <span id="tlAppPB" class="tl-app-pb" title="Phiên bản ứng dụng">PB24</span></b><small>TUNER STUDIO</small></div>
         <span class="brand-separator"></span>
         <span class="build-tag">V365 · <b>TUNER CHUNG</b></span>
         <span class="build-tag" role="note" title="Ngõ ra được cấu hình như V365 gốc; chưa kiểm chứng trên phần cứng. Chỉ thử trên tải giả cách ly.">OUTPUT · CHƯA KIỂM CHỨNG PHẦN CỨNG</span>
@@ -1767,7 +1767,7 @@ function TLASK(text){return new Promise(done=>{
   }
   async function openBlePort(rememberedDevice=null){
     const device=rememberedDevice||await TLNAV.bluetooth.requestDevice({
-      filters:[{namePrefix:'ECU-TL-V093'},{namePrefix:'ECU-TL-V089'},{namePrefix:'ECU-TL-V086'}],optionalServices:[bleService]
+      filters:[{services:['54f8168f-d2d4-4ef6-ba68-ae1471b2abdb']},{namePrefix:'ECU-TL-V093'},{namePrefix:'ECU-TL-V089'},{namePrefix:'ECU-TL-V086'}],optionalServices:[bleService]
     });
     const gatt=device.gatt;
     let controller,tx,closed=false,keep=false,connectPending=false,opening=true,bleChunkSize=bleInitialChunkSize;
@@ -1864,7 +1864,7 @@ function TLASK(text){return new Promise(done=>{
     return e;
   }
   root.ECUTLOpenBle=openBlePort;
-  root.ECUTLPickBle=()=>TLNAV.bluetooth.requestDevice({filters:[{namePrefix:'ECU-TL-V093'}],optionalServices:[bleService]});
+  root.ECUTLPickBle=()=>TLNAV.bluetooth.requestDevice({filters:[{services:['54f8168f-d2d4-4ef6-ba68-ae1471b2abdb']},{namePrefix:'ECU-TL-V093'}],optionalServices:[bleService]});
   function runHint(line){
     if(/LIVE_VALUE_OUT_OF_RANGE/.test(line))return ' · Số này ngoài giới hạn của map nên ECU không nhận';
     if(/SWITCH_TARGET_REV_LIMIT/.test(line))return ' · Vòng tua đang sát hoặc cao hơn giới hạn tua của map kia. Giảm ga rồi chuyển lại';
@@ -7524,7 +7524,7 @@ globalThis.__ecutlAppAutoBle=async reason=>{
  if(reason==='startup'&&autoBleSuppressed)return 'manual';
  if(typeof navigator.bluetooth?.requestDevice!=='function')return 'nobt';
  let device;appBleScanning=true;setUSBState();
- try{device=await TLNAV.bluetooth.requestDevice({filters:[{namePrefix:'ECU-TL-V093'},{namePrefix:'ECU-TL-V089'},{namePrefix:'ECU-TL-V086'}],optionalServices:['54f8168f-d2d4-4ef6-ba68-ae1471b2abdb']});}
+ try{device=await TLNAV.bluetooth.requestDevice({filters:[{services:['54f8168f-d2d4-4ef6-ba68-ae1471b2abdb']},{namePrefix:'ECU-TL-V093'},{namePrefix:'ECU-TL-V089'},{namePrefix:'ECU-TL-V086'}],optionalServices:['54f8168f-d2d4-4ef6-ba68-ae1471b2abdb']});}
  catch(_){return 'notfound';}
  finally{appBleScanning=false;setUSBState();}
  if(benchUSB.connected||linkConnecting)return 'busy';
@@ -10159,7 +10159,7 @@ const G=id=>document.getElementById(id),root=document.documentElement,shell=docu
 const icon=d=>`<svg class="pi" viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
 const I={fuel:'M12 3.2c3.4 4.1 5.6 7 5.6 10.1a5.6 5.6 0 0 1-11.2 0C6.4 10.2 8.6 7.300 12 3.200z',spark:'M13.300 3 6 13.500h5L10 21l7.500-10.800h-5.200z',afr:'M4 17a8 8 0 1 1 16 0M12 17l4-5.500',
  idle:'M5 8.500h6l2-3h6v13h-6l-2-3H5zM2.500 12H5',all:'M4 6h16M4 12h16M4 18h16',menu:'M12 5.500v.01M12 12v.01M12 18.500v.01',down:'m6 9 6 6 6-6',x:'m6 6 12 12M18 6 6 18',
- undo:'M9 7 4.500 11.500 9 16M5 11.500h9a5 5 0 0 1 0 10h-2',area:'M4 9V4h5M20 15v5h-5M9 9h6v6H9z',here:'M12 3v4M12 17v4M3 12h4M17 12h4M12 9.500a2.500 2.500 0 1 0 0 5 2.500 2.500 0 0 0 0-5',turn:'M8.500 3.500h7a1.500 1.500 0 0 1 1.500 1.500v6.500M8.500 3.500A1.500 1.500 0 0 0 7 5v14a1.500 1.500 0 0 0 1.500 1.500H11M14 15.500h6.500V20H14zM3.500 9.500a6 6 0 0 1 1-3',redo:'M15 7l4.500 4.500L15 16M19.500 11.500h-9a5 5 0 0 0 0 10h2',tool:'M5 12h.01M12 12h.01M19 12h.01',del:'M9 6h11v12H9l-6-6zM12.500 9.500l5 5M17.500 9.500l-5 5'};
+ undo:'M9 7 4.500 11.500 9 16M5 11.500h9a5 5 0 0 1 0 10h-2',area:'M4 9V4h5M20 15v5h-5M9 9h6v6H9z',here:'M12 3v4M12 17v4M3 12h4M17 12h4M12 9.500a2.500 2.500 0 1 0 0 5 2.500 2.500 0 0 0 0-5',turn:'M8.500 3.500h7a1.500 1.500 0 0 1 1.500 1.500v6.500M8.500 3.500A1.500 1.500 0 0 0 7 5v14a1.500 1.500 0 0 0 1.500 1.500H11M14 15.500h6.500V20H14zM3.500 9.500a6 6 0 0 1 1-3',tool:'M5 12h.01M12 12h.01M19 12h.01',del:'M9 6h11v12H9l-6-6zM12.500 9.500l5 5M17.500 9.500l-5 5'};
 const head=document.createElement('div');head.id='pHead';head.innerHTML=`
 <div id="pState"><div class="txt" role="status"><i></i><span id="pStateText"></span></div><button type="button" id="pLimit" hidden aria-label="Đổi giới hạn vòng tua"><small>Giới hạn</small><b></b></button><button type="button" id="pTurn" aria-label="Xoay màn hình" hidden>${icon(I.turn)}</button><button type="button" id="pLink">Kết nối</button><button type="button" id="pMenu" aria-label="Mở danh sách chức năng">${icon(I.menu).replace('1.8','3')}</button></div>
 <button type="button" id="pLive" aria-label="Xem tất cả thông số" hidden><div><small>RPM</small><b data-of="rpmVal">—</b></div><div><small>Ga</small><b data-of="tpsVal">—</b></div><div><small>AFR</small><b data-of="afrVal">—</b></div><div><small>Nước</small><b data-of="ectLive">—</b></div><div><small>Bình V</small><b data-of="batLive">—</b></div></button>
@@ -10167,7 +10167,7 @@ const head=document.createElement('div');head.id='pHead';head.innerHTML=`
 const bar=document.createElement('div');bar.id='pBar';bar.innerHTML=`
 <div id="pAsk"><p></p><button type="button" id="pAskMain" class="first"></button><button type="button" id="pAskAll">Đọc cả 4 map</button></div>
 <div id="pTune" hidden><div class="info"><p id="pTuneCell"></p><button type="button" id="pUnlock" hidden>Mở khóa ô</button></div><div class="go"><button type="button" id="pGo" class="first"></button><button type="button" id="pGo2"></button></div></div>
-<div id="pEdit" hidden><div class="info"><p id="pCell"></p><button type="button" id="pHere" aria-label="Chọn ô đang chạy">${icon(I.here)}<span>Ô chạy</span></button><button type="button" id="pUndo" aria-label="Quay về số cũ">${icon(I.undo)}<span>Số cũ</span></button><button type="button" id="pRedo" aria-label="Lấy lại số mới">${icon(I.redo)}</button></div>
+<div id="pEdit" hidden><div class="info"><p id="pCell"></p><button type="button" id="pHere" aria-label="Chọn ô đang chạy">${icon(I.here)}<span>Ô chạy</span></button><button type="button" id="pUndo" aria-label="Quay lại số trước">${icon(I.undo)}</button></div>
 <div class="nums"><button type="button" class="adj" id="pMinus" aria-label="Giảm">−</button><button type="button" id="pVal" aria-label="Nhập số"></button><button type="button" class="adj up" id="pPlus" aria-label="Tăng">+</button><button type="button" id="pStep"></button><button type="button" id="pTools" aria-label="Công cụ map">${icon(I.tool).replace('1.8','3')}</button></div></div>`;
 const NAV=[['injVe','Xăng',I.fuel],['ignDegree','Lửa',I.spark],['afr','AFR',I.afr],['idle','Garanti',I.idle],['','Trang khác',I.all]];
 const nav=document.createElement('nav');nav.id='pNav';nav.setAttribute('aria-label','Trang chính');nav.innerHTML=NAV.map(([id,t,i])=>`<button type="button" data-page="${id}">${icon(i)}${t}</button>`).join('');
@@ -10254,7 +10254,7 @@ function menuSheet(){
  <h3>Map trong ECU</h3><div class="list">${r('btnReadCurrent','Đọc trang này')}${r('btnRead','Đọc cả 4 map')}${r('btnSaveCurrent','Lưu ngay','Sửa xong đã tự lưu, nút này chỉ để chắc thêm')}</div>
  <h3>File</h3><div class="list">${row('btnImport','Mở file map')}${row('btnSave','Lưu map ra file')}${r('btnWrite','Ghi toàn bộ map vào ECU','Dùng sau khi mở file')}</div>
  <h3>Kiểm tra</h3><div class="list">${row('btnAiAllLog','Xuất log','Một file để gửi khi có lỗi','go')}${row('btnEcuLog','Nhật ký lỗi ECU')}${EXC?row('btnFirmware','Cập nhật firmware','Qua Bluetooth, không cần tháo ECU')+row('btnIoTest','Thử ngõ ra','Kim phun, lửa, bơm'):row('adv','Cài đặt nâng cao','Cập nhật firmware, thử kim, lửa, bơm, van')}${r('btnFramDiag','Kiểm tra bộ nhớ FRAM')}</div>
- <h3>Khác</h3><div class="list">${on?(G('btnEngineStop').hidden?'':row('btnEngineStop','Dừng ngõ ra, tắt máy','Ngắt xăng, lửa, bơm. Muốn nổ lại phải tắt rồi mở khóa','stop'))+row(EXC?'btnBluetooth':'btnConnect','Ngắt kết nối'):(TLSHELL?row('bike','Đổi sang trang '+TLNAME[OTHER],'Đang ở trang '+BIKE+'. Khi kết nối, tuner tự mở đúng xe'):'')+(EXC?'':(TLNAV.serial?row('usb','Kết nối bằng dây USB'):'')+row('btnDemo',demoEnabled?'Tắt số liệu giả lập':'Chạy thử số liệu giả lập'))}${G('btnInstall').hidden?'':row('btnInstall','Cài ra màn hình chính','Mở như một app, mất mạng vẫn mở được')}${row('desk','Dùng giao diện máy tính')}</div><p class="tech">ECU TL, bản PB23, trang ${BIKE}</p>`,
+ <h3>Khác</h3><div class="list">${on?(G('btnEngineStop').hidden?'':row('btnEngineStop','Dừng ngõ ra, tắt máy','Ngắt xăng, lửa, bơm. Muốn nổ lại phải tắt rồi mở khóa','stop'))+row(EXC?'btnBluetooth':'btnConnect','Ngắt kết nối'):(TLSHELL?row('bike','Đổi sang trang '+TLNAME[OTHER],'Đang ở trang '+BIKE+'. Khi kết nối, tuner tự mở đúng xe'):'')+(EXC?'':(TLNAV.serial?row('usb','Kết nối bằng dây USB'):'')+row('btnDemo',demoEnabled?'Tắt số liệu giả lập':'Chạy thử số liệu giả lập'))}${G('btnInstall').hidden?'':row('btnInstall','Cài ra màn hình chính','Mở như một app, mất mạng vẫn mở được')}${row('desk','Dùng giao diện máy tính')}</div><p class="tech">ECU TL, bản PB24, trang ${BIKE}</p>`,
  bindActs({bike:()=>TLSHELL.show(OTHER),link:connect,usb:usbSheet,adv:()=>window.ECUTLAdvanced(),desk:()=>pick(true)}));
 }
 function usbSheet(){openSheet('Kết nối bằng dây USB',`<div class="list">${row('btnConnect','Cắm vào cổng Type-C của STM32')}${row('btnUartBridge','Cắm qua ESP32')}</div>`,bindActs({}));}
@@ -10284,8 +10284,8 @@ function toolsSheet(){
  if(state.active==='injVe'){t.push(row('interpolateBtn','Nội suy vùng đang chọn','Làm mượt các ô ở giữa, giữ nguyên các góc'));if(!EXC)t.push(row('stockFuelBtn','Nạp map xăng zin'));}
  if(!EXC&&state.active==='ignDegree')t.push(row('stockIgnBtn','Nạp map lửa zin'));
  if(!EXC&&state.active==='ectInj')t.push(row('zinEctBtn','Nạp bảng bù nhiệt zin'));
- openSheet('Công cụ map',`<div class="list">${t.join('')}${row('all','Chọn cả bảng')}${row('back','Quay về số cũ','Trả về số của những lần đọc trước')}${row('copy','Sao chép ô đang chọn')}${row('paste','Dán vào đây')}${row('follow',follow?'Tắt tự cuộn theo xe':'Bật tự cuộn theo xe','Bảng tự chạy tới ô máy đang dùng')}${row('resetTabBtn','Khôi phục trang này','','stop')}</div>`,
- bindActs({all(){from=false;state.selection={r:0,c:0,r2:activeTab().rows.length-1,c2:activeTab().cols.length-1};paintSelection();updateStatus();},back:backSheet,copy(){clip=getSelectedTSV();void copySelection();},
+ openSheet('Công cụ map',`<div class="list">${t.join('')}${row('all','Chọn cả bảng')}${row('copy','Sao chép ô đang chọn')}${row('paste','Dán vào đây')}${row('follow',follow?'Tắt tự cuộn theo xe':'Bật tự cuộn theo xe','Bảng tự chạy tới ô máy đang dùng')}${row('resetTabBtn','Khôi phục trang này','','stop')}</div>`,
+ bindActs({all(){from=false;state.selection={r:0,c:0,r2:activeTab().rows.length-1,c2:activeTab().cols.length-1};paintSelection();updateStatus();},copy(){clip=getSelectedTSV();void copySelection();},
   paste(){if(clip)pasteCells(clip);else toast('Chưa có gì để dán. Chọn ô rồi bấm Sao chép trước.');},follow(){follow=!follow;toast(follow?'Bảng sẽ tự cuộn theo ô đang chạy.':'Đã tắt tự cuộn.');}}));
 }
 
@@ -10407,26 +10407,30 @@ function closeTop(){
  return false;
 }
 
-/* ---- numbers of before: what each page held when it was read, kept on this phone ---- */
-const BACKS=8,backKey=(p,t)=>`TL_BACK:${TLBIKE}:${benchUSB.port?.device?.id||'usb'}:${p}:${t}`;
-let backCache={};
-function backs(p=state.profile,t=state.active){const k=backKey(p,t);if(!backCache[k]){let l=[];try{l=JSON.parse(localStorage.getItem(k))||[];}catch(e){}backCache[k]=l;}return backCache[k];}
-function keepBack(p,t){
- const map=state.profiles[p]?.maps?.[t];if(!map||!hasReadTab(t,p))return;const now=JSON.stringify(map),l=backs(p,t);if(l.length&&JSON.stringify(l[0].m)===now)return;
- l.unshift({at:Date.now(),m:JSON.parse(now)});l.length=Math.min(l.length,BACKS);const k=backKey(p,t),v=JSON.stringify(l);
- try{localStorage.setItem(k,v);}catch(e){try{for(const x of Object.keys(localStorage))if(x.startsWith('TL_BACK:')&&x!==k)localStorage.removeItem(x);localStorage.setItem(k,v);}catch(_){}}
-}
-const marks0=markTabsRead;markTabsRead=function(p,ids){marks0(p,ids);if(benchUSB.connected)setTimeout(()=>{for(const t of ids)if(TAB_BY_ID[t]?.type==='grid'&&t!=='ignTime'&&!state.history.length)keepBack(p,t);},0);};
-const when=ms=>{const d=new Date(ms),n=new Date(),day=x=>new Date(x.getFullYear(),x.getMonth(),x.getDate()).getTime(),k=Math.round((day(n)-day(d))/864e5),h=d.toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit'});return k===0?`${h} hôm nay`:k===1?`${h} hôm qua`:`${h} ngày ${d.getDate()}/${d.getMonth()+1}`;};
-function backSheet(){
- const g=getSelectedRange(),n=selectedCellCount(g),part=n>1,l=backs(),map=currentMap(),inside=(r,c)=>!part||r>=g.minR&&r<=g.maxR&&c>=g.minC&&c<=g.maxC;
- const diff=m=>map.reduce((k,row,r)=>k+row.filter((v,c)=>inside(r,c)&&m[r]?.[c]!==undefined&&m[r][c]!==v).length,0),d=l.map(x=>diff(x.m));
- openSheet('Quay về số cũ',`<p>${part?`Chỉ trả <b>${n} ô đang chọn</b>. Muốn trả cả bảng thì chạm một ô lẻ trước.`:'Trả <b>cả bảng này</b>. Muốn trả một vùng thì chọn vùng đó trước.'}</p>
- <div class="list">${l.length?l.map((x,i)=>`<button type="button" data-b="${i}" ${d[i]?'':'disabled'}>Số lúc ${when(x.at)}<small>${d[i]?`Khác ${d[i]} ô so với bây giờ`:'Đang giống bây giờ'}</small></button>`).join(''):'<p>Chưa có. Mỗi lần đọc trang này từ ECU, app tự giữ lại số lúc đó.</p>'}</div>`,
- b=>b.querySelectorAll('[data-b]').forEach(x=>{x.onclick=()=>{
-  closeSheet();const m=l[+x.dataset.b].m,before=deepClone(currentMap()),after=before.map((row,r)=>row.map((v,c)=>inside(r,c)&&m[r]?.[c]!==undefined?m[r][c]:v));
-  if(recordMapChange(before,after)){from=false;renderGridPreservingView(true);toast(`Đã trả ${d[+x.dataset.b]} ô về số lúc ${when(l[+x.dataset.b].at)}. Bấm Số cũ nếu muốn bỏ bước này.`,5000);}
- };}));
+/* ---- the arrow back: one press, the last change of the map on the screen is undone, and nothing is
+ * said. The steps are kept on this phone for each ECU, map and page, so the arrow still works after
+ * a change of map, another reading or a new connection. Quick presses of + or - are one step. ---- */
+const STEPS=40,stepKey=(p,t)=>`TL_STEP:${TLBIKE}:${benchUSB.port?.device?.id||'usb'}:${p}:${t}`;
+const stepLists={};let run=null,muted=0;
+function steps(p=state.profile,t=state.active){const k=stepKey(p,t);if(!stepLists[k]){let l=[];try{l=JSON.parse(localStorage.getItem(k))||[];}catch(e){}stepLists[k]=Array.isArray(l)?l:[];}return stepLists[k];}
+function keepSteps(p,t){const k=stepKey(p,t),l=steps(p,t);try{if(l.length)localStorage.setItem(k,JSON.stringify(l));else localStorage.removeItem(k);}catch(e){}}
+try{for(const k of Object.keys(localStorage))if(k.startsWith('TL_BACK:'))localStorage.removeItem(k);}catch(e){} // the lists of PB23
+const record0=recordMapChange;
+recordMapChange=function(before,after){
+ const p=state.profile,t=state.active,ok=record0(before,after);if(!ok||!phone())return ok;
+ const l=steps(p,t),now=Date.now(),mine=run?.busy,join=mine&&run.key===stepKey(p,t)&&now-run.at<2000&&l.length?l.pop():[];
+ after.forEach((row,y)=>row.forEach((v,x)=>{if(v===before[y][x])return;const old=join.find(c=>c[0]===y&&c[1]===x);if(old)old[3]=v;else join.push([y,x,before[y][x],v]);}));
+ const step=join.filter(c=>c[2]!==c[3]);if(step.length)l.push(step);while(l.length>STEPS)l.shift();
+ if(mine){run.key=stepKey(p,t);run.at=now;}else run=null;keepSteps(p,t);return ok;
+};
+function nudge(sign){run={key:'',at:0,...run,busy:true};adjustCells(sign);if(run)run.busy=false;}
+function stepBack(){
+ const p=state.profile,t=state.active,l=steps(p,t),map=currentMap(),near=.5*10**-storagePrecision();run=null;
+ // Only cells that still hold what that step left there go back; if none does, the map has been replaced since.
+ const c=(l.at(-1)||[]).filter(([y,x,,v])=>map[y]?.[x]!==undefined&&Math.abs(map[y][x]-v)<near);
+ if(!c.length){l.length=0;keepSteps(p,t);sync();return;}
+ const before=deepClone(map),after=deepClone(map);for(const [y,x,v] of c)after[y][x]=v;
+ muted=Date.now()+5000;said='';if(record0(before,after)){l.pop();keepSteps(p,t);renderGridPreservingView(true);}sync();
 }
 
 // A long row of numbers cannot be read or hit on an upright phone: such a table stands up, one point to a line.
@@ -10485,7 +10489,7 @@ function put2(e,s){if(e.textContent!==s)e.textContent=s;}
 function put(id,s){const e=G(id);if(e.textContent!==s)e.textContent=s;}
 let said='',saidAt=0;
 // Small confirmations go to the head line; only real messages may cover something.
-const toast0=toast;toast=function(m,ms){if(phone()&&/^Đã chọn chế độ/.test(m))return;if(phone()&&/^Đã (tăng|giảm|điền|lưu vào ECU|đọc trang|dán|sao chép|nội suy|chuyển|hoàn tác|làm lại|khôi phục thao tác|chọn chế độ)|^ECU đang dùng map|^ECU đã xác nhận chọn map|^Đang gửi \d+ ô/.test(m)&&!/lỗi|không|chưa/i.test(m)){const map=/^ECU đ.* map (?:SỐ )?(\d)/.exec(m),sent=/^Đang gửi \d+ ô/.exec(m);said=map?'Đang dùng map '+map[1]:sent?sent[0]+'…':/^Đã lưu/.test(m)?'Đã lưu vào ECU':/^Đã đọc/.test(m)?'Đã đọc xong':m.replace(/ \(theo giá trị từng ô\)/,'');saidAt=Date.now();sync();return;}toast0(phone()?String(m).replace('sửa ô GIỚI HẠN RPM','bấm nút Giới hạn ở trên'):m,ms);};
+const toast0=toast;toast=function(m,ms){if(phone()&&/^Đã chọn chế độ/.test(m))return;if(phone()&&/^Đã (tăng|giảm|điền|lưu vào ECU|đọc trang|dán|sao chép|nội suy|chuyển|hoàn tác|làm lại|khôi phục thao tác|chọn chế độ)|^ECU đang dùng map|^ECU đã xác nhận chọn map|^Đang gửi \d+ ô/.test(m)&&!/lỗi|không|chưa/i.test(m)){if(Date.now()<muted&&!/^Đã đọc|map/.test(m))return;const map=/^ECU đ.* map (?:SỐ )?(\d)/.exec(m),sent=/^Đang gửi \d+ ô/.exec(m);said=map?'Đang dùng map '+map[1]:sent?sent[0]+'…':/^Đã lưu/.test(m)?'Đã lưu vào ECU':/^Đã đọc/.test(m)?'Đã đọc xong':m.replace(/ \(theo giá trị từng ô\)/,'');saidAt=Date.now();sync();return;}toast0(phone()?String(m).replace('sửa ô GIỚI HẠN RPM','bấm nút Giới hạn ở trên'):m,ms);};
 function sync(){
  if(!phone())return;
  const on=benchUSB.connected,tab=activeTab(),loaded=hasReadTab(),busy=linkConnecting||nvBulkOperation;
@@ -10500,7 +10504,7 @@ function sync(){
  nav.querySelectorAll('button').forEach(b=>{const me=b.dataset.page===state.active||(!b.dataset.page&&!NAV.some(n=>n[0]===state.active));me?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current');});
  const tune=syncTune(),edit=!tune&&loaded&&gridShown(),ask=!tune&&!loaded;G('pEdit').hidden=!edit;G('pAsk').hidden=!ask;if(!tune)G('pTune').hidden=true;bar.hidden=!edit&&!ask&&tune!=='tune';
  if(ask){
-  G('pAsk').firstElementChild.textContent=on?'Trang này còn trống, số liệu vẫn nằm trong ECU.':'Nối với ECU để xem và sửa map. Bản PB23.';
+  G('pAsk').firstElementChild.textContent=on?'Trang này còn trống, số liệu vẫn nằm trong ECU.':'Nối với ECU để xem và sửa map. Bản PB24.';
   put('pAskMain',on?(state.active==='afr'?'Đọc AFR và map xăng':'Đọc trang này'):'Kết nối Bluetooth');G('pAskMain').disabled=busy;
   G('pAskAll').hidden=!on;G('pAskAll').disabled=busy;
  }
@@ -10511,7 +10515,7 @@ function sync(){
   const h=place+'<br>'+safeText(size);if(G('pCell').dataset.h!==h){G('pCell').dataset.h=h;G('pCell').innerHTML=h;}
   const v=`${safeText(shown())}<small>${u}</small>`;if(G('pVal').dataset.h!==v){G('pVal').dataset.h=v;G('pVal').innerHTML=v;}
   const s=`${G('stepSize').value} ${pc?'%':u==='%'?'điểm':u}<small>mỗi lần</small>`;if(G('pStep').dataset.h!==s){G('pStep').dataset.h=s;G('pStep').innerHTML=s;}
-  G('pUndo').disabled=!state.history.length&&!backs().length;G('pRedo').disabled=!state.redo.length;
+  G('pUndo').disabled=nvBulkOperation||!steps().length;
  }
 }
 let last={tab:null,p:-1};
@@ -10527,9 +10531,9 @@ G('pAskMain').onclick=()=>benchUSB.connected?press(state.active==='afr'?'at334re
 bar.addEventListener('click',e=>{const id=e.target.closest('[data-go]')?.dataset.go;if(id)id==='link'?connect():press(id);});G('pUnlock').onclick=()=>press('at335unlock');G('pAskAll').onclick=()=>press('btnRead');
 G('pMaps').onclick=e=>{const b=e.target.closest('button');if(b)G('presetButtons').children[[...G('pMaps').querySelectorAll('button')].indexOf(b)]?.click();};
 nav.onclick=e=>{const b=e.target.closest('button');if(b)b.dataset.page?goPage(b.dataset.page):pagesSheet();};
-G('pMinus').onclick=()=>{touched=Date.now();from=false;adjustCells(-1);};G('pPlus').onclick=()=>{touched=Date.now();from=false;adjustCells(1);};
+G('pMinus').onclick=()=>{touched=Date.now();from=false;nudge(-1);};G('pPlus').onclick=()=>{touched=Date.now();from=false;nudge(1);};
 G('pTurn').onclick=()=>{closeSheet();closeKeys();TLSHELL.turn();};
-G('pVal').onclick=editValue;G('pStep').onclick=stepSheet;G('pTools').onclick=toolsSheet;G('pUndo').onclick=()=>{touched=Date.now();from=false;closeKeys();if(state.history.length)undo();else backSheet();};G('pRedo').onclick=()=>{touched=Date.now();from=false;closeKeys();redo();};G('pHere').onclick=pickRunning;
+G('pVal').onclick=editValue;G('pStep').onclick=stepSheet;G('pTools').onclick=toolsSheet;G('pUndo').onclick=()=>{touched=Date.now();from=false;closeKeys();stepBack();};G('pHere').onclick=pickRunning;
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&phone())closeTop();});
 
 /* the phone must not sleep or slip off the page while an ECU is connected */
@@ -11450,7 +11454,7 @@ html.tlp :is(.settings-container,.at-settings,.modal,dialog,#gridWrap){cursor:po
 html.tlp dialog[data-tl]{position:fixed;inset:0;margin:0;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;border:0!important;border-radius:0!important;z-index:800;box-sizing:border-box;overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 html.tlp #pState #pLimit{padding:0 10px;line-height:1.15;font-size:15px;font-weight:700}html.tlp #pLimit small{display:block;font-size:11px;font-weight:500;color:var(--pmut)}#pLimit b{font-weight:700}
 html.tlp #pState #pTurn{padding:0 8px;min-width:42px}
-html.tlp #pEdit #pUndo{background:#2a3a4e}html.tlp #pEdit #pRedo{padding:0 9px}
+html.tlp #pEdit #pUndo{background:#2a3a4e;min-width:58px;justify-content:center}
 #pKeys .what{flex:1;min-width:0;margin:0 4px}#pKeys .top .what p{margin:0;font-size:15px;line-height:1.25;color:var(--pink);font-weight:600;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}#pKeys .hint{display:block;font-size:13px;color:var(--pmut);line-height:1.3}#pKeys .hint:empty{display:none}#pKeys .hint[data-bad]{color:#ff9aa6;font-weight:700}
 #pKeys output{display:flex;align-items:baseline}#pKeys output span{padding:1px 6px;border-radius:6px}#pKeys output.old{color:#fff}#pKeys output.old span{background:#2d6fc4}
 html.tlp.tlp-over #pKeys:not([hidden]){position:fixed;left:0;right:0;bottom:0;z-index:950;box-shadow:0 -12px 40px #000a}
@@ -11580,7 +11584,7 @@ function TLASK(text){return new Promise(done=>{
     <header class="topbar">
       <div class="brand" aria-label="ECU TL">
         <div class="brand-icon"><svg viewBox="0 0 170 135"><use href="#logo-rabbit"/></svg></div>
-        <div class="brand-copy"><b>ECU <span>TL</span> <span id="tlAppPB" class="tl-app-pb" title="Phiên bản ứng dụng">PB23</span></b><small>TUNER STUDIO</small></div>
+        <div class="brand-copy"><b>ECU <span>TL</span> <span id="tlAppPB" class="tl-app-pb" title="Phiên bản ứng dụng">PB24</span></b><small>TUNER STUDIO</small></div>
         <span class="brand-separator"></span>
         <span class="build-tag">V365 · <b>TUNER CHUNG</b></span>
         <span class="build-tag" role="note" title="Ngõ ra được cấu hình như V365 gốc; chưa kiểm chứng trên phần cứng. Chỉ thử trên tải giả cách ly.">OUTPUT · CHƯA KIỂM CHỨNG PHẦN CỨNG</span>
@@ -12218,7 +12222,7 @@ function TLASK(text){return new Promise(done=>{
   }
   async function openBlePort(rememberedDevice=null){
     const device=rememberedDevice||await TLNAV.bluetooth.requestDevice({
-      filters:[{namePrefix:'ECU-TL-V093'},{namePrefix:'ECU-TL-V089'},{namePrefix:'ECU-TL-V086'}],optionalServices:[bleService]
+      filters:[{services:['54f8168f-d2d4-4ef6-ba68-ae1471b2abdb']},{namePrefix:'ECU-TL-V093'},{namePrefix:'ECU-TL-V089'},{namePrefix:'ECU-TL-V086'}],optionalServices:[bleService]
     });
     const gatt=device.gatt;
     let controller,tx,closed=false,keep=false,connectPending=false,opening=true,bleChunkSize=bleInitialChunkSize;
@@ -12303,7 +12307,7 @@ function TLASK(text){return new Promise(done=>{
     }
   }
   root.ECUTLOpenBle=openBlePort;
-  root.ECUTLPickBle=()=>TLNAV.bluetooth.requestDevice({filters:[{namePrefix:'ECU-TL-V093'}],optionalServices:[bleService]});
+  root.ECUTLPickBle=()=>TLNAV.bluetooth.requestDevice({filters:[{services:['54f8168f-d2d4-4ef6-ba68-ae1471b2abdb']},{namePrefix:'ECU-TL-V093'}],optionalServices:[bleService]});
   function tlOther(bike,port,link){
     const e=new Error('Đây là ECU '+TLNAME[bike]+', trang đang mở là của '+TLNAME[TLBIKE]+'.');
     e.tlBike=bike;e.tlLink=link.wifi?{kind:'wifi'}:link.bluetooth?{kind:'ble',device:port.device}:{kind:'usb',port,bridge:link.uartBridge};
@@ -21064,7 +21068,7 @@ const G=id=>document.getElementById(id),root=document.documentElement,shell=docu
 const icon=d=>`<svg class="pi" viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
 const I={fuel:'M12 3.2c3.4 4.1 5.6 7 5.6 10.1a5.6 5.6 0 0 1-11.2 0C6.4 10.2 8.6 7.300 12 3.200z',spark:'M13.300 3 6 13.500h5L10 21l7.500-10.800h-5.200z',afr:'M4 17a8 8 0 1 1 16 0M12 17l4-5.500',
  idle:'M5 8.500h6l2-3h6v13h-6l-2-3H5zM2.500 12H5',all:'M4 6h16M4 12h16M4 18h16',menu:'M12 5.500v.01M12 12v.01M12 18.500v.01',down:'m6 9 6 6 6-6',x:'m6 6 12 12M18 6 6 18',
- undo:'M9 7 4.500 11.500 9 16M5 11.500h9a5 5 0 0 1 0 10h-2',area:'M4 9V4h5M20 15v5h-5M9 9h6v6H9z',here:'M12 3v4M12 17v4M3 12h4M17 12h4M12 9.500a2.500 2.500 0 1 0 0 5 2.500 2.500 0 0 0 0-5',turn:'M8.500 3.500h7a1.500 1.500 0 0 1 1.500 1.500v6.500M8.500 3.500A1.500 1.500 0 0 0 7 5v14a1.500 1.500 0 0 0 1.500 1.500H11M14 15.500h6.500V20H14zM3.500 9.500a6 6 0 0 1 1-3',redo:'M15 7l4.500 4.500L15 16M19.500 11.500h-9a5 5 0 0 0 0 10h2',tool:'M5 12h.01M12 12h.01M19 12h.01',del:'M9 6h11v12H9l-6-6zM12.500 9.500l5 5M17.500 9.500l-5 5'};
+ undo:'M9 7 4.500 11.500 9 16M5 11.500h9a5 5 0 0 1 0 10h-2',area:'M4 9V4h5M20 15v5h-5M9 9h6v6H9z',here:'M12 3v4M12 17v4M3 12h4M17 12h4M12 9.500a2.500 2.500 0 1 0 0 5 2.500 2.500 0 0 0 0-5',turn:'M8.500 3.500h7a1.500 1.500 0 0 1 1.500 1.500v6.500M8.500 3.500A1.500 1.500 0 0 0 7 5v14a1.500 1.500 0 0 0 1.500 1.500H11M14 15.500h6.500V20H14zM3.500 9.500a6 6 0 0 1 1-3',tool:'M5 12h.01M12 12h.01M19 12h.01',del:'M9 6h11v12H9l-6-6zM12.500 9.500l5 5M17.500 9.500l-5 5'};
 const head=document.createElement('div');head.id='pHead';head.innerHTML=`
 <div id="pState"><div class="txt" role="status"><i></i><span id="pStateText"></span></div><button type="button" id="pLimit" hidden aria-label="Đổi giới hạn vòng tua"><small>Giới hạn</small><b></b></button><button type="button" id="pTurn" aria-label="Xoay màn hình" hidden>${icon(I.turn)}</button><button type="button" id="pLink">Kết nối</button><button type="button" id="pMenu" aria-label="Mở danh sách chức năng">${icon(I.menu).replace('1.8','3')}</button></div>
 <button type="button" id="pLive" aria-label="Xem tất cả thông số" hidden><div><small>RPM</small><b data-of="rpmVal">—</b></div><div><small>Ga</small><b data-of="tpsVal">—</b></div><div><small>AFR</small><b data-of="afrVal">—</b></div><div><small>Nước</small><b data-of="ectLive">—</b></div><div><small>Bình V</small><b data-of="batLive">—</b></div></button>
@@ -21072,7 +21076,7 @@ const head=document.createElement('div');head.id='pHead';head.innerHTML=`
 const bar=document.createElement('div');bar.id='pBar';bar.innerHTML=`
 <div id="pAsk"><p></p><button type="button" id="pAskMain" class="first"></button><button type="button" id="pAskAll">Đọc cả 4 map</button></div>
 <div id="pTune" hidden><div class="info"><p id="pTuneCell"></p><button type="button" id="pUnlock" hidden>Mở khóa ô</button></div><div class="go"><button type="button" id="pGo" class="first"></button><button type="button" id="pGo2"></button></div></div>
-<div id="pEdit" hidden><div class="info"><p id="pCell"></p><button type="button" id="pHere" aria-label="Chọn ô đang chạy">${icon(I.here)}<span>Ô chạy</span></button><button type="button" id="pUndo" aria-label="Quay về số cũ">${icon(I.undo)}<span>Số cũ</span></button><button type="button" id="pRedo" aria-label="Lấy lại số mới">${icon(I.redo)}</button></div>
+<div id="pEdit" hidden><div class="info"><p id="pCell"></p><button type="button" id="pHere" aria-label="Chọn ô đang chạy">${icon(I.here)}<span>Ô chạy</span></button><button type="button" id="pUndo" aria-label="Quay lại số trước">${icon(I.undo)}</button></div>
 <div class="nums"><button type="button" class="adj" id="pMinus" aria-label="Giảm">−</button><button type="button" id="pVal" aria-label="Nhập số"></button><button type="button" class="adj up" id="pPlus" aria-label="Tăng">+</button><button type="button" id="pStep"></button><button type="button" id="pTools" aria-label="Công cụ map">${icon(I.tool).replace('1.8','3')}</button></div></div>`;
 const NAV=[['injVe','Xăng',I.fuel],['ignDegree','Lửa',I.spark],['afr','AFR',I.afr],['idle','Garanti',I.idle],['','Trang khác',I.all]];
 const nav=document.createElement('nav');nav.id='pNav';nav.setAttribute('aria-label','Trang chính');nav.innerHTML=NAV.map(([id,t,i])=>`<button type="button" data-page="${id}">${icon(i)}${t}</button>`).join('');
@@ -21159,7 +21163,7 @@ function menuSheet(){
  <h3>Map trong ECU</h3><div class="list">${r('btnReadCurrent','Đọc trang này')}${r('btnRead','Đọc cả 4 map')}${r('btnSaveCurrent','Lưu ngay','Sửa xong đã tự lưu, nút này chỉ để chắc thêm')}</div>
  <h3>File</h3><div class="list">${row('btnImport','Mở file map')}${row('btnSave','Lưu map ra file')}${r('btnWrite','Ghi toàn bộ map vào ECU','Dùng sau khi mở file')}</div>
  <h3>Kiểm tra</h3><div class="list">${row('btnAiAllLog','Xuất log','Một file để gửi khi có lỗi','go')}${row('btnEcuLog','Nhật ký lỗi ECU')}${EXC?row('btnFirmware','Cập nhật firmware','Qua Bluetooth, không cần tháo ECU')+row('btnIoTest','Thử ngõ ra','Kim phun, lửa, bơm'):row('adv','Cài đặt nâng cao','Cập nhật firmware, thử kim, lửa, bơm, van')}${r('btnFramDiag','Kiểm tra bộ nhớ FRAM')}</div>
- <h3>Khác</h3><div class="list">${on?(G('btnEngineStop').hidden?'':row('btnEngineStop','Dừng ngõ ra, tắt máy','Ngắt xăng, lửa, bơm. Muốn nổ lại phải tắt rồi mở khóa','stop'))+row(EXC?'btnBluetooth':'btnConnect','Ngắt kết nối'):(TLSHELL?row('bike','Đổi sang trang '+TLNAME[OTHER],'Đang ở trang '+BIKE+'. Khi kết nối, tuner tự mở đúng xe'):'')+(EXC?'':(TLNAV.serial?row('usb','Kết nối bằng dây USB'):'')+row('btnDemo',demoEnabled?'Tắt số liệu giả lập':'Chạy thử số liệu giả lập'))}${G('btnInstall').hidden?'':row('btnInstall','Cài ra màn hình chính','Mở như một app, mất mạng vẫn mở được')}${row('desk','Dùng giao diện máy tính')}</div><p class="tech">ECU TL, bản PB23, trang ${BIKE}</p>`,
+ <h3>Khác</h3><div class="list">${on?(G('btnEngineStop').hidden?'':row('btnEngineStop','Dừng ngõ ra, tắt máy','Ngắt xăng, lửa, bơm. Muốn nổ lại phải tắt rồi mở khóa','stop'))+row(EXC?'btnBluetooth':'btnConnect','Ngắt kết nối'):(TLSHELL?row('bike','Đổi sang trang '+TLNAME[OTHER],'Đang ở trang '+BIKE+'. Khi kết nối, tuner tự mở đúng xe'):'')+(EXC?'':(TLNAV.serial?row('usb','Kết nối bằng dây USB'):'')+row('btnDemo',demoEnabled?'Tắt số liệu giả lập':'Chạy thử số liệu giả lập'))}${G('btnInstall').hidden?'':row('btnInstall','Cài ra màn hình chính','Mở như một app, mất mạng vẫn mở được')}${row('desk','Dùng giao diện máy tính')}</div><p class="tech">ECU TL, bản PB24, trang ${BIKE}</p>`,
  bindActs({bike:()=>TLSHELL.show(OTHER),link:connect,usb:usbSheet,adv:()=>window.ECUTLAdvanced(),desk:()=>pick(true)}));
 }
 function usbSheet(){openSheet('Kết nối bằng dây USB',`<div class="list">${row('btnConnect','Cắm vào cổng Type-C của STM32')}${row('btnUartBridge','Cắm qua ESP32')}</div>`,bindActs({}));}
@@ -21189,8 +21193,8 @@ function toolsSheet(){
  if(state.active==='injVe'){t.push(row('interpolateBtn','Nội suy vùng đang chọn','Làm mượt các ô ở giữa, giữ nguyên các góc'));if(!EXC)t.push(row('stockFuelBtn','Nạp map xăng zin'));}
  if(!EXC&&state.active==='ignDegree')t.push(row('stockIgnBtn','Nạp map lửa zin'));
  if(!EXC&&state.active==='ectInj')t.push(row('zinEctBtn','Nạp bảng bù nhiệt zin'));
- openSheet('Công cụ map',`<div class="list">${t.join('')}${row('all','Chọn cả bảng')}${row('back','Quay về số cũ','Trả về số của những lần đọc trước')}${row('copy','Sao chép ô đang chọn')}${row('paste','Dán vào đây')}${row('follow',follow?'Tắt tự cuộn theo xe':'Bật tự cuộn theo xe','Bảng tự chạy tới ô máy đang dùng')}${row('resetTabBtn','Khôi phục trang này','','stop')}</div>`,
- bindActs({all(){from=false;state.selection={r:0,c:0,r2:activeTab().rows.length-1,c2:activeTab().cols.length-1};paintSelection();updateStatus();},back:backSheet,copy(){clip=getSelectedTSV();void copySelection();},
+ openSheet('Công cụ map',`<div class="list">${t.join('')}${row('all','Chọn cả bảng')}${row('copy','Sao chép ô đang chọn')}${row('paste','Dán vào đây')}${row('follow',follow?'Tắt tự cuộn theo xe':'Bật tự cuộn theo xe','Bảng tự chạy tới ô máy đang dùng')}${row('resetTabBtn','Khôi phục trang này','','stop')}</div>`,
+ bindActs({all(){from=false;state.selection={r:0,c:0,r2:activeTab().rows.length-1,c2:activeTab().cols.length-1};paintSelection();updateStatus();},copy(){clip=getSelectedTSV();void copySelection();},
   paste(){if(clip)pasteCells(clip);else toast('Chưa có gì để dán. Chọn ô rồi bấm Sao chép trước.');},follow(){follow=!follow;toast(follow?'Bảng sẽ tự cuộn theo ô đang chạy.':'Đã tắt tự cuộn.');}}));
 }
 
@@ -21312,26 +21316,30 @@ function closeTop(){
  return false;
 }
 
-/* ---- numbers of before: what each page held when it was read, kept on this phone ---- */
-const BACKS=8,backKey=(p,t)=>`TL_BACK:${TLBIKE}:${benchUSB.port?.device?.id||'usb'}:${p}:${t}`;
-let backCache={};
-function backs(p=state.profile,t=state.active){const k=backKey(p,t);if(!backCache[k]){let l=[];try{l=JSON.parse(localStorage.getItem(k))||[];}catch(e){}backCache[k]=l;}return backCache[k];}
-function keepBack(p,t){
- const map=state.profiles[p]?.maps?.[t];if(!map||!hasReadTab(t,p))return;const now=JSON.stringify(map),l=backs(p,t);if(l.length&&JSON.stringify(l[0].m)===now)return;
- l.unshift({at:Date.now(),m:JSON.parse(now)});l.length=Math.min(l.length,BACKS);const k=backKey(p,t),v=JSON.stringify(l);
- try{localStorage.setItem(k,v);}catch(e){try{for(const x of Object.keys(localStorage))if(x.startsWith('TL_BACK:')&&x!==k)localStorage.removeItem(x);localStorage.setItem(k,v);}catch(_){}}
-}
-const marks0=markTabsRead;markTabsRead=function(p,ids){marks0(p,ids);if(benchUSB.connected)setTimeout(()=>{for(const t of ids)if(TAB_BY_ID[t]?.type==='grid'&&t!=='ignTime'&&!state.history.length)keepBack(p,t);},0);};
-const when=ms=>{const d=new Date(ms),n=new Date(),day=x=>new Date(x.getFullYear(),x.getMonth(),x.getDate()).getTime(),k=Math.round((day(n)-day(d))/864e5),h=d.toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit'});return k===0?`${h} hôm nay`:k===1?`${h} hôm qua`:`${h} ngày ${d.getDate()}/${d.getMonth()+1}`;};
-function backSheet(){
- const g=getSelectedRange(),n=selectedCellCount(g),part=n>1,l=backs(),map=currentMap(),inside=(r,c)=>!part||r>=g.minR&&r<=g.maxR&&c>=g.minC&&c<=g.maxC;
- const diff=m=>map.reduce((k,row,r)=>k+row.filter((v,c)=>inside(r,c)&&m[r]?.[c]!==undefined&&m[r][c]!==v).length,0),d=l.map(x=>diff(x.m));
- openSheet('Quay về số cũ',`<p>${part?`Chỉ trả <b>${n} ô đang chọn</b>. Muốn trả cả bảng thì chạm một ô lẻ trước.`:'Trả <b>cả bảng này</b>. Muốn trả một vùng thì chọn vùng đó trước.'}</p>
- <div class="list">${l.length?l.map((x,i)=>`<button type="button" data-b="${i}" ${d[i]?'':'disabled'}>Số lúc ${when(x.at)}<small>${d[i]?`Khác ${d[i]} ô so với bây giờ`:'Đang giống bây giờ'}</small></button>`).join(''):'<p>Chưa có. Mỗi lần đọc trang này từ ECU, app tự giữ lại số lúc đó.</p>'}</div>`,
- b=>b.querySelectorAll('[data-b]').forEach(x=>{x.onclick=()=>{
-  closeSheet();const m=l[+x.dataset.b].m,before=deepClone(currentMap()),after=before.map((row,r)=>row.map((v,c)=>inside(r,c)&&m[r]?.[c]!==undefined?m[r][c]:v));
-  if(recordMapChange(before,after)){from=false;renderGridPreservingView(true);toast(`Đã trả ${d[+x.dataset.b]} ô về số lúc ${when(l[+x.dataset.b].at)}. Bấm Số cũ nếu muốn bỏ bước này.`,5000);}
- };}));
+/* ---- the arrow back: one press, the last change of the map on the screen is undone, and nothing is
+ * said. The steps are kept on this phone for each ECU, map and page, so the arrow still works after
+ * a change of map, another reading or a new connection. Quick presses of + or - are one step. ---- */
+const STEPS=40,stepKey=(p,t)=>`TL_STEP:${TLBIKE}:${benchUSB.port?.device?.id||'usb'}:${p}:${t}`;
+const stepLists={};let run=null,muted=0;
+function steps(p=state.profile,t=state.active){const k=stepKey(p,t);if(!stepLists[k]){let l=[];try{l=JSON.parse(localStorage.getItem(k))||[];}catch(e){}stepLists[k]=Array.isArray(l)?l:[];}return stepLists[k];}
+function keepSteps(p,t){const k=stepKey(p,t),l=steps(p,t);try{if(l.length)localStorage.setItem(k,JSON.stringify(l));else localStorage.removeItem(k);}catch(e){}}
+try{for(const k of Object.keys(localStorage))if(k.startsWith('TL_BACK:'))localStorage.removeItem(k);}catch(e){} // the lists of PB23
+const record0=recordMapChange;
+recordMapChange=function(before,after){
+ const p=state.profile,t=state.active,ok=record0(before,after);if(!ok||!phone())return ok;
+ const l=steps(p,t),now=Date.now(),mine=run?.busy,join=mine&&run.key===stepKey(p,t)&&now-run.at<2000&&l.length?l.pop():[];
+ after.forEach((row,y)=>row.forEach((v,x)=>{if(v===before[y][x])return;const old=join.find(c=>c[0]===y&&c[1]===x);if(old)old[3]=v;else join.push([y,x,before[y][x],v]);}));
+ const step=join.filter(c=>c[2]!==c[3]);if(step.length)l.push(step);while(l.length>STEPS)l.shift();
+ if(mine){run.key=stepKey(p,t);run.at=now;}else run=null;keepSteps(p,t);return ok;
+};
+function nudge(sign){run={key:'',at:0,...run,busy:true};adjustCells(sign);if(run)run.busy=false;}
+function stepBack(){
+ const p=state.profile,t=state.active,l=steps(p,t),map=currentMap(),near=.5*10**-storagePrecision();run=null;
+ // Only cells that still hold what that step left there go back; if none does, the map has been replaced since.
+ const c=(l.at(-1)||[]).filter(([y,x,,v])=>map[y]?.[x]!==undefined&&Math.abs(map[y][x]-v)<near);
+ if(!c.length){l.length=0;keepSteps(p,t);sync();return;}
+ const before=deepClone(map),after=deepClone(map);for(const [y,x,v] of c)after[y][x]=v;
+ muted=Date.now()+5000;said='';if(record0(before,after)){l.pop();keepSteps(p,t);renderGridPreservingView(true);}sync();
 }
 
 // A long row of numbers cannot be read or hit on an upright phone: such a table stands up, one point to a line.
@@ -21390,7 +21398,7 @@ function put2(e,s){if(e.textContent!==s)e.textContent=s;}
 function put(id,s){const e=G(id);if(e.textContent!==s)e.textContent=s;}
 let said='',saidAt=0;
 // Small confirmations go to the head line; only real messages may cover something.
-const toast0=toast;toast=function(m,ms){if(phone()&&/^Đã chọn chế độ/.test(m))return;if(phone()&&/^Đã (tăng|giảm|điền|lưu vào ECU|đọc trang|dán|sao chép|nội suy|chuyển|hoàn tác|làm lại|khôi phục thao tác|chọn chế độ)|^ECU đang dùng map|^ECU đã xác nhận chọn map|^Đang gửi \d+ ô/.test(m)&&!/lỗi|không|chưa/i.test(m)){const map=/^ECU đ.* map (?:SỐ )?(\d)/.exec(m),sent=/^Đang gửi \d+ ô/.exec(m);said=map?'Đang dùng map '+map[1]:sent?sent[0]+'…':/^Đã lưu/.test(m)?'Đã lưu vào ECU':/^Đã đọc/.test(m)?'Đã đọc xong':m.replace(/ \(theo giá trị từng ô\)/,'');saidAt=Date.now();sync();return;}toast0(phone()?String(m).replace('sửa ô GIỚI HẠN RPM','bấm nút Giới hạn ở trên'):m,ms);};
+const toast0=toast;toast=function(m,ms){if(phone()&&/^Đã chọn chế độ/.test(m))return;if(phone()&&/^Đã (tăng|giảm|điền|lưu vào ECU|đọc trang|dán|sao chép|nội suy|chuyển|hoàn tác|làm lại|khôi phục thao tác|chọn chế độ)|^ECU đang dùng map|^ECU đã xác nhận chọn map|^Đang gửi \d+ ô/.test(m)&&!/lỗi|không|chưa/i.test(m)){if(Date.now()<muted&&!/^Đã đọc|map/.test(m))return;const map=/^ECU đ.* map (?:SỐ )?(\d)/.exec(m),sent=/^Đang gửi \d+ ô/.exec(m);said=map?'Đang dùng map '+map[1]:sent?sent[0]+'…':/^Đã lưu/.test(m)?'Đã lưu vào ECU':/^Đã đọc/.test(m)?'Đã đọc xong':m.replace(/ \(theo giá trị từng ô\)/,'');saidAt=Date.now();sync();return;}toast0(phone()?String(m).replace('sửa ô GIỚI HẠN RPM','bấm nút Giới hạn ở trên'):m,ms);};
 function sync(){
  if(!phone())return;
  const on=benchUSB.connected,tab=activeTab(),loaded=hasReadTab(),busy=linkConnecting||nvBulkOperation;
@@ -21405,7 +21413,7 @@ function sync(){
  nav.querySelectorAll('button').forEach(b=>{const me=b.dataset.page===state.active||(!b.dataset.page&&!NAV.some(n=>n[0]===state.active));me?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current');});
  const tune=syncTune(),edit=!tune&&loaded&&gridShown(),ask=!tune&&!loaded;G('pEdit').hidden=!edit;G('pAsk').hidden=!ask;if(!tune)G('pTune').hidden=true;bar.hidden=!edit&&!ask&&tune!=='tune';
  if(ask){
-  G('pAsk').firstElementChild.textContent=on?'Trang này còn trống, số liệu vẫn nằm trong ECU.':'Nối với ECU để xem và sửa map. Bản PB23.';
+  G('pAsk').firstElementChild.textContent=on?'Trang này còn trống, số liệu vẫn nằm trong ECU.':'Nối với ECU để xem và sửa map. Bản PB24.';
   put('pAskMain',on?(state.active==='afr'?'Đọc AFR và map xăng':'Đọc trang này'):'Kết nối Bluetooth');G('pAskMain').disabled=busy;
   G('pAskAll').hidden=!on;G('pAskAll').disabled=busy;
  }
@@ -21416,7 +21424,7 @@ function sync(){
   const h=place+'<br>'+safeText(size);if(G('pCell').dataset.h!==h){G('pCell').dataset.h=h;G('pCell').innerHTML=h;}
   const v=`${safeText(shown())}<small>${u}</small>`;if(G('pVal').dataset.h!==v){G('pVal').dataset.h=v;G('pVal').innerHTML=v;}
   const s=`${G('stepSize').value} ${pc?'%':u==='%'?'điểm':u}<small>mỗi lần</small>`;if(G('pStep').dataset.h!==s){G('pStep').dataset.h=s;G('pStep').innerHTML=s;}
-  G('pUndo').disabled=!state.history.length&&!backs().length;G('pRedo').disabled=!state.redo.length;
+  G('pUndo').disabled=nvBulkOperation||!steps().length;
  }
 }
 let last={tab:null,p:-1};
@@ -21432,9 +21440,9 @@ G('pAskMain').onclick=()=>benchUSB.connected?press(state.active==='afr'?'at334re
 bar.addEventListener('click',e=>{const id=e.target.closest('[data-go]')?.dataset.go;if(id)id==='link'?connect():press(id);});G('pUnlock').onclick=()=>press('at335unlock');G('pAskAll').onclick=()=>press('btnRead');
 G('pMaps').onclick=e=>{const b=e.target.closest('button');if(b)G('presetButtons').children[[...G('pMaps').querySelectorAll('button')].indexOf(b)]?.click();};
 nav.onclick=e=>{const b=e.target.closest('button');if(b)b.dataset.page?goPage(b.dataset.page):pagesSheet();};
-G('pMinus').onclick=()=>{touched=Date.now();from=false;adjustCells(-1);};G('pPlus').onclick=()=>{touched=Date.now();from=false;adjustCells(1);};
+G('pMinus').onclick=()=>{touched=Date.now();from=false;nudge(-1);};G('pPlus').onclick=()=>{touched=Date.now();from=false;nudge(1);};
 G('pTurn').onclick=()=>{closeSheet();closeKeys();TLSHELL.turn();};
-G('pVal').onclick=editValue;G('pStep').onclick=stepSheet;G('pTools').onclick=toolsSheet;G('pUndo').onclick=()=>{touched=Date.now();from=false;closeKeys();if(state.history.length)undo();else backSheet();};G('pRedo').onclick=()=>{touched=Date.now();from=false;closeKeys();redo();};G('pHere').onclick=pickRunning;
+G('pVal').onclick=editValue;G('pStep').onclick=stepSheet;G('pTools').onclick=toolsSheet;G('pUndo').onclick=()=>{touched=Date.now();from=false;closeKeys();stepBack();};G('pHere').onclick=pickRunning;
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&phone())closeTop();});
 
 /* the phone must not sleep or slip off the page while an ECU is connected */
@@ -21462,7 +21470,7 @@ if(/iPhone|iPad|iPod/.test(navigator.userAgent)||/Macintosh/.test(navigator.user
 </html>
 </script>
 <script>
-/* ECU TL, one tuner for both bikes, version PB23.
+/* ECU TL, one tuner for both bikes, version PB24.
  * The page that is open connects as always. If another ECU answers than the one it was made
  * for, it lets go and hands the Bluetooth device or USB port over; the right page takes it. */
 (()=>{

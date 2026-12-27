@@ -140,3 +140,8 @@ Mọi bản phát hành dùng duy nhất https://letan99vl.github.io/App-tuner-E
 - Sửa từ bản trước: các bảng hiệu chuẩn nhỏ (AFR, ECT, IAT, MAP, TPSdot) trên màn dọc bị dồn số chồng nhau, nay đứng thành từng dòng.
 - Còn của trình duyệt: bảng chọn thiết bị Bluetooth, bảng chọn file, câu hỏi khi đóng trang giữa lúc cập nhật firmware.
 - QA: Chrome cảm ứng 360×600, 390×760, 412×915; xoay ngang 600×360, 760×390, 840×412, 932×430; WebKit 2.52.6; chương trình ECU thật của hai xe chạy giả lập. Chạm đủ 165 ô của Exciter, 170 ô của Vario và 29 ô của Cài đặt nâng cao. Chưa thử trên điện thoại và ECU thật.
+
+## PB24 — Một nút mũi tên quay lại, nhận app PC giả lập ECU
+- Dưới map chỉ còn một nút mũi tên: bấm là lùi một bước của đúng map đang xem, không hiện bảng hay câu báo. Bấm + hoặc − liên tiếp tính là một bước. Nhớ 40 bước cho mỗi map trên điện thoại, còn dùng được sau khi đổi map, đọc lại hoặc kết nối lại. Ô đã bị nơi khác sửa thì không đụng tới.
+- Sửa lỗi: trước đây sửa map xăng rồi sang map lửa bấm lùi thì lùi bên map xăng.
+- Tìm Bluetooth theo cả mã dịch vụ ECU TL, để thấy app PC giả lập ECU (Windows phát tên của máy tính).
