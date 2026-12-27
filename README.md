@@ -115,3 +115,11 @@ Mọi bản phát hành dùng duy nhất https://letan99vl.github.io/App-tuner-E
 
 ## PB20 — Responsive mobile
 - A1 remains the baseline, with CSS-only bounded sizing by viewport width and height; no manual size selector. Adaptive telemetry grid for fuel/ignition compensation and AE; full text wraps rather than ellipsizes. Other diagnostics stay hidden by default and are available via the existing LIVE+ menu; AFR retains its existing LIVE toggle. Mobile mode includes wider touch/foldable displays. Scroll fallback keeps map controls reachable on short screens. Safe-area-aware menu/keypad. No ECU protocol, firmware, calibration values or tune algorithm changes.
+
+## PB21 — Tuner chung Exciter 150 + Vario 150
+- Cùng một địa chỉ https://letan99vl.github.io/App-tuner-ECU-TL/ cho cả hai xe. Bấm Kết nối Bluetooth, tuner thấy ECU nào thì tự mở trang của xe đó. Thêm `?xe=exciter` hoặc `?xe=vario` để mở sẵn một trang.
+- Giao diện điện thoại PB20 dùng cho cả hai xe. Ô "Bù xăng tăng tốc" gọn lại, bảng map cao thêm. Nút Xe nằm dưới tên ECU TL. Cập nhật firmware, Cài đặt nâng cao (Vario) nằm trong Menu.
+- iPhone: mở bằng Bluefy. Mở nhầm bằng Safari hoặc trong Zalo thì trang tự chỉ cách mở đúng.
+- Android: mở bằng Chrome, cài ra màn hình chính được. Đã mở một lần thì mất mạng vẫn mở được; có mạng thì luôn lấy bản mới nhất.
+- Mọi thứ nằm trong index.html, không còn mobile.css và mobile.js riêng. Bản PB20 cũ giữ ở thư mục `pb20/`.
+- QA: Chrome cảm ứng 360×600, 390×760, 800×360, 820×1100 và WebKit 2.52.6, nối với chương trình ECU thật của cả hai xe chạy giả lập: kết nối, đọc, sửa, lưu, đổi xe, cập nhật firmware Exciter. Chưa thử trên iPhone/Bluefy, điện thoại Android và ECU thật.
