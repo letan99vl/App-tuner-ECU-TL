@@ -145,3 +145,10 @@ Mọi bản phát hành dùng duy nhất https://letan99vl.github.io/App-tuner-E
 - Dưới map chỉ còn một nút mũi tên: bấm là lùi một bước của đúng map đang xem, không hiện bảng hay câu báo. Bấm + hoặc − liên tiếp tính là một bước. Nhớ 40 bước cho mỗi map trên điện thoại, còn dùng được sau khi đổi map, đọc lại hoặc kết nối lại. Ô đã bị nơi khác sửa thì không đụng tới.
 - Sửa lỗi: trước đây sửa map xăng rồi sang map lửa bấm lùi thì lùi bên map xăng.
 - Tìm Bluetooth theo cả mã dịch vụ ECU TL, để thấy app PC giả lập ECU (Windows phát tên của máy tính).
+
+## PB25 — Nút Lưu, tô vùng theo ga, nút chỉnh số nằm bên phải
+- Điện thoại: cụm − số + nằm bên phải để bấm bằng một tay, nút bước chỉnh và nút ba chấm qua bên trái.
+- Điện thoại: nút Lưu kế nút Ô chạy. Sửa map chỉ nằm trên điện thoại, bấm Lưu mới gửi xuống ECU, ghi luôn cả 4 map nếu có sửa. Nút hiện số ô chưa lưu. Rớt Bluetooth hay lỡ đóng trang thì số chưa lưu vẫn giữ, nối lại và đọc trang đó là hiện lại. Bấm Ngắt kết nối khi còn số chưa lưu thì app hỏi.
+- Phần cài đặt (giới hạn tua, nút bật tắt, garanti, cảm biến) vẫn gửi ngay như trước. Bản máy tính vẫn sửa là tự gửi.
+- Tô vùng theo ga, cả hai xe, cả điện thoại (nút ba chấm) và máy tính (trên thanh công cụ), ở các trang TPS × RPM. Ga sốc: 1.000 đến 3.000 vòng từ 2 % ga trở lên, 3.500 đến 6.000 vòng khi ga lớn hơn mức chạy đều. Ga chạy đều: từ 3.500 vòng, 2 % đến 14 / 20 / 30 / 40 / 50 % (3.500 / 4.000 / 6.000 / 7.000 / 8.000 vòng). Ga cuối: trên 6.000 vòng, ga lớn hơn mức chạy đều. Hàng 0 % và cột 500 vòng không thuộc vùng nào.
+- QA: Chrome cảm ứng 360×640, 390×780, xoay ngang 600×360 đến 932×430, màn máy tính 1280 đến 1920, WebKit 2.52.6, nối với chương trình ECU thật của hai xe chạy giả lập. Chưa thử trên ECU thật.

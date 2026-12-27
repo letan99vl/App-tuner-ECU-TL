@@ -897,7 +897,7 @@ html.tlp #pAsk button{flex:1;min-height:50px;font-weight:750;background:#214b70}
 #pEdit .info{display:flex;align-items:center;gap:6px;margin-bottom:7px}#pEdit .info p{flex:1;min-width:0;margin:0 4px;font-size:14px;line-height:1.25;color:var(--pmut);overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}#pEdit .info p b{color:var(--pink);font-weight:700}
 html.tlp #pEdit .info button{padding:0 11px;display:flex;align-items:center;gap:6px;font-size:14px;min-height:42px}#pEdit .info svg.pi{width:20px;height:20px}
 html.tlp #pEdit .info button[aria-pressed="true"]{background:#fff;color:#10151d}
-#pEdit .nums{display:grid;grid-template-columns:1fr 1.5fr 1fr auto auto;gap:7px}
+#pEdit .nums{display:grid;grid-template-columns:auto auto 1fr 1.5fr 1fr;gap:7px}
 html.tlp #pEdit .nums button{min-height:52px}
 html.tlp #pEdit .nums .adj{font-size:29px;font-weight:600;background:#2a3a4e;line-height:1;padding:0}html.tlp #pEdit .nums .adj.up{background:#a5273a}
 html.tlp #pEdit #pVal{background:#070a0f;box-shadow:inset 0 0 0 1px #46566b;font-size:21px;font-weight:700;padding:0 6px;white-space:nowrap}#pVal small{font-size:13px;color:var(--pmut);font-weight:500;margin-left:4px}
@@ -988,6 +988,8 @@ html.tlp :is(.settings-container,.at-settings,.modal,dialog,#gridWrap){cursor:po
 html.tlp dialog[data-tl]{position:fixed;inset:0;margin:0;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;border:0!important;border-radius:0!important;z-index:800;box-sizing:border-box;overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 html.tlp #pState #pLimit{padding:0 10px;line-height:1.15;font-size:15px;font-weight:700}html.tlp #pLimit small{display:block;font-size:11px;font-weight:500;color:var(--pmut)}#pLimit b{font-weight:700}
 html.tlp #pState #pTurn{padding:0 8px;min-width:42px}
+html.tlp #pEdit #pSave{flex-direction:column;justify-content:center;gap:0;min-width:58px;line-height:1.15}#pSave b{font-weight:700}#pSave small{font-size:11px;font-weight:600}#pSave small[hidden]{display:none}
+html.tlp #pEdit #pSave.on{background:#1f8a63;color:#fff}
 html.tlp #pEdit #pUndo{background:#2a3a4e;min-width:58px;justify-content:center}
 #pKeys .what{flex:1;min-width:0;margin:0 4px}#pKeys .top .what p{margin:0;font-size:15px;line-height:1.25;color:var(--pink);font-weight:600;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}#pKeys .hint{display:block;font-size:13px;color:var(--pmut);line-height:1.3}#pKeys .hint:empty{display:none}#pKeys .hint[data-bad]{color:#ff9aa6;font-weight:700}
 #pKeys output{display:flex;align-items:baseline}#pKeys output span{padding:1px 6px;border-radius:6px}#pKeys output.old{color:#fff}#pKeys output.old span{background:#2d6fc4}
@@ -1029,7 +1031,7 @@ html.tlp .settings-container table.group-table:not(.tl-flip) :is(td,th){min-widt
  #pPageRow{order:1;border:0;padding:2px 5px;gap:4px;flex:none}html.tlp #pPageRow #pPage{font-size:14px;padding:0 2px;gap:3px}#pMaps em{display:none}html.tlp #pMaps button{min-width:28px;min-height:30px}
  html.tlp #pHead:has(#pLive[hidden]) #pPageRow{flex:1}
  html.tlp #pBar button{min-height:36px}
- #pEdit{display:flex;gap:6px;align-items:center}#pEdit .info{flex:1;margin:0;min-width:0;gap:5px}#pEdit .info p{font-size:12px;line-height:1.2}#pEdit .nums{flex:none;grid-template-columns:54px 92px 54px auto auto;gap:5px}html.tlp #pEdit .nums button,html.tlp #pEdit .info button{min-height:36px}html.tlp #pEdit #pHere span{display:none}html.tlp #pEdit .info button{padding:0 9px;font-size:13px}
+ #pEdit{display:flex;gap:6px;align-items:center}#pEdit .info{flex:1;margin:0;min-width:0;gap:5px}#pEdit .info p{font-size:12px;line-height:1.2}#pEdit .nums{flex:none;grid-template-columns:auto auto 54px 92px 54px;gap:5px}html.tlp #pEdit .nums button,html.tlp #pEdit .info button{min-height:36px}html.tlp #pEdit #pHere span{display:none}html.tlp #pEdit .info button{padding:0 9px;font-size:13px}
  html.tlp #pEdit .nums .adj{font-size:24px}html.tlp #pEdit #pVal{font-size:17px}html.tlp #pEdit #pStep{font-size:12px;line-height:1.1}#pStep small{font-size:10px}
  html.tlp #pAt{display:flex}#pAt .tabs{flex:1.2}html.tlp #pAt #pAtMsg{flex:1;padding:1px 10px}#pAtMsg small{-webkit-line-clamp:1;font-size:11px}#pAtMsg b{font-size:12px;line-height:1.15}html.tlp #pAt button{min-height:30px;font-size:13px}html.tlp #pAt .tabs button{border-bottom-width:2px}
  #pTune{display:flex;gap:10px}#pTune .info{flex:1;margin:0;min-height:0}#pTune .info p{font-size:12px;line-height:1.25}#pTune .info p b{font-size:13px}#pTune .go{flex:1.3}html.tlp #pTune .go button,html.tlp #pTune .go #pGo{min-height:36px;font-size:14px}
@@ -1064,6 +1066,16 @@ html.tlp .settings-container table.group-table:not(.tl-flip) :is(td,th){min-widt
 .brand-copy b .tl-app-pb{display:inline-block;vertical-align:middle;font-size:10px;line-height:1.2;letter-spacing:0;font-weight:800;padding:2px 5px;border:1px solid #526071;border-radius:4px;color:#dfe7f0}
 html.tlp #fwDialog{width:calc(100vw - 20px);max-width:none}
 html.tlp #pState .txt span{font-size:15px}
+/* PB25: zones by throttle, in the toolbar of the desktop face */
+.tl-zones{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}.tl-zones[hidden]{display:none}.tl-zones>span{font-size:11px;color:#98a2b2;margin-right:2px}
+.tl-zones button{height:26px;padding:0 9px;border-radius:5px;border:1px solid #3a5f86;background:#1b2c40;color:#d9e8f8;font-size:11px;font-weight:700;cursor:pointer}
+.tl-zones button:hover{background:#27405c}.tl-zones button[aria-pressed="true"]{background:#d9e8f8;border-color:#d9e8f8;color:#10243a}.tl-zones button:disabled{opacity:.45;cursor:default}
+#gridWrap.tl-zoned td[data-r]:not(.selected){opacity:.38}
+#gridWrap.tl-zoned .map-table td.selected:not(.anchor){box-shadow:none!important}
+html.tlp #gridWrap.tl-zoned .map-table td.anchor{box-shadow:inset 0 0 0 2px var(--pred)}
+html.tlp .live-map-marker{z-index:5} /* passes under the headings, not over them */
+@media(max-width:1500px){.tl-zones>span{display:none}.tl-zones button{padding:0 7px}}
+@media(max-width:1330px){html:not(.tlp) .map-toolbar .grid-tools:has(.tl-zones:not([hidden])){flex-wrap:wrap}}
 </style>
 <script>/* One question of the app, above everything else that may be open. */
 function TLASK(text){return new Promise(done=>{
@@ -1131,7 +1143,7 @@ function TLASK(text){return new Promise(done=>{
     <header class="topbar">
       <div class="brand" aria-label="ECU TL">
         <div class="brand-icon"><svg viewBox="0 0 170 135"><use href="#logo-rabbit"/></svg></div>
-        <div class="brand-copy"><b>ECU <span>TL</span> <span id="tlAppPB" class="tl-app-pb" title="Phiên bản ứng dụng">PB24</span></b><small>TUNER STUDIO</small></div>
+        <div class="brand-copy"><b>ECU <span>TL</span> <span id="tlAppPB" class="tl-app-pb" title="Phiên bản ứng dụng">PB25</span></b><small>TUNER STUDIO</small></div>
         <span class="brand-separator"></span>
         <span class="build-tag">V365 · <b>TUNER CHUNG</b></span>
         <span class="build-tag" role="note" title="Ngõ ra được cấu hình như V365 gốc; chưa kiểm chứng trên phần cứng. Chỉ thử trên tải giả cách ly.">OUTPUT · CHƯA KIỂM CHỨNG PHẦN CỨNG</span>
@@ -1252,6 +1264,7 @@ function TLASK(text){return new Promise(done=>{
             <label for="fillValue">Điền vùng</label><input type="text" id="fillValue" class="step-input fill-input" inputmode="decimal" placeholder="Giá trị" aria-label="Nhập số cho tất cả ô đang chọn">
             <button type="button" id="fillRangeBtn" title="Điền vùng chọn, áp dụng RAM LIVE và tự lưu FRAM nền" class="fill-range-btn">Áp dụng</button>
             <button type="button" id="interpolateBtn" title="I: Nội suy hàng/cột theo hai đầu, vùng chữ nhật theo bốn góc (trục RPM/TPS thực)" class="fill-range-btn">I · Nội suy</button>
+            <span id="zoneTools" class="tl-zones" role="group" aria-label="Tô vùng theo ga"><span>Tô vùng</span><button type="button" data-zone="soc" aria-pressed="false" title="Từ 1.000 đến 3.000 vòng hễ mở ga, tới 6.000 vòng khi ga mở lớn hơn mức chạy đều">Ga sốc</button><button type="button" data-zone="deu" aria-pressed="false" title="Từ 3.500 vòng: ga từ 2 % tới 14 %, tua càng cao thì tới 50 %">Ga chạy đều</button><button type="button" data-zone="cuoi" aria-pressed="false" title="Trên 6.000 vòng, ga mở lớn hơn mức chạy đều">Ga cuối</button></span>
             <span class="toolbar-divider"></span>
             <label for="stepSize">Bước chỉnh</label><input type="number" id="stepSize" value="1" title="Phần trăm thay đổi trên giá trị riêng từng ô" min="0.01" max="100" step="0.01" class="step-input">
             <button type="button" id="decreaseBtn" title="F2: giảm toàn vùng chọn theo bước chỉnh" class="adjust-btn minus">−</button>
@@ -3380,7 +3393,7 @@ function renderPreset(){
    btn.addEventListener('click',async()=>{
      if(state.profile===i)return;
      if(pb9ManualEditBlocked())return;
-     if(compSwitchBusy||nvBulkOperation||nvFlushRunning||pendingNvEdits.length||benchUSB.busy){
+     if(compSwitchBusy||nvBulkOperation||nvFlushRunning||pendingNvEdits.some(d=>!liveHold(d.i))||benchUSB.busy){
        toast('Còn thao tác FRAM đang thực hiện. Chưa đổi bộ map.');return;
      }
      // Always distinguish the ECU-selected profile from a local HTML tab.
@@ -3510,6 +3523,7 @@ function render(){
  $('gridTools').style.display=tab.type==='grid'&&tab.id!=='ignTime'?'':'none';
  $('gridTools').style.visibility=tab.type==='grid'&&tab.id!=='ignTime'?'visible':'hidden';
  $('gridTools').querySelectorAll('button,input,select').forEach(ctrl=>ctrl.disabled=!loaded);
+ $('zoneTools').hidden=!zoneTab();
  $('interpolateBtn').hidden=tab.id!=='injVe';
  $('interpolateBtn').disabled=!loaded||tab.id!=='injVe';
  const el=$('tabContent');el.replaceChildren();
@@ -3565,23 +3579,44 @@ function renderGrid(el,tab){
  else {clearCursorOverlap(wrap,pointer);}
 }
 function tdAt(r,c){const tab=activeTab();if(tab.type!=='grid')return null;r=clamp(r,0,tab.rows.length-1);c=clamp(c,0,tab.cols.length-1);return document.querySelector(`#gridWrap td[data-r="${r}"][data-c="${c}"]`);}
-function getSelectedRange(){const s=state.selection;return {minR:Math.min(s.r,s.r2),maxR:Math.max(s.r,s.r2),minC:Math.min(s.c,s.c2),maxC:Math.max(s.c,s.c2)};}
+// PB25: throttle zones of the TPS x RPM maps, divided the way the owner rides, the same for both bikes.
+// The 0 % row (idle, closed throttle) and the 500 RPM column (cranking) belong to no zone.
+const ZONES={soc:'Ga sốc',deu:'Ga chạy đều',cuoi:'Ga cuối'},ZONE_EVEN=[[3500,14],[4000,20],[6000,30],[7000,40],[8000,50]],ZONE_AT={soc:[5,5],deu:[10,9],cuoi:[2,15]};
+function zoneOf(rpm,tps){
+ if(rpm<1000||tps<2)return '';if(rpm<=3000)return 'soc';
+ let even=0;for(const [n,t] of ZONE_EVEN)if(rpm>=n)even=t;
+ return tps<=even?'deu':rpm<=6000?'soc':'cuoi';
+}
+function zoneTab(){const t=activeTab();return t.type==='grid'&&t.rows===TPS&&t.cols===RPM;}
+// A zone is no rectangle: the selection carries the cells that belong to it. Any new selection drops it.
+function selHas(r,c){const m=state.selection.mask;return !m||m.has(r*100+c);}
+function selectZone(k){
+ if(!zoneTab()||state.editing)return false;
+ if(!hasReadTab()){toast('Hãy Đọc hiện tại trước.');return false;}
+ const mask=new Set(),box={minR:99,maxR:0,minC:99,maxC:0},[r,c]=ZONE_AT[k];
+ TPS.forEach((t,y)=>RPM.forEach((n,x)=>{if(zoneOf(n,t)!==k)return;mask.add(y*100+x);box.minR=Math.min(box.minR,y);box.maxR=Math.max(box.maxR,y);box.minC=Math.min(box.minC,x);box.maxC=Math.max(box.maxC,x);}));
+ state.selection={r,c,r2:r,c2:c,zone:k,mask,box};paintSelection();updateStatus();return true;
+}
+function getSelectedRange(){const s=state.selection;if(s.mask)return {...s.box};return {minR:Math.min(s.r,s.r2),maxR:Math.max(s.r,s.r2),minC:Math.min(s.c,s.c2),maxC:Math.max(s.c,s.c2)};}
 function setSelection(r,c,extend=false){
  if(activeTab().type!=='grid'||state.editing)return;
  const tab=activeTab();r=clamp(r,0,tab.rows.length-1);c=clamp(c,0,tab.cols.length-1);
- if(extend){state.selection.r2=r;state.selection.c2=c;}else state.selection={r,c,r2:r,c2:c};
+ if(extend&&state.selection.mask)state.selection={r:state.selection.r2,c:state.selection.c2,r2:r,c2:c};
+ else if(extend){state.selection.r2=r;state.selection.c2=c;}else state.selection={r,c,r2:r,c2:c};
  paintSelection();updateStatus();
 }
 function paintSelection(){const wrap=$('gridWrap');if(!wrap)return;const {minR,maxR,minC,maxC}=getSelectedRange();wrap.querySelectorAll('td.selected,td.anchor').forEach(td=>td.classList.remove('selected','anchor'));
- for(let r=minR;r<=maxR;r++)for(let c=minC;c<=maxC;c++){const td=tdAt(r,c);if(td)td.classList.add('selected');}
+ for(let r=minR;r<=maxR;r++)for(let c=minC;c<=maxC;c++){const td=selHas(r,c)&&tdAt(r,c);if(td)td.classList.add('selected');}
+ wrap.classList.toggle('tl-zoned',!!state.selection.mask);
  const td=tdAt(state.selection.r2,state.selection.c2);if(td)td.classList.add('anchor');}
 function updateStatus(){
  if(state.active==='ignTime'){$('cellStatus').textContent='Thời gian ngậm bobin: CỐ ĐỊNH theo RPM (chỉ xem, không chỉnh)';return;}
  if(!hasReadTab()){ $('cellStatus').textContent=`BỘ ${state.profile+1} · ${activeTab().label}: CHƯA ĐỌC ECU`;return; }
  if(activeTab().type!=='grid'){$('cellStatus').textContent=`Bộ map ${state.profile+1} • Thay đổi được lưu trong trình duyệt`;return;}
- const {minR,maxR,minC,maxC}=getSelectedRange();const map=currentMap(),row=activeTab().rows;const count=(maxR-minR+1)*(maxC-minC+1);
+ const {minR,maxR,minC,maxC}=getSelectedRange();const map=currentMap(),row=activeTab().rows;const count=selectedCellCount(),zone=state.selection.zone;
+ for(const b of $('zoneTools').querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset.zone===zone));
  const first=map[minR]?.[minC]??0;
- $('cellStatus').textContent=count>1?`Đã chọn ${count} ô · ${activeTab().unit} · bộ map ${state.profile+1}`:`${axesLabel(row[minR])} × ${activeTab().cols[minC]} RPM · ${fmtGrid(first,activeTab())} ${activeTab().unit}`;
+ $('cellStatus').textContent=count>1?`${zone?'Vùng '+ZONES[zone].toLowerCase()+':':'Đã chọn'} ${count} ô · ${activeTab().unit} · bộ map ${state.profile+1}`:`${axesLabel(row[minR])} × ${activeTab().cols[minC]} RPM · ${fmtGrid(first,activeTab())} ${activeTab().unit}`;
 }
 function selectAndFocus(r,c,extend=false){setSelection(r,c,extend);tdAt(r,c)?.focus({preventScroll:true});}
 // Editor preserves the rectangle selected with mouse drag or Shift+arrows.
@@ -3590,7 +3625,7 @@ function storagePrecision(tab=activeTab()){
  return {injVe:2,injDegree:0,ignDegree:1,ignTime:3,afr:2,ectInj:0,ectIgn:1,mapInj:0}[tab.id]??tab.precision;
 }
 function selectedCellCount(range=getSelectedRange()){
- return (range.maxR-range.minR+1)*(range.maxC-range.minC+1);
+ return state.selection.mask?state.selection.mask.size:(range.maxR-range.minR+1)*(range.maxC-range.minC+1);
 }
 function renderGridPreservingView(focusAnchor=false){
  const wrap=$('gridWrap');
@@ -3614,7 +3649,7 @@ function applySelectedValue(raw){
  }
  const before=deepClone(currentMap()),after=deepClone(before),range=getSelectedRange();
  const next=round(value,storagePrecision());
- for(let r=range.minR;r<=range.maxR;r++)for(let c=range.minC;c<=range.maxC;c++)after[r][c]=next;
+ for(let r=range.minR;r<=range.maxR;r++)for(let c=range.minC;c<=range.maxC;c++)if(selHas(r,c))after[r][c]=next;
  if(!recordMapChange(before,after))return false;
  const count=selectedCellCount(range);
  clearEditPreview();
@@ -3636,7 +3671,7 @@ function previewSelectedValue(raw,anchorTd){
  const count=selectedCellCount(range);
  if(count<=1)return;
  state.editPreview={text};
- for(let r=range.minR;r<=range.maxR;r++)for(let c=range.minC;c<=range.maxC;c++){
+ for(let r=range.minR;r<=range.maxR;r++)for(let c=range.minC;c<=range.maxC;c++)if(selHas(r,c)){
    const cell=tdAt(r,c);
    if(!cell||cell===anchorTd)continue;
    cell.textContent=text;
@@ -3724,12 +3759,13 @@ function bindGrid(wrap){
 }
 document.addEventListener('pointerup',()=>{state.dragging=false;});
 function getSelectedTSV(){const {minR,maxR,minC,maxC}=getSelectedRange();const map=currentMap();return Array.from({length:maxR-minR+1},(_,ri)=>Array.from({length:maxC-minC+1},(_,ci)=>map[minR+ri][minC+ci]).join('\t')).join('\n');}
-async function copySelection(){const content=getSelectedTSV();try{await navigator.clipboard.writeText(content);toast('Đã sao chép vùng chọn.');}catch(e){const a=document.createElement('textarea');a.value=content;a.style.position='fixed';a.style.opacity='0';document.body.append(a);a.select();document.execCommand('copy');a.remove();toast('Đã sao chép vùng chọn.');}}
+async function copySelection(){if(state.selection.mask){toast('Vùng ga không sao chép được. Chọn 2 ô góc rồi sao chép.');return;}const content=getSelectedTSV();try{await navigator.clipboard.writeText(content);toast('Đã sao chép vùng chọn.');}catch(e){const a=document.createElement('textarea');a.value=content;a.style.position='fixed';a.style.opacity='0';document.body.append(a);a.select();document.execCommand('copy');a.remove();toast('Đã sao chép vùng chọn.');}}
 function pasteCells(text){
  const lines=text.trim().split(/\r?\n/).map(line=>line.split(/\t/));
  const range=getSelectedRange();
  // A single copied number fills the selected rectangle, just like typing.
  if(lines.length===1&&lines[0].length===1){applySelectedValue(lines[0][0]);return;}
+ if(state.selection.mask){toast('Chọn một ô làm góc trên bên trái rồi mới dán.');return;}
  const before=deepClone(currentMap()),after=deepClone(before);let changes=0;
  const places=lines.map((line,i)=>line.map((s,j)=>({r:range.minR+i,c:range.minC+j,s:s.trim().replace(',','.')}))).flat();
  for(const {r,c,s} of places){
@@ -3749,7 +3785,7 @@ function pasteCells(text){
 }
 function setSelectionValue(value){
  const before=deepClone(currentMap()),after=deepClone(before),range=getSelectedRange();
- for(let r=range.minR;r<=range.maxR;r++)for(let c=range.minC;c<=range.maxC;c++)after[r][c]=value;
+ for(let r=range.minR;r<=range.maxR;r++)for(let c=range.minC;c<=range.maxC;c++)if(selHas(r,c))after[r][c]=value;
  if(recordMapChange(before,after))renderGridPreservingView(true);
 }
 function pb9ManualEditBlocked(notify=true){
@@ -3818,6 +3854,7 @@ function interpolateFuelRange(before,range,rows,cols,precision=2){
 }
 function interpolateFuelSelection(){
  if(state.active!=='injVe'||state.editing)return false;
+ if(state.selection.mask){toast('Nội suy cần vùng chữ nhật. Chọn 2 ô góc rồi bấm lại.');return false;}
  if(!hasReadTab()){toast('Hãy Đọc hiện tại trước khi nội suy.');return false;}
  if(nvBulkOperation||nvFlushRunning||enterRamWorkerActive){toast('Đang áp dụng/đối chiếu ECU, chưa thể nội suy.');return false;}
  const range=getSelectedRange(),tab=activeTab();
@@ -3852,7 +3889,7 @@ function adjustCells(sign){
  const relative=$('stepUnit').value==='percent';
  const before=deepClone(currentMap()),after=deepClone(before),range=getSelectedRange();
  const precision=storagePrecision();
- for(let r=range.minR;r<=range.maxR;r++)for(let c=range.minC;c<=range.maxC;c++){
+ for(let r=range.minR;r<=range.maxR;r++)for(let c=range.minC;c<=range.maxC;c++)if(selHas(r,c)){
    const old=before[r][c];
    const next=relative?old*(1+sign*amount/100):old+sign*amount;
    // For EOI integer commands, round each result to the nearest degree.
@@ -4608,7 +4645,7 @@ async function sensorCalApply(key,actual){
    p=await benchUSB.activeProfile();if(!Number.isInteger(p)||p<0||p>3)throw Error('Không xác định được bộ map đang hoạt động.');
    // V332: a calibration curve is one atomic stopped-only profile commit.
    // Never persist half of an 11-point curve through multiple live batches.
-   if(nvKnownChanges(p).length||explicitImportedProfiles.has(p))throw Error('Bộ map có bản nháp chưa gửi. Sao lưu/xử lý bản nháp trước khi hiệu chuẩn.');
+   if(nvKnownChanges(p).length||explicitImportedProfiles.has(p))throw Error('Map còn số vừa sửa chưa lưu vào ECU. Bấm Lưu trước.');
    base=await benchUSB.readProfile(p,state.profiles[p],ecuShadows.get(p));alive();
    const mv=await sensorCalSample(key),curve=sensorCalCurve(key,actual,mv);
    if(await sensorCalStopped()!==edge||await benchUSB.activeProfile()!==p)throw Error('CKP hoặc bộ map thay đổi.');
@@ -5428,13 +5465,14 @@ function liveSendOrder(list){
  const rank=d=>LIVE_MARK.includes(d.i)?2:LIVE_SWITCH.includes(d.i)?(d.value?1:-1):0;
  return [...list].sort((a,b)=>rank(a)-rank(b)||a.i-b.i).map(d=>d.i);
 }
+let liveHold=()=>false;
 function scheduleLiveSend(p,ms=350){
  clearTimeout(liveSendTimers.get(p));
  liveSendTimers.set(p,setTimeout(()=>{
    liveSendTimers.delete(p);
    if(!benchUSB.connected||explicitImportedProfiles.has(p)||liveSendRefused[p]===nvDraftRevision[p])return;
    if(nvBulkOperation||nvFlushRunning||enterRamWorkerActive){scheduleLiveSend(p,300);return;}
-   const list=nvKnownChanges(p);if(list.length)queueEnterRamApply(p,liveSendOrder(list));
+   const list=nvKnownChanges(p).filter(d=>!liveHold(d.i));if(list.length)queueEnterRamApply(p,liveSendOrder(list));
  },ms));
 }
 // Say "stored" only after the ECU has reported it. If its own saving does not start, ask for it.
@@ -8263,7 +8301,7 @@ async function readCurrentPage(){
  if(!benchUSB.connected){showProtocolInfo();return;}
  const p=state.profile,tab=state.active,wireSection=tab==='accel'?'idle':tab;
  const unsent=nvKnownChanges(p).filter(d=>nvIndexInTab(tab,d.i)||nvIndexInTab('revLimit',d.i)).length;
- if(unsent&&!await appConfirm(`Trang này còn ${unsent} ô sửa trên Chrome chưa áp dụng RAM. Đọc lại sẽ BỎ các bản nháp đó và lấy dữ liệu thực từ ECU. Tiếp tục?`))return;
+ if(unsent&&!await appConfirm(`Trang này còn ${unsent} ô chưa lưu vào ECU. Đọc lại sẽ bỏ các ô đó và lấy số trong ECU. Tiếp tục?`))return;
  try{
    nvBulkOperation=true;setUSBState();
    const readEpoch=benchUSB._epoch,readStop=benchUSB._stopSeq;
@@ -9050,6 +9088,7 @@ function setup(){
  $('undoBtn').addEventListener('click',undo);$('redoBtn').addEventListener('click',redo);
  $('increaseBtn').addEventListener('click',()=>adjustCells(1));$('decreaseBtn').addEventListener('click',()=>adjustCells(-1));
  $('interpolateBtn').addEventListener('click',interpolateFuelSelection);
+ $('zoneTools').addEventListener('click',e=>{const k=e.target.closest('button')?.dataset.zone;if(k&&selectZone(k))tdAt(state.selection.r2,state.selection.c2)?.focus({preventScroll:true});});
  $('fillRangeBtn').addEventListener('click',()=>applySelectedValueAndEnterRam($('fillValue').value));
  $('fillValue').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();applySelectedValueAndEnterRam(e.currentTarget.value);}});
  // Per-map limit is saved with local data and JSON. Do NOT claim V054 ECU applied it.
@@ -9400,7 +9439,7 @@ function stepPreview(){const up=Number(el('at333up').value),down=Number(el('at33
 for(const key of ['up','down'])el('at333'+key).addEventListener('input',stepPreview);stepPreview();
 function readMap(p){
  if(!hasReadTab('injVe',p)||!hasReadTab('afr',p))throw Error('Bấm Đọc 2 map để đọc Thời gian phun và AFR mục tiêu.');
- if(nvKnownChanges(p).length)throw Error('Còn bản nháp chưa ghi; xử lý hoặc đọc lại map trước.');
+ if(nvKnownChanges(p).length)throw Error('Còn số vừa sửa chưa lưu vào ECU. Bấm Lưu rồi chạy lại.');
  const flat=ECUTLProto.flattenProfile(state.profiles[p]);for(const [lo,hi] of [[0,420],[1290,1710]])for(let i=lo;i<hi;i++)if(nvOldValue(p,i)!==flat[i])throw Error('Map chưa đối chiếu RAM đầy đủ.');
  return {fuel:Array.from(flat.slice(0,420)),target:Array.from(flat.slice(1290,1710),v=>v/100)};
 }
@@ -9530,7 +9569,7 @@ function clearCell(s,id){s.observed[id]=null;s.buckets[id]=A.bucket();s.candidat
 function resetEvidence(s){s.cellExit=null;resetWindow(s);s.observed=Array(420).fill(null);s.rawLive=null;s.buckets=Array.from({length:420},A.bucket);s.candidates.clear();s.reached.fill(0);s.pending.clear();s.gen.fill(0);s.settleUntil.fill(0);}
 
 function newSession(c,p,m,seq){return {c,p,epoch:benchUSB._epoch,stopSeq:benchUSB._stopSeq,seq,unsaved:[],nvPoll:0,nvLast:null,ramSteps:0,original:m.fuel.slice(),baseline:Object.freeze(m.fuel.slice()),fuel:m.fuel.slice(),real:false,savedCells:new Set(),savedSteps:0,blocked:new Set(),target:m.target,records:Array(420).fill(null),observed:Array(420).fill(null),rawLive:null,diag:null,verified:new Set(),responseOK:new Set(),locks:new Map(),attempts:Array(420).fill(0),reached:Array(420).fill(0),history:A.history(),buckets:Array.from({length:420},A.bucket),candidates:new Map(),gen:Array(420).fill(0),settleUntil:Array(420).fill(0),livePrev:null,pending:new Map(),cellExit:null,token:0,rev:0,keep:0,running:true,writes:0,saved:false};}
-async function readBoth(){if(busy||session?.token||session?.running)return;busy=true;paint();try{if(!linkReady(true))throw Error('Kết nối ECU hoặc chờ thao tác khác kết thúc.');const p=state.profile;if(nvKnownChanges(p).length&&!await appConfirm('Đọc lại sẽ bỏ bản nháp AFR / xăng. Tiếp tục?'))return;nvBulkOperation=true;setUSBState();const epoch=benchUSB._epoch;for(const tab of ['afr','injVe']){const result=await benchUSB.readTab(p,tab,state.profiles[p]);if(benchUSB._epoch!==epoch||state.profile!==p)throw Error('Đổi phiên kết nối / profile.');state.profiles[p].maps[tab]=result.received.maps[tab];for(const row of result.rows)for(let i=row.start;i<row.start+row.count;i++){ecuSparseShadows.set(p+':'+i,result.rawCells[i]);if(ecuShadows.has(p))ecuShadows.get(p)[i]=result.rawCells[i];}nvReadTabComplete(p,tab);markTabsRead(p,[tab]);}session=null;uncertainUntil=0;state.history=[];state.redo=[];render();say('Đã đọc hai map thật. Mở Cài đặt để hiệu chuẩn rồi Thu thập.');}catch(e){say('ĐỌC CHƯA XÁC NHẬN: '+e.message);}finally{nvBulkOperation=false;busy=false;setUSBState();paint();}}
+async function readBoth(){if(busy||session?.token||session?.running)return;busy=true;paint();try{if(!linkReady(true))throw Error('Kết nối ECU hoặc chờ thao tác khác kết thúc.');const p=state.profile;if(nvKnownChanges(p).length&&!await appConfirm('Còn số vừa sửa chưa lưu vào ECU. Đọc lại sẽ bỏ các số đó. Tiếp tục?'))return;nvBulkOperation=true;setUSBState();const epoch=benchUSB._epoch;for(const tab of ['afr','injVe']){const result=await benchUSB.readTab(p,tab,state.profiles[p]);if(benchUSB._epoch!==epoch||state.profile!==p)throw Error('Đổi phiên kết nối / profile.');state.profiles[p].maps[tab]=result.received.maps[tab];for(const row of result.rows)for(let i=row.start;i<row.start+row.count;i++){ecuSparseShadows.set(p+':'+i,result.rawCells[i]);if(ecuShadows.has(p))ecuShadows.get(p)[i]=result.rawCells[i];}nvReadTabComplete(p,tab);markTabsRead(p,[tab]);}session=null;uncertainUntil=0;state.history=[];state.redo=[];render();say('Đã đọc hai map thật. Mở Cài đặt để hiệu chuẩn rồi Thu thập.');}catch(e){say('ĐỌC CHƯA XÁC NHẬN: '+e.message);}finally{nvBulkOperation=false;busy=false;setUSBState();paint();}}
 function validSession(s){return benchUSB.connected&&benchUSB._epoch===s.epoch&&benchUSB._stopSeq===s.stopSeq&&state.profile===s.p;}
 async function start(){if(busy||session?.running)return;busy=true;paint();try{if(!linkReady(true))throw Error('ECU chưa kết nối / đang bận.');require334();const c=cfg(),p=state.profile,m=readMap(p),v=A.parse(await benchUSB.request('ATSTAT'));if(v.p!==p)throw Error('Chỉ thu thập profile đang chạy.');const q=(await benchUSB.request('ATSTATE')).match(/^ATSTATE (\d+) (\d+) (\d+)$/);if(!q||+q[3]!==v.seq)throw Error('Phiên RAM thay đổi; đọc lại.');if(session?.token&&(+q[1]!==session.token||+q[2]!==session.rev))throw Error('RAM thử đã hết hạn; hủy và đọc lại.');if(!session?.token&&+q[1])throw Error('ECU còn RAM thử; chờ hết hạn 10 giây rồi đọc lại.');
  const old=session;if(old?.uncertain)throw Error('Đọc lại 2 map để xác nhận trạng thái ECU trước phiên mới.');if(old&&validSession(old)&&old.seq===v.seq&&old.original.every((x,i)=>x===m.fuel[i])&&old.target.every((x,i)=>x===m.target[i])&&JSON.stringify(old.c)===JSON.stringify(c)){old.running=true;resetWindow(old);session=old;}else {if(old?.token)throw Error('Map hoặc cấu hình đã thay đổi; hủy thử trước.');session=newSession(c,p,m,v.seq);selected=null;}
@@ -10151,8 +10190,9 @@ window.TLFWUI={
 })();
 <\/script>
 <script id="tl-phone">
-/* Phone layout: a second face on the same Tuner. It adds no protocol and no map logic;
- * every action goes through the desktop button or function that already does it. */
+/* Phone layout: a second face on the same Tuner. It adds no protocol; every action goes through the
+ * desktop button or function that already does it. One thing differs (PB25): an edited map stays on the
+ * phone until Luu is pressed. */
 (()=>{
 'use strict';
 const G=id=>document.getElementById(id),root=document.documentElement,shell=document.querySelector('.shell');
@@ -10167,8 +10207,8 @@ const head=document.createElement('div');head.id='pHead';head.innerHTML=`
 const bar=document.createElement('div');bar.id='pBar';bar.innerHTML=`
 <div id="pAsk"><p></p><button type="button" id="pAskMain" class="first"></button><button type="button" id="pAskAll">Đọc cả 4 map</button></div>
 <div id="pTune" hidden><div class="info"><p id="pTuneCell"></p><button type="button" id="pUnlock" hidden>Mở khóa ô</button></div><div class="go"><button type="button" id="pGo" class="first"></button><button type="button" id="pGo2"></button></div></div>
-<div id="pEdit" hidden><div class="info"><p id="pCell"></p><button type="button" id="pHere" aria-label="Chọn ô đang chạy">${icon(I.here)}<span>Ô chạy</span></button><button type="button" id="pUndo" aria-label="Quay lại số trước">${icon(I.undo)}</button></div>
-<div class="nums"><button type="button" class="adj" id="pMinus" aria-label="Giảm">−</button><button type="button" id="pVal" aria-label="Nhập số"></button><button type="button" class="adj up" id="pPlus" aria-label="Tăng">+</button><button type="button" id="pStep"></button><button type="button" id="pTools" aria-label="Công cụ map">${icon(I.tool).replace('1.8','3')}</button></div></div>`;
+<div id="pEdit" hidden><div class="info"><p id="pCell"></p><button type="button" id="pHere" aria-label="Chọn ô đang chạy">${icon(I.here)}<span>Ô chạy</span></button><button type="button" id="pSave" disabled><b>Lưu</b><small hidden></small></button><button type="button" id="pUndo" aria-label="Quay lại số trước">${icon(I.undo)}</button></div>
+<div class="nums"><button type="button" id="pTools" aria-label="Công cụ map">${icon(I.tool).replace('1.8','3')}</button><button type="button" id="pStep"></button><button type="button" class="adj" id="pMinus" aria-label="Giảm">−</button><button type="button" id="pVal" aria-label="Nhập số"></button><button type="button" class="adj up" id="pPlus" aria-label="Tăng">+</button></div></div>`;
 const NAV=[['injVe','Xăng',I.fuel],['ignDegree','Lửa',I.spark],['afr','AFR',I.afr],['idle','Garanti',I.idle],['','Trang khác',I.all]];
 const nav=document.createElement('nav');nav.id='pNav';nav.setAttribute('aria-label','Trang chính');nav.innerHTML=NAV.map(([id,t,i])=>`<button type="button" data-page="${id}">${icon(i)}${t}</button>`).join('');
 const keys=document.createElement('div');keys.id='pKeys';keys.hidden=true;keys.innerHTML=`<div class="top"><div class="what"><p></p><small class="hint" role="status"></small></div><output></output><button type="button" data-k="x">Hủy</button></div><div class="pad">
@@ -10251,11 +10291,11 @@ function pagesSheet(){
 function menuSheet(){
  const on=benchUSB.connected,r=(id,t,sub,cls)=>`<button type="button" data-act="${id}" class="${cls||''}" ${on?'':'disabled'}>${t}${sub?`<small>${sub}</small>`:''}</button>`;
  openSheet('Chức năng',`${on?'':`<div class="list">${row('link','Kết nối Bluetooth','','go')}</div>`}
- <h3>Map trong ECU</h3><div class="list">${r('btnReadCurrent','Đọc trang này')}${r('btnRead','Đọc cả 4 map')}${r('btnSaveCurrent','Lưu ngay','Sửa xong đã tự lưu, nút này chỉ để chắc thêm')}</div>
+ <h3>Map trong ECU</h3><div class="list">${r('btnReadCurrent','Đọc trang này')}${r('btnRead','Đọc cả 4 map')}${r('save','Lưu vào ECU',held().length?held().length+' ô chưa lưu':'Không còn ô nào chưa lưu')}</div>
  <h3>File</h3><div class="list">${row('btnImport','Mở file map')}${row('btnSave','Lưu map ra file')}${r('btnWrite','Ghi toàn bộ map vào ECU','Dùng sau khi mở file')}</div>
  <h3>Kiểm tra</h3><div class="list">${row('btnAiAllLog','Xuất log','Một file để gửi khi có lỗi','go')}${row('btnEcuLog','Nhật ký lỗi ECU')}${EXC?row('btnFirmware','Cập nhật firmware','Qua Bluetooth, không cần tháo ECU')+row('btnIoTest','Thử ngõ ra','Kim phun, lửa, bơm'):row('adv','Cài đặt nâng cao','Cập nhật firmware, thử kim, lửa, bơm, van')}${r('btnFramDiag','Kiểm tra bộ nhớ FRAM')}</div>
- <h3>Khác</h3><div class="list">${on?(G('btnEngineStop').hidden?'':row('btnEngineStop','Dừng ngõ ra, tắt máy','Ngắt xăng, lửa, bơm. Muốn nổ lại phải tắt rồi mở khóa','stop'))+row(EXC?'btnBluetooth':'btnConnect','Ngắt kết nối'):(TLSHELL?row('bike','Đổi sang trang '+TLNAME[OTHER],'Đang ở trang '+BIKE+'. Khi kết nối, tuner tự mở đúng xe'):'')+(EXC?'':(TLNAV.serial?row('usb','Kết nối bằng dây USB'):'')+row('btnDemo',demoEnabled?'Tắt số liệu giả lập':'Chạy thử số liệu giả lập'))}${G('btnInstall').hidden?'':row('btnInstall','Cài ra màn hình chính','Mở như một app, mất mạng vẫn mở được')}${row('desk','Dùng giao diện máy tính')}</div><p class="tech">ECU TL, bản PB24, trang ${BIKE}</p>`,
- bindActs({bike:()=>TLSHELL.show(OTHER),link:connect,usb:usbSheet,adv:()=>window.ECUTLAdvanced(),desk:()=>pick(true)}));
+ <h3>Khác</h3><div class="list">${on?(G('btnEngineStop').hidden?'':row('btnEngineStop','Dừng ngõ ra, tắt máy','Ngắt xăng, lửa, bơm. Muốn nổ lại phải tắt rồi mở khóa','stop'))+row(EXC?'btnBluetooth':'btnConnect','Ngắt kết nối'):(TLSHELL?row('bike','Đổi sang trang '+TLNAME[OTHER],'Đang ở trang '+BIKE+'. Khi kết nối, tuner tự mở đúng xe'):'')+(EXC?'':(TLNAV.serial?row('usb','Kết nối bằng dây USB'):'')+row('btnDemo',demoEnabled?'Tắt số liệu giả lập':'Chạy thử số liệu giả lập'))}${G('btnInstall').hidden?'':row('btnInstall','Cài ra màn hình chính','Mở như một app, mất mạng vẫn mở được')}${row('desk','Dùng giao diện máy tính')}</div><p class="tech">ECU TL, bản PB25, trang ${BIKE}</p>`,
+ bindActs({[EXC?'btnBluetooth':'btnConnect']:()=>benchUSB.connected?leave():press(EXC?'btnBluetooth':'btnConnect'),save:()=>{if(held().length)void saveMaps();else void press('btnSaveCurrent');},bike:()=>TLSHELL.show(OTHER),link:connect,usb:usbSheet,adv:()=>window.ECUTLAdvanced(),desk:()=>pick(true)}));
 }
 function usbSheet(){openSheet('Kết nối bằng dây USB',`<div class="list">${row('btnConnect','Cắm vào cổng Type-C của STM32')}${row('btnUartBridge','Cắm qua ESP32')}</div>`,bindActs({}));}
 function connect(){
@@ -10284,8 +10324,10 @@ function toolsSheet(){
  if(state.active==='injVe'){t.push(row('interpolateBtn','Nội suy vùng đang chọn','Làm mượt các ô ở giữa, giữ nguyên các góc'));if(!EXC)t.push(row('stockFuelBtn','Nạp map xăng zin'));}
  if(!EXC&&state.active==='ignDegree')t.push(row('stockIgnBtn','Nạp map lửa zin'));
  if(!EXC&&state.active==='ectInj')t.push(row('zinEctBtn','Nạp bảng bù nhiệt zin'));
- openSheet('Công cụ map',`<div class="list">${t.join('')}${row('all','Chọn cả bảng')}${row('copy','Sao chép ô đang chọn')}${row('paste','Dán vào đây')}${row('follow',follow?'Tắt tự cuộn theo xe':'Bật tự cuộn theo xe','Bảng tự chạy tới ô máy đang dùng')}${row('resetTabBtn','Khôi phục trang này','','stop')}</div>`,
- bindActs({all(){from=false;state.selection={r:0,c:0,r2:activeTab().rows.length-1,c2:activeTab().cols.length-1};paintSelection();updateStatus();},copy(){clip=getSelectedTSV();void copySelection();},
+ const zones=zoneTab()?`<h3>Tô vùng theo ga</h3><div class="list">${row('z:soc','Tô vùng ga sốc','Vặn mạnh, tới 6.000 vòng')}${row('z:deu','Tô vùng ga chạy đều','Chạy đường, từ 3.500 vòng')}${row('z:cuoi','Tô vùng ga cuối','Ga mở lớn, trên 6.000 vòng')}</div><h3>Việc khác</h3>`:'';
+ const zone=k=>()=>{touched=Date.now();from=false;if(selectZone(k))showAnchor();sync();};
+ openSheet('Công cụ map',`${zones}<div class="list">${t.join('')}${row('all','Chọn cả bảng')}${row('copy','Sao chép ô đang chọn')}${row('paste','Dán vào đây')}${row('follow',follow?'Tắt tự cuộn theo xe':'Bật tự cuộn theo xe','Bảng tự chạy tới ô máy đang dùng')}${row('resetTabBtn','Khôi phục trang này','','stop')}</div>`,
+ bindActs({'z:soc':zone('soc'),'z:deu':zone('deu'),'z:cuoi':zone('cuoi'),all(){from=false;state.selection={r:0,c:0,r2:activeTab().rows.length-1,c2:activeTab().cols.length-1};paintSelection();updateStatus();},copy(){if(!state.selection.mask)clip=getSelectedTSV();void copySelection();},
   paste(){if(clip)pasteCells(clip);else toast('Chưa có gì để dán. Chọn ô rồi bấm Sao chép trước.');},follow(){follow=!follow;toast(follow?'Bảng sẽ tự cuộn theo ô đang chạy.':'Đã tắt tự cuộn.');}}));
 }
 
@@ -10433,6 +10475,57 @@ function stepBack(){
  muted=Date.now()+5000;said='';if(record0(before,after)){l.pop();keepSteps(p,t);renderGridPreservingView(true);}sync();
 }
 
+/* ---- Lưu: edited map cells stay on this phone, the ECU gets them all at once when the button is
+ * pressed, and stores them. Settings (limit, switches, idle) still go at once. ---- */
+liveHold=i=>phone()&&i<2700;
+const queue0=queueEnterRamApply;
+queueEnterRamApply=function(p,list,now){
+ if(now||!phone()||!benchUSB.connected||explicitImportedProfiles.has(p))return queue0(p,list);
+ const go=list.filter(i=>!liveHold(i));return go.length?queue0(p,go):true;
+};
+const held=()=>benchUSB.connected?[0,1,2,3].flatMap(p=>nvTouchedCells[p].size?nvKnownChanges(p).filter(d=>d.i<2700):[]):[];
+const nap=ms=>new Promise(r=>setTimeout(r,ms)),sendBusy=()=>nvBulkOperation||nvFlushRunning||enterRamWorkerActive||enterRamQueue.size||compSwitchBusy;
+let saving=0;
+async function saveMaps(){
+ closeKeys();from=false;
+ if(!benchUSB.connected){toast('Chưa nối ECU nên chưa lưu được.');return false;}
+ if(explicitImportedProfiles.has(state.profile)){void press('btnWrite');return false;}
+ const me=++saving,epoch=benchUSB._epoch;let last='';
+ try{for(let k=0;k<600;k++){
+   if(me!==saving||!benchUSB.connected||epoch!==benchUSB._epoch)return false;
+   if(sendBusy()){await nap(100);continue;}
+   const l=held(),now=JSON.stringify(l);if(!l.length)return true;
+   if(now===last)return false; // the ECU refused; it has said why, the numbers are still here
+   last=now;for(let p=0;p<4;p++){const m=l.filter(d=>d.p===p);if(m.length&&!queue0(p,liveSendOrder(m)))return false;}
+   sync();await nap(60);
+ }return false;}finally{if(me===saving)saving=0;sync();}
+}
+/* A dropped link or a closed page must not cost the unsaved numbers: they are kept for this ECU and put
+ * back when the same page is read again, cell by cell, only where the ECU still holds the number they replaced. */
+const STARTS=[['mapInj',2370],['ectIgn',2040],['ectInj',1710],['afr',1290],['ignDegree',840],['injDegree',420],['injVe',0]];
+const place=i=>{const [t,a]=STARTS.find(x=>i>=x[1]);return [t,Math.floor((i-a)/30),(i-a)%30];};
+let holdKey='',holdEpoch=-1,holdText='',back2=[],dropped=false;
+function keepHeld(l){
+ if(!benchUSB.connected||linkConnecting){dropped=false;return;}
+ if(dropped)return;
+ if(holdEpoch!==benchUSB._epoch){holdEpoch=benchUSB._epoch;holdKey=`TL_HOLD:${TLBIKE}:${benchUSB.port?.device?.id||benchUSB.port?.deviceId||'usb'}`;holdText='';back2=[];
+  try{holdText=localStorage.getItem(holdKey)||'';const x=JSON.parse(holdText||'[]');if(Array.isArray(x))back2=x.filter(e=>e&&e.i>=0&&e.i<2700&&!(e.i>=1260&&e.i<1290)&&e.p>=0&&e.p<4&&Number.isFinite(e.v));}catch(e){}}
+ const now=sendBusy()?[]:back2.filter(e=>hasReadTab(place(e.i)[0],e.p));
+ if(now.length){
+  back2=back2.filter(e=>!now.includes(e));let n=0;
+  for(let p=0;p<4;p++){const m=now.filter(e=>e.p===p&&nvOldValue(p,e.i)===e.old);if(!m.length)continue;const old=deepClone(state.profiles[p]);for(const e of m){const [t,r,c]=place(e.i);state.profiles[p].maps[t][r][c]=e.v;}n+=m.length;queueNvDelta(old,state.profiles[p],p);}
+  if(n){renderGridPreservingView(false);toast0(`Còn ${n} ô sửa lần trước chưa lưu. Bấm Lưu để đưa vào ECU, hoặc đọc lại trang để bỏ.`,7000);l=held();}
+ }
+ const text=back2.length||l.length?JSON.stringify([...back2,...l.map(d=>{const [t,r,c]=place(d.i);return {p:d.p,i:d.i,old:d.old,v:state.profiles[d.p].maps[t][r][c]};})]):'';
+ if(text!==holdText){holdText=text;try{if(text)localStorage.setItem(holdKey,text);else localStorage.removeItem(holdKey);}catch(e){}}
+}
+function leave(){
+ const id=EXC?'btnBluetooth':'btnConnect',n=held().length;if(!n){void press(id);return;}
+ openSheet(`Còn ${n} ô chưa lưu`,`<p>Các số này mới nằm trên điện thoại, ECU chưa có.</p><div class="list">${row('keep','Lưu vào ECU rồi ngắt','','go')}${row('drop','Ngắt, bỏ các số này','','stop')}</div>`,bindActs({
+  async keep(){if(!await saveMaps())return;for(let k=0;k<60&&benchUSB.connected;k++){await nap(250);if(!sendBusy()&&!benchUSB.busy){try{if(benchUSB.nvClean(await benchUSB.nvStatus()))break;}catch(e){}}}if(benchUSB.connected&&!held().length)void press(id);},
+  drop(){dropped=true;back2=[];holdText='';try{localStorage.removeItem(holdKey);}catch(e){}void press(id);}}));
+}
+
 // A long row of numbers cannot be read or hit on an upright phone: such a table stands up, one point to a line.
 function flipTables(){for(const t of document.querySelectorAll('.settings-container table.group-table')){const c=t.rows[0]?.cells.length||0,r=t.rows.length;if(c>5&&r<=3){t.classList.add('tl-flip');t.style.setProperty('--n',c);}}}
 /* ---- on its side every map shows all its cells ---- */
@@ -10489,13 +10582,14 @@ function put2(e,s){if(e.textContent!==s)e.textContent=s;}
 function put(id,s){const e=G(id);if(e.textContent!==s)e.textContent=s;}
 let said='',saidAt=0;
 // Small confirmations go to the head line; only real messages may cover something.
-const toast0=toast;toast=function(m,ms){if(phone()&&/^Đã chọn chế độ/.test(m))return;if(phone()&&/^Đã (tăng|giảm|điền|lưu vào ECU|đọc trang|dán|sao chép|nội suy|chuyển|hoàn tác|làm lại|khôi phục thao tác|chọn chế độ)|^ECU đang dùng map|^ECU đã xác nhận chọn map|^Đang gửi \d+ ô/.test(m)&&!/lỗi|không|chưa/i.test(m)){if(Date.now()<muted&&!/^Đã đọc|map/.test(m))return;const map=/^ECU đ.* map (?:SỐ )?(\d)/.exec(m),sent=/^Đang gửi \d+ ô/.exec(m);said=map?'Đang dùng map '+map[1]:sent?sent[0]+'…':/^Đã lưu/.test(m)?'Đã lưu vào ECU':/^Đã đọc/.test(m)?'Đã đọc xong':m.replace(/ \(theo giá trị từng ô\)/,'');saidAt=Date.now();sync();return;}toast0(phone()?String(m).replace('sửa ô GIỚI HẠN RPM','bấm nút Giới hạn ở trên'):m,ms);};
+const toast0=toast;toast=function(m,ms){if(phone())m=String(m).replace(/, tự gửi vào ECU và lưu\.$/,'.');if(phone()&&/^Đã chọn chế độ/.test(m))return;if(phone()&&/^Đã (tăng|giảm|điền|lưu vào ECU|đọc trang|dán|sao chép|nội suy|chuyển|hoàn tác|làm lại|khôi phục thao tác|chọn chế độ)|^ECU đang dùng map|^ECU đã xác nhận chọn map|^Đang gửi \d+ ô/.test(m)&&!/lỗi|không|chưa/i.test(m)){if(Date.now()<muted&&!/^Đã đọc|map/.test(m))return;const map=/^ECU đ.* map (?:SỐ )?(\d)/.exec(m),sent=/^Đang gửi \d+ ô/.exec(m);said=map?'Đang dùng map '+map[1]:sent?sent[0]+'…':/^Đã lưu/.test(m)?'Đã lưu vào ECU':/^Đã đọc/.test(m)?'Đã đọc xong':m.replace(/ \(theo giá trị từng ô\)/,'');saidAt=Date.now();sync();return;}toast0(phone()?String(m).replace('sửa ô GIỚI HẠN RPM','bấm nút Giới hạn ở trên'):m,ms);};
 function sync(){
  if(!phone())return;
  const on=benchUSB.connected,tab=activeTab(),loaded=hasReadTab(),busy=linkConnecting||nvBulkOperation;
  head.querySelector('#pState').dataset.on=busy?'busy':on?'1':'0';
+ const l=held(),un=l.length,sending=!!saving||!!enterRamWorkerActive;keepHeld(l);if(un&&!sending&&!busy)head.querySelector('#pState').dataset.on='busy';
  const f=text('framLiveStatus'),ts=G('mapTransferStrip');ts.dataset.mode=lastMapTransfer.mode||'';root.style.setProperty('--phead',head.offsetHeight+'px');
- put('pStateText',linkConnecting?'Đang kết nối…':nvBulkOperation?'Đang truyền map…':on?Date.now()-saidAt<2500?said:(/lỗi|LỖI|thất bại/i.test(f)?f:/chờ|đang|chưa/i.test(f)?SHORTBIKE+' · đang lưu…':SHORTBIKE+' · đã lưu'):demoEnabled?'Số liệu giả lập':BIKE+' · chưa nối');
+ put('pStateText',linkConnecting?'Đang kết nối…':nvBulkOperation?'Đang truyền map…':on?Date.now()-saidAt<2500?said:(/lỗi|LỖI|thất bại/i.test(f)?f:un&&!sending?(matchMedia('(orientation:landscape)').matches?'Chưa lưu':un+' ô chưa lưu'):/chờ|đang|chưa/i.test(f)?SHORTBIKE+' · đang lưu…':SHORTBIKE+' · đã lưu'):demoEnabled?'Số liệu giả lập':BIKE+' · chưa nối');
  G('pLink').hidden=on;G('pLink').disabled=linkConnecting;
  const rl=G('revLimitControl'),lim=G('pLimit');lim.hidden=!on||rl.hidden;if(!lim.hidden)put2(lim.lastElementChild,G('revLimitRpm').value?vn(G('revLimitRpm').value):'—');
  root.classList.toggle('tl-turned',turned());G('pLive').hidden=!live();G('pTurn').hidden=!TLSHELL?.canTurn;
@@ -10504,18 +10598,19 @@ function sync(){
  nav.querySelectorAll('button').forEach(b=>{const me=b.dataset.page===state.active||(!b.dataset.page&&!NAV.some(n=>n[0]===state.active));me?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current');});
  const tune=syncTune(),edit=!tune&&loaded&&gridShown(),ask=!tune&&!loaded;G('pEdit').hidden=!edit;G('pAsk').hidden=!ask;if(!tune)G('pTune').hidden=true;bar.hidden=!edit&&!ask&&tune!=='tune';
  if(ask){
-  G('pAsk').firstElementChild.textContent=on?'Trang này còn trống, số liệu vẫn nằm trong ECU.':'Nối với ECU để xem và sửa map. Bản PB24.';
+  G('pAsk').firstElementChild.textContent=on?'Trang này còn trống, số liệu vẫn nằm trong ECU.':'Nối với ECU để xem và sửa map. Bản PB25.';
   put('pAskMain',on?(state.active==='afr'?'Đọc AFR và map xăng':'Đọc trang này'):'Kết nối Bluetooth');G('pAskMain').disabled=busy;
   G('pAskAll').hidden=!on;G('pAskAll').disabled=busy;
  }
  if(edit){
   const g=getSelectedRange(),n=selectedCellCount(g),deg=state.active==='injDegree',pc=!deg&&G('stepUnit').value==='percent',u=tab.unit;
-  const place=n>1?`<b>${n} ô</b>`:`<b>${tab.short==='TPS'?'Ga ':''}${axesLabel(tab.rows[g.minR])}</b>`;
-  const size=n>1?`${g.maxR-g.minR+1} hàng, ${g.maxC-g.minC+1} cột`:vn(tab.cols[g.minC])+' vòng';
+  const zone=state.selection.zone,place=zone?`<b>${ZONES[zone]}</b>`:n>1?`<b>${n} ô</b>`:`<b>${tab.short==='TPS'?'Ga ':''}${axesLabel(tab.rows[g.minR])}</b>`;
+  const size=zone?n+' ô':n>1?`${g.maxR-g.minR+1} hàng, ${g.maxC-g.minC+1} cột`:vn(tab.cols[g.minC])+' vòng';
   const h=place+'<br>'+safeText(size);if(G('pCell').dataset.h!==h){G('pCell').dataset.h=h;G('pCell').innerHTML=h;}
   const v=`${safeText(shown())}<small>${u}</small>`;if(G('pVal').dataset.h!==v){G('pVal').dataset.h=v;G('pVal').innerHTML=v;}
   const s=`${G('stepSize').value} ${pc?'%':u==='%'?'điểm':u}<small>mỗi lần</small>`;if(G('pStep').dataset.h!==s){G('pStep').dataset.h=s;G('pStep').innerHTML=s;}
   G('pUndo').disabled=nvBulkOperation||!steps().length;
+  const file=on&&explicitImportedProfiles.has(state.profile),sv=G('pSave'),sm=sv.lastElementChild;sv.disabled=!on||!(un||file)||sending||nvBulkOperation;sv.classList.toggle('on',!sv.disabled);put2(sv.firstElementChild,sending?'Đang lưu':'Lưu');put2(sm,un+' ô');sm.hidden=!un||sending;
  }
 }
 let last={tab:null,p:-1};
@@ -10533,14 +10628,14 @@ G('pMaps').onclick=e=>{const b=e.target.closest('button');if(b)G('presetButtons'
 nav.onclick=e=>{const b=e.target.closest('button');if(b)b.dataset.page?goPage(b.dataset.page):pagesSheet();};
 G('pMinus').onclick=()=>{touched=Date.now();from=false;nudge(-1);};G('pPlus').onclick=()=>{touched=Date.now();from=false;nudge(1);};
 G('pTurn').onclick=()=>{closeSheet();closeKeys();TLSHELL.turn();};
-G('pVal').onclick=editValue;G('pStep').onclick=stepSheet;G('pTools').onclick=toolsSheet;G('pUndo').onclick=()=>{touched=Date.now();from=false;closeKeys();stepBack();};G('pHere').onclick=pickRunning;
+G('pVal').onclick=editValue;G('pStep').onclick=stepSheet;G('pTools').onclick=toolsSheet;G('pSave').onclick=()=>void saveMaps();G('pUndo').onclick=()=>{touched=Date.now();from=false;closeKeys();stepBack();};G('pHere').onclick=pickRunning;
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&phone())closeTop();});
 
 /* the phone must not sleep or slip off the page while an ECU is connected */
 let lock=null;async function awake(){try{if(phone()&&benchUSB.connected&&!document.hidden){if(!lock||lock.released)lock=await TLNAV.wakeLock?.request('screen');}else if(lock){const l=lock;lock=null;await l.release();}}catch(e){}}
 setInterval(awake,4000);document.addEventListener('visibilitychange',awake);
 let left=0;const guard=()=>{try{history.pushState({tl:1},'');}catch(e){}};
-addEventListener('popstate',()=>{if(!phone())return;if(closeTop()){guard();}else if(benchUSB.connected&&Date.now()-left>3000){left=Date.now();toast('Bấm quay lại lần nữa để thoát Tuner.');guard();}else history.back();});
+addEventListener('popstate',()=>{if(!phone())return;if(closeTop()){guard();}else if(benchUSB.connected&&Date.now()-left>3000){left=Date.now();toast((held().length?`Còn ${held().length} ô chưa lưu. `:'')+'Bấm quay lại lần nữa để thoát Tuner.');guard();}else history.back();});
 addEventListener('pointerdown',function once(){if(!phone())return;removeEventListener('pointerdown',once,true);guard();},true);
 
 face();sync();
@@ -11363,7 +11458,7 @@ html.tlp #pAsk button{flex:1;min-height:50px;font-weight:750;background:#214b70}
 #pEdit .info{display:flex;align-items:center;gap:6px;margin-bottom:7px}#pEdit .info p{flex:1;min-width:0;margin:0 4px;font-size:14px;line-height:1.25;color:var(--pmut);overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}#pEdit .info p b{color:var(--pink);font-weight:700}
 html.tlp #pEdit .info button{padding:0 11px;display:flex;align-items:center;gap:6px;font-size:14px;min-height:42px}#pEdit .info svg.pi{width:20px;height:20px}
 html.tlp #pEdit .info button[aria-pressed="true"]{background:#fff;color:#10151d}
-#pEdit .nums{display:grid;grid-template-columns:1fr 1.5fr 1fr auto auto;gap:7px}
+#pEdit .nums{display:grid;grid-template-columns:auto auto 1fr 1.5fr 1fr;gap:7px}
 html.tlp #pEdit .nums button{min-height:52px}
 html.tlp #pEdit .nums .adj{font-size:29px;font-weight:600;background:#2a3a4e;line-height:1;padding:0}html.tlp #pEdit .nums .adj.up{background:#a5273a}
 html.tlp #pEdit #pVal{background:#070a0f;box-shadow:inset 0 0 0 1px #46566b;font-size:21px;font-weight:700;padding:0 6px;white-space:nowrap}#pVal small{font-size:13px;color:var(--pmut);font-weight:500;margin-left:4px}
@@ -11454,6 +11549,8 @@ html.tlp :is(.settings-container,.at-settings,.modal,dialog,#gridWrap){cursor:po
 html.tlp dialog[data-tl]{position:fixed;inset:0;margin:0;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;border:0!important;border-radius:0!important;z-index:800;box-sizing:border-box;overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 html.tlp #pState #pLimit{padding:0 10px;line-height:1.15;font-size:15px;font-weight:700}html.tlp #pLimit small{display:block;font-size:11px;font-weight:500;color:var(--pmut)}#pLimit b{font-weight:700}
 html.tlp #pState #pTurn{padding:0 8px;min-width:42px}
+html.tlp #pEdit #pSave{flex-direction:column;justify-content:center;gap:0;min-width:58px;line-height:1.15}#pSave b{font-weight:700}#pSave small{font-size:11px;font-weight:600}#pSave small[hidden]{display:none}
+html.tlp #pEdit #pSave.on{background:#1f8a63;color:#fff}
 html.tlp #pEdit #pUndo{background:#2a3a4e;min-width:58px;justify-content:center}
 #pKeys .what{flex:1;min-width:0;margin:0 4px}#pKeys .top .what p{margin:0;font-size:15px;line-height:1.25;color:var(--pink);font-weight:600;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}#pKeys .hint{display:block;font-size:13px;color:var(--pmut);line-height:1.3}#pKeys .hint:empty{display:none}#pKeys .hint[data-bad]{color:#ff9aa6;font-weight:700}
 #pKeys output{display:flex;align-items:baseline}#pKeys output span{padding:1px 6px;border-radius:6px}#pKeys output.old{color:#fff}#pKeys output.old span{background:#2d6fc4}
@@ -11495,7 +11592,7 @@ html.tlp .settings-container table.group-table:not(.tl-flip) :is(td,th){min-widt
  #pPageRow{order:1;border:0;padding:2px 5px;gap:4px;flex:none}html.tlp #pPageRow #pPage{font-size:14px;padding:0 2px;gap:3px}#pMaps em{display:none}html.tlp #pMaps button{min-width:28px;min-height:30px}
  html.tlp #pHead:has(#pLive[hidden]) #pPageRow{flex:1}
  html.tlp #pBar button{min-height:36px}
- #pEdit{display:flex;gap:6px;align-items:center}#pEdit .info{flex:1;margin:0;min-width:0;gap:5px}#pEdit .info p{font-size:12px;line-height:1.2}#pEdit .nums{flex:none;grid-template-columns:54px 92px 54px auto auto;gap:5px}html.tlp #pEdit .nums button,html.tlp #pEdit .info button{min-height:36px}html.tlp #pEdit #pHere span{display:none}html.tlp #pEdit .info button{padding:0 9px;font-size:13px}
+ #pEdit{display:flex;gap:6px;align-items:center}#pEdit .info{flex:1;margin:0;min-width:0;gap:5px}#pEdit .info p{font-size:12px;line-height:1.2}#pEdit .nums{flex:none;grid-template-columns:auto auto 54px 92px 54px;gap:5px}html.tlp #pEdit .nums button,html.tlp #pEdit .info button{min-height:36px}html.tlp #pEdit #pHere span{display:none}html.tlp #pEdit .info button{padding:0 9px;font-size:13px}
  html.tlp #pEdit .nums .adj{font-size:24px}html.tlp #pEdit #pVal{font-size:17px}html.tlp #pEdit #pStep{font-size:12px;line-height:1.1}#pStep small{font-size:10px}
  html.tlp #pAt{display:flex}#pAt .tabs{flex:1.2}html.tlp #pAt #pAtMsg{flex:1;padding:1px 10px}#pAtMsg small{-webkit-line-clamp:1;font-size:11px}#pAtMsg b{font-size:12px;line-height:1.15}html.tlp #pAt button{min-height:30px;font-size:13px}html.tlp #pAt .tabs button{border-bottom-width:2px}
  #pTune{display:flex;gap:10px}#pTune .info{flex:1;margin:0;min-height:0}#pTune .info p{font-size:12px;line-height:1.25}#pTune .info p b{font-size:13px}#pTune .go{flex:1.3}html.tlp #pTune .go button,html.tlp #pTune .go #pGo{min-height:36px;font-size:14px}
@@ -11530,6 +11627,16 @@ html.tlp .settings-container table.group-table:not(.tl-flip) :is(td,th){min-widt
 .brand-copy b .tl-app-pb{display:inline-block;vertical-align:middle;font-size:10px;line-height:1.2;letter-spacing:0;font-weight:800;padding:2px 5px;border:1px solid #526071;border-radius:4px;color:#dfe7f0}
 html.tlp #fwDialog{width:calc(100vw - 20px);max-width:none}
 html.tlp #pState .txt span{font-size:15px}
+/* PB25: zones by throttle, in the toolbar of the desktop face */
+.tl-zones{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}.tl-zones[hidden]{display:none}.tl-zones>span{font-size:11px;color:#98a2b2;margin-right:2px}
+.tl-zones button{height:26px;padding:0 9px;border-radius:5px;border:1px solid #3a5f86;background:#1b2c40;color:#d9e8f8;font-size:11px;font-weight:700;cursor:pointer}
+.tl-zones button:hover{background:#27405c}.tl-zones button[aria-pressed="true"]{background:#d9e8f8;border-color:#d9e8f8;color:#10243a}.tl-zones button:disabled{opacity:.45;cursor:default}
+#gridWrap.tl-zoned td[data-r]:not(.selected){opacity:.38}
+#gridWrap.tl-zoned .map-table td.selected:not(.anchor){box-shadow:none!important}
+html.tlp #gridWrap.tl-zoned .map-table td.anchor{box-shadow:inset 0 0 0 2px var(--pred)}
+html.tlp .live-map-marker{z-index:5} /* passes under the headings, not over them */
+@media(max-width:1500px){.tl-zones>span{display:none}.tl-zones button{padding:0 7px}}
+@media(max-width:1330px){html:not(.tlp) .map-toolbar .grid-tools:has(.tl-zones:not([hidden])){flex-wrap:wrap}}
 </style>
 <script>/* One question of the app, above everything else that may be open. */
 function TLASK(text){return new Promise(done=>{
@@ -11584,7 +11691,7 @@ function TLASK(text){return new Promise(done=>{
     <header class="topbar">
       <div class="brand" aria-label="ECU TL">
         <div class="brand-icon"><svg viewBox="0 0 170 135"><use href="#logo-rabbit"/></svg></div>
-        <div class="brand-copy"><b>ECU <span>TL</span> <span id="tlAppPB" class="tl-app-pb" title="Phiên bản ứng dụng">PB24</span></b><small>TUNER STUDIO</small></div>
+        <div class="brand-copy"><b>ECU <span>TL</span> <span id="tlAppPB" class="tl-app-pb" title="Phiên bản ứng dụng">PB25</span></b><small>TUNER STUDIO</small></div>
         <span class="brand-separator"></span>
         <span class="build-tag">V365 · <b>TUNER CHUNG</b></span>
         <span class="build-tag" role="note" title="Ngõ ra được cấu hình như V365 gốc; chưa kiểm chứng trên phần cứng. Chỉ thử trên tải giả cách ly.">OUTPUT · CHƯA KIỂM CHỨNG PHẦN CỨNG</span>
@@ -11710,6 +11817,7 @@ function TLASK(text){return new Promise(done=>{
             <label for="fillValue">Điền vùng</label><input type="text" id="fillValue" class="step-input fill-input" inputmode="decimal" placeholder="Giá trị" aria-label="Nhập số cho tất cả ô đang chọn">
             <button type="button" id="fillRangeBtn" title="Điền vùng chọn, áp dụng RAM LIVE và tự lưu FRAM nền" class="fill-range-btn">Áp dụng</button>
             <button type="button" id="interpolateBtn" title="I: Nội suy hàng/cột theo hai đầu, vùng chữ nhật theo bốn góc (trục RPM/TPS thực)" class="fill-range-btn">I · Nội suy</button>
+            <span id="zoneTools" class="tl-zones" role="group" aria-label="Tô vùng theo ga"><span>Tô vùng</span><button type="button" data-zone="soc" aria-pressed="false" title="Từ 1.000 đến 3.000 vòng hễ mở ga, tới 6.000 vòng khi ga mở lớn hơn mức chạy đều">Ga sốc</button><button type="button" data-zone="deu" aria-pressed="false" title="Từ 3.500 vòng: ga từ 2 % tới 14 %, tua càng cao thì tới 50 %">Ga chạy đều</button><button type="button" data-zone="cuoi" aria-pressed="false" title="Trên 6.000 vòng, ga mở lớn hơn mức chạy đều">Ga cuối</button></span>
             <button type="button" id="stockFuelBtn" title="Nạp map xăng zin Vario 150 K59J-A71 vào map đang mở" class="fill-range-btn">Xăng zin</button>
             <button type="button" id="stockIgnBtn" title="Nạp map lửa zin Vario 150 K59J-A71 vào A1–A4" class="fill-range-btn" hidden>Lửa zin</button>
             <button type="button" id="zinEctBtn" title="Nạp bảng bù xăng theo nhiệt nước của ECU zin K59J-A71" class="fill-range-btn" hidden>Bù nhiệt zin</button>
@@ -13791,7 +13899,7 @@ function renderPreset(){
    btn.addEventListener('click',async()=>{
        if(state.profile===i)return;
      if(pb9ManualEditBlocked())return;
-     if(compSwitchBusy||nvBulkOperation||nvFlushRunning||pendingNvEdits.length||benchUSB.busy){
+     if(compSwitchBusy||nvBulkOperation||nvFlushRunning||pendingNvEdits.some(d=>!liveHold(d.i))||benchUSB.busy){
        toast('Còn thao tác FRAM đang thực hiện. Chưa đổi bộ map.');return;
      }
      // Always distinguish the ECU-selected profile from a local HTML tab.
@@ -13925,6 +14033,7 @@ function render(){
  $('gridTools').style.display=tab.type==='grid'&&tab.id!=='ignTime'?'':'none';
  $('gridTools').style.visibility=tab.type==='grid'&&tab.id!=='ignTime'?'visible':'hidden';
  $('gridTools').querySelectorAll('button,input,select').forEach(ctrl=>ctrl.disabled=!loaded);
+ $('zoneTools').hidden=!zoneTab();
  $('interpolateBtn').hidden=tab.id!=='injVe';
  $('interpolateBtn').disabled=!loaded||tab.id!=='injVe';
  $('zinEctBtn').hidden=tab.id!=='ectInj';$('zinEctBtn').disabled=!loaded||tab.id!=='ectInj';
@@ -13985,23 +14094,44 @@ function renderGrid(el,tab){
  else {clearCursorOverlap(wrap,pointer);}
 }
 function tdAt(r,c){const tab=activeTab();if(tab.type!=='grid')return null;r=clamp(r,0,tab.rows.length-1);c=clamp(c,0,tab.cols.length-1);return document.querySelector(`#gridWrap td[data-r="${r}"][data-c="${c}"]`);}
-function getSelectedRange(){const s=state.selection;return {minR:Math.min(s.r,s.r2),maxR:Math.max(s.r,s.r2),minC:Math.min(s.c,s.c2),maxC:Math.max(s.c,s.c2)};}
+// PB25: throttle zones of the TPS x RPM maps, divided the way the owner rides, the same for both bikes.
+// The 0 % row (idle, closed throttle) and the 500 RPM column (cranking) belong to no zone.
+const ZONES={soc:'Ga sốc',deu:'Ga chạy đều',cuoi:'Ga cuối'},ZONE_EVEN=[[3500,14],[4000,20],[6000,30],[7000,40],[8000,50]],ZONE_AT={soc:[5,5],deu:[10,9],cuoi:[2,15]};
+function zoneOf(rpm,tps){
+ if(rpm<1000||tps<2)return '';if(rpm<=3000)return 'soc';
+ let even=0;for(const [n,t] of ZONE_EVEN)if(rpm>=n)even=t;
+ return tps<=even?'deu':rpm<=6000?'soc':'cuoi';
+}
+function zoneTab(){const t=activeTab();return t.type==='grid'&&t.rows===TPS&&t.cols===RPM;}
+// A zone is no rectangle: the selection carries the cells that belong to it. Any new selection drops it.
+function selHas(r,c){const m=state.selection.mask;return !m||m.has(r*100+c);}
+function selectZone(k){
+ if(!zoneTab()||state.editing)return false;
+ if(!hasReadTab()){toast('Hãy Đọc hiện tại trước.');return false;}
+ const mask=new Set(),box={minR:99,maxR:0,minC:99,maxC:0},[r,c]=ZONE_AT[k];
+ TPS.forEach((t,y)=>RPM.forEach((n,x)=>{if(zoneOf(n,t)!==k)return;mask.add(y*100+x);box.minR=Math.min(box.minR,y);box.maxR=Math.max(box.maxR,y);box.minC=Math.min(box.minC,x);box.maxC=Math.max(box.maxC,x);}));
+ state.selection={r,c,r2:r,c2:c,zone:k,mask,box};paintSelection();updateStatus();return true;
+}
+function getSelectedRange(){const s=state.selection;if(s.mask)return {...s.box};return {minR:Math.min(s.r,s.r2),maxR:Math.max(s.r,s.r2),minC:Math.min(s.c,s.c2),maxC:Math.max(s.c,s.c2)};}
 function setSelection(r,c,extend=false){
  if(activeTab().type!=='grid'||state.editing)return;
  const tab=activeTab();r=clamp(r,0,tab.rows.length-1);c=clamp(c,0,tab.cols.length-1);
- if(extend){state.selection.r2=r;state.selection.c2=c;}else state.selection={r,c,r2:r,c2:c};
+ if(extend&&state.selection.mask)state.selection={r:state.selection.r2,c:state.selection.c2,r2:r,c2:c};
+ else if(extend){state.selection.r2=r;state.selection.c2=c;}else state.selection={r,c,r2:r,c2:c};
  paintSelection();updateStatus();
 }
 function paintSelection(){const wrap=$('gridWrap');if(!wrap)return;const {minR,maxR,minC,maxC}=getSelectedRange();wrap.querySelectorAll('td.selected,td.anchor').forEach(td=>td.classList.remove('selected','anchor'));
- for(let r=minR;r<=maxR;r++)for(let c=minC;c<=maxC;c++){const td=tdAt(r,c);if(td)td.classList.add('selected');}
+ for(let r=minR;r<=maxR;r++)for(let c=minC;c<=maxC;c++){const td=selHas(r,c)&&tdAt(r,c);if(td)td.classList.add('selected');}
+ wrap.classList.toggle('tl-zoned',!!state.selection.mask);
  const td=tdAt(state.selection.r2,state.selection.c2);if(td)td.classList.add('anchor');}
 function updateStatus(){
  if(state.active==='ignTime'){$('cellStatus').textContent='Thời gian ngậm bobin: CỐ ĐỊNH theo RPM (chỉ xem, không chỉnh)';return;}
  if(!hasReadTab()){ $('cellStatus').textContent=`BỘ ${state.profile+1} · ${activeTab().label}: CHƯA ĐỌC ECU`;return; }
  if(activeTab().type!=='grid'){$('cellStatus').textContent=`Bộ map ${state.profile+1} • Thay đổi được lưu trong trình duyệt`;return;}
- const {minR,maxR,minC,maxC}=getSelectedRange();const map=currentMap(),row=activeTab().rows;const count=(maxR-minR+1)*(maxC-minC+1);
+ const {minR,maxR,minC,maxC}=getSelectedRange();const map=currentMap(),row=activeTab().rows;const count=selectedCellCount(),zone=state.selection.zone;
+ for(const b of $('zoneTools').querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset.zone===zone));
  const first=map[minR]?.[minC]??0;
- $('cellStatus').textContent=count>1?`Đã chọn ${count} ô · ${activeTab().unit} · bộ map ${state.profile+1}`:`${axesLabel(row[minR])} × ${activeTab().cols[minC]} RPM · ${fmtGrid(first,activeTab())} ${activeTab().unit}${state.active==='injDegree'?' · '+eoiText(first):''}`;
+ $('cellStatus').textContent=count>1?`${zone?'Vùng '+ZONES[zone].toLowerCase()+':':'Đã chọn'} ${count} ô · ${activeTab().unit} · bộ map ${state.profile+1}`:`${axesLabel(row[minR])} × ${activeTab().cols[minC]} RPM · ${fmtGrid(first,activeTab())} ${activeTab().unit}${state.active==='injDegree'?' · '+eoiText(first):''}`;
 }
 function selectAndFocus(r,c,extend=false){setSelection(r,c,extend);tdAt(r,c)?.focus({preventScroll:true});}
 // Editor preserves the rectangle selected with mouse drag or Shift+arrows.
@@ -14010,7 +14140,7 @@ function storagePrecision(tab=activeTab()){
  return {injVe:2,injDegree:0,ignDegree:1,ignTime:3,afr:2,ectInj:0,ectIgn:1,mapInj:0}[tab.id]??tab.precision;
 }
 function selectedCellCount(range=getSelectedRange()){
- return (range.maxR-range.minR+1)*(range.maxC-range.minC+1);
+ return state.selection.mask?state.selection.mask.size:(range.maxR-range.minR+1)*(range.maxC-range.minC+1);
 }
 function renderGridPreservingView(focusAnchor=false){
  const wrap=$('gridWrap');
@@ -14035,7 +14165,7 @@ function applySelectedValue(raw){
  }
  const before=deepClone(currentMap()),after=deepClone(before),range=getSelectedRange();
  const next=round(value,storagePrecision());
- for(let r=range.minR;r<=range.maxR;r++)for(let c=range.minC;c<=range.maxC;c++)after[r][c]=next;
+ for(let r=range.minR;r<=range.maxR;r++)for(let c=range.minC;c<=range.maxC;c++)if(selHas(r,c))after[r][c]=next;
  if(!recordMapChange(before,after))return false;
  const count=selectedCellCount(range);
  clearEditPreview();
@@ -14057,7 +14187,7 @@ function previewSelectedValue(raw,anchorTd){
  const count=selectedCellCount(range);
  if(count<=1)return;
  state.editPreview={text};
- for(let r=range.minR;r<=range.maxR;r++)for(let c=range.minC;c<=range.maxC;c++){
+ for(let r=range.minR;r<=range.maxR;r++)for(let c=range.minC;c<=range.maxC;c++)if(selHas(r,c)){
    const cell=tdAt(r,c);
    if(!cell||cell===anchorTd)continue;
    cell.textContent=text;
@@ -14145,12 +14275,13 @@ function bindGrid(wrap){
 }
 document.addEventListener('pointerup',()=>{state.dragging=false;});
 function getSelectedTSV(){const {minR,maxR,minC,maxC}=getSelectedRange();const map=currentMap();return Array.from({length:maxR-minR+1},(_,ri)=>Array.from({length:maxC-minC+1},(_,ci)=>state.active==='injDegree'?eoiShow(map[minR+ri][minC+ci]):map[minR+ri][minC+ci]).join('\t')).join('\n');}
-async function copySelection(){const content=getSelectedTSV();try{await navigator.clipboard.writeText(content);toast('Đã sao chép vùng chọn.');}catch(e){const a=document.createElement('textarea');a.value=content;a.style.position='fixed';a.style.opacity='0';document.body.append(a);a.select();document.execCommand('copy');a.remove();toast('Đã sao chép vùng chọn.');}}
+async function copySelection(){if(state.selection.mask){toast('Vùng ga không sao chép được. Chọn 2 ô góc rồi sao chép.');return;}const content=getSelectedTSV();try{await navigator.clipboard.writeText(content);toast('Đã sao chép vùng chọn.');}catch(e){const a=document.createElement('textarea');a.value=content;a.style.position='fixed';a.style.opacity='0';document.body.append(a);a.select();document.execCommand('copy');a.remove();toast('Đã sao chép vùng chọn.');}}
 function pasteCells(text){
  const lines=text.trim().split(/\r?\n/).map(line=>line.split(/\t/));
  const range=getSelectedRange();
  // A single copied number fills the selected rectangle, just like typing.
  if(lines.length===1&&lines[0].length===1){applySelectedValue(lines[0][0]);return;}
+ if(state.selection.mask){toast('Chọn một ô làm góc trên bên trái rồi mới dán.');return;}
  const before=deepClone(currentMap()),after=deepClone(before);let changes=0;
  const places=lines.map((line,i)=>line.map((s,j)=>({r:range.minR+i,c:range.minC+j,s:s.trim().replace(',','.')}))).flat();
  for(const {r,c,s} of places){
@@ -14171,7 +14302,7 @@ function pasteCells(text){
 }
 function setSelectionValue(value){
  const before=deepClone(currentMap()),after=deepClone(before),range=getSelectedRange();
- for(let r=range.minR;r<=range.maxR;r++)for(let c=range.minC;c<=range.maxC;c++)after[r][c]=value;
+ for(let r=range.minR;r<=range.maxR;r++)for(let c=range.minC;c<=range.maxC;c++)if(selHas(r,c))after[r][c]=value;
  if(recordMapChange(before,after))renderGridPreservingView(true);
 }
 function pb9ManualEditBlocked(notify=true){
@@ -14237,6 +14368,7 @@ function interpolateFuelRange(before,range,rows,cols,precision=2){
 }
 function interpolateFuelSelection(){
  if(state.active!=='injVe'||state.editing)return false;
+ if(state.selection.mask){toast('Nội suy cần vùng chữ nhật. Chọn 2 ô góc rồi bấm lại.');return false;}
  if(!hasReadTab()){toast('Hãy Đọc hiện tại trước khi nội suy.');return false;}
  if(nvBulkOperation||nvFlushRunning||enterRamWorkerActive){toast('Đang áp dụng/đối chiếu ECU, chưa thể nội suy.');return false;}
  const range=getSelectedRange(),tab=activeTab();
@@ -14590,7 +14722,7 @@ function applyZinEct(p,k){
  // a table that asks for much more fuel is then walked to in parts.
  if(nvOldValue(p,2767)!==Number(k!==null))changed[k===null||old.slice(1710,2040).every(v=>v===0)?'unshift':'push'](2767);
  if(!changed.length){toast('ECU đã có đúng bảng này.');return true;}
- queueEnterRamApply(p,changed);
+ queueEnterRamApply(p,changed,true);
  return true;
 }
 // F1 = one step up, F2 = one step down, for the selected cells of the map in sight.
@@ -14613,7 +14745,7 @@ function adjustCells(sign){
  const relative=!angle&&$('stepUnit').value==='percent';
  const before=deepClone(currentMap()),after=deepClone(before),range=getSelectedRange();
  const precision=storagePrecision();
- for(let r=range.minR;r<=range.maxR;r++)for(let c=range.minC;c<=range.maxC;c++){
+ for(let r=range.minR;r<=range.maxR;r++)for(let c=range.minC;c<=range.maxC;c++)if(selHas(r,c)){
    const old=before[r][c];
    const next=relative?old*(1+sign*amount/100):old+sign*amount;
    // For EOI integer commands, round each result to the nearest degree.
@@ -15153,7 +15285,7 @@ async function sensorCalApply(key,actual){
    p=await benchUSB.activeProfile();if(!Number.isInteger(p)||p<0||p>3)throw Error('Không xác định được bộ map đang hoạt động.');
    // V332: a calibration curve is one atomic stopped-only profile commit.
    // Never persist half of an 11-point curve through multiple live batches.
-   if(nvKnownChanges(p).length||explicitImportedProfiles.has(p))throw Error('Bộ map có bản nháp chưa gửi. Sao lưu/xử lý bản nháp trước khi hiệu chuẩn.');
+   if(nvKnownChanges(p).length||explicitImportedProfiles.has(p))throw Error('Map còn số vừa sửa chưa lưu vào ECU. Bấm Lưu trước.');
    base=await benchUSB.readProfile(p,state.profiles[p],ecuShadows.get(p));alive();
    const mv=await sensorCalSample(key),curve=sensorCalCurve(key,actual,mv);
    if(await sensorCalStopped(live)!==edge||await benchUSB.activeProfile()!==p)throw Error('CKP hoặc bộ map thay đổi.');
@@ -15823,13 +15955,14 @@ function liveSendOrder(list){
  const rank=d=>LIVE_MARK.includes(d.i)?2:LIVE_SWITCH.includes(d.i)?(d.value?1:-1):0;
  return [...list].sort((a,b)=>rank(a)-rank(b)||a.i-b.i).map(d=>d.i);
 }
+let liveHold=()=>false;
 function scheduleLiveSend(p,ms=350){
  clearTimeout(liveSendTimers.get(p));
  liveSendTimers.set(p,setTimeout(()=>{
    liveSendTimers.delete(p);
    if(!benchUSB.connected||explicitImportedProfiles.has(p)||liveSendRefused[p]===nvDraftRevision[p])return;
    if(nvBulkOperation||nvFlushRunning||enterRamWorkerActive){scheduleLiveSend(p,300);return;}
-   const list=nvKnownChanges(p);if(list.length)queueEnterRamApply(p,liveSendOrder(list));
+   const list=nvKnownChanges(p).filter(d=>!liveHold(d.i));if(list.length)queueEnterRamApply(p,liveSendOrder(list));
  },ms));
 }
 // Say "stored" only after the ECU has reported it. If its own saving does not start, ask for it.
@@ -18601,7 +18734,7 @@ async function readCurrentPage(){
  if(!benchUSB.connected){showProtocolInfo();return;}
  const p=state.profile,tab=state.active,wireSection=tab==='accel'?'idle':tab;
  const unsent=nvKnownChanges(p).filter(d=>nvIndexInTab(tab,d.i)||nvIndexInTab('revLimit',d.i)).length;
- if(unsent&&!await appConfirm(`Trang này còn ${unsent} ô sửa trên Chrome chưa áp dụng RAM. Đọc lại sẽ BỎ các bản nháp đó và lấy dữ liệu thực từ ECU. Tiếp tục?`))return;
+ if(unsent&&!await appConfirm(`Trang này còn ${unsent} ô chưa lưu vào ECU. Đọc lại sẽ bỏ các ô đó và lấy số trong ECU. Tiếp tục?`))return;
  try{
    nvBulkOperation=true;setUSBState();
    const result=await benchUSB.readTab(p,tab,state.profiles[p],true);
@@ -19387,6 +19520,7 @@ function setup(){
  $('undoBtn').addEventListener('click',undo);$('redoBtn').addEventListener('click',redo);
  $('increaseBtn').addEventListener('click',()=>adjustCells(1));$('decreaseBtn').addEventListener('click',()=>adjustCells(-1));
  $('interpolateBtn').addEventListener('click',interpolateFuelSelection);
+ $('zoneTools').addEventListener('click',e=>{const k=e.target.closest('button')?.dataset.zone;if(k&&selectZone(k))tdAt(state.selection.r2,state.selection.c2)?.focus({preventScroll:true});});
  $('stockFuelBtn').addEventListener('click',openStockFuel);$('stockIgnBtn').addEventListener('click',openStockIgn);$('zinEctBtn').addEventListener('click',()=>void openZinEct());
  $('fillRangeBtn').addEventListener('click',()=>applySelectedValueAndEnterRam($('fillValue').value));
  $('fillValue').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();applySelectedValueAndEnterRam(e.currentTarget.value);}});
@@ -19728,7 +19862,7 @@ function stepPreview(){const up=Number(el('at333up').value),down=Number(el('at33
 for(const key of ['up','down'])el('at333'+key).addEventListener('input',stepPreview);stepPreview();
 function readMap(p){
  if(!hasReadTab('injVe',p)||!hasReadTab('afr',p))throw Error('Bấm Đọc 2 map để đọc Thời gian phun và AFR mục tiêu.');
- if(nvKnownChanges(p).length)throw Error('Còn bản nháp chưa ghi; xử lý hoặc đọc lại map trước.');
+ if(nvKnownChanges(p).length)throw Error('Còn số vừa sửa chưa lưu vào ECU. Bấm Lưu rồi chạy lại.');
  const flat=ECUTLProto.flattenProfile(state.profiles[p]);for(const [lo,hi] of [[0,420],[1290,1710]])for(let i=lo;i<hi;i++)if(nvOldValue(p,i)!==flat[i])throw Error('Map chưa đối chiếu RAM đầy đủ.');
  return {fuel:Array.from(flat.slice(0,420)),target:Array.from(flat.slice(1290,1710),v=>v/100)};
 }
@@ -19858,7 +19992,7 @@ function clearCell(s,id){s.observed[id]=null;s.buckets[id]=A.bucket();s.candidat
 function resetEvidence(s){s.cellExit=null;resetWindow(s);s.observed=Array(420).fill(null);s.rawLive=null;s.buckets=Array.from({length:420},A.bucket);s.candidates.clear();s.reached.fill(0);s.pending.clear();s.gen.fill(0);s.settleUntil.fill(0);}
 
 function newSession(c,p,m,seq){return {c,p,epoch:benchUSB._epoch,stopSeq:benchUSB._stopSeq,seq,unsaved:[],nvPoll:0,nvLast:null,ramSteps:0,original:m.fuel.slice(),baseline:Object.freeze(m.fuel.slice()),fuel:m.fuel.slice(),real:false,savedCells:new Set(),savedSteps:0,blocked:new Set(),target:m.target,records:Array(420).fill(null),observed:Array(420).fill(null),rawLive:null,diag:null,verified:new Set(),responseOK:new Set(),locks:new Map(),attempts:Array(420).fill(0),reached:Array(420).fill(0),history:A.history(),buckets:Array.from({length:420},A.bucket),candidates:new Map(),gen:Array(420).fill(0),settleUntil:Array(420).fill(0),livePrev:null,pending:new Map(),cellExit:null,token:0,rev:0,keep:0,running:true,writes:0,saved:false};}
-async function readBoth(){if(busy||session?.token||session?.running)return;busy=true;paint();try{if(!linkReady(true))throw Error('Kết nối ECU hoặc chờ thao tác khác kết thúc.');const p=state.profile;if(nvKnownChanges(p).length&&!await appConfirm('Đọc lại sẽ bỏ bản nháp AFR / xăng. Tiếp tục?'))return;nvBulkOperation=true;setUSBState();const epoch=benchUSB._epoch;for(const tab of ['afr','injVe']){const result=await benchUSB.readTab(p,tab,state.profiles[p]);if(benchUSB._epoch!==epoch||state.profile!==p)throw Error('Đổi phiên kết nối / profile.');state.profiles[p].maps[tab]=result.received.maps[tab];for(const row of result.rows)for(let i=row.start;i<row.start+row.count;i++){ecuSparseShadows.set(p+':'+i,result.rawCells[i]);if(ecuShadows.has(p))ecuShadows.get(p)[i]=result.rawCells[i];}nvReadTabComplete(p,tab);markTabsRead(p,[tab]);}session=null;uncertainUntil=0;state.history=[];state.redo=[];render();say('Đã đọc hai map thật. Mở Cài đặt để hiệu chuẩn rồi Thu thập.');}catch(e){say('ĐỌC CHƯA XÁC NHẬN: '+e.message);}finally{nvBulkOperation=false;busy=false;setUSBState();paint();}}
+async function readBoth(){if(busy||session?.token||session?.running)return;busy=true;paint();try{if(!linkReady(true))throw Error('Kết nối ECU hoặc chờ thao tác khác kết thúc.');const p=state.profile;if(nvKnownChanges(p).length&&!await appConfirm('Còn số vừa sửa chưa lưu vào ECU. Đọc lại sẽ bỏ các số đó. Tiếp tục?'))return;nvBulkOperation=true;setUSBState();const epoch=benchUSB._epoch;for(const tab of ['afr','injVe']){const result=await benchUSB.readTab(p,tab,state.profiles[p]);if(benchUSB._epoch!==epoch||state.profile!==p)throw Error('Đổi phiên kết nối / profile.');state.profiles[p].maps[tab]=result.received.maps[tab];for(const row of result.rows)for(let i=row.start;i<row.start+row.count;i++){ecuSparseShadows.set(p+':'+i,result.rawCells[i]);if(ecuShadows.has(p))ecuShadows.get(p)[i]=result.rawCells[i];}nvReadTabComplete(p,tab);markTabsRead(p,[tab]);}session=null;uncertainUntil=0;state.history=[];state.redo=[];render();say('Đã đọc hai map thật. Mở Cài đặt để hiệu chuẩn rồi Thu thập.');}catch(e){say('ĐỌC CHƯA XÁC NHẬN: '+e.message);}finally{nvBulkOperation=false;busy=false;setUSBState();paint();}}
 function validSession(s){return benchUSB.connected&&benchUSB._epoch===s.epoch&&benchUSB._stopSeq===s.stopSeq&&state.profile===s.p;}
 async function start(){if(busy||session?.running)return;busy=true;paint();try{if(!linkReady(true))throw Error('ECU chưa kết nối / đang bận.');require334();const c=cfg(),p=state.profile,m=readMap(p),v=A.parse(await benchUSB.request('ATSTAT'));if(v.p!==p)throw Error('Chỉ thu thập profile đang chạy.');const q=(await benchUSB.request('ATSTATE')).match(/^ATSTATE (\d+) (\d+) (\d+)$/);if(!q||+q[3]!==v.seq)throw Error('Phiên RAM thay đổi; đọc lại.');if(session?.token&&(+q[1]!==session.token||+q[2]!==session.rev))throw Error('RAM thử đã hết hạn; hủy và đọc lại.');if(!session?.token&&+q[1])throw Error('ECU còn RAM thử; chờ hết hạn 10 giây rồi đọc lại.');
  const old=session;if(old?.uncertain)throw Error('Đọc lại 2 map để xác nhận trạng thái ECU trước phiên mới.');if(old&&validSession(old)&&old.seq===v.seq&&old.original.every((x,i)=>x===m.fuel[i])&&old.target.every((x,i)=>x===m.target[i])&&JSON.stringify(old.c)===JSON.stringify(c)){old.running=true;resetWindow(old);session=old;}else {if(old?.token)throw Error('Map hoặc cấu hình đã thay đổi; hủy thử trước.');session=newSession(c,p,m,v.seq);selected=null;}
@@ -21060,8 +21194,9 @@ if(activeTab().id==='info')render(); // the entry button needs ECUTLAdvanced
 
 <\/script>
 <script id="tl-phone">
-/* Phone layout: a second face on the same Tuner. It adds no protocol and no map logic;
- * every action goes through the desktop button or function that already does it. */
+/* Phone layout: a second face on the same Tuner. It adds no protocol; every action goes through the
+ * desktop button or function that already does it. One thing differs (PB25): an edited map stays on the
+ * phone until Luu is pressed. */
 (()=>{
 'use strict';
 const G=id=>document.getElementById(id),root=document.documentElement,shell=document.querySelector('.shell');
@@ -21076,8 +21211,8 @@ const head=document.createElement('div');head.id='pHead';head.innerHTML=`
 const bar=document.createElement('div');bar.id='pBar';bar.innerHTML=`
 <div id="pAsk"><p></p><button type="button" id="pAskMain" class="first"></button><button type="button" id="pAskAll">Đọc cả 4 map</button></div>
 <div id="pTune" hidden><div class="info"><p id="pTuneCell"></p><button type="button" id="pUnlock" hidden>Mở khóa ô</button></div><div class="go"><button type="button" id="pGo" class="first"></button><button type="button" id="pGo2"></button></div></div>
-<div id="pEdit" hidden><div class="info"><p id="pCell"></p><button type="button" id="pHere" aria-label="Chọn ô đang chạy">${icon(I.here)}<span>Ô chạy</span></button><button type="button" id="pUndo" aria-label="Quay lại số trước">${icon(I.undo)}</button></div>
-<div class="nums"><button type="button" class="adj" id="pMinus" aria-label="Giảm">−</button><button type="button" id="pVal" aria-label="Nhập số"></button><button type="button" class="adj up" id="pPlus" aria-label="Tăng">+</button><button type="button" id="pStep"></button><button type="button" id="pTools" aria-label="Công cụ map">${icon(I.tool).replace('1.8','3')}</button></div></div>`;
+<div id="pEdit" hidden><div class="info"><p id="pCell"></p><button type="button" id="pHere" aria-label="Chọn ô đang chạy">${icon(I.here)}<span>Ô chạy</span></button><button type="button" id="pSave" disabled><b>Lưu</b><small hidden></small></button><button type="button" id="pUndo" aria-label="Quay lại số trước">${icon(I.undo)}</button></div>
+<div class="nums"><button type="button" id="pTools" aria-label="Công cụ map">${icon(I.tool).replace('1.8','3')}</button><button type="button" id="pStep"></button><button type="button" class="adj" id="pMinus" aria-label="Giảm">−</button><button type="button" id="pVal" aria-label="Nhập số"></button><button type="button" class="adj up" id="pPlus" aria-label="Tăng">+</button></div></div>`;
 const NAV=[['injVe','Xăng',I.fuel],['ignDegree','Lửa',I.spark],['afr','AFR',I.afr],['idle','Garanti',I.idle],['','Trang khác',I.all]];
 const nav=document.createElement('nav');nav.id='pNav';nav.setAttribute('aria-label','Trang chính');nav.innerHTML=NAV.map(([id,t,i])=>`<button type="button" data-page="${id}">${icon(i)}${t}</button>`).join('');
 const keys=document.createElement('div');keys.id='pKeys';keys.hidden=true;keys.innerHTML=`<div class="top"><div class="what"><p></p><small class="hint" role="status"></small></div><output></output><button type="button" data-k="x">Hủy</button></div><div class="pad">
@@ -21160,11 +21295,11 @@ function pagesSheet(){
 function menuSheet(){
  const on=benchUSB.connected,r=(id,t,sub,cls)=>`<button type="button" data-act="${id}" class="${cls||''}" ${on?'':'disabled'}>${t}${sub?`<small>${sub}</small>`:''}</button>`;
  openSheet('Chức năng',`${on?'':`<div class="list">${row('link','Kết nối Bluetooth','','go')}</div>`}
- <h3>Map trong ECU</h3><div class="list">${r('btnReadCurrent','Đọc trang này')}${r('btnRead','Đọc cả 4 map')}${r('btnSaveCurrent','Lưu ngay','Sửa xong đã tự lưu, nút này chỉ để chắc thêm')}</div>
+ <h3>Map trong ECU</h3><div class="list">${r('btnReadCurrent','Đọc trang này')}${r('btnRead','Đọc cả 4 map')}${r('save','Lưu vào ECU',held().length?held().length+' ô chưa lưu':'Không còn ô nào chưa lưu')}</div>
  <h3>File</h3><div class="list">${row('btnImport','Mở file map')}${row('btnSave','Lưu map ra file')}${r('btnWrite','Ghi toàn bộ map vào ECU','Dùng sau khi mở file')}</div>
  <h3>Kiểm tra</h3><div class="list">${row('btnAiAllLog','Xuất log','Một file để gửi khi có lỗi','go')}${row('btnEcuLog','Nhật ký lỗi ECU')}${EXC?row('btnFirmware','Cập nhật firmware','Qua Bluetooth, không cần tháo ECU')+row('btnIoTest','Thử ngõ ra','Kim phun, lửa, bơm'):row('adv','Cài đặt nâng cao','Cập nhật firmware, thử kim, lửa, bơm, van')}${r('btnFramDiag','Kiểm tra bộ nhớ FRAM')}</div>
- <h3>Khác</h3><div class="list">${on?(G('btnEngineStop').hidden?'':row('btnEngineStop','Dừng ngõ ra, tắt máy','Ngắt xăng, lửa, bơm. Muốn nổ lại phải tắt rồi mở khóa','stop'))+row(EXC?'btnBluetooth':'btnConnect','Ngắt kết nối'):(TLSHELL?row('bike','Đổi sang trang '+TLNAME[OTHER],'Đang ở trang '+BIKE+'. Khi kết nối, tuner tự mở đúng xe'):'')+(EXC?'':(TLNAV.serial?row('usb','Kết nối bằng dây USB'):'')+row('btnDemo',demoEnabled?'Tắt số liệu giả lập':'Chạy thử số liệu giả lập'))}${G('btnInstall').hidden?'':row('btnInstall','Cài ra màn hình chính','Mở như một app, mất mạng vẫn mở được')}${row('desk','Dùng giao diện máy tính')}</div><p class="tech">ECU TL, bản PB24, trang ${BIKE}</p>`,
- bindActs({bike:()=>TLSHELL.show(OTHER),link:connect,usb:usbSheet,adv:()=>window.ECUTLAdvanced(),desk:()=>pick(true)}));
+ <h3>Khác</h3><div class="list">${on?(G('btnEngineStop').hidden?'':row('btnEngineStop','Dừng ngõ ra, tắt máy','Ngắt xăng, lửa, bơm. Muốn nổ lại phải tắt rồi mở khóa','stop'))+row(EXC?'btnBluetooth':'btnConnect','Ngắt kết nối'):(TLSHELL?row('bike','Đổi sang trang '+TLNAME[OTHER],'Đang ở trang '+BIKE+'. Khi kết nối, tuner tự mở đúng xe'):'')+(EXC?'':(TLNAV.serial?row('usb','Kết nối bằng dây USB'):'')+row('btnDemo',demoEnabled?'Tắt số liệu giả lập':'Chạy thử số liệu giả lập'))}${G('btnInstall').hidden?'':row('btnInstall','Cài ra màn hình chính','Mở như một app, mất mạng vẫn mở được')}${row('desk','Dùng giao diện máy tính')}</div><p class="tech">ECU TL, bản PB25, trang ${BIKE}</p>`,
+ bindActs({[EXC?'btnBluetooth':'btnConnect']:()=>benchUSB.connected?leave():press(EXC?'btnBluetooth':'btnConnect'),save:()=>{if(held().length)void saveMaps();else void press('btnSaveCurrent');},bike:()=>TLSHELL.show(OTHER),link:connect,usb:usbSheet,adv:()=>window.ECUTLAdvanced(),desk:()=>pick(true)}));
 }
 function usbSheet(){openSheet('Kết nối bằng dây USB',`<div class="list">${row('btnConnect','Cắm vào cổng Type-C của STM32')}${row('btnUartBridge','Cắm qua ESP32')}</div>`,bindActs({}));}
 function connect(){
@@ -21193,8 +21328,10 @@ function toolsSheet(){
  if(state.active==='injVe'){t.push(row('interpolateBtn','Nội suy vùng đang chọn','Làm mượt các ô ở giữa, giữ nguyên các góc'));if(!EXC)t.push(row('stockFuelBtn','Nạp map xăng zin'));}
  if(!EXC&&state.active==='ignDegree')t.push(row('stockIgnBtn','Nạp map lửa zin'));
  if(!EXC&&state.active==='ectInj')t.push(row('zinEctBtn','Nạp bảng bù nhiệt zin'));
- openSheet('Công cụ map',`<div class="list">${t.join('')}${row('all','Chọn cả bảng')}${row('copy','Sao chép ô đang chọn')}${row('paste','Dán vào đây')}${row('follow',follow?'Tắt tự cuộn theo xe':'Bật tự cuộn theo xe','Bảng tự chạy tới ô máy đang dùng')}${row('resetTabBtn','Khôi phục trang này','','stop')}</div>`,
- bindActs({all(){from=false;state.selection={r:0,c:0,r2:activeTab().rows.length-1,c2:activeTab().cols.length-1};paintSelection();updateStatus();},copy(){clip=getSelectedTSV();void copySelection();},
+ const zones=zoneTab()?`<h3>Tô vùng theo ga</h3><div class="list">${row('z:soc','Tô vùng ga sốc','Vặn mạnh, tới 6.000 vòng')}${row('z:deu','Tô vùng ga chạy đều','Chạy đường, từ 3.500 vòng')}${row('z:cuoi','Tô vùng ga cuối','Ga mở lớn, trên 6.000 vòng')}</div><h3>Việc khác</h3>`:'';
+ const zone=k=>()=>{touched=Date.now();from=false;if(selectZone(k))showAnchor();sync();};
+ openSheet('Công cụ map',`${zones}<div class="list">${t.join('')}${row('all','Chọn cả bảng')}${row('copy','Sao chép ô đang chọn')}${row('paste','Dán vào đây')}${row('follow',follow?'Tắt tự cuộn theo xe':'Bật tự cuộn theo xe','Bảng tự chạy tới ô máy đang dùng')}${row('resetTabBtn','Khôi phục trang này','','stop')}</div>`,
+ bindActs({'z:soc':zone('soc'),'z:deu':zone('deu'),'z:cuoi':zone('cuoi'),all(){from=false;state.selection={r:0,c:0,r2:activeTab().rows.length-1,c2:activeTab().cols.length-1};paintSelection();updateStatus();},copy(){if(!state.selection.mask)clip=getSelectedTSV();void copySelection();},
   paste(){if(clip)pasteCells(clip);else toast('Chưa có gì để dán. Chọn ô rồi bấm Sao chép trước.');},follow(){follow=!follow;toast(follow?'Bảng sẽ tự cuộn theo ô đang chạy.':'Đã tắt tự cuộn.');}}));
 }
 
@@ -21342,6 +21479,57 @@ function stepBack(){
  muted=Date.now()+5000;said='';if(record0(before,after)){l.pop();keepSteps(p,t);renderGridPreservingView(true);}sync();
 }
 
+/* ---- Lưu: edited map cells stay on this phone, the ECU gets them all at once when the button is
+ * pressed, and stores them. Settings (limit, switches, idle) still go at once. ---- */
+liveHold=i=>phone()&&i<2700;
+const queue0=queueEnterRamApply;
+queueEnterRamApply=function(p,list,now){
+ if(now||!phone()||!benchUSB.connected||explicitImportedProfiles.has(p))return queue0(p,list);
+ const go=list.filter(i=>!liveHold(i));return go.length?queue0(p,go):true;
+};
+const held=()=>benchUSB.connected?[0,1,2,3].flatMap(p=>nvTouchedCells[p].size?nvKnownChanges(p).filter(d=>d.i<2700):[]):[];
+const nap=ms=>new Promise(r=>setTimeout(r,ms)),sendBusy=()=>nvBulkOperation||nvFlushRunning||enterRamWorkerActive||enterRamQueue.size||compSwitchBusy;
+let saving=0;
+async function saveMaps(){
+ closeKeys();from=false;
+ if(!benchUSB.connected){toast('Chưa nối ECU nên chưa lưu được.');return false;}
+ if(explicitImportedProfiles.has(state.profile)){void press('btnWrite');return false;}
+ const me=++saving,epoch=benchUSB._epoch;let last='';
+ try{for(let k=0;k<600;k++){
+   if(me!==saving||!benchUSB.connected||epoch!==benchUSB._epoch)return false;
+   if(sendBusy()){await nap(100);continue;}
+   const l=held(),now=JSON.stringify(l);if(!l.length)return true;
+   if(now===last)return false; // the ECU refused; it has said why, the numbers are still here
+   last=now;for(let p=0;p<4;p++){const m=l.filter(d=>d.p===p);if(m.length&&!queue0(p,liveSendOrder(m)))return false;}
+   sync();await nap(60);
+ }return false;}finally{if(me===saving)saving=0;sync();}
+}
+/* A dropped link or a closed page must not cost the unsaved numbers: they are kept for this ECU and put
+ * back when the same page is read again, cell by cell, only where the ECU still holds the number they replaced. */
+const STARTS=[['mapInj',2370],['ectIgn',2040],['ectInj',1710],['afr',1290],['ignDegree',840],['injDegree',420],['injVe',0]];
+const place=i=>{const [t,a]=STARTS.find(x=>i>=x[1]);return [t,Math.floor((i-a)/30),(i-a)%30];};
+let holdKey='',holdEpoch=-1,holdText='',back2=[],dropped=false;
+function keepHeld(l){
+ if(!benchUSB.connected||linkConnecting){dropped=false;return;}
+ if(dropped)return;
+ if(holdEpoch!==benchUSB._epoch){holdEpoch=benchUSB._epoch;holdKey=`TL_HOLD:${TLBIKE}:${benchUSB.port?.device?.id||benchUSB.port?.deviceId||'usb'}`;holdText='';back2=[];
+  try{holdText=localStorage.getItem(holdKey)||'';const x=JSON.parse(holdText||'[]');if(Array.isArray(x))back2=x.filter(e=>e&&e.i>=0&&e.i<2700&&!(e.i>=1260&&e.i<1290)&&e.p>=0&&e.p<4&&Number.isFinite(e.v));}catch(e){}}
+ const now=sendBusy()?[]:back2.filter(e=>hasReadTab(place(e.i)[0],e.p));
+ if(now.length){
+  back2=back2.filter(e=>!now.includes(e));let n=0;
+  for(let p=0;p<4;p++){const m=now.filter(e=>e.p===p&&nvOldValue(p,e.i)===e.old);if(!m.length)continue;const old=deepClone(state.profiles[p]);for(const e of m){const [t,r,c]=place(e.i);state.profiles[p].maps[t][r][c]=e.v;}n+=m.length;queueNvDelta(old,state.profiles[p],p);}
+  if(n){renderGridPreservingView(false);toast0(`Còn ${n} ô sửa lần trước chưa lưu. Bấm Lưu để đưa vào ECU, hoặc đọc lại trang để bỏ.`,7000);l=held();}
+ }
+ const text=back2.length||l.length?JSON.stringify([...back2,...l.map(d=>{const [t,r,c]=place(d.i);return {p:d.p,i:d.i,old:d.old,v:state.profiles[d.p].maps[t][r][c]};})]):'';
+ if(text!==holdText){holdText=text;try{if(text)localStorage.setItem(holdKey,text);else localStorage.removeItem(holdKey);}catch(e){}}
+}
+function leave(){
+ const id=EXC?'btnBluetooth':'btnConnect',n=held().length;if(!n){void press(id);return;}
+ openSheet(`Còn ${n} ô chưa lưu`,`<p>Các số này mới nằm trên điện thoại, ECU chưa có.</p><div class="list">${row('keep','Lưu vào ECU rồi ngắt','','go')}${row('drop','Ngắt, bỏ các số này','','stop')}</div>`,bindActs({
+  async keep(){if(!await saveMaps())return;for(let k=0;k<60&&benchUSB.connected;k++){await nap(250);if(!sendBusy()&&!benchUSB.busy){try{if(benchUSB.nvClean(await benchUSB.nvStatus()))break;}catch(e){}}}if(benchUSB.connected&&!held().length)void press(id);},
+  drop(){dropped=true;back2=[];holdText='';try{localStorage.removeItem(holdKey);}catch(e){}void press(id);}}));
+}
+
 // A long row of numbers cannot be read or hit on an upright phone: such a table stands up, one point to a line.
 function flipTables(){for(const t of document.querySelectorAll('.settings-container table.group-table')){const c=t.rows[0]?.cells.length||0,r=t.rows.length;if(c>5&&r<=3){t.classList.add('tl-flip');t.style.setProperty('--n',c);}}}
 /* ---- on its side every map shows all its cells ---- */
@@ -21398,13 +21586,14 @@ function put2(e,s){if(e.textContent!==s)e.textContent=s;}
 function put(id,s){const e=G(id);if(e.textContent!==s)e.textContent=s;}
 let said='',saidAt=0;
 // Small confirmations go to the head line; only real messages may cover something.
-const toast0=toast;toast=function(m,ms){if(phone()&&/^Đã chọn chế độ/.test(m))return;if(phone()&&/^Đã (tăng|giảm|điền|lưu vào ECU|đọc trang|dán|sao chép|nội suy|chuyển|hoàn tác|làm lại|khôi phục thao tác|chọn chế độ)|^ECU đang dùng map|^ECU đã xác nhận chọn map|^Đang gửi \d+ ô/.test(m)&&!/lỗi|không|chưa/i.test(m)){if(Date.now()<muted&&!/^Đã đọc|map/.test(m))return;const map=/^ECU đ.* map (?:SỐ )?(\d)/.exec(m),sent=/^Đang gửi \d+ ô/.exec(m);said=map?'Đang dùng map '+map[1]:sent?sent[0]+'…':/^Đã lưu/.test(m)?'Đã lưu vào ECU':/^Đã đọc/.test(m)?'Đã đọc xong':m.replace(/ \(theo giá trị từng ô\)/,'');saidAt=Date.now();sync();return;}toast0(phone()?String(m).replace('sửa ô GIỚI HẠN RPM','bấm nút Giới hạn ở trên'):m,ms);};
+const toast0=toast;toast=function(m,ms){if(phone())m=String(m).replace(/, tự gửi vào ECU và lưu\.$/,'.');if(phone()&&/^Đã chọn chế độ/.test(m))return;if(phone()&&/^Đã (tăng|giảm|điền|lưu vào ECU|đọc trang|dán|sao chép|nội suy|chuyển|hoàn tác|làm lại|khôi phục thao tác|chọn chế độ)|^ECU đang dùng map|^ECU đã xác nhận chọn map|^Đang gửi \d+ ô/.test(m)&&!/lỗi|không|chưa/i.test(m)){if(Date.now()<muted&&!/^Đã đọc|map/.test(m))return;const map=/^ECU đ.* map (?:SỐ )?(\d)/.exec(m),sent=/^Đang gửi \d+ ô/.exec(m);said=map?'Đang dùng map '+map[1]:sent?sent[0]+'…':/^Đã lưu/.test(m)?'Đã lưu vào ECU':/^Đã đọc/.test(m)?'Đã đọc xong':m.replace(/ \(theo giá trị từng ô\)/,'');saidAt=Date.now();sync();return;}toast0(phone()?String(m).replace('sửa ô GIỚI HẠN RPM','bấm nút Giới hạn ở trên'):m,ms);};
 function sync(){
  if(!phone())return;
  const on=benchUSB.connected,tab=activeTab(),loaded=hasReadTab(),busy=linkConnecting||nvBulkOperation;
  head.querySelector('#pState').dataset.on=busy?'busy':on?'1':'0';
+ const l=held(),un=l.length,sending=!!saving||!!enterRamWorkerActive;keepHeld(l);if(un&&!sending&&!busy)head.querySelector('#pState').dataset.on='busy';
  const f=text('framLiveStatus'),ts=G('mapTransferStrip');ts.dataset.mode=lastMapTransfer.mode||'';root.style.setProperty('--phead',head.offsetHeight+'px');
- put('pStateText',linkConnecting?'Đang kết nối…':nvBulkOperation?'Đang truyền map…':on?Date.now()-saidAt<2500?said:(/lỗi|LỖI|thất bại/i.test(f)?f:/chờ|đang|chưa/i.test(f)?SHORTBIKE+' · đang lưu…':SHORTBIKE+' · đã lưu'):demoEnabled?'Số liệu giả lập':BIKE+' · chưa nối');
+ put('pStateText',linkConnecting?'Đang kết nối…':nvBulkOperation?'Đang truyền map…':on?Date.now()-saidAt<2500?said:(/lỗi|LỖI|thất bại/i.test(f)?f:un&&!sending?(matchMedia('(orientation:landscape)').matches?'Chưa lưu':un+' ô chưa lưu'):/chờ|đang|chưa/i.test(f)?SHORTBIKE+' · đang lưu…':SHORTBIKE+' · đã lưu'):demoEnabled?'Số liệu giả lập':BIKE+' · chưa nối');
  G('pLink').hidden=on;G('pLink').disabled=linkConnecting;
  const rl=G('revLimitControl'),lim=G('pLimit');lim.hidden=!on||rl.hidden;if(!lim.hidden)put2(lim.lastElementChild,G('revLimitRpm').value?vn(G('revLimitRpm').value):'—');
  root.classList.toggle('tl-turned',turned());G('pLive').hidden=!live();G('pTurn').hidden=!TLSHELL?.canTurn;
@@ -21413,18 +21602,19 @@ function sync(){
  nav.querySelectorAll('button').forEach(b=>{const me=b.dataset.page===state.active||(!b.dataset.page&&!NAV.some(n=>n[0]===state.active));me?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current');});
  const tune=syncTune(),edit=!tune&&loaded&&gridShown(),ask=!tune&&!loaded;G('pEdit').hidden=!edit;G('pAsk').hidden=!ask;if(!tune)G('pTune').hidden=true;bar.hidden=!edit&&!ask&&tune!=='tune';
  if(ask){
-  G('pAsk').firstElementChild.textContent=on?'Trang này còn trống, số liệu vẫn nằm trong ECU.':'Nối với ECU để xem và sửa map. Bản PB24.';
+  G('pAsk').firstElementChild.textContent=on?'Trang này còn trống, số liệu vẫn nằm trong ECU.':'Nối với ECU để xem và sửa map. Bản PB25.';
   put('pAskMain',on?(state.active==='afr'?'Đọc AFR và map xăng':'Đọc trang này'):'Kết nối Bluetooth');G('pAskMain').disabled=busy;
   G('pAskAll').hidden=!on;G('pAskAll').disabled=busy;
  }
  if(edit){
   const g=getSelectedRange(),n=selectedCellCount(g),deg=state.active==='injDegree',pc=!deg&&G('stepUnit').value==='percent',u=tab.unit;
-  const place=n>1?`<b>${n} ô</b>`:`<b>${tab.short==='TPS'?'Ga ':''}${axesLabel(tab.rows[g.minR])}</b>`;
-  const size=n>1?`${g.maxR-g.minR+1} hàng, ${g.maxC-g.minC+1} cột`:vn(tab.cols[g.minC])+' vòng';
+  const zone=state.selection.zone,place=zone?`<b>${ZONES[zone]}</b>`:n>1?`<b>${n} ô</b>`:`<b>${tab.short==='TPS'?'Ga ':''}${axesLabel(tab.rows[g.minR])}</b>`;
+  const size=zone?n+' ô':n>1?`${g.maxR-g.minR+1} hàng, ${g.maxC-g.minC+1} cột`:vn(tab.cols[g.minC])+' vòng';
   const h=place+'<br>'+safeText(size);if(G('pCell').dataset.h!==h){G('pCell').dataset.h=h;G('pCell').innerHTML=h;}
   const v=`${safeText(shown())}<small>${u}</small>`;if(G('pVal').dataset.h!==v){G('pVal').dataset.h=v;G('pVal').innerHTML=v;}
   const s=`${G('stepSize').value} ${pc?'%':u==='%'?'điểm':u}<small>mỗi lần</small>`;if(G('pStep').dataset.h!==s){G('pStep').dataset.h=s;G('pStep').innerHTML=s;}
   G('pUndo').disabled=nvBulkOperation||!steps().length;
+  const file=on&&explicitImportedProfiles.has(state.profile),sv=G('pSave'),sm=sv.lastElementChild;sv.disabled=!on||!(un||file)||sending||nvBulkOperation;sv.classList.toggle('on',!sv.disabled);put2(sv.firstElementChild,sending?'Đang lưu':'Lưu');put2(sm,un+' ô');sm.hidden=!un||sending;
  }
 }
 let last={tab:null,p:-1};
@@ -21442,14 +21632,14 @@ G('pMaps').onclick=e=>{const b=e.target.closest('button');if(b)G('presetButtons'
 nav.onclick=e=>{const b=e.target.closest('button');if(b)b.dataset.page?goPage(b.dataset.page):pagesSheet();};
 G('pMinus').onclick=()=>{touched=Date.now();from=false;nudge(-1);};G('pPlus').onclick=()=>{touched=Date.now();from=false;nudge(1);};
 G('pTurn').onclick=()=>{closeSheet();closeKeys();TLSHELL.turn();};
-G('pVal').onclick=editValue;G('pStep').onclick=stepSheet;G('pTools').onclick=toolsSheet;G('pUndo').onclick=()=>{touched=Date.now();from=false;closeKeys();stepBack();};G('pHere').onclick=pickRunning;
+G('pVal').onclick=editValue;G('pStep').onclick=stepSheet;G('pTools').onclick=toolsSheet;G('pSave').onclick=()=>void saveMaps();G('pUndo').onclick=()=>{touched=Date.now();from=false;closeKeys();stepBack();};G('pHere').onclick=pickRunning;
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&phone())closeTop();});
 
 /* the phone must not sleep or slip off the page while an ECU is connected */
 let lock=null;async function awake(){try{if(phone()&&benchUSB.connected&&!document.hidden){if(!lock||lock.released)lock=await TLNAV.wakeLock?.request('screen');}else if(lock){const l=lock;lock=null;await l.release();}}catch(e){}}
 setInterval(awake,4000);document.addEventListener('visibilitychange',awake);
 let left=0;const guard=()=>{try{history.pushState({tl:1},'');}catch(e){}};
-addEventListener('popstate',()=>{if(!phone())return;if(closeTop()){guard();}else if(benchUSB.connected&&Date.now()-left>3000){left=Date.now();toast('Bấm quay lại lần nữa để thoát Tuner.');guard();}else history.back();});
+addEventListener('popstate',()=>{if(!phone())return;if(closeTop()){guard();}else if(benchUSB.connected&&Date.now()-left>3000){left=Date.now();toast((held().length?`Còn ${held().length} ô chưa lưu. `:'')+'Bấm quay lại lần nữa để thoát Tuner.');guard();}else history.back();});
 addEventListener('pointerdown',function once(){if(!phone())return;removeEventListener('pointerdown',once,true);guard();},true);
 
 face();sync();
@@ -21470,7 +21660,7 @@ if(/iPhone|iPad|iPod/.test(navigator.userAgent)||/Macintosh/.test(navigator.user
 </html>
 </script>
 <script>
-/* ECU TL, one tuner for both bikes, version PB24.
+/* ECU TL, one tuner for both bikes, version PB25.
  * The page that is open connects as always. If another ECU answers than the one it was made
  * for, it lets go and hands the Bluetooth device or USB port over; the right page takes it. */
 (()=>{
