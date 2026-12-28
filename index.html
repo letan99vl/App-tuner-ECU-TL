@@ -1143,7 +1143,7 @@ function TLASK(text){return new Promise(done=>{
     <header class="topbar">
       <div class="brand" aria-label="ECU TL">
         <div class="brand-icon"><svg viewBox="0 0 170 135"><use href="#logo-rabbit"/></svg></div>
-        <div class="brand-copy"><b>ECU <span>TL</span> <span id="tlAppPB" class="tl-app-pb" title="Phiên bản ứng dụng">PB25</span></b><small>TUNER STUDIO</small></div>
+        <div class="brand-copy"><b>ECU <span>TL</span> <span id="tlAppPB" class="tl-app-pb" title="Phiên bản ứng dụng">PB26</span></b><small>TUNER STUDIO</small></div>
         <span class="brand-separator"></span>
         <span class="build-tag">V365 · <b>TUNER CHUNG</b></span>
         <span class="build-tag" role="note" title="Ngõ ra được cấu hình như V365 gốc; chưa kiểm chứng trên phần cứng. Chỉ thử trên tải giả cách ly.">OUTPUT · CHƯA KIỂM CHỨNG PHẦN CỨNG</span>
@@ -3423,7 +3423,7 @@ function renderPreset(){
 // V059: section pager for large configuration pages; does not modify ECU map/storage.
 const v059PageState=Object.create(null);
 const v059PagePlan={
- idle:{labels:['Kích hoạt & RPM','Bù góc & Theo dõi','Backfire & Nổ garanti'],groups:[[0,1],[2,3,4],[5,6,7]],intro:true},
+ idle:{labels:['Kích hoạt & RPM','Bù góc & Theo dõi','Backfire & Nổ garanti'],groups:[[0,1],[2,3,4],[5,6,7,8]],intro:true},
  accel:{labels:['Độ nhạy & Giới hạn','Bảng TPSdot','Ma trận từ → đến','Theo dõi & Nguyên lý'],groups:[[0,1],[2],[3],[4,5]],intro:true},
  options:{labels:['Đề & TPS','AFR & Tùy chọn','Bù map','Bù MAP & IAT','Hiệu chỉnh TPS ngoài','Quạt','Đồng hồ K-line','Kim phun & ắc quy'],groups:[[0,1],[2,3],[4],[5,6],[7],[8],[9],[10]]},
  sensors:{labels:['Điện áp thật & Học TPS','Hiệu chuẩn AFR & ECT','Hiệu chuẩn IAT & MAP'],groups:[[0,1],[2,3],[4,5,6]]},
@@ -3982,7 +3982,7 @@ const POP_FIELDS=[ // index in POP, label, unit, min, max
  [[1,'Lửa trễ sau điểm chết trên','°',0,20],[2,'Thêm xăng','%',0,150],[4,'Nổ tối đa mỗi lần thả ga','× 0,1 giây',5,50],[5,'Chỉ khi thả ga từ','vòng',3000,9000],[6,'Thôi khi xuống dưới','vòng',2000,8500],[7,'Trước đó ga phải mở từ','%',5,80]],
  [[9,'Lửa trễ của lần ngay sau khi bỏ (0 = không trễ)','°',0,20],[10,'Thêm xăng','%',0,100],[12,'Tự dừng sau (0 = không tự dừng)','giây',0,600],[13,'Dưới mức này thì cho máy gượng lại','vòng',1000,2000],[14,'Không cho tua lên quá','vòng',1400,3000]]];
 const POP_SKIP=[[3,'Bỏ lửa: cứ mấy lần bỏ 1','lần',0,20],[11,'Bỏ lửa: cứ mấy lần bỏ 1','lần',0,20]]; // in front, not folded away
-const POP_LEVELS=[{Nhẹ:{1:10,2:15,3:5,4:15},Vừa:{1:15,2:25,3:4,4:20},Mạnh:{1:20,2:40,3:3,4:30}},{Nhẹ:{9:8,10:10,11:6,12:0},Vừa:{9:12,10:20,11:5,12:0},Mạnh:{9:15,10:30,11:4,12:0}}];
+const POP_LEVELS=[{Nhẹ:{1:10,2:15,3:5,4:15},Vừa:{1:15,2:25,3:4,4:20},Mạnh:{1:20,2:40,3:3,4:30}},{Nhẹ:{9:20,10:30,11:6,12:0},Vừa:{9:20,10:30,11:5,12:0},Mạnh:{9:20,10:30,11:4,12:0}}];
 const POP_WHY=['','hết giờ','có lên ga','tua thấp quá','tua cao quá','máy chưa nóng, cần từ 60 °C','máy nóng quá 105 °C','chưa đọc được nhiệt độ nước','pô cần nguội, chờ một chút','bấm Dừng','ECU ngắt giữa chừng','máy tắt'];
 const POP_WAIT=['','','Có ga: thả hết ga là nổ tiếp.','Tua đang thấp quá, chờ lên lại.','Chờ tua xuống mức garanti.','Chờ nước nóng tới 60 °C.','Nước quá 105 °C.','Chưa đọc được nhiệt độ nước.','','','Chờ máy nổ ổn định.','','ECU đang ở chế độ 360°. Nổ bụp chỉ chạy ở chế độ 720°.'],POP_PHASE=['Sắp nổ…','Sắp nổ…','ĐANG NỔ.','Đang lấy lại tua…'];
 let pop={epoch:-1,live:null,values:null},popNo=-1,popBusy=false,popPress=0;
@@ -3994,10 +3994,19 @@ function popCards(){
  const levels=(k,off)=>`<span class="pop-buttons">${off?'<button type="button" data-pop-level="0:Tắt" disabled>Tắt</button>':''}${Object.keys(POP_LEVELS[k]).map(n=>`<button type="button" data-pop-level="${k}:${n}" disabled>${n}</button>`).join('')}</span>`;
  return createCard('Backfire · nổ khi thả ga',`<div class="pop-line">${levels(0,true)}</div><p class="pop-state" id="popState0">—</p>`+skip(0)+rows(0))+
   createCard('Nổ garanti · bụp bụp',`<div class="pop-line">${levels(1,false)}<span class="pop-buttons"><button type="button" id="popGo" class="pop-go" disabled>Nổ garanti</button></span></div><p class="pop-state" id="popState1">—</p>`+skip(1)+rows(1))+
+  `<div class="span-two">${createCard('Bật nhanh bằng tay ga','<p>Không cần điện thoại. Bật khóa, <b>chưa đề máy</b>, trong 10 giây đầu vặn hết ga rồi giữ:</p><ul class="pop-quick"><li><b>5 giây</b>: bật nổ garanti</li><li><b>10 giây</b>: bật backfire</li></ul><p>Thả ga rồi đề máy. Cả hai chạy ở mức Nhẹ, tắt khóa là hết.</p><p class="pop-state" id="popQuick"></p>')}</div>`+
   '<div class="span-two"><div class="notice-box"><b>Có lửa ra ở pô.</b> Thử ngoài trời, dựng chống giữa, xa xăng, không để ai đứng sau pô. Pô zin có lõi lọc khí thải, chạy kiểu này dễ chảy hoặc nghẹt lõi. Nổ garanti không tự tắt: nhìn cổ pô, bắt đầu đỏ là bấm Dừng. <b>Exciter không có van garanti tự thêm gió như Vario:</b> vặn vít garanti lên khoảng 1.600–1.800 vòng trước khi bật thì nổ mới dày và đều, để nguyên thì nổ thưa.</div></div>';
 }
+// What the throttle has switched on, for this key-on only: 1 idle pops, 2 overrun pops. The ECU keeps the stored numbers apart.
+const POP_FW=13,POP_FW_NAME='R13';let popFw={epoch:-1,v:-1};
+const popByHand=()=>pop.live?.on===2&&!pop.values[0]?2:pop.live?.on===1&&pop.live.why===13?1:0;
+async function popVersion(){
+ const epoch=benchUSB._epoch;if(popFw.epoch===epoch)return;
+ let r='';try{r=await benchUSB.request('FWINFO',2500);}catch(e){if(!/UNKNOWN/.test(e.message))throw e;}
+ const m=/ FW=(\d+)/.exec(r);if(epoch===benchUSB._epoch)popFw={epoch,v:m?+m[1]:0};
+}
 function popLevel(k){
- const v=pop.values;if(!v)return '';if(!k&&!v[0])return 'Tắt';
+ const v=pop.values;if(!v)return '';if(popByHand()===2-k)return 'Nhẹ';if(!k&&!v[0])return 'Tắt';
  return Object.keys(POP_LEVELS[k]).find(n=>Object.entries(POP_LEVELS[k][n]).every(([i,x])=>v[i]===x))||'';
 }
 function paintPops(){
@@ -4010,9 +4019,10 @@ function paintPops(){
  if(!ok){for(const e of s){e.textContent=wait;e.dataset.on='';}return;}
  const left=(l.left/10).toFixed(1).replace('.',','),own=k=>popLevel(k)?'':'Số tự chỉnh. ';
  s[0].dataset.on=l.mode===1?'1':'';s[1].dataset.on=idle&&l.mode===2?'1':'';
- s[0].textContent=l.mode===1?`ĐANG NỔ · còn ${left} giây`:!v[0]?'Đang tắt.':l.wait===12?POP_WAIT[12]:l.limit<v[5]+200?`Chưa nổ được: giới hạn vòng tua đang là ${l.limit}, không lên quá ${v[5]} vòng được.`:own(0)+`Đang chờ: lên ga từ ${v[7]}%, trên ${v[5]} vòng rồi thả hết ga.`+([5,6,7,8].includes(l.why)?' Lần vừa rồi không nổ: '+POP_WHY[l.why]+'.':'');
+ $('popQuick').textContent=!benchUSB.connected||popFw.epoch!==benchUSB._epoch?'':popFw.v<POP_FW?`ECU đang chạy bản cũ, nạp firmware ${POP_FW_NAME} mới có phần này.`:['ECU này đã có.','Đang bật nổ garanti.','Đang bật backfire.'][popByHand()];
+ s[0].textContent=(popByHand()===2?'Đang bật bằng tay ga, tắt khóa là hết. ':'')+(l.mode===1?`ĐANG NỔ · còn ${left} giây`:!v[0]&&popByHand()!==2?'Đang tắt.':l.wait===12?POP_WAIT[12]:l.limit<v[5]+200?`Chưa nổ được: giới hạn vòng tua đang là ${l.limit}, không lên quá ${v[5]} vòng được.`:own(0)+`Đang chờ: lên ga từ ${v[7]}%, trên ${v[5]} vòng rồi thả hết ga.`+([5,6,7,8].includes(l.why)?' Lần vừa rồi không nổ: '+POP_WHY[l.why]+'.':''));
  const seen=l.low?` Tua thấp nhất ${l.low} vòng, gượng lại ${l.catches} lần, ECU ngắt ${l.breaks} lần.`:'';
- s[1].textContent=(idle?(l.mode===2?POP_PHASE[l.phase]||POP_PHASE[0]:l.mode===1?'Đang nổ khi thả ga.':POP_WAIT[l.wait]||POP_PHASE[0])+(v[12]?` Còn ${Math.ceil(l.left/10)} giây.`:''):own(1)+'Đang tắt. Bấm Nổ garanti là nổ tới khi bấm Dừng hoặc tắt khóa.'+(l.why&&l.low?' Lần trước dừng vì '+POP_WHY[l.why]+'.':''))+seen;
+ s[1].textContent=(popByHand()===1?'Đang bật bằng tay ga, tắt khóa là hết. ':'')+(idle?(l.mode===2?POP_PHASE[l.phase]||POP_PHASE[0]:l.mode===1?'Đang nổ khi thả ga.':POP_WAIT[l.wait]||POP_PHASE[0])+(v[12]?` Còn ${Math.ceil(l.left/10)} giây.`:''):own(1)+'Đang tắt. Bấm Nổ garanti là nổ tới khi bấm Dừng hoặc tắt khóa.'+(l.why&&l.low?' Lần trước dừng vì '+POP_WHY[l.why]+'.':''))+seen;
 }
 async function popAsk(command='POP'){
  const epoch=benchUSB._epoch,line=(await benchUSB.request(command,benchUSB.bluetooth?5000:2500)).trim();
@@ -4052,7 +4062,7 @@ async function popPoll(){
  const go=$('popGo');if(!go)return;
  if(!benchUSB.connected||popNo===benchUSB._epoch){paintPops();return;}
  if(go.offsetParent===null||popBusy||benchUSB.busy||nvBulkOperation||document.hidden)return;
- popBusy=true;try{await popAsk();}catch(_){}finally{popBusy=false;}
+ popBusy=true;try{await popAsk();await popVersion();}catch(_){}finally{popBusy=false;}
  paintPops();
 }
 function bindPops(){
@@ -10294,7 +10304,7 @@ function menuSheet(){
  <h3>Map trong ECU</h3><div class="list">${r('btnReadCurrent','Đọc trang này')}${r('btnRead','Đọc cả 4 map')}${r('save','Lưu vào ECU',held().length?held().length+' ô chưa lưu':'Không còn ô nào chưa lưu')}</div>
  <h3>File</h3><div class="list">${row('btnImport','Mở file map')}${row('btnSave','Lưu map ra file')}${r('btnWrite','Ghi toàn bộ map vào ECU','Dùng sau khi mở file')}</div>
  <h3>Kiểm tra</h3><div class="list">${row('btnAiAllLog','Xuất log','Một file để gửi khi có lỗi','go')}${row('btnEcuLog','Nhật ký lỗi ECU')}${EXC?row('btnFirmware','Cập nhật firmware','Qua Bluetooth, không cần tháo ECU')+row('btnIoTest','Thử ngõ ra','Kim phun, lửa, bơm'):row('adv','Cài đặt nâng cao','Cập nhật firmware, thử kim, lửa, bơm, van')}${r('btnFramDiag','Kiểm tra bộ nhớ FRAM')}</div>
- <h3>Khác</h3><div class="list">${on?(G('btnEngineStop').hidden?'':row('btnEngineStop','Dừng ngõ ra, tắt máy','Ngắt xăng, lửa, bơm. Muốn nổ lại phải tắt rồi mở khóa','stop'))+row(EXC?'btnBluetooth':'btnConnect','Ngắt kết nối'):(TLSHELL?row('bike','Đổi sang trang '+TLNAME[OTHER],'Đang ở trang '+BIKE+'. Khi kết nối, tuner tự mở đúng xe'):'')+(EXC?'':(TLNAV.serial?row('usb','Kết nối bằng dây USB'):'')+row('btnDemo',demoEnabled?'Tắt số liệu giả lập':'Chạy thử số liệu giả lập'))}${G('btnInstall').hidden?'':row('btnInstall','Cài ra màn hình chính','Mở như một app, mất mạng vẫn mở được')}${row('desk','Dùng giao diện máy tính')}</div><p class="tech">ECU TL, bản PB25, trang ${BIKE}</p>`,
+ <h3>Khác</h3><div class="list">${on?(G('btnEngineStop').hidden?'':row('btnEngineStop','Dừng ngõ ra, tắt máy','Ngắt xăng, lửa, bơm. Muốn nổ lại phải tắt rồi mở khóa','stop'))+row(EXC?'btnBluetooth':'btnConnect','Ngắt kết nối'):(TLSHELL?row('bike','Đổi sang trang '+TLNAME[OTHER],'Đang ở trang '+BIKE+'. Khi kết nối, tuner tự mở đúng xe'):'')+(EXC?'':(TLNAV.serial?row('usb','Kết nối bằng dây USB'):'')+row('btnDemo',demoEnabled?'Tắt số liệu giả lập':'Chạy thử số liệu giả lập'))}${G('btnInstall').hidden?'':row('btnInstall','Cài ra màn hình chính','Mở như một app, mất mạng vẫn mở được')}${row('desk','Dùng giao diện máy tính')}</div><p class="tech">ECU TL, bản PB26, trang ${BIKE}</p>`,
  bindActs({[EXC?'btnBluetooth':'btnConnect']:()=>benchUSB.connected?leave():press(EXC?'btnBluetooth':'btnConnect'),save:()=>{if(held().length)void saveMaps();else void press('btnSaveCurrent');},bike:()=>TLSHELL.show(OTHER),link:connect,usb:usbSheet,adv:()=>window.ECUTLAdvanced(),desk:()=>pick(true)}));
 }
 function usbSheet(){openSheet('Kết nối bằng dây USB',`<div class="list">${row('btnConnect','Cắm vào cổng Type-C của STM32')}${row('btnUartBridge','Cắm qua ESP32')}</div>`,bindActs({}));}
@@ -10598,7 +10608,7 @@ function sync(){
  nav.querySelectorAll('button').forEach(b=>{const me=b.dataset.page===state.active||(!b.dataset.page&&!NAV.some(n=>n[0]===state.active));me?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current');});
  const tune=syncTune(),edit=!tune&&loaded&&gridShown(),ask=!tune&&!loaded;G('pEdit').hidden=!edit;G('pAsk').hidden=!ask;if(!tune)G('pTune').hidden=true;bar.hidden=!edit&&!ask&&tune!=='tune';
  if(ask){
-  G('pAsk').firstElementChild.textContent=on?'Trang này còn trống, số liệu vẫn nằm trong ECU.':'Nối với ECU để xem và sửa map. Bản PB25.';
+  G('pAsk').firstElementChild.textContent=on?'Trang này còn trống, số liệu vẫn nằm trong ECU.':'Nối với ECU để xem và sửa map. Bản PB26.';
   put('pAskMain',on?(state.active==='afr'?'Đọc AFR và map xăng':'Đọc trang này'):'Kết nối Bluetooth');G('pAskMain').disabled=busy;
   G('pAskAll').hidden=!on;G('pAskAll').disabled=busy;
  }
@@ -11691,7 +11701,7 @@ function TLASK(text){return new Promise(done=>{
     <header class="topbar">
       <div class="brand" aria-label="ECU TL">
         <div class="brand-icon"><svg viewBox="0 0 170 135"><use href="#logo-rabbit"/></svg></div>
-        <div class="brand-copy"><b>ECU <span>TL</span> <span id="tlAppPB" class="tl-app-pb" title="Phiên bản ứng dụng">PB25</span></b><small>TUNER STUDIO</small></div>
+        <div class="brand-copy"><b>ECU <span>TL</span> <span id="tlAppPB" class="tl-app-pb" title="Phiên bản ứng dụng">PB26</span></b><small>TUNER STUDIO</small></div>
         <span class="brand-separator"></span>
         <span class="build-tag">V365 · <b>TUNER CHUNG</b></span>
         <span class="build-tag" role="note" title="Ngõ ra được cấu hình như V365 gốc; chưa kiểm chứng trên phần cứng. Chỉ thử trên tải giả cách ly.">OUTPUT · CHƯA KIỂM CHỨNG PHẦN CỨNG</span>
@@ -13929,7 +13939,7 @@ function renderPreset(){
 // V059: section pager for large configuration pages; does not modify ECU map/storage.
 const v059PageState=Object.create(null);
 const v059PagePlan={
- idle:{labels:['Kích hoạt & RPM','Bù góc & Theo dõi','Xăng khi van garanti mở','Backfire & Nổ garanti'],groups:[[0,1],[2,3,4],[5],[6,7,8]],intro:true},
+ idle:{labels:['Kích hoạt & RPM','Bù góc & Theo dõi','Xăng khi van garanti mở','Backfire & Nổ garanti'],groups:[[0,1],[2,3,4],[5],[6,7,8,9]],intro:true},
  accel:{labels:['Độ nhạy & Giới hạn','Bảng TPSdot','Ma trận từ → đến','Theo dõi & Nguyên lý'],groups:[[0,1],[2],[3],[4,5]],intro:true},
  options:{labels:['Đề & TPS','AFR & Tùy chọn','Bù map','Bù MAP & IAT','Hiệu chỉnh TPS ngoài','Quạt'],groups:[[0,1],[2,3],[4],[5,6],[7],[8]]},
  sensors:{labels:['Điện áp thật & Học TPS','Hiệu chuẩn AFR & ECT','Hiệu chuẩn IAT & MAP'],groups:[[0,1],[2,3],[4,5,6]]},
@@ -14587,9 +14597,9 @@ const POP_FIELDS=[ // index in D7POP, label, unit, min, max
  [[1,'Lửa trễ sau điểm chết trên','°',0,20],[2,'Thêm xăng','%',0,150],[4,'Nổ tối đa mỗi lần thả ga','× 0,1 giây',5,50],[5,'Chỉ khi thả ga từ','vòng',3000,9000],[6,'Thôi khi xuống dưới','vòng',2000,8500],[7,'Trước đó ga phải mở từ','%',5,80],[8,'Mở van garanti lúc nổ','',0,1]],
  [[9,'Lửa trễ của lần ngay sau khi bỏ (0 = không trễ)','°',0,20],[10,'Thêm xăng','%',0,100],[12,'Tự dừng sau (0 = không tự dừng)','giây',0,600],[13,'Dưới mức này thì cho máy gượng lại','vòng',1000,2000],[14,'Không cho tua lên quá','vòng',1400,3000],[15,'Mở van garanti cho thêm gió','',0,1]]];
 const POP_SKIP=[[3,'Bỏ lửa: cứ mấy lần bỏ 1','lần',0,20],[11,'Bỏ lửa: cứ mấy lần bỏ 1','lần',0,20]]; // in front, not folded away
-const POP_LEVELS=[{Nhẹ:{1:10,2:15,3:5,4:15,8:0},Vừa:{1:15,2:25,3:4,4:20,8:0},Mạnh:{1:20,2:40,3:3,4:30,8:1}},{Nhẹ:{9:8,10:10,11:6,12:0},Vừa:{9:12,10:20,11:5,12:0},Mạnh:{9:15,10:30,11:4,12:0}}];
+const POP_LEVELS=[{Nhẹ:{1:10,2:15,3:5,4:15,8:0},Vừa:{1:15,2:25,3:4,4:20,8:0},Mạnh:{1:20,2:40,3:3,4:30,8:1}},{Nhẹ:{9:20,10:30,11:6,12:0},Vừa:{9:20,10:30,11:5,12:0},Mạnh:{9:20,10:30,11:4,12:0}}];
 const POP_WHY=['','hết giờ','có lên ga','tua thấp quá','tua cao quá','máy chưa nóng, cần từ 60 °C','máy nóng quá 105 °C','chưa đọc được nhiệt độ nước','pô cần nguội, chờ một chút','bấm Dừng','ECU ngắt giữa chừng','máy tắt'];
-const POP_WAIT=['','','Có ga: thả hết ga là nổ tiếp.','Tua đang thấp quá, chờ lên lại.','Chờ tua xuống mức garanti.','Chờ nước nóng tới 60 °C.','Nước quá 105 °C.','Chưa đọc được nhiệt độ nước.','','','Chờ máy nổ ổn định.'],POP_PHASE=['Sắp nổ…','Đang mở van lấy gió…','ĐANG NỔ','Đang lấy lại tua…'];
+const POP_WAIT=['','','Có ga: thả hết ga là nổ tiếp.','Tua đang thấp quá, chờ lên lại.','Chờ tua xuống mức garanti.','Chờ nước nóng tới 60 °C.','Nước quá 105 °C.','Chưa đọc được nhiệt độ nước.','','','Chờ máy nổ ổn định.'],POP_PHASE=['Sắp nổ…','Đang mở van lấy gió…','ĐANG NỔ.','Đang lấy lại tua…'];
 let pop={epoch:-1,live:null,values:null},popBusy=false,popPress=0;
 const popOn=()=>benchUSB.connected&&/\bFIX32=1\b/.test(benchUSB.buildInfo||'');
 function popCards(){
@@ -14598,10 +14608,19 @@ function popCards(){
  const levels=(k,off)=>`<span class="valve-buttons pop-levels">${off?'<button type="button" data-pop-level="0:Tắt" disabled>Tắt</button>':''}${Object.keys(POP_LEVELS[k]).map(n=>`<button type="button" data-pop-level="${k}:${n}" disabled>${n}</button>`).join('')}</span>`;
  return createCard('Backfire · nổ khi thả ga',levels(0,true)+'<p class="pop-state" id="popState0">—</p>'+skip(0)+rows(0))+
   createCard('Nổ garanti · bụp bụp',`<div class="pop-line">${levels(1,false)}<span class="valve-buttons"><button type="button" id="popGo" class="pop-go" disabled>Nổ garanti</button></span></div><p class="pop-state" id="popState1">—</p>`+skip(1)+rows(1))+
+  `<div class="span-two">${createCard('Bật nhanh bằng tay ga','<p>Không cần điện thoại. Bật khóa, <b>chưa đề máy</b>, trong 10 giây đầu vặn hết ga rồi giữ:</p><ul class="pop-quick"><li><b>5 giây</b>: bật nổ garanti</li><li><b>10 giây</b>: bật backfire</li></ul><p>Thả ga rồi đề máy. Cả hai chạy ở mức Nhẹ, tắt khóa là hết.</p><p class="pop-state" id="popQuick"></p>')}</div>`+
   '<div class="span-two"><div class="notice-box"><b>Có lửa ra ở pô.</b> Thử ngoài trời, dựng chống giữa, xa xăng, không để ai đứng sau pô. Pô zin có lõi lọc khí thải, chạy kiểu này dễ chảy hoặc nghẹt lõi. Nổ garanti không tự tắt nữa: nhìn cổ pô, bắt đầu đỏ là bấm Dừng.</div></div>';
 }
+// What the throttle has switched on, for this key-on only: 1 idle pops, 2 overrun pops. The ECU keeps the stored numbers apart.
+const POP_FW=38,POP_FW_NAME='FIX38';let popFw={epoch:-1,v:-1};
+const popByHand=()=>pop.live?.on===2&&!pop.values[0]?2:pop.live?.on===1&&pop.live.why===13?1:0;
+async function popVersion(){
+ const epoch=benchUSB._epoch;if(popFw.epoch===epoch)return;
+ let r='';try{r=await benchUSB.request('FWINFO',2500);}catch(e){if(!/UNKNOWN/.test(e.message))throw e;}
+ const m=/ FW=(\d+)/.exec(r);if(epoch===benchUSB._epoch)popFw={epoch,v:m?+m[1]:0};
+}
 function popLevel(k){
- const v=pop.values;if(!v)return '';if(!k&&!v[0])return 'Tắt';
+ const v=pop.values;if(!v)return '';if(popByHand()===2-k)return 'Nhẹ';if(!k&&!v[0])return 'Tắt';
  return Object.keys(POP_LEVELS[k]).find(n=>Object.entries(POP_LEVELS[k][n]).every(([i,x])=>v[i]===x))||'';
 }
 function paintPops(){
@@ -14615,9 +14634,10 @@ function paintPops(){
  if(!ok){for(const e of s){e.textContent=wait;e.dataset.on='';}return;}
  const left=(l.left/10).toFixed(1).replace('.',','),own=k=>popLevel(k)?'':'Số tự chỉnh. ';
  s[0].dataset.on=l.mode===1?'1':'';s[1].dataset.on=idle&&l.mode===2?'1':'';
- s[0].textContent=l.mode===1?`ĐANG NỔ · còn ${left} giây`:!v[0]?'Đang tắt.':l.limit<v[5]+200?`Chưa nổ được: giới hạn vòng tua đang là ${l.limit}, không lên quá ${v[5]} vòng được. Nâng ở ô GIỚI HẠN RPM trên trang map.`:own(0)+`Đang chờ: lên ga từ ${v[7]}%, trên ${v[5]} vòng rồi thả hết ga.`+([5,6,7,8].includes(l.why)?' Lần vừa rồi không nổ: '+POP_WHY[l.why]+'.':'');
+ $('popQuick').textContent=!benchUSB.connected||popFw.epoch!==benchUSB._epoch?'':popFw.v<POP_FW?`ECU đang chạy bản cũ, nạp firmware ${POP_FW_NAME} mới có phần này.`:['ECU này đã có.','Đang bật nổ garanti.','Đang bật backfire.'][popByHand()];
+ s[0].textContent=(popByHand()===2?'Đang bật bằng tay ga, tắt khóa là hết. ':'')+(l.mode===1?`ĐANG NỔ · còn ${left} giây`:!v[0]&&popByHand()!==2?'Đang tắt.':l.limit<v[5]+200?`Chưa nổ được: giới hạn vòng tua đang là ${l.limit}, không lên quá ${v[5]} vòng được. Nâng ở ô GIỚI HẠN RPM trên trang map.`:own(0)+`Đang chờ: lên ga từ ${v[7]}%, trên ${v[5]} vòng rồi thả hết ga.`+([5,6,7,8].includes(l.why)?' Lần vừa rồi không nổ: '+POP_WHY[l.why]+'.':''));
  const seen=l.low?` Tua thấp nhất ${l.low} vòng, gượng lại ${l.catches} lần, ECU ngắt ${l.breaks} lần.`:'';
- s[1].textContent=(idle?(l.mode===2?POP_PHASE[l.phase]:l.mode===1?'Đang nổ khi thả ga.':POP_WAIT[l.wait]||POP_PHASE[0])+(v[12]?` Còn ${Math.ceil(l.left/10)} giây.`:''):own(1)+'Đang tắt. Bấm Nổ garanti là nổ tới khi bấm Dừng hoặc tắt khóa.'+(l.why&&l.low?' Lần trước dừng vì '+POP_WHY[l.why]+'.':''))+seen;
+ s[1].textContent=(popByHand()===1?'Đang bật bằng tay ga, tắt khóa là hết. ':'')+(idle?(l.mode===2?POP_PHASE[l.phase]:l.mode===1?'Đang nổ khi thả ga.':POP_WAIT[l.wait]||POP_PHASE[0])+(v[12]?` Còn ${Math.ceil(l.left/10)} giây.`:''):own(1)+'Đang tắt. Bấm Nổ garanti là nổ tới khi bấm Dừng hoặc tắt khóa.'+(l.why&&l.low?' Lần trước dừng vì '+POP_WHY[l.why]+'.':''))+seen;
 }
 async function popAsk(command='D7POP'){
  const epoch=benchUSB._epoch,m=/^D7POP 1((?: \d+){29})$/.exec((await benchUSB.request(command,2000)).trim());
@@ -14644,7 +14664,7 @@ async function popPoll(){
  if(!$('popGo'))return;
  if(!popOn()){paintPops();return;}
  if(popBusy||benchUSB.busy||nvBulkOperation||document.hidden)return;
- popBusy=true;try{await popAsk();}catch(_){}finally{popBusy=false;}
+ popBusy=true;try{await popAsk();await popVersion();}catch(_){}finally{popBusy=false;}
  paintPops();
 }
 setInterval(()=>void popPoll(),700);
@@ -21298,7 +21318,7 @@ function menuSheet(){
  <h3>Map trong ECU</h3><div class="list">${r('btnReadCurrent','Đọc trang này')}${r('btnRead','Đọc cả 4 map')}${r('save','Lưu vào ECU',held().length?held().length+' ô chưa lưu':'Không còn ô nào chưa lưu')}</div>
  <h3>File</h3><div class="list">${row('btnImport','Mở file map')}${row('btnSave','Lưu map ra file')}${r('btnWrite','Ghi toàn bộ map vào ECU','Dùng sau khi mở file')}</div>
  <h3>Kiểm tra</h3><div class="list">${row('btnAiAllLog','Xuất log','Một file để gửi khi có lỗi','go')}${row('btnEcuLog','Nhật ký lỗi ECU')}${EXC?row('btnFirmware','Cập nhật firmware','Qua Bluetooth, không cần tháo ECU')+row('btnIoTest','Thử ngõ ra','Kim phun, lửa, bơm'):row('adv','Cài đặt nâng cao','Cập nhật firmware, thử kim, lửa, bơm, van')}${r('btnFramDiag','Kiểm tra bộ nhớ FRAM')}</div>
- <h3>Khác</h3><div class="list">${on?(G('btnEngineStop').hidden?'':row('btnEngineStop','Dừng ngõ ra, tắt máy','Ngắt xăng, lửa, bơm. Muốn nổ lại phải tắt rồi mở khóa','stop'))+row(EXC?'btnBluetooth':'btnConnect','Ngắt kết nối'):(TLSHELL?row('bike','Đổi sang trang '+TLNAME[OTHER],'Đang ở trang '+BIKE+'. Khi kết nối, tuner tự mở đúng xe'):'')+(EXC?'':(TLNAV.serial?row('usb','Kết nối bằng dây USB'):'')+row('btnDemo',demoEnabled?'Tắt số liệu giả lập':'Chạy thử số liệu giả lập'))}${G('btnInstall').hidden?'':row('btnInstall','Cài ra màn hình chính','Mở như một app, mất mạng vẫn mở được')}${row('desk','Dùng giao diện máy tính')}</div><p class="tech">ECU TL, bản PB25, trang ${BIKE}</p>`,
+ <h3>Khác</h3><div class="list">${on?(G('btnEngineStop').hidden?'':row('btnEngineStop','Dừng ngõ ra, tắt máy','Ngắt xăng, lửa, bơm. Muốn nổ lại phải tắt rồi mở khóa','stop'))+row(EXC?'btnBluetooth':'btnConnect','Ngắt kết nối'):(TLSHELL?row('bike','Đổi sang trang '+TLNAME[OTHER],'Đang ở trang '+BIKE+'. Khi kết nối, tuner tự mở đúng xe'):'')+(EXC?'':(TLNAV.serial?row('usb','Kết nối bằng dây USB'):'')+row('btnDemo',demoEnabled?'Tắt số liệu giả lập':'Chạy thử số liệu giả lập'))}${G('btnInstall').hidden?'':row('btnInstall','Cài ra màn hình chính','Mở như một app, mất mạng vẫn mở được')}${row('desk','Dùng giao diện máy tính')}</div><p class="tech">ECU TL, bản PB26, trang ${BIKE}</p>`,
  bindActs({[EXC?'btnBluetooth':'btnConnect']:()=>benchUSB.connected?leave():press(EXC?'btnBluetooth':'btnConnect'),save:()=>{if(held().length)void saveMaps();else void press('btnSaveCurrent');},bike:()=>TLSHELL.show(OTHER),link:connect,usb:usbSheet,adv:()=>window.ECUTLAdvanced(),desk:()=>pick(true)}));
 }
 function usbSheet(){openSheet('Kết nối bằng dây USB',`<div class="list">${row('btnConnect','Cắm vào cổng Type-C của STM32')}${row('btnUartBridge','Cắm qua ESP32')}</div>`,bindActs({}));}
@@ -21602,7 +21622,7 @@ function sync(){
  nav.querySelectorAll('button').forEach(b=>{const me=b.dataset.page===state.active||(!b.dataset.page&&!NAV.some(n=>n[0]===state.active));me?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current');});
  const tune=syncTune(),edit=!tune&&loaded&&gridShown(),ask=!tune&&!loaded;G('pEdit').hidden=!edit;G('pAsk').hidden=!ask;if(!tune)G('pTune').hidden=true;bar.hidden=!edit&&!ask&&tune!=='tune';
  if(ask){
-  G('pAsk').firstElementChild.textContent=on?'Trang này còn trống, số liệu vẫn nằm trong ECU.':'Nối với ECU để xem và sửa map. Bản PB25.';
+  G('pAsk').firstElementChild.textContent=on?'Trang này còn trống, số liệu vẫn nằm trong ECU.':'Nối với ECU để xem và sửa map. Bản PB26.';
   put('pAskMain',on?(state.active==='afr'?'Đọc AFR và map xăng':'Đọc trang này'):'Kết nối Bluetooth');G('pAskMain').disabled=busy;
   G('pAskAll').hidden=!on;G('pAskAll').disabled=busy;
  }
@@ -21660,7 +21680,7 @@ if(/iPhone|iPad|iPod/.test(navigator.userAgent)||/Macintosh/.test(navigator.user
 </html>
 </script>
 <script>
-/* ECU TL, one tuner for both bikes, version PB25.
+/* ECU TL, one tuner for both bikes, version PB26.
  * The page that is open connects as always. If another ECU answers than the one it was made
  * for, it lets go and hands the Bluetooth device or USB port over; the right page takes it. */
 (()=>{

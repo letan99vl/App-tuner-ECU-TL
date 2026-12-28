@@ -152,3 +152,8 @@ Mọi bản phát hành dùng duy nhất https://letan99vl.github.io/App-tuner-E
 - Phần cài đặt (giới hạn tua, nút bật tắt, garanti, cảm biến) vẫn gửi ngay như trước. Bản máy tính vẫn sửa là tự gửi.
 - Tô vùng theo ga, cả hai xe, cả điện thoại (nút ba chấm) và máy tính (trên thanh công cụ), ở các trang TPS × RPM. Ga sốc: 1.000 đến 3.000 vòng từ 2 % ga trở lên, 3.500 đến 6.000 vòng khi ga lớn hơn mức chạy đều. Ga chạy đều: từ 3.500 vòng, 2 % đến 14 / 20 / 30 / 40 / 50 % (3.500 / 4.000 / 6.000 / 7.000 / 8.000 vòng). Ga cuối: trên 6.000 vòng, ga lớn hơn mức chạy đều. Hàng 0 % và cột 500 vòng không thuộc vùng nào.
 - QA: Chrome cảm ứng 360×640, 390×780, xoay ngang 600×360 đến 932×430, màn máy tính 1280 đến 1920, WebKit 2.52.6, nối với chương trình ECU thật của hai xe chạy giả lập. Chưa thử trên ECU thật.
+
+## PB26 — Nổ garanti 20° / +30 %, bật nhanh bằng tay ga
+- Nổ garanti: Nhẹ, Vừa, Mạnh đều đánh lửa 20° sau ĐCT và cộng 30 % xăng. Ba mức chỉ khác số lần bỏ lửa: cứ 6, 5, 4 lần bỏ 1.
+- Trang Garanti có ô "Bật nhanh bằng tay ga" và hiện khi chế độ đang bật bằng tay ga. Cần firmware Exciter R13 hoặc Vario FIX38. Với firmware cũ hơn trang báo rõ, các nút khác vẫn dùng được.
+- QA: Chrome cảm ứng 390×780 và desktop 1366×768, nối với chương trình ECU thật của cả hai xe chạy trên động cơ giả lập (Exciter R13, Vario FIX38), và với firmware cũ. Chưa thử trên xe thật.
