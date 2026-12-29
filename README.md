@@ -168,3 +168,6 @@ Mọi bản phát hành dùng duy nhất https://letan99vl.github.io/App-tuner-E
 - Trang Garanti ghi cách bật mới của firmware Exciter R14 và Vario FIX39: vặn ga trước hay sau khi bật khóa đều được, giữ 5 giây (garanti) hoặc 10 giây (backfire), thả hết ga rồi đề máy. Trong 20 giây đầu, hụt thì vặn lại.
 - ECU chạy firmware cũ hơn thì trang nhắc nạp bản mới.
 - QA: điện thoại và máy tính, chương trình ECU thật của hai xe chạy trên động cơ giả lập. Chưa thử trên xe thật.
+
+## PB29
+- Vario FIX40: đá chống tắt máy, luôn bật, không có cài đặt. Tuner chỉ bỏ dòng "ECU TL không dùng chân chống".
