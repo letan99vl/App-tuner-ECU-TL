@@ -163,3 +163,8 @@ Mọi bản phát hành dùng duy nhất https://letan99vl.github.io/App-tuner-E
 - Mỗi thông báo có dấu X bên phải, chạm vào thông báo cũng tắt, cả điện thoại lẫn máy tính. Trên điện thoại thông báo nằm dưới dãy nút trên cùng nên không che nút. Bảng tiến độ đọc/ghi map cũng có dấu X khi đã xong hoặc lỗi.
 - Trong lúc lưu và ngay sau khi bấm OK, map đứng yên, không tự cuộn về ô đang chạy.
 - QA: Chrome cảm ứng 390×780 và 740×360, desktop 1366×768, WebKit 2.52.6, nối với chương trình ECU thật của hai xe chạy giả lập (Exciter R13, Vario FIX38): một ô, 420 ô, map từ file, ECU từ chối, rớt Bluetooth giữa lúc lưu, tắt khóa ngay sau khi hiện OK. Chưa thử trên iPhone và ECU thật.
+
+## PB28 — Bật bằng tay ga dễ hơn
+- Trang Garanti ghi cách bật mới của firmware Exciter R14 và Vario FIX39: vặn ga trước hay sau khi bật khóa đều được, giữ 5 giây (garanti) hoặc 10 giây (backfire), thả hết ga rồi đề máy. Trong 20 giây đầu, hụt thì vặn lại.
+- ECU chạy firmware cũ hơn thì trang nhắc nạp bản mới.
+- QA: điện thoại và máy tính, chương trình ECU thật của hai xe chạy trên động cơ giả lập. Chưa thử trên xe thật.
