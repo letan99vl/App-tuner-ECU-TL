@@ -831,9 +831,15 @@ html:has(body.tps-dialog-active),body.tps-dialog-active{overflow:hidden!importan
 .tps-live-hold{height:5px;margin-top:6px;border-radius:3px;background:rgba(255,255,255,.08);overflow:hidden}
 .tps-live-hold>span{display:block;height:100%;width:0;background:#59d18f;transition:width .12s linear}
 </style>
+<style>
+.toast{display:flex;align-items:center;gap:8px;padding:5px 5px 5px 16px}.toast>span{flex:1;min-width:0;padding:6px 0;overflow-wrap:anywhere}.toast.show{pointer-events:auto;cursor:pointer}
+button.note-x{flex:none;display:flex;align-items:center;justify-content:center;width:44px;height:44px;min-width:44px;min-height:44px;padding:0;border:0;border-radius:9px;background:#ffffff1a;color:inherit;cursor:pointer}button.note-x:hover{background:#ffffff33}button.note-x:focus-visible{outline:2px solid #8ed8ff}
+#mapTransferStrip>.note-x{position:absolute;top:8px;right:8px;pointer-events:auto}#mapTransferStrip:not([data-status=ok],[data-status=fail])>.note-x{display:none}#mapTransferStrip:is([data-status=ok],[data-status=fail]) .map-transfer-head{padding-right:46px}
+html.tlp #mapTransferStrip>.note-x{top:3px;right:6px}html.tlp #mapTransferStrip[data-status=fail]{min-height:50px}html.tlp #mapTransferStrip[data-status=fail] .map-transfer-status{padding-right:52px}
+</style>
 <style id="tl-phone-css">
 /* Phone layout. Everything here is scoped to html.tlp; the desktop page is untouched. */
-#pHead,#pBar,#pNav,#pSheet,#pKeys{display:none}
+#pHead,#pBar,#pNav,#pSheet,#pKeys,#pSaving{display:none}
 .topbtn#btnPhoneLayout[hidden]{display:none!important}
 html.tlp{--pbg:#0a0e14;--pbar:#121923;--pline:#2b3646;--pink:#f3f6fa;--pmut:#a3b2c4;--pred:#ed3045;--pok:#3fdca5;--pbtn:#1c2735;
  -webkit-text-size-adjust:100%;touch-action:manipulation;overscroll-behavior:none}
@@ -855,12 +861,12 @@ html.tlp .map-toolbar:has(#compSwitchBar:not([hidden])){display:flex!important;p
 html.tlp .map-toolbar>:not(#compSwitchBar){display:none!important}
 html.tlp #compSwitchBar{flex:1;flex-wrap:nowrap;overflow-x:auto}html.tlp .comp-switch-button{flex:1 0 auto;min-height:44px}
 
-html.tlp :is(#pHead,#pBar,#pNav,#pSheet,#pKeys){font:500 15px/1.25 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--pink);font-variant-numeric:tabular-nums}
-html.tlp :is(#pHead,#pBar,#pNav,#pSheet,#pKeys) button{font:inherit;color:inherit;background:var(--pbtn);border:0;border-radius:9px;min-height:44px;min-width:44px;padding:0 12px;cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
-html.tlp :is(#pHead,#pBar,#pNav,#pSheet,#pKeys) button:active:not(:disabled){filter:brightness(1.45)}
-html.tlp :is(#pHead,#pBar,#pNav,#pSheet,#pKeys) button:focus-visible{outline:2px solid #8ed8ff;outline-offset:-2px}
-html.tlp :is(#pHead,#pBar,#pNav,#pSheet,#pKeys) button:disabled{opacity:.4}
-html.tlp :is(#pHead,#pBar,#pNav,#pSheet,#pKeys) [hidden]{display:none!important}
+html.tlp :is(#pHead,#pBar,#pNav,#pSheet,#pKeys,#pSaving){font:500 15px/1.25 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--pink);font-variant-numeric:tabular-nums}
+html.tlp :is(#pHead,#pBar,#pNav,#pSheet,#pKeys,#pSaving) button{font:inherit;color:inherit;background:var(--pbtn);border:0;border-radius:9px;min-height:44px;min-width:44px;padding:0 12px;cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+html.tlp :is(#pHead,#pBar,#pNav,#pSheet,#pKeys,#pSaving) button:active:not(:disabled){filter:brightness(1.45)}
+html.tlp :is(#pHead,#pBar,#pNav,#pSheet,#pKeys,#pSaving) button:focus-visible{outline:2px solid #8ed8ff;outline-offset:-2px}
+html.tlp :is(#pHead,#pBar,#pNav,#pSheet,#pKeys,#pSaving) button:disabled{opacity:.4}
+html.tlp :is(#pHead,#pBar,#pNav,#pSheet,#pKeys,#pSaving) [hidden]{display:none!important}
 html.tlp svg.pi{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;display:block}
 
 #pState{display:flex;align-items:center;gap:8px;padding:5px 8px 5px 12px;background:var(--pbar)}
@@ -928,6 +934,17 @@ html.tlp #pSheet .list button.on{box-shadow:inset 0 0 0 2px var(--pred)}html.tlp
 #pSheet .two{display:grid;grid-template-columns:1fr 1fr;gap:6px}
 #pSheet dl{margin:0}#pSheet dl div{display:flex;align-items:baseline;gap:10px;padding:10px 6px;border-bottom:1px solid var(--pline)}#pSheet dt{flex:none;color:var(--pmut)}#pSheet dd{margin:0;flex:1;font-size:20px;font-weight:700;text-align:right}#pSheet dd small{display:block;font-size:13px;font-weight:450;color:var(--pmut)}
 #pSheet .body>p{margin:8px 6px;line-height:1.5;color:#d5dee9}
+/* saving */
+html.tlp #pSaving:not([hidden]){display:flex;align-items:center;justify-content:center;position:fixed;inset:0;z-index:1300;padding:20px;background:#04070ccc}
+#pSaving .box{width:min(320px,100%);max-height:100%;overflow-y:auto;background:#131b26;border-radius:16px;padding:24px 20px 20px;text-align:center}
+#pSaving .ring{width:72px;height:72px;margin:0 auto 14px;border-radius:50%;border:6px solid #2b3a4e;border-top-color:var(--pok);animation:pSpin .9s linear infinite;display:flex;align-items:center;justify-content:center}
+#pSaving .ring svg{display:none;width:44px;height:44px;stroke-width:2.6}
+#pSaving:not([data-is=busy]) .ring{animation:none;border-color:currentColor}#pSaving:not([data-is=busy]) .ring svg{display:block}
+#pSaving[data-is=ok] .ring{color:var(--pok)}#pSaving[data-is=bad] .ring{color:#ffb347}
+#pSaving h2{margin:0 0 6px;font-size:20px;font-weight:750}#pSaving p{margin:0;font-size:15px;line-height:1.45;color:#d5dee9;overflow-wrap:anywhere}
+#pSaving .go{display:flex;gap:8px;margin-top:20px}#pSaving[data-is=busy] .go{display:none}html.tlp #pSaving .go button{flex:1;min-height:50px;font-size:17px;font-weight:700}html.tlp #pSaving[data-is=ok] #pSavOk,html.tlp #pSaving #pSavAgain{background:#1f8a63;color:#fff}
+@keyframes pSpin{to{transform:rotate(1turn)}}
+@media(max-height:430px){#pSaving .box{padding:12px 16px;width:min(420px,100%)}#pSaving .ring{width:52px;height:52px;margin-bottom:8px}#pSaving .ring svg{width:30px;height:30px}#pSaving .go{margin-top:12px}}
 
 /* transfer: a thin line under the head, not a card over the map */
 html.tlp #mapTransferStrip{top:calc(var(--phead,150px) + env(safe-area-inset-top));left:0;right:0;width:auto;transform:none;border:0;border-bottom:1px solid var(--pline);border-radius:0;padding:7px 12px 8px;box-shadow:none;z-index:60}
@@ -936,7 +953,7 @@ html.tlp #mapTransferStrip:is([data-status="ok"],[data-mode="RAM LIVE"]:not([dat
 html.tlp #mapTransferStrip[data-status="fail"] .map-transfer-status{white-space:normal}
 
 /* old pages inside the phone frame */
-html.tlp .toast{left:12px;right:12px;bottom:auto;top:calc(6px + env(safe-area-inset-top));max-width:none;min-width:0;font-size:15px;line-height:1.35;z-index:1200}
+html.tlp .toast{left:12px;right:12px;bottom:auto;top:calc(var(--phead,150px) + 6px + env(safe-area-inset-top));max-width:none;min-width:0;font-size:15px;line-height:1.35;z-index:1200}
 html.tlp .tab-content .settings-container,html.tlp .tab-content .settings-container.v059-panel{padding:8px 10px!important;gap:8px;overflow-y:auto!important;height:100%;max-width:none;overscroll-behavior:contain}
 html.tlp .settings-container .v059-pages,html.tlp .settings-container .v059-page{overflow:visible!important;height:auto!important;flex:none!important;min-height:0}
 html.tlp .v059-pager{position:static;display:block;padding:0;border:0;background:none}html.tlp .v059-pager :is(.v059-page-label,.v059-subcount,.v059-page-nav){display:none}
@@ -1036,7 +1053,7 @@ html.tlp .settings-container table.group-table:not(.tl-flip) :is(td,th){min-widt
  html.tlp #pAt{display:flex}#pAt .tabs{flex:1.2}html.tlp #pAt #pAtMsg{flex:1;padding:1px 10px}#pAtMsg small{-webkit-line-clamp:1;font-size:11px}#pAtMsg b{font-size:12px;line-height:1.15}html.tlp #pAt button{min-height:30px;font-size:13px}html.tlp #pAt .tabs button{border-bottom-width:2px}
  #pTune{display:flex;gap:10px}#pTune .info{flex:1;margin:0;min-height:0}#pTune .info p{font-size:12px;line-height:1.25}#pTune .info p b{font-size:13px}#pTune .go{flex:1.3}html.tlp #pTune .go button,html.tlp #pTune .go #pGo{min-height:36px;font-size:14px}
  #pAsk{flex-wrap:nowrap}#pAsk p{flex:1;align-self:center;font-size:13px}html.tlp #pAsk button{flex:none;min-height:38px}
- html.tlp .toast{top:4px;left:48px}
+ html.tlp .toast{left:48px}
  #pSheet .box{max-height:96dvh;width:min(640px,100%);margin:0 auto}#pSheet .list,#pSheet dl{grid-template-columns:1fr 1fr}#pSheet dl{display:grid;column-gap:18px}
  html.tlp .map-toolbar:has(#compSwitchBar:not([hidden])){padding:3px 6px}html.tlp .comp-switch-button{min-height:30px;padding:2px 10px}html.tlp .comp-switch-button small{display:none}
 
@@ -1143,7 +1160,7 @@ function TLASK(text){return new Promise(done=>{
     <header class="topbar">
       <div class="brand" aria-label="ECU TL">
         <div class="brand-icon"><svg viewBox="0 0 170 135"><use href="#logo-rabbit"/></svg></div>
-        <div class="brand-copy"><b>ECU <span>TL</span> <span id="tlAppPB" class="tl-app-pb" title="Phiên bản ứng dụng">PB26</span></b><small>TUNER STUDIO</small></div>
+        <div class="brand-copy"><b>ECU <span>TL</span> <span id="tlAppPB" class="tl-app-pb" title="Phiên bản ứng dụng">PB27</span></b><small>TUNER STUDIO</small></div>
         <span class="brand-separator"></span>
         <span class="build-tag">V365 · <b>TUNER CHUNG</b></span>
         <span class="build-tag" role="note" title="Ngõ ra được cấu hình như V365 gốc; chưa kiểm chứng trên phần cứng. Chỉ thử trên tải giả cách ly.">OUTPUT · CHƯA KIỂM CHỨNG PHẦN CỨNG</span>
@@ -3324,7 +3341,10 @@ function persist(){ /* Session-only: no automatic localStorage map cache; always
 function profile(){return state.profiles[state.profile];}
 function activeTab(){return TAB_BY_ID[state.active];}
 function showToast(msg){toast(msg);}
-function toast(msg,ms=3000){const box=$('toast');box.textContent=msg;box.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>box.classList.remove('show'),Math.max(3000,Math.min(15000,Number(ms)||3000)));}
+const NOTE_X='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>';
+function toast(msg,ms=3000){const box=$('toast');
+ if(!box.lastElementChild){const x=document.createElement('button');x.type='button';x.className='note-x';x.setAttribute('aria-label','Tắt thông báo');x.innerHTML=NOTE_X;box.replaceChildren(document.createElement('span'),x);box.onclick=e=>{e.stopPropagation();clearTimeout(toastTimer);box.classList.remove('show');};}
+ box.firstElementChild.textContent=msg;box.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>box.classList.remove('show'),Math.max(3000,Math.min(15000,Number(ms)||3000)));}
 let appConfirmPending=null;
 function appConfirm(message){
  if(appConfirmPending)return Promise.resolve(false);
@@ -10228,7 +10248,9 @@ const sheet=document.createElement('div');sheet.id='pSheet';sheet.hidden=true;sh
 const AT=G('at334workspace'),ATV=[['target','Mục tiêu'],['measured','AFR đo'],['split','Map xăng'],['settings','Cài đặt']];
 const atHead=document.createElement('div');atHead.id='pAt';atHead.innerHTML=`<div class="tabs" role="group" aria-label="Phần của trang AFR">${ATV.map(([v,t])=>`<button type="button" data-v="${v}">${t}</button>`).join('')}</div><button type="button" id="pAtMsg" aria-label="Xem chi tiết Auto Tune"><i></i><span><b></b><small></small></span>${icon(I.down)}</button>`;
 AT.prepend(atHead);
-shell.prepend(head);shell.append(bar,nav,keys);document.body.append(sheet);
+// Saving: a ring in the middle of the screen, then the word that it is done and a button to go on.
+const sav=document.createElement('div');sav.id='pSaving';sav.hidden=true;sav.innerHTML=`<div class="box" role="alertdialog" aria-modal="true" aria-labelledby="pSavT" aria-describedby="pSavP"><div class="ring" aria-hidden="true"><svg class="pi" viewBox="0 0 24 24"><path/></svg></div><h2 id="pSavT" aria-live="assertive"></h2><p id="pSavP"></p><div class="go"><button type="button" id="pSavAgain">Lưu lại</button><button type="button" id="pSavOk"></button></div></div>`;
+shell.prepend(head);shell.append(bar,nav,keys);document.body.append(sheet,sav);
 const back=document.createElement('button');back.type='button';back.id='btnPhoneLayout';back.className='topbtn';back.hidden=true;back.textContent='Giao diện điện thoại';document.querySelector('.topbar-connections').prepend(back);
 
 const EXC=TLBIKE==='exciter',BIKE=TLNAME[TLBIKE],SHORTBIKE=BIKE.split(' ')[0],OTHER=EXC?'vario':'exciter';
@@ -10304,8 +10326,8 @@ function menuSheet(){
  <h3>Map trong ECU</h3><div class="list">${r('btnReadCurrent','Đọc trang này')}${r('btnRead','Đọc cả 4 map')}${r('save','Lưu vào ECU',held().length?held().length+' ô chưa lưu':'Không còn ô nào chưa lưu')}</div>
  <h3>File</h3><div class="list">${row('btnImport','Mở file map')}${row('btnSave','Lưu map ra file')}${r('btnWrite','Ghi toàn bộ map vào ECU','Dùng sau khi mở file')}</div>
  <h3>Kiểm tra</h3><div class="list">${row('btnAiAllLog','Xuất log','Một file để gửi khi có lỗi','go')}${row('btnEcuLog','Nhật ký lỗi ECU')}${EXC?row('btnFirmware','Cập nhật firmware','Qua Bluetooth, không cần tháo ECU')+row('btnIoTest','Thử ngõ ra','Kim phun, lửa, bơm'):row('adv','Cài đặt nâng cao','Cập nhật firmware, thử kim, lửa, bơm, van')}${r('btnFramDiag','Kiểm tra bộ nhớ FRAM')}</div>
- <h3>Khác</h3><div class="list">${on?(G('btnEngineStop').hidden?'':row('btnEngineStop','Dừng ngõ ra, tắt máy','Ngắt xăng, lửa, bơm. Muốn nổ lại phải tắt rồi mở khóa','stop'))+row(EXC?'btnBluetooth':'btnConnect','Ngắt kết nối'):(TLSHELL?row('bike','Đổi sang trang '+TLNAME[OTHER],'Đang ở trang '+BIKE+'. Khi kết nối, tuner tự mở đúng xe'):'')+(EXC?'':(TLNAV.serial?row('usb','Kết nối bằng dây USB'):'')+row('btnDemo',demoEnabled?'Tắt số liệu giả lập':'Chạy thử số liệu giả lập'))}${G('btnInstall').hidden?'':row('btnInstall','Cài ra màn hình chính','Mở như một app, mất mạng vẫn mở được')}${row('desk','Dùng giao diện máy tính')}</div><p class="tech">ECU TL, bản PB26, trang ${BIKE}</p>`,
- bindActs({[EXC?'btnBluetooth':'btnConnect']:()=>benchUSB.connected?leave():press(EXC?'btnBluetooth':'btnConnect'),save:()=>{if(held().length)void saveMaps();else void press('btnSaveCurrent');},bike:()=>TLSHELL.show(OTHER),link:connect,usb:usbSheet,adv:()=>window.ECUTLAdvanced(),desk:()=>pick(true)}));
+ <h3>Khác</h3><div class="list">${on?(G('btnEngineStop').hidden?'':row('btnEngineStop','Dừng ngõ ra, tắt máy','Ngắt xăng, lửa, bơm. Muốn nổ lại phải tắt rồi mở khóa','stop'))+row(EXC?'btnBluetooth':'btnConnect','Ngắt kết nối'):(TLSHELL?row('bike','Đổi sang trang '+TLNAME[OTHER],'Đang ở trang '+BIKE+'. Khi kết nối, tuner tự mở đúng xe'):'')+(EXC?'':(TLNAV.serial?row('usb','Kết nối bằng dây USB'):'')+row('btnDemo',demoEnabled?'Tắt số liệu giả lập':'Chạy thử số liệu giả lập'))}${G('btnInstall').hidden?'':row('btnInstall','Cài ra màn hình chính','Mở như một app, mất mạng vẫn mở được')}${row('desk','Dùng giao diện máy tính')}</div><p class="tech">ECU TL, bản PB27, trang ${BIKE}</p>`,
+ bindActs({[EXC?'btnBluetooth':'btnConnect']:()=>benchUSB.connected?leave():press(EXC?'btnBluetooth':'btnConnect'),save:()=>void saveShown(),bike:()=>TLSHELL.show(OTHER),link:connect,usb:usbSheet,adv:()=>window.ECUTLAdvanced(),desk:()=>pick(true)}));
 }
 function usbSheet(){openSheet('Kết nối bằng dây USB',`<div class="list">${row('btnConnect','Cắm vào cổng Type-C của STM32')}${row('btnUartBridge','Cắm qua ESP32')}</div>`,bindActs({}));}
 function connect(){
@@ -10453,6 +10475,7 @@ if(shadow()){const st=document.createElement('style');st.textContent=`:host(.tlp
 new MutationObserver(()=>{const h=G('tl-r07');if(h)for(const c of ['tlp','tlp-over','tl-turned'])h.classList.toggle(c,root.classList.contains(c));}).observe(root,{attributes:true,attributeFilter:['class']});
 // What the back button closes first, topmost first. true: something was there.
 function closeTop(){
+ if(!sav.hidden){if(sav.dataset.is!=='busy')closeSaving();return true;}
  if(pad){closeKeys();return true;}if(!sheet.hidden){closeSheet();return true;}
  const m=[...document.querySelectorAll('.modal-backdrop:not([hidden])')].pop();if(m){m.querySelector('.modal-close')?.click();return true;}
  for(const d of [...document.querySelectorAll('dialog[open]'),...(shadow()?.querySelectorAll('dialog[open]')||[])]){(d.querySelector('#fwClose,#close')||{click:()=>d.close()}).click();return true;}
@@ -10529,10 +10552,42 @@ function keepHeld(l){
  const text=back2.length||l.length?JSON.stringify([...back2,...l.map(d=>{const [t,r,c]=place(d.i);return {p:d.p,i:d.i,old:d.old,v:state.profiles[d.p].maps[t][r][c]};})]):'';
  if(text!==holdText){holdText=text;try{if(text)localStorage.setItem(holdKey,text);else localStorage.removeItem(holdKey);}catch(e){}}
 }
+/* The same with a ring in the middle of the screen. Done means: every number is in the ECU and the ECU
+ * has said that its memory holds them, so the key may be turned off. */
+let heard='';
+const savePart=(t,p)=>{put('pSavT',t);put('pSavP',p);};
+function closeSaving(){sav.hidden=true;touched=Date.now();G('pSave').focus?.({preventScroll:true});}
+function saveEnds(ok,t,p){
+ sav.dataset.is=ok?'ok':'bad';sav.querySelector('path').setAttribute('d',ok?'m5.500 12.500 4.500 4.500 8.500-9.500':'M12 6v7.500M12 17.500v.01');savePart(t,p);
+ G('pSavOk').textContent=ok?'OK':'Đóng';G('pSavAgain').hidden=ok||!benchUSB.connected;G('pSavOk').focus({preventScroll:true});return ok;
+}
+async function saveShown(){
+ if(!sav.hidden)return false;
+ if(!benchUSB.connected||saving)return saveMaps();
+ closeKeys();closeSheet();
+ touched=Date.now(); // the map stays where it is, it does not run off to the running cell meanwhile
+ const p=state.profile,file=explicitImportedProfiles.has(p),epoch=benchUSB._epoch,all=held().length,there=()=>benchUSB.connected&&epoch===benchUSB._epoch;
+ heard='';sav.dataset.is='busy';savePart('Đang lưu…',file?'Đang gửi cả map từ file.':all?`Đang gửi ${all} ô vào ECU.`:'Đang ghi vào bộ nhớ ECU.');sav.hidden=false;document.activeElement?.blur?.();
+ const t0=Date.now(),tick=setInterval(()=>{touched=Date.now();if(sav.dataset.is!=='busy')return;if(file){const m=/(\d+)\/(\d+) (?:dòng|ô)/i.exec(lastMapTransfer.at>=t0?lastMapTransfer.message:'');if(m)put('pSavP',`Đang gửi cả map từ file: ${Math.floor(100*m[1]/m[2])} %.`);}else if(all){const n=held().length;put('pSavP',n?`Đã gửi ${Math.max(0,all-n)}/${all} ô.`:'Đang ghi vào bộ nhớ ECU.');}},150);
+ const bad=(t,more)=>{if(document.querySelector('.modal-backdrop:not([hidden])')){closeSaving();return false;}return saveEnds(false,t,more);}; // the page has already said more about it
+ const cut=()=>bad('Chưa lưu xong','Bluetooth đã ngắt. Số chưa lưu vẫn nằm trên điện thoại: nối lại, đọc trang rồi bấm Lưu.');
+ try{
+  if(file){while(sendBusy()&&there())await nap(100);if(there())await writeECU();if(!there())return cut();if(explicitImportedProfiles.has(p))return bad('Chưa lưu được',heard||'ECU chưa nhận map từ file.');}
+  else if(!await saveMaps())return there()?bad('Chưa lưu được',heard||`Còn ${held().length} ô ECU chưa nhận. Các số vẫn nằm trên điện thoại.`):cut();
+  for(const end=Date.now()+20000;Date.now()<end;await nap(150)){
+   if(!there())return cut();
+   if(sendBusy()||benchUSB.busy)continue;
+   try{if(benchUSB.nvClean(await benchUSB.nvStatus())&&!held().length)return saveEnds(true,'Đã lưu xong',all?`${all} ô đã nằm trong bộ nhớ ECU, tắt khóa không mất.`:'Mọi số đã nằm trong bộ nhớ ECU, tắt khóa không mất.');}catch(e){}
+  }
+  return bad('Chưa ghi xong','Số đã vào ECU nhưng ECU chưa báo ghi xong bộ nhớ. Đừng tắt khóa, bấm Lưu lại.');
+ }catch(e){return bad('Chưa lưu được',e?.message||String(e));}
+ finally{clearInterval(tick);sync();}
+}
+G('pSavOk').onclick=closeSaving;G('pSavAgain').onclick=()=>{sav.hidden=true;void saveShown();};
 function leave(){
  const id=EXC?'btnBluetooth':'btnConnect',n=held().length;if(!n){void press(id);return;}
  openSheet(`Còn ${n} ô chưa lưu`,`<p>Các số này mới nằm trên điện thoại, ECU chưa có.</p><div class="list">${row('keep','Lưu vào ECU rồi ngắt','','go')}${row('drop','Ngắt, bỏ các số này','','stop')}</div>`,bindActs({
-  async keep(){if(!await saveMaps())return;for(let k=0;k<60&&benchUSB.connected;k++){await nap(250);if(!sendBusy()&&!benchUSB.busy){try{if(benchUSB.nvClean(await benchUSB.nvStatus()))break;}catch(e){}}}if(benchUSB.connected&&!held().length)void press(id);},
+  async keep(){if(await saveShown()&&benchUSB.connected&&!held().length)void press(id);},
   drop(){dropped=true;back2=[];holdText='';try{localStorage.removeItem(holdKey);}catch(e){}void press(id);}}));
 }
 
@@ -10592,7 +10647,7 @@ function put2(e,s){if(e.textContent!==s)e.textContent=s;}
 function put(id,s){const e=G(id);if(e.textContent!==s)e.textContent=s;}
 let said='',saidAt=0;
 // Small confirmations go to the head line; only real messages may cover something.
-const toast0=toast;toast=function(m,ms){if(phone())m=String(m).replace(/, tự gửi vào ECU và lưu\.$/,'.');if(phone()&&/^Đã chọn chế độ/.test(m))return;if(phone()&&/^Đã (tăng|giảm|điền|lưu vào ECU|đọc trang|dán|sao chép|nội suy|chuyển|hoàn tác|làm lại|khôi phục thao tác|chọn chế độ)|^ECU đang dùng map|^ECU đã xác nhận chọn map|^Đang gửi \d+ ô/.test(m)&&!/lỗi|không|chưa/i.test(m)){if(Date.now()<muted&&!/^Đã đọc|map/.test(m))return;const map=/^ECU đ.* map (?:SỐ )?(\d)/.exec(m),sent=/^Đang gửi \d+ ô/.exec(m);said=map?'Đang dùng map '+map[1]:sent?sent[0]+'…':/^Đã lưu/.test(m)?'Đã lưu vào ECU':/^Đã đọc/.test(m)?'Đã đọc xong':m.replace(/ \(theo giá trị từng ô\)/,'');saidAt=Date.now();sync();return;}toast0(phone()?String(m).replace('sửa ô GIỚI HẠN RPM','bấm nút Giới hạn ở trên'):m,ms);};
+const toast0=toast;toast=function(m,ms){if(phone()&&!sav.hidden&&sav.dataset.is==='busy'){if(/lỗi|không|chưa|từ chối|Chỉ /i.test(m))heard=String(m);return;}if(phone())m=String(m).replace(/, tự gửi vào ECU và lưu\.$/,'.');if(phone()&&/^Đã chọn chế độ|^Chrome chưa hỗ trợ tự kết nối/.test(m))return;if(phone()&&/^Đã (tăng|giảm|điền|lưu vào ECU|đọc trang|dán|sao chép|nội suy|chuyển|hoàn tác|làm lại|khôi phục thao tác|chọn chế độ)|^ECU đang dùng map|^ECU đã xác nhận chọn map|^Đang gửi \d+ ô/.test(m)&&!/lỗi|không|chưa/i.test(m)){if(Date.now()<muted&&!/^Đã đọc|map/.test(m))return;const map=/^ECU đ.* map (?:SỐ )?(\d)/.exec(m),sent=/^Đang gửi \d+ ô/.exec(m);said=map?'Đang dùng map '+map[1]:sent?sent[0]+'…':/^Đã lưu/.test(m)?'Đã lưu vào ECU':/^Đã đọc/.test(m)?'Đã đọc xong':m.replace(/ \(theo giá trị từng ô\)/,'');saidAt=Date.now();sync();return;}toast0(phone()?String(m).replace('sửa ô GIỚI HẠN RPM','bấm nút Giới hạn ở trên'):m,ms);};
 function sync(){
  if(!phone())return;
  const on=benchUSB.connected,tab=activeTab(),loaded=hasReadTab(),busy=linkConnecting||nvBulkOperation;
@@ -10608,7 +10663,7 @@ function sync(){
  nav.querySelectorAll('button').forEach(b=>{const me=b.dataset.page===state.active||(!b.dataset.page&&!NAV.some(n=>n[0]===state.active));me?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current');});
  const tune=syncTune(),edit=!tune&&loaded&&gridShown(),ask=!tune&&!loaded;G('pEdit').hidden=!edit;G('pAsk').hidden=!ask;if(!tune)G('pTune').hidden=true;bar.hidden=!edit&&!ask&&tune!=='tune';
  if(ask){
-  G('pAsk').firstElementChild.textContent=on?'Trang này còn trống, số liệu vẫn nằm trong ECU.':'Nối với ECU để xem và sửa map. Bản PB26.';
+  G('pAsk').firstElementChild.textContent=on?'Trang này còn trống, số liệu vẫn nằm trong ECU.':'Nối với ECU để xem và sửa map. Bản PB27.';
   put('pAskMain',on?(state.active==='afr'?'Đọc AFR và map xăng':'Đọc trang này'):'Kết nối Bluetooth');G('pAskMain').disabled=busy;
   G('pAskAll').hidden=!on;G('pAskAll').disabled=busy;
  }
@@ -10638,7 +10693,7 @@ G('pMaps').onclick=e=>{const b=e.target.closest('button');if(b)G('presetButtons'
 nav.onclick=e=>{const b=e.target.closest('button');if(b)b.dataset.page?goPage(b.dataset.page):pagesSheet();};
 G('pMinus').onclick=()=>{touched=Date.now();from=false;nudge(-1);};G('pPlus').onclick=()=>{touched=Date.now();from=false;nudge(1);};
 G('pTurn').onclick=()=>{closeSheet();closeKeys();TLSHELL.turn();};
-G('pVal').onclick=editValue;G('pStep').onclick=stepSheet;G('pTools').onclick=toolsSheet;G('pSave').onclick=()=>void saveMaps();G('pUndo').onclick=()=>{touched=Date.now();from=false;closeKeys();stepBack();};G('pHere').onclick=pickRunning;
+G('pVal').onclick=editValue;G('pStep').onclick=stepSheet;G('pTools').onclick=toolsSheet;G('pSave').onclick=()=>void saveShown();G('pUndo').onclick=()=>{touched=Date.now();from=false;closeKeys();stepBack();};G('pHere').onclick=pickRunning;
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&phone())closeTop();});
 
 /* the phone must not sleep or slip off the page while an ECU is connected */
@@ -10660,6 +10715,14 @@ if(/iPhone|iPad|iPod/.test(navigator.userAgent)||/Macintosh/.test(navigator.user
  const all=r=>r?.querySelectorAll('input[type=file][accept]').forEach(i=>i.removeAttribute('accept'));
  all(document);all(document.getElementById('tl-r07')?.shadowRoot);
 }
+})();
+
+/* The panel of a transfer that has ended can be put away at once. */
+(()=>{
+'use strict';
+const strip=document.getElementById('mapTransferStrip');if(!strip)return;
+const x=document.createElement('button');x.type='button';x.className='note-x';x.setAttribute('aria-label','Tắt thông báo');x.innerHTML=NOTE_X;
+x.onclick=()=>{strip.hidden=true;};strip.append(x);
 })();
 <\/script>
 </body>
@@ -11402,9 +11465,15 @@ body.at334-mapview .telemetry,body.at334-mapview .diagnostic-row,body.at334-mapv
  #at334workspace .at-fuel-compare{flex:0 0 auto}
 }
 </style>
+<style>
+.toast{display:flex;align-items:center;gap:8px;padding:5px 5px 5px 16px}.toast>span{flex:1;min-width:0;padding:6px 0;overflow-wrap:anywhere}.toast.show{pointer-events:auto;cursor:pointer}
+button.note-x{flex:none;display:flex;align-items:center;justify-content:center;width:44px;height:44px;min-width:44px;min-height:44px;padding:0;border:0;border-radius:9px;background:#ffffff1a;color:inherit;cursor:pointer}button.note-x:hover{background:#ffffff33}button.note-x:focus-visible{outline:2px solid #8ed8ff}
+#mapTransferStrip>.note-x{position:absolute;top:8px;right:8px;pointer-events:auto}#mapTransferStrip:not([data-status=ok],[data-status=fail])>.note-x{display:none}#mapTransferStrip:is([data-status=ok],[data-status=fail]) .map-transfer-head{padding-right:46px}
+html.tlp #mapTransferStrip>.note-x{top:3px;right:6px}html.tlp #mapTransferStrip[data-status=fail]{min-height:50px}html.tlp #mapTransferStrip[data-status=fail] .map-transfer-status{padding-right:52px}
+</style>
 <style id="tl-phone-css">
 /* Phone layout. Everything here is scoped to html.tlp; the desktop page is untouched. */
-#pHead,#pBar,#pNav,#pSheet,#pKeys{display:none}
+#pHead,#pBar,#pNav,#pSheet,#pKeys,#pSaving{display:none}
 .topbtn#btnPhoneLayout[hidden]{display:none!important}
 html.tlp{--pbg:#0a0e14;--pbar:#121923;--pline:#2b3646;--pink:#f3f6fa;--pmut:#a3b2c4;--pred:#ed3045;--pok:#3fdca5;--pbtn:#1c2735;
  -webkit-text-size-adjust:100%;touch-action:manipulation;overscroll-behavior:none}
@@ -11426,12 +11495,12 @@ html.tlp .map-toolbar:has(#compSwitchBar:not([hidden])){display:flex!important;p
 html.tlp .map-toolbar>:not(#compSwitchBar){display:none!important}
 html.tlp #compSwitchBar{flex:1;flex-wrap:nowrap;overflow-x:auto}html.tlp .comp-switch-button{flex:1 0 auto;min-height:44px}
 
-html.tlp :is(#pHead,#pBar,#pNav,#pSheet,#pKeys){font:500 15px/1.25 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--pink);font-variant-numeric:tabular-nums}
-html.tlp :is(#pHead,#pBar,#pNav,#pSheet,#pKeys) button{font:inherit;color:inherit;background:var(--pbtn);border:0;border-radius:9px;min-height:44px;min-width:44px;padding:0 12px;cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
-html.tlp :is(#pHead,#pBar,#pNav,#pSheet,#pKeys) button:active:not(:disabled){filter:brightness(1.45)}
-html.tlp :is(#pHead,#pBar,#pNav,#pSheet,#pKeys) button:focus-visible{outline:2px solid #8ed8ff;outline-offset:-2px}
-html.tlp :is(#pHead,#pBar,#pNav,#pSheet,#pKeys) button:disabled{opacity:.4}
-html.tlp :is(#pHead,#pBar,#pNav,#pSheet,#pKeys) [hidden]{display:none!important}
+html.tlp :is(#pHead,#pBar,#pNav,#pSheet,#pKeys,#pSaving){font:500 15px/1.25 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--pink);font-variant-numeric:tabular-nums}
+html.tlp :is(#pHead,#pBar,#pNav,#pSheet,#pKeys,#pSaving) button{font:inherit;color:inherit;background:var(--pbtn);border:0;border-radius:9px;min-height:44px;min-width:44px;padding:0 12px;cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+html.tlp :is(#pHead,#pBar,#pNav,#pSheet,#pKeys,#pSaving) button:active:not(:disabled){filter:brightness(1.45)}
+html.tlp :is(#pHead,#pBar,#pNav,#pSheet,#pKeys,#pSaving) button:focus-visible{outline:2px solid #8ed8ff;outline-offset:-2px}
+html.tlp :is(#pHead,#pBar,#pNav,#pSheet,#pKeys,#pSaving) button:disabled{opacity:.4}
+html.tlp :is(#pHead,#pBar,#pNav,#pSheet,#pKeys,#pSaving) [hidden]{display:none!important}
 html.tlp svg.pi{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;display:block}
 
 #pState{display:flex;align-items:center;gap:8px;padding:5px 8px 5px 12px;background:var(--pbar)}
@@ -11499,6 +11568,17 @@ html.tlp #pSheet .list button.on{box-shadow:inset 0 0 0 2px var(--pred)}html.tlp
 #pSheet .two{display:grid;grid-template-columns:1fr 1fr;gap:6px}
 #pSheet dl{margin:0}#pSheet dl div{display:flex;align-items:baseline;gap:10px;padding:10px 6px;border-bottom:1px solid var(--pline)}#pSheet dt{flex:none;color:var(--pmut)}#pSheet dd{margin:0;flex:1;font-size:20px;font-weight:700;text-align:right}#pSheet dd small{display:block;font-size:13px;font-weight:450;color:var(--pmut)}
 #pSheet .body>p{margin:8px 6px;line-height:1.5;color:#d5dee9}
+/* saving */
+html.tlp #pSaving:not([hidden]){display:flex;align-items:center;justify-content:center;position:fixed;inset:0;z-index:1300;padding:20px;background:#04070ccc}
+#pSaving .box{width:min(320px,100%);max-height:100%;overflow-y:auto;background:#131b26;border-radius:16px;padding:24px 20px 20px;text-align:center}
+#pSaving .ring{width:72px;height:72px;margin:0 auto 14px;border-radius:50%;border:6px solid #2b3a4e;border-top-color:var(--pok);animation:pSpin .9s linear infinite;display:flex;align-items:center;justify-content:center}
+#pSaving .ring svg{display:none;width:44px;height:44px;stroke-width:2.6}
+#pSaving:not([data-is=busy]) .ring{animation:none;border-color:currentColor}#pSaving:not([data-is=busy]) .ring svg{display:block}
+#pSaving[data-is=ok] .ring{color:var(--pok)}#pSaving[data-is=bad] .ring{color:#ffb347}
+#pSaving h2{margin:0 0 6px;font-size:20px;font-weight:750}#pSaving p{margin:0;font-size:15px;line-height:1.45;color:#d5dee9;overflow-wrap:anywhere}
+#pSaving .go{display:flex;gap:8px;margin-top:20px}#pSaving[data-is=busy] .go{display:none}html.tlp #pSaving .go button{flex:1;min-height:50px;font-size:17px;font-weight:700}html.tlp #pSaving[data-is=ok] #pSavOk,html.tlp #pSaving #pSavAgain{background:#1f8a63;color:#fff}
+@keyframes pSpin{to{transform:rotate(1turn)}}
+@media(max-height:430px){#pSaving .box{padding:12px 16px;width:min(420px,100%)}#pSaving .ring{width:52px;height:52px;margin-bottom:8px}#pSaving .ring svg{width:30px;height:30px}#pSaving .go{margin-top:12px}}
 
 /* transfer: a thin line under the head, not a card over the map */
 html.tlp #mapTransferStrip{top:calc(var(--phead,150px) + env(safe-area-inset-top));left:0;right:0;width:auto;transform:none;border:0;border-bottom:1px solid var(--pline);border-radius:0;padding:7px 12px 8px;box-shadow:none;z-index:60}
@@ -11507,7 +11587,7 @@ html.tlp #mapTransferStrip:is([data-status="ok"],[data-mode="RAM LIVE"]:not([dat
 html.tlp #mapTransferStrip[data-status="fail"] .map-transfer-status{white-space:normal}
 
 /* old pages inside the phone frame */
-html.tlp .toast{left:12px;right:12px;bottom:auto;top:calc(6px + env(safe-area-inset-top));max-width:none;min-width:0;font-size:15px;line-height:1.35;z-index:1200}
+html.tlp .toast{left:12px;right:12px;bottom:auto;top:calc(var(--phead,150px) + 6px + env(safe-area-inset-top));max-width:none;min-width:0;font-size:15px;line-height:1.35;z-index:1200}
 html.tlp .tab-content .settings-container,html.tlp .tab-content .settings-container.v059-panel{padding:8px 10px!important;gap:8px;overflow-y:auto!important;height:100%;max-width:none;overscroll-behavior:contain}
 html.tlp .settings-container .v059-pages,html.tlp .settings-container .v059-page{overflow:visible!important;height:auto!important;flex:none!important;min-height:0}
 html.tlp .v059-pager{position:static;display:block;padding:0;border:0;background:none}html.tlp .v059-pager :is(.v059-page-label,.v059-subcount,.v059-page-nav){display:none}
@@ -11607,7 +11687,7 @@ html.tlp .settings-container table.group-table:not(.tl-flip) :is(td,th){min-widt
  html.tlp #pAt{display:flex}#pAt .tabs{flex:1.2}html.tlp #pAt #pAtMsg{flex:1;padding:1px 10px}#pAtMsg small{-webkit-line-clamp:1;font-size:11px}#pAtMsg b{font-size:12px;line-height:1.15}html.tlp #pAt button{min-height:30px;font-size:13px}html.tlp #pAt .tabs button{border-bottom-width:2px}
  #pTune{display:flex;gap:10px}#pTune .info{flex:1;margin:0;min-height:0}#pTune .info p{font-size:12px;line-height:1.25}#pTune .info p b{font-size:13px}#pTune .go{flex:1.3}html.tlp #pTune .go button,html.tlp #pTune .go #pGo{min-height:36px;font-size:14px}
  #pAsk{flex-wrap:nowrap}#pAsk p{flex:1;align-self:center;font-size:13px}html.tlp #pAsk button{flex:none;min-height:38px}
- html.tlp .toast{top:4px;left:48px}
+ html.tlp .toast{left:48px}
  #pSheet .box{max-height:96dvh;width:min(640px,100%);margin:0 auto}#pSheet .list,#pSheet dl{grid-template-columns:1fr 1fr}#pSheet dl{display:grid;column-gap:18px}
  html.tlp .map-toolbar:has(#compSwitchBar:not([hidden])){padding:3px 6px}html.tlp .comp-switch-button{min-height:30px;padding:2px 10px}html.tlp .comp-switch-button small{display:none}
 
@@ -11701,7 +11781,7 @@ function TLASK(text){return new Promise(done=>{
     <header class="topbar">
       <div class="brand" aria-label="ECU TL">
         <div class="brand-icon"><svg viewBox="0 0 170 135"><use href="#logo-rabbit"/></svg></div>
-        <div class="brand-copy"><b>ECU <span>TL</span> <span id="tlAppPB" class="tl-app-pb" title="Phiên bản ứng dụng">PB26</span></b><small>TUNER STUDIO</small></div>
+        <div class="brand-copy"><b>ECU <span>TL</span> <span id="tlAppPB" class="tl-app-pb" title="Phiên bản ứng dụng">PB27</span></b><small>TUNER STUDIO</small></div>
         <span class="brand-separator"></span>
         <span class="build-tag">V365 · <b>TUNER CHUNG</b></span>
         <span class="build-tag" role="note" title="Ngõ ra được cấu hình như V365 gốc; chưa kiểm chứng trên phần cứng. Chỉ thử trên tải giả cách ly.">OUTPUT · CHƯA KIỂM CHỨNG PHẦN CỨNG</span>
@@ -13830,7 +13910,10 @@ function persist(){ /* Session-only: no automatic localStorage map cache; always
 function profile(){return state.profiles[state.profile];}
 function activeTab(){return TAB_BY_ID[state.active];}
 function showToast(msg){toast(msg);}
-function toast(msg,ms=3000){const box=$('toast');box.textContent=msg;box.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>box.classList.remove('show'),Math.max(3000,Math.min(15000,Number(ms)||3000)));}
+const NOTE_X='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>';
+function toast(msg,ms=3000){const box=$('toast');
+ if(!box.lastElementChild){const x=document.createElement('button');x.type='button';x.className='note-x';x.setAttribute('aria-label','Tắt thông báo');x.innerHTML=NOTE_X;box.replaceChildren(document.createElement('span'),x);box.onclick=e=>{e.stopPropagation();clearTimeout(toastTimer);box.classList.remove('show');};}
+ box.firstElementChild.textContent=msg;box.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>box.classList.remove('show'),Math.max(3000,Math.min(15000,Number(ms)||3000)));}
 let appConfirmPending=null;
 function appConfirm(message){
  if(appConfirmPending)return Promise.resolve(false);
@@ -21242,7 +21325,9 @@ const sheet=document.createElement('div');sheet.id='pSheet';sheet.hidden=true;sh
 const AT=G('at334workspace'),ATV=[['target','Mục tiêu'],['measured','AFR đo'],['split','Map xăng'],['settings','Cài đặt']];
 const atHead=document.createElement('div');atHead.id='pAt';atHead.innerHTML=`<div class="tabs" role="group" aria-label="Phần của trang AFR">${ATV.map(([v,t])=>`<button type="button" data-v="${v}">${t}</button>`).join('')}</div><button type="button" id="pAtMsg" aria-label="Xem chi tiết Auto Tune"><i></i><span><b></b><small></small></span>${icon(I.down)}</button>`;
 AT.prepend(atHead);
-shell.prepend(head);shell.append(bar,nav,keys);document.body.append(sheet);
+// Saving: a ring in the middle of the screen, then the word that it is done and a button to go on.
+const sav=document.createElement('div');sav.id='pSaving';sav.hidden=true;sav.innerHTML=`<div class="box" role="alertdialog" aria-modal="true" aria-labelledby="pSavT" aria-describedby="pSavP"><div class="ring" aria-hidden="true"><svg class="pi" viewBox="0 0 24 24"><path/></svg></div><h2 id="pSavT" aria-live="assertive"></h2><p id="pSavP"></p><div class="go"><button type="button" id="pSavAgain">Lưu lại</button><button type="button" id="pSavOk"></button></div></div>`;
+shell.prepend(head);shell.append(bar,nav,keys);document.body.append(sheet,sav);
 const back=document.createElement('button');back.type='button';back.id='btnPhoneLayout';back.className='topbtn';back.hidden=true;back.textContent='Giao diện điện thoại';document.querySelector('.topbar-connections').prepend(back);
 
 const EXC=TLBIKE==='exciter',BIKE=TLNAME[TLBIKE],SHORTBIKE=BIKE.split(' ')[0],OTHER=EXC?'vario':'exciter';
@@ -21318,8 +21403,8 @@ function menuSheet(){
  <h3>Map trong ECU</h3><div class="list">${r('btnReadCurrent','Đọc trang này')}${r('btnRead','Đọc cả 4 map')}${r('save','Lưu vào ECU',held().length?held().length+' ô chưa lưu':'Không còn ô nào chưa lưu')}</div>
  <h3>File</h3><div class="list">${row('btnImport','Mở file map')}${row('btnSave','Lưu map ra file')}${r('btnWrite','Ghi toàn bộ map vào ECU','Dùng sau khi mở file')}</div>
  <h3>Kiểm tra</h3><div class="list">${row('btnAiAllLog','Xuất log','Một file để gửi khi có lỗi','go')}${row('btnEcuLog','Nhật ký lỗi ECU')}${EXC?row('btnFirmware','Cập nhật firmware','Qua Bluetooth, không cần tháo ECU')+row('btnIoTest','Thử ngõ ra','Kim phun, lửa, bơm'):row('adv','Cài đặt nâng cao','Cập nhật firmware, thử kim, lửa, bơm, van')}${r('btnFramDiag','Kiểm tra bộ nhớ FRAM')}</div>
- <h3>Khác</h3><div class="list">${on?(G('btnEngineStop').hidden?'':row('btnEngineStop','Dừng ngõ ra, tắt máy','Ngắt xăng, lửa, bơm. Muốn nổ lại phải tắt rồi mở khóa','stop'))+row(EXC?'btnBluetooth':'btnConnect','Ngắt kết nối'):(TLSHELL?row('bike','Đổi sang trang '+TLNAME[OTHER],'Đang ở trang '+BIKE+'. Khi kết nối, tuner tự mở đúng xe'):'')+(EXC?'':(TLNAV.serial?row('usb','Kết nối bằng dây USB'):'')+row('btnDemo',demoEnabled?'Tắt số liệu giả lập':'Chạy thử số liệu giả lập'))}${G('btnInstall').hidden?'':row('btnInstall','Cài ra màn hình chính','Mở như một app, mất mạng vẫn mở được')}${row('desk','Dùng giao diện máy tính')}</div><p class="tech">ECU TL, bản PB26, trang ${BIKE}</p>`,
- bindActs({[EXC?'btnBluetooth':'btnConnect']:()=>benchUSB.connected?leave():press(EXC?'btnBluetooth':'btnConnect'),save:()=>{if(held().length)void saveMaps();else void press('btnSaveCurrent');},bike:()=>TLSHELL.show(OTHER),link:connect,usb:usbSheet,adv:()=>window.ECUTLAdvanced(),desk:()=>pick(true)}));
+ <h3>Khác</h3><div class="list">${on?(G('btnEngineStop').hidden?'':row('btnEngineStop','Dừng ngõ ra, tắt máy','Ngắt xăng, lửa, bơm. Muốn nổ lại phải tắt rồi mở khóa','stop'))+row(EXC?'btnBluetooth':'btnConnect','Ngắt kết nối'):(TLSHELL?row('bike','Đổi sang trang '+TLNAME[OTHER],'Đang ở trang '+BIKE+'. Khi kết nối, tuner tự mở đúng xe'):'')+(EXC?'':(TLNAV.serial?row('usb','Kết nối bằng dây USB'):'')+row('btnDemo',demoEnabled?'Tắt số liệu giả lập':'Chạy thử số liệu giả lập'))}${G('btnInstall').hidden?'':row('btnInstall','Cài ra màn hình chính','Mở như một app, mất mạng vẫn mở được')}${row('desk','Dùng giao diện máy tính')}</div><p class="tech">ECU TL, bản PB27, trang ${BIKE}</p>`,
+ bindActs({[EXC?'btnBluetooth':'btnConnect']:()=>benchUSB.connected?leave():press(EXC?'btnBluetooth':'btnConnect'),save:()=>void saveShown(),bike:()=>TLSHELL.show(OTHER),link:connect,usb:usbSheet,adv:()=>window.ECUTLAdvanced(),desk:()=>pick(true)}));
 }
 function usbSheet(){openSheet('Kết nối bằng dây USB',`<div class="list">${row('btnConnect','Cắm vào cổng Type-C của STM32')}${row('btnUartBridge','Cắm qua ESP32')}</div>`,bindActs({}));}
 function connect(){
@@ -21467,6 +21552,7 @@ if(shadow()){const st=document.createElement('style');st.textContent=`:host(.tlp
 new MutationObserver(()=>{const h=G('tl-r07');if(h)for(const c of ['tlp','tlp-over','tl-turned'])h.classList.toggle(c,root.classList.contains(c));}).observe(root,{attributes:true,attributeFilter:['class']});
 // What the back button closes first, topmost first. true: something was there.
 function closeTop(){
+ if(!sav.hidden){if(sav.dataset.is!=='busy')closeSaving();return true;}
  if(pad){closeKeys();return true;}if(!sheet.hidden){closeSheet();return true;}
  const m=[...document.querySelectorAll('.modal-backdrop:not([hidden])')].pop();if(m){m.querySelector('.modal-close')?.click();return true;}
  for(const d of [...document.querySelectorAll('dialog[open]'),...(shadow()?.querySelectorAll('dialog[open]')||[])]){(d.querySelector('#fwClose,#close')||{click:()=>d.close()}).click();return true;}
@@ -21543,10 +21629,42 @@ function keepHeld(l){
  const text=back2.length||l.length?JSON.stringify([...back2,...l.map(d=>{const [t,r,c]=place(d.i);return {p:d.p,i:d.i,old:d.old,v:state.profiles[d.p].maps[t][r][c]};})]):'';
  if(text!==holdText){holdText=text;try{if(text)localStorage.setItem(holdKey,text);else localStorage.removeItem(holdKey);}catch(e){}}
 }
+/* The same with a ring in the middle of the screen. Done means: every number is in the ECU and the ECU
+ * has said that its memory holds them, so the key may be turned off. */
+let heard='';
+const savePart=(t,p)=>{put('pSavT',t);put('pSavP',p);};
+function closeSaving(){sav.hidden=true;touched=Date.now();G('pSave').focus?.({preventScroll:true});}
+function saveEnds(ok,t,p){
+ sav.dataset.is=ok?'ok':'bad';sav.querySelector('path').setAttribute('d',ok?'m5.500 12.500 4.500 4.500 8.500-9.500':'M12 6v7.500M12 17.500v.01');savePart(t,p);
+ G('pSavOk').textContent=ok?'OK':'Đóng';G('pSavAgain').hidden=ok||!benchUSB.connected;G('pSavOk').focus({preventScroll:true});return ok;
+}
+async function saveShown(){
+ if(!sav.hidden)return false;
+ if(!benchUSB.connected||saving)return saveMaps();
+ closeKeys();closeSheet();
+ touched=Date.now(); // the map stays where it is, it does not run off to the running cell meanwhile
+ const p=state.profile,file=explicitImportedProfiles.has(p),epoch=benchUSB._epoch,all=held().length,there=()=>benchUSB.connected&&epoch===benchUSB._epoch;
+ heard='';sav.dataset.is='busy';savePart('Đang lưu…',file?'Đang gửi cả map từ file.':all?`Đang gửi ${all} ô vào ECU.`:'Đang ghi vào bộ nhớ ECU.');sav.hidden=false;document.activeElement?.blur?.();
+ const t0=Date.now(),tick=setInterval(()=>{touched=Date.now();if(sav.dataset.is!=='busy')return;if(file){const m=/(\d+)\/(\d+) (?:dòng|ô)/i.exec(lastMapTransfer.at>=t0?lastMapTransfer.message:'');if(m)put('pSavP',`Đang gửi cả map từ file: ${Math.floor(100*m[1]/m[2])} %.`);}else if(all){const n=held().length;put('pSavP',n?`Đã gửi ${Math.max(0,all-n)}/${all} ô.`:'Đang ghi vào bộ nhớ ECU.');}},150);
+ const bad=(t,more)=>{if(document.querySelector('.modal-backdrop:not([hidden])')){closeSaving();return false;}return saveEnds(false,t,more);}; // the page has already said more about it
+ const cut=()=>bad('Chưa lưu xong','Bluetooth đã ngắt. Số chưa lưu vẫn nằm trên điện thoại: nối lại, đọc trang rồi bấm Lưu.');
+ try{
+  if(file){while(sendBusy()&&there())await nap(100);if(there())await writeECU();if(!there())return cut();if(explicitImportedProfiles.has(p))return bad('Chưa lưu được',heard||'ECU chưa nhận map từ file.');}
+  else if(!await saveMaps())return there()?bad('Chưa lưu được',heard||`Còn ${held().length} ô ECU chưa nhận. Các số vẫn nằm trên điện thoại.`):cut();
+  for(const end=Date.now()+20000;Date.now()<end;await nap(150)){
+   if(!there())return cut();
+   if(sendBusy()||benchUSB.busy)continue;
+   try{if(benchUSB.nvClean(await benchUSB.nvStatus())&&!held().length)return saveEnds(true,'Đã lưu xong',all?`${all} ô đã nằm trong bộ nhớ ECU, tắt khóa không mất.`:'Mọi số đã nằm trong bộ nhớ ECU, tắt khóa không mất.');}catch(e){}
+  }
+  return bad('Chưa ghi xong','Số đã vào ECU nhưng ECU chưa báo ghi xong bộ nhớ. Đừng tắt khóa, bấm Lưu lại.');
+ }catch(e){return bad('Chưa lưu được',e?.message||String(e));}
+ finally{clearInterval(tick);sync();}
+}
+G('pSavOk').onclick=closeSaving;G('pSavAgain').onclick=()=>{sav.hidden=true;void saveShown();};
 function leave(){
  const id=EXC?'btnBluetooth':'btnConnect',n=held().length;if(!n){void press(id);return;}
  openSheet(`Còn ${n} ô chưa lưu`,`<p>Các số này mới nằm trên điện thoại, ECU chưa có.</p><div class="list">${row('keep','Lưu vào ECU rồi ngắt','','go')}${row('drop','Ngắt, bỏ các số này','','stop')}</div>`,bindActs({
-  async keep(){if(!await saveMaps())return;for(let k=0;k<60&&benchUSB.connected;k++){await nap(250);if(!sendBusy()&&!benchUSB.busy){try{if(benchUSB.nvClean(await benchUSB.nvStatus()))break;}catch(e){}}}if(benchUSB.connected&&!held().length)void press(id);},
+  async keep(){if(await saveShown()&&benchUSB.connected&&!held().length)void press(id);},
   drop(){dropped=true;back2=[];holdText='';try{localStorage.removeItem(holdKey);}catch(e){}void press(id);}}));
 }
 
@@ -21606,7 +21724,7 @@ function put2(e,s){if(e.textContent!==s)e.textContent=s;}
 function put(id,s){const e=G(id);if(e.textContent!==s)e.textContent=s;}
 let said='',saidAt=0;
 // Small confirmations go to the head line; only real messages may cover something.
-const toast0=toast;toast=function(m,ms){if(phone())m=String(m).replace(/, tự gửi vào ECU và lưu\.$/,'.');if(phone()&&/^Đã chọn chế độ/.test(m))return;if(phone()&&/^Đã (tăng|giảm|điền|lưu vào ECU|đọc trang|dán|sao chép|nội suy|chuyển|hoàn tác|làm lại|khôi phục thao tác|chọn chế độ)|^ECU đang dùng map|^ECU đã xác nhận chọn map|^Đang gửi \d+ ô/.test(m)&&!/lỗi|không|chưa/i.test(m)){if(Date.now()<muted&&!/^Đã đọc|map/.test(m))return;const map=/^ECU đ.* map (?:SỐ )?(\d)/.exec(m),sent=/^Đang gửi \d+ ô/.exec(m);said=map?'Đang dùng map '+map[1]:sent?sent[0]+'…':/^Đã lưu/.test(m)?'Đã lưu vào ECU':/^Đã đọc/.test(m)?'Đã đọc xong':m.replace(/ \(theo giá trị từng ô\)/,'');saidAt=Date.now();sync();return;}toast0(phone()?String(m).replace('sửa ô GIỚI HẠN RPM','bấm nút Giới hạn ở trên'):m,ms);};
+const toast0=toast;toast=function(m,ms){if(phone()&&!sav.hidden&&sav.dataset.is==='busy'){if(/lỗi|không|chưa|từ chối|Chỉ /i.test(m))heard=String(m);return;}if(phone())m=String(m).replace(/, tự gửi vào ECU và lưu\.$/,'.');if(phone()&&/^Đã chọn chế độ|^Chrome chưa hỗ trợ tự kết nối/.test(m))return;if(phone()&&/^Đã (tăng|giảm|điền|lưu vào ECU|đọc trang|dán|sao chép|nội suy|chuyển|hoàn tác|làm lại|khôi phục thao tác|chọn chế độ)|^ECU đang dùng map|^ECU đã xác nhận chọn map|^Đang gửi \d+ ô/.test(m)&&!/lỗi|không|chưa/i.test(m)){if(Date.now()<muted&&!/^Đã đọc|map/.test(m))return;const map=/^ECU đ.* map (?:SỐ )?(\d)/.exec(m),sent=/^Đang gửi \d+ ô/.exec(m);said=map?'Đang dùng map '+map[1]:sent?sent[0]+'…':/^Đã lưu/.test(m)?'Đã lưu vào ECU':/^Đã đọc/.test(m)?'Đã đọc xong':m.replace(/ \(theo giá trị từng ô\)/,'');saidAt=Date.now();sync();return;}toast0(phone()?String(m).replace('sửa ô GIỚI HẠN RPM','bấm nút Giới hạn ở trên'):m,ms);};
 function sync(){
  if(!phone())return;
  const on=benchUSB.connected,tab=activeTab(),loaded=hasReadTab(),busy=linkConnecting||nvBulkOperation;
@@ -21622,7 +21740,7 @@ function sync(){
  nav.querySelectorAll('button').forEach(b=>{const me=b.dataset.page===state.active||(!b.dataset.page&&!NAV.some(n=>n[0]===state.active));me?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current');});
  const tune=syncTune(),edit=!tune&&loaded&&gridShown(),ask=!tune&&!loaded;G('pEdit').hidden=!edit;G('pAsk').hidden=!ask;if(!tune)G('pTune').hidden=true;bar.hidden=!edit&&!ask&&tune!=='tune';
  if(ask){
-  G('pAsk').firstElementChild.textContent=on?'Trang này còn trống, số liệu vẫn nằm trong ECU.':'Nối với ECU để xem và sửa map. Bản PB26.';
+  G('pAsk').firstElementChild.textContent=on?'Trang này còn trống, số liệu vẫn nằm trong ECU.':'Nối với ECU để xem và sửa map. Bản PB27.';
   put('pAskMain',on?(state.active==='afr'?'Đọc AFR và map xăng':'Đọc trang này'):'Kết nối Bluetooth');G('pAskMain').disabled=busy;
   G('pAskAll').hidden=!on;G('pAskAll').disabled=busy;
  }
@@ -21652,7 +21770,7 @@ G('pMaps').onclick=e=>{const b=e.target.closest('button');if(b)G('presetButtons'
 nav.onclick=e=>{const b=e.target.closest('button');if(b)b.dataset.page?goPage(b.dataset.page):pagesSheet();};
 G('pMinus').onclick=()=>{touched=Date.now();from=false;nudge(-1);};G('pPlus').onclick=()=>{touched=Date.now();from=false;nudge(1);};
 G('pTurn').onclick=()=>{closeSheet();closeKeys();TLSHELL.turn();};
-G('pVal').onclick=editValue;G('pStep').onclick=stepSheet;G('pTools').onclick=toolsSheet;G('pSave').onclick=()=>void saveMaps();G('pUndo').onclick=()=>{touched=Date.now();from=false;closeKeys();stepBack();};G('pHere').onclick=pickRunning;
+G('pVal').onclick=editValue;G('pStep').onclick=stepSheet;G('pTools').onclick=toolsSheet;G('pSave').onclick=()=>void saveShown();G('pUndo').onclick=()=>{touched=Date.now();from=false;closeKeys();stepBack();};G('pHere').onclick=pickRunning;
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&phone())closeTop();});
 
 /* the phone must not sleep or slip off the page while an ECU is connected */
@@ -21675,12 +21793,20 @@ if(/iPhone|iPad|iPod/.test(navigator.userAgent)||/Macintosh/.test(navigator.user
  all(document);all(document.getElementById('tl-r07')?.shadowRoot);
 }
 })();
+
+/* The panel of a transfer that has ended can be put away at once. */
+(()=>{
+'use strict';
+const strip=document.getElementById('mapTransferStrip');if(!strip)return;
+const x=document.createElement('button');x.type='button';x.className='note-x';x.setAttribute('aria-label','Tắt thông báo');x.innerHTML=NOTE_X;
+x.onclick=()=>{strip.hidden=true;};strip.append(x);
+})();
 <\/script>
 </body>
 </html>
 </script>
 <script>
-/* ECU TL, one tuner for both bikes, version PB26.
+/* ECU TL, one tuner for both bikes, version PB27.
  * The page that is open connects as always. If another ECU answers than the one it was made
  * for, it lets go and hands the Bluetooth device or USB port over; the right page takes it. */
 (()=>{

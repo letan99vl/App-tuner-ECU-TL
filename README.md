@@ -157,3 +157,9 @@ Mọi bản phát hành dùng duy nhất https://letan99vl.github.io/App-tuner-E
 - Nổ garanti: Nhẹ, Vừa, Mạnh đều đánh lửa 20° sau ĐCT và cộng 30 % xăng. Ba mức chỉ khác số lần bỏ lửa: cứ 6, 5, 4 lần bỏ 1.
 - Trang Garanti có ô "Bật nhanh bằng tay ga" và hiện khi chế độ đang bật bằng tay ga. Cần firmware Exciter R13 hoặc Vario FIX38. Với firmware cũ hơn trang báo rõ, các nút khác vẫn dùng được.
 - QA: Chrome cảm ứng 390×780 và desktop 1366×768, nối với chương trình ECU thật của cả hai xe chạy trên động cơ giả lập (Exciter R13, Vario FIX38), và với firmware cũ. Chưa thử trên xe thật.
+
+## PB27 — Vòng tròn khi lưu, nút OK, dấu X trên thông báo
+- Điện thoại: bấm Lưu thì hiện vòng tròn giữa màn hình kèm số ô đã gửi. Chỉ khi ECU báo đã ghi xong bộ nhớ mới hiện "Đã lưu xong" và nút OK. Lưu lỗi thì ghi rõ lý do, có nút Lưu lại. Áp dụng cả khi ghi map từ file và khi chọn "Lưu vào ECU rồi ngắt".
+- Mỗi thông báo có dấu X bên phải, chạm vào thông báo cũng tắt, cả điện thoại lẫn máy tính. Trên điện thoại thông báo nằm dưới dãy nút trên cùng nên không che nút. Bảng tiến độ đọc/ghi map cũng có dấu X khi đã xong hoặc lỗi.
+- Trong lúc lưu và ngay sau khi bấm OK, map đứng yên, không tự cuộn về ô đang chạy.
+- QA: Chrome cảm ứng 390×780 và 740×360, desktop 1366×768, WebKit 2.52.6, nối với chương trình ECU thật của hai xe chạy giả lập (Exciter R13, Vario FIX38): một ô, 420 ô, map từ file, ECU từ chối, rớt Bluetooth giữa lúc lưu, tắt khóa ngay sau khi hiện OK. Chưa thử trên iPhone và ECU thật.
