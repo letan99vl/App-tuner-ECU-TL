@@ -1160,7 +1160,7 @@ function TLASK(text){return new Promise(done=>{
     <header class="topbar">
       <div class="brand" aria-label="ECU TL">
         <div class="brand-icon"><svg viewBox="0 0 170 135"><use href="#logo-rabbit"/></svg></div>
-        <div class="brand-copy"><b>ECU <span>TL</span> <span id="tlAppPB" class="tl-app-pb" title="Phiên bản ứng dụng">PB30</span></b><small>TUNER STUDIO</small></div>
+        <div class="brand-copy"><b>ECU <span>TL</span> <span id="tlAppPB" class="tl-app-pb" title="Phiên bản ứng dụng">PB31</span></b><small>TUNER STUDIO</small></div>
         <span class="brand-separator"></span>
         <span class="build-tag">V365 · <b>TUNER CHUNG</b></span>
         <span class="build-tag" role="note" title="Ngõ ra được cấu hình như V365 gốc; chưa kiểm chứng trên phần cứng. Chỉ thử trên tải giả cách ly.">OUTPUT · CHƯA KIỂM CHỨNG PHẦN CỨNG</span>
@@ -4498,7 +4498,7 @@ async function kmeterRead(){
    st.textContent=kmeterText(d);
    const a=document.getElementById('kmeterNum'),b=document.getElementById('kmeterDen');
    if(a&&b&&document.activeElement!==a&&document.activeElement!==b){a.value=d.vssNum;b.value=d.vssDen;}
- }catch(e){st.textContent='ĐỌC KMETER THẤT BẠI: '+e.message+' (BIN đang chạy không có phần đồng hồ, phải nạp bản CÓ K-LINE).';}
+ }catch(e){st.textContent='ĐỌC KMETER THẤT BẠI: '+e.message+' (firmware đang chạy không có phần đồng hồ: board cũ phải nạp bản CÓ K-LINE).';}
 }
 async function kmeterApply(){
  const st=document.getElementById('kmeterStatus');if(!st)return;
@@ -4551,7 +4551,7 @@ function renderOptions(el){
  <div class="span-two">${createCard('Bù theo nhiệt độ khí nạp IAT (% so với map xăng chính)',vectorTable('Nhiệt độ khí nạp',AIR,['iATAdd'],'options',['iATAdd'],['Bù phun (%)'],'°C'),'')}</div>
  <div class="span-two">${createCard('Hiệu chỉnh ngoài theo TPS',vectorTable('Phụ thuộc mức mở bướm ga',TPS,['injAdjust','ignAdjust'],'options',['injAdjust','ignAdjust'],['Tăng/giảm phun (%)','Tăng/giảm góc (%)'],''),'')}</div>
  <div class="span-two" id="fanOptionsHost"></div>
- ${createCard('Đồng hồ Exciter 150 V1 · K-line',`<p class="micro-note" id="kmeterStatus" style="white-space:pre-line">Chưa đọc. Bật khóa, cắm đồng hồ rồi bấm ĐỌC TRẠNG THÁI. Cần bản BIN CÓ K-LINE.</p><div class="setting-row"><label for="kmeterNum">Tỉ lệ tốc độ (xung × tử / mẫu)</label><span class="input-pack"><input id="kmeterNum" class="setting-input" type="number" min="1" max="1000" step="1" value="1" style="width:72px"> / <input id="kmeterDen" class="setting-input" type="number" min="1" max="1000" step="1" value="1" style="width:72px"></span></div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button type="button" class="topbtn subtle" id="kmeterRead">ĐỌC TRẠNG THÁI</button><button type="button" class="topbtn" id="kmeterApply">ÁP DỤNG TỈ LỆ (RAM)</button></div><p class="micro-note">Tỉ lệ chỉ lưu RAM, mất khi tắt khóa. Chạy so với GPS: đồng hồ chỉ cao hơn thật thì giảm tử hoặc tăng mẫu.</p>`)}
+ ${createCard('Đồng hồ Exciter 150 V1 · K-line',`<p class="micro-note" id="kmeterStatus" style="white-space:pre-line">Chưa đọc. Bật khóa, cắm đồng hồ rồi bấm ĐỌC TRẠNG THÁI. Board R19 có sẵn. Board cũ cần bản CÓ K-LINE.</p><div class="setting-row"><label for="kmeterNum">Tỉ lệ tốc độ (xung × tử / mẫu)</label><span class="input-pack"><input id="kmeterNum" class="setting-input" type="number" min="1" max="1000" step="1" value="1" style="width:72px"> / <input id="kmeterDen" class="setting-input" type="number" min="1" max="1000" step="1" value="1" style="width:72px"></span></div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button type="button" class="topbtn subtle" id="kmeterRead">ĐỌC TRẠNG THÁI</button><button type="button" class="topbtn" id="kmeterApply">ÁP DỤNG TỈ LỆ (RAM)</button></div><p class="micro-note">Tỉ lệ chỉ lưu RAM, mất khi tắt khóa. Chạy so với GPS: đồng hồ chỉ cao hơn thật thì giảm tử hoặc tăng mẫu.</p>`)}
  ${createCard('Bù thời gian mở kim phun theo ắc quy',`<p class="micro-note" id="voltState" role="status">—</p><p><button type="button" id="voltToggle" class="fill-range-btn" disabled>BẬT / TẮT</button></p><p class="micro-note">Kim phun mở chậm hơn khi ắc quy yếu. ECU tự phun dài thêm cho đủ xăng, theo bảng giống ECU Vario: 8 V <b>+1,15</b> · 9 V <b>+0,82</b> · 10 V <b>+0,56</b> · 11 V <b>+0,37</b> · 12 V <b>+0,23</b> · 13 V <b>+0,10</b> · 14 V <b>0</b> · 15 V <b>−0,09</b> ms. Ở 14 V phun đúng số trong map. Có tác dụng cả lúc đề.</p><p class="micro-note">Lấy đồng hồ đo ắc quy so với số ECU đo ở trên. Lệch quá 0,5 V thì nên tắt và báo lại.</p>`)}
  </div></div>`;
  $('fanOptionsHost').append($('fanPanel'));
@@ -5297,9 +5297,9 @@ function paintMainAfrGauge(demoAfr){
  const validAfr=fresh&&Number.isFinite(mainAfrFromPa0.afr)&&mainAfrFromPa0.afr>=5&&mainAfrFromPa0.afr<=30;
  const value=validAfr?mainAfrFromPa0.afr.toFixed(2):
    (!benchUSB.connected&&demoEnabled&&Number.isFinite(lastDemoAfr)?lastDemoAfr.toFixed(1):'—');
- const volt=fresh?`PA0: ${(mainAfrFromPa0.raw*3.3/4095).toFixed(3)} V`:'PA0: —';
+ const volt=fresh?`AFR: ${(mainAfrFromPa0.raw*3.3/4095).toFixed(3)} V`:'AFR: —';
  if($('afrVal'))$('afrVal').textContent=value;
- if($('afrSub')){$('afrSub').textContent=volt;$('afrSub').title=fresh?'Điện áp O2 đo ở PA0 (quy đổi ADC theo VREF danh định 3,3 V)':'Chưa có mẫu điện áp O2 PA0 mới';}
+ if($('afrSub')){$('afrSub').textContent=volt;$('afrSub').title=fresh?'Điện áp đo ở ngõ vào AFR (quy đổi ADC theo VREF danh định 3,3 V)':'Chưa có mẫu điện áp AFR mới';}
 }
 window.tlDashboardAcceptPa0=(sample)=>{
  if(!benchUSB.connected||!sample)return;
@@ -9197,7 +9197,7 @@ window.TLAPP={bike:TLBIKE,connect:(...a)=>{autoBleSuppressed=false;return connec
  <nav class="at-nav" aria-label="Chế độ xem AFR"><button data-atview="target" aria-pressed="true">AFR mục tiêu</button><button data-atview="measured">AFR thu thập</button><button data-atview="split">AFR + Xăng 50/50</button><button data-atview="settings">⚙ Cài đặt</button></nav>
  <div class="at-actions"><button id="at334read">Đọc 2 map</button><button id="at333start" class="at-primary">▶ Thu thập</button><button id="at333stop" disabled>Ⅱ Tạm dừng</button><button id="at334try" disabled>▶ AUTO TUNE THẬT</button><button id="at335unlock" disabled>Mở khóa ô</button><button id="at334cancel" disabled>Dừng Auto Tune</button></div>
  <div class="at-display"><span id="at334mode" class="at-chip">CHƯA THU THẬP</span></div></div>
- <div class="at-stats"><div><small>RPM / TPS LIVE</small><strong id="at334rpm">—</strong></div><div><small>AFR LIVE · PA0</small><strong id="at334afr">—</strong></div><div><small>AFR MỤC TIÊU / Ô</small><strong id="at334target">—</strong></div><div><small>PW ECU (ms)</small><strong id="at334pw">—</strong></div><div><small>ĐÃ ĐO / KHÓA / XÁC MINH</small><strong id="at334counts">0 / 0 / 0</strong></div><div><small>Ô FRAM / BƯỚC FRAM / CHỜ</small><strong id="at334trialcount">0 / 0 / 0</strong></div></div>
+ <div class="at-stats"><div><small>RPM / TPS LIVE</small><strong id="at334rpm">—</strong></div><div><small>AFR LIVE</small><strong id="at334afr">—</strong></div><div><small>AFR MỤC TIÊU / Ô</small><strong id="at334target">—</strong></div><div><small>PW ECU (ms)</small><strong id="at334pw">—</strong></div><div><small>ĐÃ ĐO / KHÓA / XÁC MINH</small><strong id="at334counts">0 / 0 / 0</strong></div><div><small>Ô FRAM / BƯỚC FRAM / CHỜ</small><strong id="at334trialcount">0 / 0 / 0</strong></div></div>
  <div class="at-status" role="status" id="at333status">Đọc bảng AFR và Thời gian phun, hiệu chuẩn Wideband trước khi thu thập. Chỉ thu thập không ghi ECU; Auto Tune thật chốt bước đã xác minh vào RAM rồi lưu FRAM nền.</div>
  <div id="at338diag" class="at-status" style="border-left-color:#bfa35d;font-size:11px">Chưa thu thập. AFR LIVE chỉ là dữ liệu tức thời.</div>
  <div id="at334targetslot" class="at-targetslot"></div>
@@ -9208,7 +9208,7 @@ window.TLAPP={bike:TLBIKE,connect:(...a)=>{autoBleSuppressed=false;return connec
   <div class="at-legend"><span>≈ LIVE chưa ghép (không lưu)</span><span>○ Đã đo, chưa đủ điều kiện canh</span><span>… Tích lũy / chờ dữ liệu</span><span>↗ Đang canh</span><span>◷ Chờ phản hồi</span><span>✓✓ Đạt AFR: khóa ngay</span><span>🔒 Đã khóa, AFR hiện khác</span><span>! Cần kiểm tra</span><span>Viền trắng: ô đang chạy</span></div>
   <div class="at-inspector"><strong id="at334selected">Chạm một ô để xem chi tiết</strong><span id="at333detail">Chưa có dữ liệu.</span></div>
  </div>
- <div id="at334settings" class="at-settings" hidden><div class="at-setting-box"><h3>Hiệu chuẩn Wideband · Analog PA0</h3><p>Mặc định theo cấu hình người dùng: 0 V = AFR 10; 3,230 V = AFR 20. Kiểm tra lại với Wideband của bạn trước khi Auto Tune. Nhập hai điện áp thực đo ngay tại chân PA0 và AFR tương ứng. Không nhập ADC thô hay điện áp 5 V trước mạch chia áp. Quy đổi ADC theo VREF danh định 3,3 V; PA0 chỉ nhận 0–3,3 V.</p><div class="at-fields"><label>Điện áp PA0 điểm 1 (V)<input id="at333raw0" type="number" min="0" max="3.3" step="0.001" placeholder="0.100" value="0"></label><label>Điện áp PA0 điểm 2 (V)<input id="at333raw5" type="number" min="0" max="3.3" step="0.001" placeholder="0.300" value="3.230"></label><label>AFR tương ứng điểm 1<input id="at333afr0" type="number" step="any" value="10"></label><label>AFR tương ứng điểm 2<input id="at333afr5" type="number" step="any" value="20"></label></div><div class="at-voltlive" style="display:flex;gap:12px;flex-wrap:wrap;margin-top:12px"><div><small>PA0 LIVE (V)</small><br><strong id="at338volt" style="font-size:20px;color:#9ce0f9">—</strong></div><div><small>AFR LIVE</small><br><strong id="at338calafr" style="font-size:20px;color:#92e4bb">—</strong></div><div><small>ADC thô (tham khảo)</small><br><strong id="at338adc">—</strong></div></div><p id="at338calnote" role="status">Kết nối ECU để đọc PA0, không cần bắt đầu Thu thập.</p></div><div class="at-setting-box"><h3>Thu thập & xác minh</h3><div class="at-fields"><label>Dead time kim phun (ms; ví dụ 0,5)<input id="at333dead" type="number" min="0" max="3" step="0.01" value="1"></label><label>Trễ Wideband (ms)<input id="at333delay" type="number" step="any" value="50"></label><label>Ngưỡng K tham khảo (%; không khóa ô)<input id="at333threshold" type="number" step="any" value="15"></label></div><p>Auto Tune thật: chọn ô RPM/TPS theo con trỏ LIVE của ECU; mỗi ô độc lập. Tại cùng ô, không chặn vì biến động TPS, MAP, ECT, IAT, điện áp hoặc dao động AFR. Gom trong 200 ms theo đồng hồ ECU; chọn cụm AFR có nhiều mẫu nhất, trong đó mỗi mẫu lệch không quá ±3% so với trung bình của cụm. Dùng trung bình cụm, làm tròn 2 chữ số thập phân; bỏ các mẫu lạc cụm, không hủy cả cửa sổ. Cụm cần ít nhất 2 mẫu ADC mới, nếu không đủ thì đo lại. Bluetooth được chịu trễ tới 500 ms, nhưng các mẫu cách nhau hơn 200 ms không được ghép chung vào một cửa sổ AFR 200 ms. Nếu hai cụm đông bằng nhau, ưu tiên cụm chứa mẫu mới nhất. Chỉ cần một cửa sổ hợp lệ trước khi chỉnh. Sau khi đổi xăng, chờ Wideband và gom đúng 1 cửa sổ AFR 200 ms hợp lệ để xác minh phản hồi; nếu hợp lệ sẽ chốt RAM ngay, FRAM lưu nền. Ngay cửa sổ đầu tiên đạt sai số AFR mục tiêu, ô được khóa ngay (✓✓), không chờ các ô khác hay dữ liệu K lân cận. Ô đã khóa chỉ mở lại khi bấm Mở khóa trong cùng phiên; đổi phiên, đọc lại map hoặc đổi cấu hình rồi bắt đầu lại có thể đặt lại khóa. Bước chỉnh đang thử vẫn phải có phản hồi AFR hợp lệ, mới chốt vào RAM; FRAM lưu nền. Khi AFR không hợp lệ, CKP/nguồn/bảo vệ phun có lỗi, Auto Tune không được tiếp tục ghi. Chỉ một bước thử chưa xác minh tại một thời điểm. Khi con trỏ LIVE rời ô đang thử và ở ô mới liên tục tối thiểu 200 ms với mẫu ECU mới, Auto Tune tự hoàn tác bước chưa chốt, không tạo dấu !; các bước đã chốt RAM / FRAM nền vẫn giữ nguyên.</p></div><div class="at-setting-box at-wide"><h3>Tốc độ & độ chính xác Auto Tune</h3><div class="at-fields at-step-fields"><label>Gain tối đa (%)<input id="at333gain" type="number" min="5" max="100" step="1" value="100"></label><label>Bước tăng xăng tối đa (%/lần)<input id="at333up" type="number" min="0.5" max="10" step="0.1" value="10"></label><label>Bước giảm xăng tối đa (%/lần)<input id="at333down" type="number" min="0.5" max="10" step="0.1" value="10"></label><label>Sai số AFR cho phép (±)<input id="at333deadband" type="number" min="0.10" max="0.30" step="0.01" value="0.20"></label><label>Chờ thêm sau chỉnh (ms)<input id="at333settle" type="number" min="100" max="3000" step="50" value="100"></label></div><p id="at337preview" aria-live="polite"></p><p>Gain là tỉ lệ áp dụng mức xăng cần bù (ví dụ gain 20% chỉ dùng khoảng 20% mức bù tính toán); bước tăng tối đa là trần cứng của một lần tăng (cho phép chọn đến 10%, mặc định 10% theo cấu hình này). Gain cho phép chọn tối đa 100% (mặc định 100% theo cấu hình này); khi chọn trên 30%, hệ số thích ứng được mở rộng dần theo sai số AFR. Gain vẫn tự giảm khi gần mục tiêu. Bước thực tế không vượt giới hạn đã chọn; có thể nhỏ hơn hoặc không chỉnh nếu không đủ độ phân giải để xác minh. Thời gian chờ sau chỉnh = trễ Wideband + thời gian chờ thêm, tính riêng từng ô. Có thể chọn chờ thêm từ 100 ms nhưng phải đo đúng trễ Wideband thực tế; 100 ms không bảo đảm cảm biến đã phản hồi. Độ trễ cần hiệu chuẩn thực tế; thuật toán loại mẫu gần ranh giới và khi lịch sử quá thưa. Gain lớn có thể làm hỗn hợp xăng thay đổi rất nhanh, chỉ thử trên bàn thử/dyno và đối chiếu Wideband. Cài đặt được khóa khi đang thu thập/canh xăng hoặc có bước đang xác minh. Tạm dừng trước khi thay đổi.</p></div><div class="at-setting-box at-wide"><h3>Auto Tune thật · BENCH / DYNO</h3><p>1. Đọc 2 map và sao lưu map gốc. 2. Hiệu chuẩn PA0, dead time và trễ Wideband. 3. Bấm AUTO TUNE THẬT, xác nhận một lần. App tự canh và chốt map chính RAM nhanh, sau đó FRAM lưu nền và Tuner theo dõi xác nhận riêng. Phải nạp BIN AUTOTUNE PIPELINED đi kèm. Không cần bấm Lưu thử. Nếu con trỏ LIVE sang ô khác và liên tục ở ô mới ít nhất 200 ms (theo mẫu ECU mới), tự gửi ATCANCEL hoàn tác bước thử chưa xác minh rồi canh ô mới; không khóa ô cũ. Nếu vẫn ở cùng ô mà quá 30 giây chưa xác minh, tự hoàn tác bước đó. Phản hồi PW/AFR không an toàn lặp lại 3 cửa sổ sẽ hoàn tác và đánh dấu kiểm tra thủ công; phản hồi chưa cải thiện thông thường chỉ hoàn tác và đo lại. Khi đổi trang, ẩn app hoặc mất kết nối: dừng canh; chỉ bước chưa xác minh có thể bị hoàn tác, chỉ các bước có xác nhận FRAM mới chắc chắn bền vững.</p><p>Giữ giới hạn ECU hiện tại: chỉ RUN 720°, 1.000–10.000 RPM, AFR 10–16; không dùng ngưỡng TPS 60% / ECT 70°C làm điều kiện Auto Tune; bước tăng 0,5–10%, giảm 0,5–10%; không dừng theo tổng % hay mốc 16 lần. Giữ dải map 0,10–15,00 ms, giới hạn xung/duty và xác minh trước khi lưu. Không cố chỉnh khi thiếu độ phân giải hoặc phản hồi không tin cậy. Không nới bảo vệ ECU hoặc tự chỉnh 360°. Dùng trên bàn thử/dyno, không thao tác khi điều khiển xe.</p><p>Bấm ô map xăng dưới trong chế độ 50/50 để xem Ban đầu / Sau tune / Chênh lệch. Mốc ban đầu là bản đồ lúc bắt đầu phiên; giữ khi tạm dừng/tiếp tục cùng phiên. Đọc lại hai map, xóa phiên hoặc tải lại trang sẽ xóa lịch sử so sánh trên app, không xóa map đã lưu ECU.</p><button id="at334reset">Xóa phiên thu thập</button></div></div>
+ <div id="at334settings" class="at-settings" hidden><div class="at-setting-box"><h3>Hiệu chuẩn Wideband · ngõ vào AFR</h3><p>Mặc định theo cấu hình người dùng: 0 V = AFR 10; 3,230 V = AFR 20. Kiểm tra lại với Wideband của bạn trước khi Auto Tune. Nhập hai điện áp thực đo ngay tại ngõ vào AFR của ECU và AFR tương ứng. Không nhập ADC thô hay điện áp 5 V trước mạch chia áp. Quy đổi ADC theo VREF danh định 3,3 V; ngõ này chỉ nhận 0–3,3 V. Board R19 không có mạch chia áp: bộ AFR phải ra tối đa 3,3 V.</p><div class="at-fields"><label>Điện áp AFR điểm 1 (V)<input id="at333raw0" type="number" min="0" max="3.3" step="0.001" placeholder="0.100" value="0"></label><label>Điện áp AFR điểm 2 (V)<input id="at333raw5" type="number" min="0" max="3.3" step="0.001" placeholder="0.300" value="3.230"></label><label>AFR tương ứng điểm 1<input id="at333afr0" type="number" step="any" value="10"></label><label>AFR tương ứng điểm 2<input id="at333afr5" type="number" step="any" value="20"></label></div><div class="at-voltlive" style="display:flex;gap:12px;flex-wrap:wrap;margin-top:12px"><div><small>AFR LIVE (V)</small><br><strong id="at338volt" style="font-size:20px;color:#9ce0f9">—</strong></div><div><small>AFR LIVE</small><br><strong id="at338calafr" style="font-size:20px;color:#92e4bb">—</strong></div><div><small>ADC thô (tham khảo)</small><br><strong id="at338adc">—</strong></div></div><p id="at338calnote" role="status">Kết nối ECU để đọc AFR, không cần bắt đầu Thu thập.</p></div><div class="at-setting-box"><h3>Thu thập & xác minh</h3><div class="at-fields"><label>Dead time kim phun (ms; ví dụ 0,5)<input id="at333dead" type="number" min="0" max="3" step="0.01" value="1"></label><label>Trễ Wideband (ms)<input id="at333delay" type="number" step="any" value="50"></label><label>Ngưỡng K tham khảo (%; không khóa ô)<input id="at333threshold" type="number" step="any" value="15"></label></div><p>Auto Tune thật: chọn ô RPM/TPS theo con trỏ LIVE của ECU; mỗi ô độc lập. Tại cùng ô, không chặn vì biến động TPS, MAP, ECT, IAT, điện áp hoặc dao động AFR. Gom trong 200 ms theo đồng hồ ECU; chọn cụm AFR có nhiều mẫu nhất, trong đó mỗi mẫu lệch không quá ±3% so với trung bình của cụm. Dùng trung bình cụm, làm tròn 2 chữ số thập phân; bỏ các mẫu lạc cụm, không hủy cả cửa sổ. Cụm cần ít nhất 2 mẫu ADC mới, nếu không đủ thì đo lại. Bluetooth được chịu trễ tới 500 ms, nhưng các mẫu cách nhau hơn 200 ms không được ghép chung vào một cửa sổ AFR 200 ms. Nếu hai cụm đông bằng nhau, ưu tiên cụm chứa mẫu mới nhất. Chỉ cần một cửa sổ hợp lệ trước khi chỉnh. Sau khi đổi xăng, chờ Wideband và gom đúng 1 cửa sổ AFR 200 ms hợp lệ để xác minh phản hồi; nếu hợp lệ sẽ chốt RAM ngay, FRAM lưu nền. Ngay cửa sổ đầu tiên đạt sai số AFR mục tiêu, ô được khóa ngay (✓✓), không chờ các ô khác hay dữ liệu K lân cận. Ô đã khóa chỉ mở lại khi bấm Mở khóa trong cùng phiên; đổi phiên, đọc lại map hoặc đổi cấu hình rồi bắt đầu lại có thể đặt lại khóa. Bước chỉnh đang thử vẫn phải có phản hồi AFR hợp lệ, mới chốt vào RAM; FRAM lưu nền. Khi AFR không hợp lệ, CKP/nguồn/bảo vệ phun có lỗi, Auto Tune không được tiếp tục ghi. Chỉ một bước thử chưa xác minh tại một thời điểm. Khi con trỏ LIVE rời ô đang thử và ở ô mới liên tục tối thiểu 200 ms với mẫu ECU mới, Auto Tune tự hoàn tác bước chưa chốt, không tạo dấu !; các bước đã chốt RAM / FRAM nền vẫn giữ nguyên.</p></div><div class="at-setting-box at-wide"><h3>Tốc độ & độ chính xác Auto Tune</h3><div class="at-fields at-step-fields"><label>Gain tối đa (%)<input id="at333gain" type="number" min="5" max="100" step="1" value="100"></label><label>Bước tăng xăng tối đa (%/lần)<input id="at333up" type="number" min="0.5" max="10" step="0.1" value="10"></label><label>Bước giảm xăng tối đa (%/lần)<input id="at333down" type="number" min="0.5" max="10" step="0.1" value="10"></label><label>Sai số AFR cho phép (±)<input id="at333deadband" type="number" min="0.10" max="0.30" step="0.01" value="0.20"></label><label>Chờ thêm sau chỉnh (ms)<input id="at333settle" type="number" min="100" max="3000" step="50" value="100"></label></div><p id="at337preview" aria-live="polite"></p><p>Gain là tỉ lệ áp dụng mức xăng cần bù (ví dụ gain 20% chỉ dùng khoảng 20% mức bù tính toán); bước tăng tối đa là trần cứng của một lần tăng (cho phép chọn đến 10%, mặc định 10% theo cấu hình này). Gain cho phép chọn tối đa 100% (mặc định 100% theo cấu hình này); khi chọn trên 30%, hệ số thích ứng được mở rộng dần theo sai số AFR. Gain vẫn tự giảm khi gần mục tiêu. Bước thực tế không vượt giới hạn đã chọn; có thể nhỏ hơn hoặc không chỉnh nếu không đủ độ phân giải để xác minh. Thời gian chờ sau chỉnh = trễ Wideband + thời gian chờ thêm, tính riêng từng ô. Có thể chọn chờ thêm từ 100 ms nhưng phải đo đúng trễ Wideband thực tế; 100 ms không bảo đảm cảm biến đã phản hồi. Độ trễ cần hiệu chuẩn thực tế; thuật toán loại mẫu gần ranh giới và khi lịch sử quá thưa. Gain lớn có thể làm hỗn hợp xăng thay đổi rất nhanh, chỉ thử trên bàn thử/dyno và đối chiếu Wideband. Cài đặt được khóa khi đang thu thập/canh xăng hoặc có bước đang xác minh. Tạm dừng trước khi thay đổi.</p></div><div class="at-setting-box at-wide"><h3>Auto Tune thật · BENCH / DYNO</h3><p>1. Đọc 2 map và sao lưu map gốc. 2. Hiệu chuẩn AFR, dead time và trễ Wideband. 3. Bấm AUTO TUNE THẬT, xác nhận một lần. App tự canh và chốt map chính RAM nhanh, sau đó FRAM lưu nền và Tuner theo dõi xác nhận riêng. Phải nạp BIN AUTOTUNE PIPELINED đi kèm. Không cần bấm Lưu thử. Nếu con trỏ LIVE sang ô khác và liên tục ở ô mới ít nhất 200 ms (theo mẫu ECU mới), tự gửi ATCANCEL hoàn tác bước thử chưa xác minh rồi canh ô mới; không khóa ô cũ. Nếu vẫn ở cùng ô mà quá 30 giây chưa xác minh, tự hoàn tác bước đó. Phản hồi PW/AFR không an toàn lặp lại 3 cửa sổ sẽ hoàn tác và đánh dấu kiểm tra thủ công; phản hồi chưa cải thiện thông thường chỉ hoàn tác và đo lại. Khi đổi trang, ẩn app hoặc mất kết nối: dừng canh; chỉ bước chưa xác minh có thể bị hoàn tác, chỉ các bước có xác nhận FRAM mới chắc chắn bền vững.</p><p>Giữ giới hạn ECU hiện tại: chỉ RUN 720°, 1.000–10.000 RPM, AFR 10–16; không dùng ngưỡng TPS 60% / ECT 70°C làm điều kiện Auto Tune; bước tăng 0,5–10%, giảm 0,5–10%; không dừng theo tổng % hay mốc 16 lần. Giữ dải map 0,10–15,00 ms, giới hạn xung/duty và xác minh trước khi lưu. Không cố chỉnh khi thiếu độ phân giải hoặc phản hồi không tin cậy. Không nới bảo vệ ECU hoặc tự chỉnh 360°. Dùng trên bàn thử/dyno, không thao tác khi điều khiển xe.</p><p>Bấm ô map xăng dưới trong chế độ 50/50 để xem Ban đầu / Sau tune / Chênh lệch. Mốc ban đầu là bản đồ lúc bắt đầu phiên; giữ khi tạm dừng/tiếp tục cùng phiên. Đọc lại hai map, xóa phiên hoặc tải lại trang sẽ xóa lịch sử so sánh trên app, không xóa map đã lưu ECU.</p><button id="at334reset">Xóa phiên thu thập</button></div></div>
  <span id="at333livevalue" hidden></span>
 </section>
 <script>
@@ -9457,8 +9457,8 @@ let tables={measured:[],fuel:[]},syncing=false,uncertainUntil=0,queuedReal=false
 const active=()=>state.active==='afr';
 const VREF=3.3,ADC_MAX=4095;
 let preview=null,previewBusy=false,previewLast=-Infinity;
-function voltageCalibration(){const c={};for(const n of ['raw0','raw5','afr0','afr5']){const x=el('at333'+n).value;if(x.trim()==='')throw Error('Nhập đủ hai điện áp PA0 và AFR tương ứng.');c[n]=Number(x);}
- if(Object.values(c).some(x=>!Number.isFinite(x))||c.raw0<0||c.raw5>VREF||c.raw5-c.raw0<0.1-1e-9||c.afr0<5||c.afr0>30||c.afr5<5||c.afr5>30||c.afr0===c.afr5)throw Error('Điện áp PA0 phải trong 0–3,3 V; điểm 2 cao hơn điểm 1 ít nhất 0,10 V; AFR 5–30 và khác nhau.');
+function voltageCalibration(){const c={};for(const n of ['raw0','raw5','afr0','afr5']){const x=el('at333'+n).value;if(x.trim()==='')throw Error('Nhập đủ hai điện áp AFR và AFR tương ứng.');c[n]=Number(x);}
+ if(Object.values(c).some(x=>!Number.isFinite(x))||c.raw0<0||c.raw5>VREF||c.raw5-c.raw0<0.1-1e-9||c.afr0<5||c.afr0>30||c.afr5<5||c.afr5>30||c.afr0===c.afr5)throw Error('Điện áp AFR phải trong 0–3,3 V; điểm 2 cao hơn điểm 1 ít nhất 0,10 V; AFR 5–30 và khác nhau.');
  return {raw0:c.raw0*ADC_MAX/VREF,raw5:c.raw5*ADC_MAX/VREF,afr0:c.afr0,afr5:c.afr5};}
 function cfg(){const c=voltageCalibration();for(const n of fields){const x=el('at333'+n).value;if(x.trim()==='')throw Error('Nhập đủ hiệu chuẩn AFR, dead time và delay trong Cài đặt.');c[n]=Number(x);}
  if(!Number.isFinite(c.dead)||c.dead<0||c.dead>3)throw Error('Dead time kim phun: nhập 0–3 ms (500 µs = 0,5 ms).');
@@ -9493,9 +9493,9 @@ function paintVoltagePreview(){
  el('at338volt').textContent=usable?(v.raw*VREF/ADC_MAX).toFixed(3):'—';
  el('at338adc').textContent=usable?String(v.raw):'—';
  el('at338calafr').textContent=Number.isFinite(afr)?afr.toFixed(2):'—';
- if(!fresh)note=benchUSB.connected?'Chờ dữ liệu PA0 mới. '+note:'Kết nối ECU để đọc PA0. '+note;
+ if(!fresh)note=benchUSB.connected?'Chờ dữ liệu AFR mới. '+note:'Kết nối ECU để đọc AFR. '+note;
  else if(!usable)note='Chưa có mẫu ADC mới. '+note;
- else if(c){const span=(c.raw5-c.raw0)*VREF/ADC_MAX;note=v.raw>=4085?'PA0 gần trần ADC 3,3 V; đối chiếu điện áp thực và Wideband trước khi canh.':span<0.4?'Khoảng hiệu chuẩn hẹp: kiểm tra độ chính xác và nhiễu trước khi canh xăng.':'Đã quy đổi điện áp PA0 theo VREF 3,3 V danh định.';}
+ else if(c){const span=(c.raw5-c.raw0)*VREF/ADC_MAX;note=v.raw>=4085?'Ngõ AFR gần trần ADC 3,3 V; đối chiếu điện áp thực và Wideband trước khi canh.':span<0.4?'Khoảng hiệu chuẩn hẹp: kiểm tra độ chính xác và nhiễu trước khi canh xăng.':'Đã quy đổi điện áp AFR theo VREF 3,3 V danh định.';}
  el('at338calnote').textContent=note;
  if(!session?.running){
   el('at334afr').textContent=Number.isFinite(afr)?afr.toFixed(2):'—';
@@ -9585,7 +9585,7 @@ function paint(){if(!active()||root.hidden)return;const s=sessionForPage(),loade
   const comparison=fuelComparison(s,id,base?.[id]);paintAtCell(u,Number.isFinite(f)?f.toFixed(2):'—',(s?.pending.has(id)||s?.saving?.id===id||s?.unsaved?.some(q=>q.id===id))?'◷':s?.locks.has(id)?marks[status]:s?.savedCells.has(id)?'✓':isChanged?'↗':'',isChanged?(s.fuel[id]>s.baseline[id]?'#205c47':'#245483'):'#253341',{active:focus,selected:sel,trial:!!s?.pending.has(id)},`${A.R[id%30]} RPM / TPS ${A.T[Math.floor(id/30)]}% | Ban đầu ${Number.isFinite(comparison.before)?comparison.before.toFixed(2):'—'} ms | Sau tune ${Number.isFinite(comparison.after)?comparison.after.toFixed(2):'—'} ms | ${comparison.status} | Đang chạy ${Number.isFinite(f)?f.toFixed(2):'—'} ms | Map chính ${Number.isFinite(base?.[id])?base[id].toFixed(2):'—'} ms${r?.proposal!=null?' | Đề xuất '+(r.proposal/100).toFixed(2)+' ms':''}`);
  }
  paintComparison(s,base);
- const d=s?.diag;el('at338diag').textContent=d?`ATSTAT ${d.total} mẫu · ghép ${d.matched} · đủ lọc ${d.learned} · RTT ${d.rtt.toFixed(0)} ms · cách mẫu ${d.gap.toFixed(0)} ms · ECT ${d.ect.toFixed(1)}°C · ADC ${d.raw}/4095 · ECU gate ${d.ok} · ${d.why}${s?.cellExit?` · ĐỔI Ô LIVE ${Math.min(AT_CELL_EXIT_MS,Math.max(0,performance.now()-s.cellExit.since)).toFixed(0)}/${AT_CELL_EXIT_MS} ms, chờ hoàn tác`:''}${s?.pending.size&&!s?.cellExit?` · ĐANG XÁC MINH ${s.pending.values().next().value.good}/1, ${((performance.now()-s.pending.values().next().value.started)/1000).toFixed(1)}/30 giây`:''}${d.afr<10||d.afr>16?' · AFR ngoài 10–16: không chỉnh':''}${d.raw>=4085?' · PA0 gần trần ADC, đối chiếu Wideband':''}${s?.unsaved?.length?` · Đã chốt RAM ${s.ramSteps} bước; FRAM xác nhận ${s.savedSteps}, còn ${s.unsaved.length}`:''}`:'Chưa thu thập. AFR LIVE chỉ là dữ liệu tức thời.';
+ const d=s?.diag;el('at338diag').textContent=d?`ATSTAT ${d.total} mẫu · ghép ${d.matched} · đủ lọc ${d.learned} · RTT ${d.rtt.toFixed(0)} ms · cách mẫu ${d.gap.toFixed(0)} ms · ECT ${d.ect.toFixed(1)}°C · ADC ${d.raw}/4095 · ECU gate ${d.ok} · ${d.why}${s?.cellExit?` · ĐỔI Ô LIVE ${Math.min(AT_CELL_EXIT_MS,Math.max(0,performance.now()-s.cellExit.since)).toFixed(0)}/${AT_CELL_EXIT_MS} ms, chờ hoàn tác`:''}${s?.pending.size&&!s?.cellExit?` · ĐANG XÁC MINH ${s.pending.values().next().value.good}/1, ${((performance.now()-s.pending.values().next().value.started)/1000).toFixed(1)}/30 giây`:''}${d.afr<10||d.afr>16?' · AFR ngoài 10–16: không chỉnh':''}${d.raw>=4085?' · Ngõ AFR gần trần ADC, đối chiếu Wideband':''}${s?.unsaved?.length?` · Đã chốt RAM ${s.ramSteps} bước; FRAM xác nhận ${s.savedSteps}, còn ${s.unsaved.length}`:''}`:'Chưa thu thập. AFR LIVE chỉ là dữ liệu tức thời.';
  el('at334counts').textContent=`${measured} / ${proposals} / ${verified}`;el('at334trialcount').textContent=`${s?.savedCells.size||0} / ${s?.savedSteps||0} / ${(s?.pending.size||0)+(s?.unsaved?.length||0)}`;
  const mode=el('at334mode');mode.textContent=s?.uncertain||performance.now()<uncertainUntil?'CẦN ĐỌC LẠI ECU':queuedReal?'CHỜ BẮT ĐẦU':s?.real?(s.running?(s.token?(s.cellExit?'AUTO TUNE · CHỜ ĐỔI Ô':'AUTO TUNE · XÁC MINH'):s.unsaved?.length?'AUTO TUNE · FRAM NỀN':'AUTO TUNE THẬT'):s.unsaved?.length?'TẠM DỪNG · FRAM NỀN':'AUTO TUNE · TẠM DỪNG'):s?.running?'CHỈ THU THẬP':s?'TẠM DỪNG':'CHƯA THU THẬP';mode.dataset.trial=!!s?.token;
  el('at334fuelheading').textContent=s?.uncertain?'Chưa xác nhận trạng thái ECU':s?.token?'Map xăng đang chạy · xác minh 1 bước (ms)':benchUSB.connected?'Map xăng chính (ms)':'Map xăng đã đọc · offline (ms)';
@@ -9896,7 +9896,8 @@ window.tlAfr334Mount(state.active,el('tabContent'));
  * ESP32 can be wired to; the ECU says on which wires it was asked. */
 const TLFW=(()=>{
 'use strict';
-const HW='EXC150-A4.19',WIRES={1:'ESP32 ở PA9/PA10, không K-line',2:'ESP32 ở J8, có đồng hồ K-line'},APP_MAX=0x3c000,BLOCK=192;
+/* Two boards with different pins. A file only goes into the board it was built for. */
+const HW='EXC150-A4.19',BOARDS={'EXC150-A4.19':'board cũ A4.19','EXC150-R19':'board R19'},WIRES={1:'ESP32 ở PA9/PA10, không K-line',2:'ESP32 ở J8, có đồng hồ K-line'},APP_MAX=0x3c000,BLOCK=192;
 const T=new Uint32Array(256);
 for(let i=0;i<256;i++){let c=i<<24;for(let b=0;b<8;b++)c=c&0x80000000?(c<<1)^0x04c11db7:c<<1;T[i]=c>>>0;}
 /* STM32 CRC unit: one little-endian word at a time, crc field read as FFFFFFFF. */
@@ -9914,7 +9915,7 @@ function one(bytes){
  const v=new DataView(bytes.buffer,bytes.byteOffset,bytes.byteLength);
  if(bytes.length<1024||v.getUint32(0x200,true)!==0x31464c54)throw Error('File bị thiếu hoặc thừa dữ liệu. Tải lại file.');
  const hw=text(bytes,0x208,16),version=v.getUint32(0x218,true),size=v.getUint32(0x21c,true),want=v.getUint32(0x220,true);
- if(hw!==HW)throw Error(hw.startsWith('R34-')?'File này là firmware của Vario 150, không nạp vào Exciter được.':'File dành cho ECU khác ('+hw+').');
+ if(!Object.hasOwn(BOARDS,hw))throw Error(hw.startsWith('R34-')?'File này là firmware của Vario 150, không nạp vào Exciter được.':'File dành cho ECU khác ('+hw+').');
  if(size>bytes.length||size%4||size<1024||size>APP_MAX)throw Error('File bị thiếu hoặc thừa dữ liệu. Tải lại file.');
  const b=bytes.subarray(0,size),port=v.getUint32(0x23c,true);
  if(crc(b)!==want)throw Error('File bị hỏng (sai mã kiểm tra). Tải lại file.');
@@ -9928,13 +9929,13 @@ function parse(bytes){
   if(bytes.length>0x4240&&v.getUint32(0x4200,true)===0x31464c54)throw Error('Đây là file nạp bằng cáp. Hãy chọn file có đuôi .tlfw.');
   throw Error('Không phải file cập nhật của ECU TL.');
  }
- const images={};let version=0,size=0;
+ const images={};let version=0,size=0,hw='';
  for(let at=0;at<bytes.length;){
   const m=one(bytes.subarray(at));
-  if(images[m.port]||version&&m.version!==version)throw Error('File bị ghép sai. Tải lại file.');
-  images[m.port]=m;version=m.version;size=Math.max(size,m.size);at+=m.size;
+  if(images[m.port]||version&&(m.version!==version||m.hw!==hw))throw Error('File bị ghép sai. Tải lại file.');
+  images[m.port]=m;version=m.version;hw=m.hw;size=Math.max(size,m.size);at+=m.size;
  }
- return {images,version,size};
+ return {images,version,size,hw,board:BOARDS[hw]};
 }
 /* LZ4 block format, hash chains with one-step lazy matching. */
 function pack(src){
@@ -10011,19 +10012,25 @@ class Updater{
   return {state,expect,pos,size,csize,error,app,why};
  }
  wires(hello){return Number(/ PORT=(\d+)/.exec(hello)?.[1]||0);}
- async enter(){
+ same(ecu,hw){
+  if(!Object.hasOwn(BOARDS,ecu))throw Error('Thiết bị này không phải ECU TL Exciter.');
+  if(ecu!==hw)throw Error('Sai file: ECU là '+BOARDS[ecu]+', file dành cho '+BOARDS[hw]+'. ECU chưa bị thay đổi gì.');
+ }
+ async enter(hw=HW){
   this.progress('Đang hỏi ECU…',0);
   let hello=await this.ask('HELLO',2000,4);
   if(!hello)throw Error('ECU không trả lời. Kiểm tra nguồn và ESP32.');
-  if(hello.startsWith('HELLO TLBOOT 1 HW='+HW+' '))return this.wires(hello);
+  const boot=/^HELLO TLBOOT 1 HW=(\S+) /.exec(hello);if(boot){this.same(boot[1],hw);return this.wires(hello);}
   if(!hello.startsWith('HELLO ECU_TL'))throw Error('Thiết bị này không phải ECU TL Exciter.');
   const info=await this.ask('FWINFO',2000,3);
-  if(!info?.startsWith('FWINFO 1 HW='+HW+' '))throw Error('Firmware trong ECU chưa có cập nhật qua Bluetooth. Nạp R12 bằng cáp một lần trước.');
+  const ecu=/^FWINFO 1 HW=(\S+) /.exec(info||'');
+  if(!ecu)throw Error('Firmware trong ECU chưa có cập nhật qua Bluetooth. Nạp R12 bằng cáp một lần trước.');
+  this.same(ecu[1],hw);
   // The ECU reads a little of its FRAM every 20 ms. A request that lands on such a
   // moment is refused or silently dropped, so ask again for up to 25 s.
   const end=performance.now()+25000;let fram=0;
   while(performance.now()<end){
-   const r=await this.ask('FWBOOT '+HW,2500,3);
+   const r=await this.ask('FWBOOT '+hw,2500,3);
    if(r==='ERR FW_FRAM'){
     if(++fram===6)this.progress('ECU đang bận với FRAM, Tuner tự thử lại…',0);
     await sleep(60+Math.random()*180);continue;
@@ -10036,7 +10043,7 @@ class Updater{
    fram=0;
    for(let i=0;i<8;i++){
     await sleep(250);hello=await this.ask('HELLO',700);
-    if(hello?.startsWith('HELLO TLBOOT 1 HW='+HW+' '))return this.wires(hello);
+    if(hello?.startsWith('HELLO TLBOOT 1 HW='+hw+' '))return this.wires(hello);
     if(i>1&&hello?.startsWith('HELLO ECU_TL'))break;
    }
   }
@@ -10072,7 +10079,7 @@ class Updater{
   }
  }
  async run(fw,memory={}){
-  const port=await this.enter();
+  const port=await this.enter(fw.hw);
   fw=fw.images[port];
   if(!fw)throw Error('File này không có bản cho kiểu dây của ECU ('+(WIRES[port]||'không rõ')+'). ECU vẫn giữ bản cũ.');
   const z=memory.key===fw.crc?memory.z:pack(fw.bytes);
@@ -10137,7 +10144,7 @@ $('fwFile').addEventListener('change',async()=>{
  $('fwName').textContent=f.name;
  try{
   image=TLFW.parse(new Uint8Array(await f.arrayBuffer()));
-  say('File đúng, bản R'+image.version+'. Tắt máy, bật khóa rồi bấm Cập nhật.');
+  say('File đúng, bản R'+image.version+' cho '+image.board+'. Tắt máy, bật khóa rồi bấm Cập nhật.');
  }catch(e){say(e.message,'bad');}
  paint();
 });
@@ -10326,7 +10333,7 @@ function menuSheet(){
  <h3>Map trong ECU</h3><div class="list">${r('btnReadCurrent','Đọc trang này')}${r('btnRead','Đọc cả 4 map')}${r('save','Lưu vào ECU',held().length?held().length+' ô chưa lưu':'Không còn ô nào chưa lưu')}</div>
  <h3>File</h3><div class="list">${row('btnImport','Mở file map')}${row('btnSave','Lưu map ra file')}${r('btnWrite','Ghi toàn bộ map vào ECU','Dùng sau khi mở file')}</div>
  <h3>Kiểm tra</h3><div class="list">${row('btnAiAllLog','Xuất log','Một file để gửi khi có lỗi','go')}${row('btnEcuLog','Nhật ký lỗi ECU')}${EXC?row('btnFirmware','Cập nhật firmware','Qua Bluetooth, không cần tháo ECU')+row('btnIoTest','Thử ngõ ra','Kim phun, lửa, bơm'):row('adv','Cài đặt nâng cao','Cập nhật firmware, thử kim, lửa, bơm, van')}${r('btnFramDiag','Kiểm tra bộ nhớ FRAM')}</div>
- <h3>Khác</h3><div class="list">${on?(G('btnEngineStop').hidden?'':row('btnEngineStop','Dừng ngõ ra, tắt máy','Ngắt xăng, lửa, bơm. Muốn nổ lại phải tắt rồi mở khóa','stop'))+row(EXC?'btnBluetooth':'btnConnect','Ngắt kết nối'):(TLSHELL?row('bike','Đổi sang trang '+TLNAME[OTHER],'Đang ở trang '+BIKE+'. Khi kết nối, tuner tự mở đúng xe'):'')+(EXC?'':(TLNAV.serial?row('usb','Kết nối bằng dây USB'):'')+row('btnDemo',demoEnabled?'Tắt số liệu giả lập':'Chạy thử số liệu giả lập'))}${G('btnInstall').hidden?'':row('btnInstall','Cài ra màn hình chính','Mở như một app, mất mạng vẫn mở được')}${row('desk','Dùng giao diện máy tính')}</div><p class="tech">ECU TL, bản PB30, trang ${BIKE}</p>`,
+ <h3>Khác</h3><div class="list">${on?(G('btnEngineStop').hidden?'':row('btnEngineStop','Dừng ngõ ra, tắt máy','Ngắt xăng, lửa, bơm. Muốn nổ lại phải tắt rồi mở khóa','stop'))+row(EXC?'btnBluetooth':'btnConnect','Ngắt kết nối'):(TLSHELL?row('bike','Đổi sang trang '+TLNAME[OTHER],'Đang ở trang '+BIKE+'. Khi kết nối, tuner tự mở đúng xe'):'')+(EXC?'':(TLNAV.serial?row('usb','Kết nối bằng dây USB'):'')+row('btnDemo',demoEnabled?'Tắt số liệu giả lập':'Chạy thử số liệu giả lập'))}${G('btnInstall').hidden?'':row('btnInstall','Cài ra màn hình chính','Mở như một app, mất mạng vẫn mở được')}${row('desk','Dùng giao diện máy tính')}</div><p class="tech">ECU TL, bản PB31, trang ${BIKE}</p>`,
  bindActs({[EXC?'btnBluetooth':'btnConnect']:()=>benchUSB.connected?leave():press(EXC?'btnBluetooth':'btnConnect'),save:()=>void saveShown(),bike:()=>TLSHELL.show(OTHER),link:connect,usb:usbSheet,adv:()=>window.ECUTLAdvanced(),desk:()=>pick(true)}));
 }
 function usbSheet(){openSheet('Kết nối bằng dây USB',`<div class="list">${row('btnConnect','Cắm vào cổng Type-C của STM32')}${row('btnUartBridge','Cắm qua ESP32')}</div>`,bindActs({}));}
@@ -10663,7 +10670,7 @@ function sync(){
  nav.querySelectorAll('button').forEach(b=>{const me=b.dataset.page===state.active||(!b.dataset.page&&!NAV.some(n=>n[0]===state.active));me?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current');});
  const tune=syncTune(),edit=!tune&&loaded&&gridShown(),ask=!tune&&!loaded;G('pEdit').hidden=!edit;G('pAsk').hidden=!ask;if(!tune)G('pTune').hidden=true;bar.hidden=!edit&&!ask&&tune!=='tune';
  if(ask){
-  G('pAsk').firstElementChild.textContent=on?'Trang này còn trống, số liệu vẫn nằm trong ECU.':'Nối với ECU để xem và sửa map. Bản PB30.';
+  G('pAsk').firstElementChild.textContent=on?'Trang này còn trống, số liệu vẫn nằm trong ECU.':'Nối với ECU để xem và sửa map. Bản PB31.';
   put('pAskMain',on?(state.active==='afr'?'Đọc AFR và map xăng':'Đọc trang này'):'Kết nối Bluetooth');G('pAskMain').disabled=busy;
   G('pAskAll').hidden=!on;G('pAskAll').disabled=busy;
  }
@@ -11787,7 +11794,7 @@ function TLASK(text){return new Promise(done=>{
     <header class="topbar">
       <div class="brand" aria-label="ECU TL">
         <div class="brand-icon"><svg viewBox="0 0 170 135"><use href="#logo-rabbit"/></svg></div>
-        <div class="brand-copy"><b>ECU <span>TL</span> <span id="tlAppPB" class="tl-app-pb" title="Phiên bản ứng dụng">PB30</span></b><small>TUNER STUDIO</small></div>
+        <div class="brand-copy"><b>ECU <span>TL</span> <span id="tlAppPB" class="tl-app-pb" title="Phiên bản ứng dụng">PB31</span></b><small>TUNER STUDIO</small></div>
         <span class="brand-separator"></span>
         <span class="build-tag">V365 · <b>TUNER CHUNG</b></span>
         <span class="build-tag" role="note" title="Ngõ ra được cấu hình như V365 gốc; chưa kiểm chứng trên phần cứng. Chỉ thử trên tải giả cách ly.">OUTPUT · CHƯA KIỂM CHỨNG PHẦN CỨNG</span>
@@ -21422,7 +21429,7 @@ function menuSheet(){
  <h3>Map trong ECU</h3><div class="list">${r('btnReadCurrent','Đọc trang này')}${r('btnRead','Đọc cả 4 map')}${r('save','Lưu vào ECU',held().length?held().length+' ô chưa lưu':'Không còn ô nào chưa lưu')}</div>
  <h3>File</h3><div class="list">${row('btnImport','Mở file map')}${row('btnSave','Lưu map ra file')}${r('btnWrite','Ghi toàn bộ map vào ECU','Dùng sau khi mở file')}</div>
  <h3>Kiểm tra</h3><div class="list">${row('btnAiAllLog','Xuất log','Một file để gửi khi có lỗi','go')}${row('btnEcuLog','Nhật ký lỗi ECU')}${EXC?row('btnFirmware','Cập nhật firmware','Qua Bluetooth, không cần tháo ECU')+row('btnIoTest','Thử ngõ ra','Kim phun, lửa, bơm'):row('adv','Cài đặt nâng cao','Cập nhật firmware, thử kim, lửa, bơm, van')}${r('btnFramDiag','Kiểm tra bộ nhớ FRAM')}</div>
- <h3>Khác</h3><div class="list">${on?(G('btnEngineStop').hidden?'':row('btnEngineStop','Dừng ngõ ra, tắt máy','Ngắt xăng, lửa, bơm. Muốn nổ lại phải tắt rồi mở khóa','stop'))+row(EXC?'btnBluetooth':'btnConnect','Ngắt kết nối'):(TLSHELL?row('bike','Đổi sang trang '+TLNAME[OTHER],'Đang ở trang '+BIKE+'. Khi kết nối, tuner tự mở đúng xe'):'')+(EXC?'':(TLNAV.serial?row('usb','Kết nối bằng dây USB'):'')+row('btnDemo',demoEnabled?'Tắt số liệu giả lập':'Chạy thử số liệu giả lập'))}${G('btnInstall').hidden?'':row('btnInstall','Cài ra màn hình chính','Mở như một app, mất mạng vẫn mở được')}${row('desk','Dùng giao diện máy tính')}</div><p class="tech">ECU TL, bản PB30, trang ${BIKE}</p>`,
+ <h3>Khác</h3><div class="list">${on?(G('btnEngineStop').hidden?'':row('btnEngineStop','Dừng ngõ ra, tắt máy','Ngắt xăng, lửa, bơm. Muốn nổ lại phải tắt rồi mở khóa','stop'))+row(EXC?'btnBluetooth':'btnConnect','Ngắt kết nối'):(TLSHELL?row('bike','Đổi sang trang '+TLNAME[OTHER],'Đang ở trang '+BIKE+'. Khi kết nối, tuner tự mở đúng xe'):'')+(EXC?'':(TLNAV.serial?row('usb','Kết nối bằng dây USB'):'')+row('btnDemo',demoEnabled?'Tắt số liệu giả lập':'Chạy thử số liệu giả lập'))}${G('btnInstall').hidden?'':row('btnInstall','Cài ra màn hình chính','Mở như một app, mất mạng vẫn mở được')}${row('desk','Dùng giao diện máy tính')}</div><p class="tech">ECU TL, bản PB31, trang ${BIKE}</p>`,
  bindActs({[EXC?'btnBluetooth':'btnConnect']:()=>benchUSB.connected?leave():press(EXC?'btnBluetooth':'btnConnect'),save:()=>void saveShown(),bike:()=>TLSHELL.show(OTHER),link:connect,usb:usbSheet,adv:()=>window.ECUTLAdvanced(),desk:()=>pick(true)}));
 }
 function usbSheet(){openSheet('Kết nối bằng dây USB',`<div class="list">${row('btnConnect','Cắm vào cổng Type-C của STM32')}${row('btnUartBridge','Cắm qua ESP32')}</div>`,bindActs({}));}
@@ -21759,7 +21766,7 @@ function sync(){
  nav.querySelectorAll('button').forEach(b=>{const me=b.dataset.page===state.active||(!b.dataset.page&&!NAV.some(n=>n[0]===state.active));me?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current');});
  const tune=syncTune(),edit=!tune&&loaded&&gridShown(),ask=!tune&&!loaded;G('pEdit').hidden=!edit;G('pAsk').hidden=!ask;if(!tune)G('pTune').hidden=true;bar.hidden=!edit&&!ask&&tune!=='tune';
  if(ask){
-  G('pAsk').firstElementChild.textContent=on?'Trang này còn trống, số liệu vẫn nằm trong ECU.':'Nối với ECU để xem và sửa map. Bản PB30.';
+  G('pAsk').firstElementChild.textContent=on?'Trang này còn trống, số liệu vẫn nằm trong ECU.':'Nối với ECU để xem và sửa map. Bản PB31.';
   put('pAskMain',on?(state.active==='afr'?'Đọc AFR và map xăng':'Đọc trang này'):'Kết nối Bluetooth');G('pAskMain').disabled=busy;
   G('pAskAll').hidden=!on;G('pAskAll').disabled=busy;
  }
@@ -21825,7 +21832,7 @@ x.onclick=()=>{strip.hidden=true;};strip.append(x);
 </html>
 </script>
 <script>
-/* ECU TL, one tuner for both bikes, version PB30.
+/* ECU TL, one tuner for both bikes, version PB31.
  * The page that is open connects as always. If another ECU answers than the one it was made
  * for, it lets go and hands the Bluetooth device or USB port over; the right page takes it. */
 (()=>{

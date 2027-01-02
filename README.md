@@ -169,6 +169,10 @@ Mọi bản phát hành dùng duy nhất https://letan99vl.github.io/App-tuner-E
 - ECU chạy firmware cũ hơn thì trang nhắc nạp bản mới.
 - QA: điện thoại và máy tính, chương trình ECU thật của hai xe chạy trên động cơ giả lập. Chưa thử trên xe thật.
 
+## PB31
+
+Nhận thêm ECU Exciter board R19 (firmware 15): cập nhật qua Bluetooth bằng file `.tlfw` của board R19. Tuner tự xem ECU là board cũ A4.19 hay R19, sai file thì báo và không đụng tới ECU. Chữ "PA0" ở phần AFR của Exciter đổi thành "ngõ vào AFR", vì R19 dùng chân khác. Phần Vario không đổi.
+
 ## PB30
 
 Bù xăng tăng tốc của Vario còn 3 thanh kéo (tốc độ mở ga, lượng bù, thời gian), giảm đều về 0 với firmware FIX41.
