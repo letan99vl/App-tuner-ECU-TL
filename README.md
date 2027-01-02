@@ -169,5 +169,9 @@ Mọi bản phát hành dùng duy nhất https://letan99vl.github.io/App-tuner-E
 - ECU chạy firmware cũ hơn thì trang nhắc nạp bản mới.
 - QA: điện thoại và máy tính, chương trình ECU thật của hai xe chạy trên động cơ giả lập. Chưa thử trên xe thật.
 
+## PB30
+
+Bù xăng tăng tốc của Vario còn 3 thanh kéo (tốc độ mở ga, lượng bù, thời gian), giảm đều về 0 với firmware FIX41.
+
 ## PB29
 - Vario FIX40: đá chống tắt máy, luôn bật, không có cài đặt. Tuner chỉ bỏ dòng "ECU TL không dùng chân chống".

@@ -1160,7 +1160,7 @@ function TLASK(text){return new Promise(done=>{
     <header class="topbar">
       <div class="brand" aria-label="ECU TL">
         <div class="brand-icon"><svg viewBox="0 0 170 135"><use href="#logo-rabbit"/></svg></div>
-        <div class="brand-copy"><b>ECU <span>TL</span> <span id="tlAppPB" class="tl-app-pb" title="Phiên bản ứng dụng">PB29</span></b><small>TUNER STUDIO</small></div>
+        <div class="brand-copy"><b>ECU <span>TL</span> <span id="tlAppPB" class="tl-app-pb" title="Phiên bản ứng dụng">PB30</span></b><small>TUNER STUDIO</small></div>
         <span class="brand-separator"></span>
         <span class="build-tag">V365 · <b>TUNER CHUNG</b></span>
         <span class="build-tag" role="note" title="Ngõ ra được cấu hình như V365 gốc; chưa kiểm chứng trên phần cứng. Chỉ thử trên tải giả cách ly.">OUTPUT · CHƯA KIỂM CHỨNG PHẦN CỨNG</span>
@@ -10326,7 +10326,7 @@ function menuSheet(){
  <h3>Map trong ECU</h3><div class="list">${r('btnReadCurrent','Đọc trang này')}${r('btnRead','Đọc cả 4 map')}${r('save','Lưu vào ECU',held().length?held().length+' ô chưa lưu':'Không còn ô nào chưa lưu')}</div>
  <h3>File</h3><div class="list">${row('btnImport','Mở file map')}${row('btnSave','Lưu map ra file')}${r('btnWrite','Ghi toàn bộ map vào ECU','Dùng sau khi mở file')}</div>
  <h3>Kiểm tra</h3><div class="list">${row('btnAiAllLog','Xuất log','Một file để gửi khi có lỗi','go')}${row('btnEcuLog','Nhật ký lỗi ECU')}${EXC?row('btnFirmware','Cập nhật firmware','Qua Bluetooth, không cần tháo ECU')+row('btnIoTest','Thử ngõ ra','Kim phun, lửa, bơm'):row('adv','Cài đặt nâng cao','Cập nhật firmware, thử kim, lửa, bơm, van')}${r('btnFramDiag','Kiểm tra bộ nhớ FRAM')}</div>
- <h3>Khác</h3><div class="list">${on?(G('btnEngineStop').hidden?'':row('btnEngineStop','Dừng ngõ ra, tắt máy','Ngắt xăng, lửa, bơm. Muốn nổ lại phải tắt rồi mở khóa','stop'))+row(EXC?'btnBluetooth':'btnConnect','Ngắt kết nối'):(TLSHELL?row('bike','Đổi sang trang '+TLNAME[OTHER],'Đang ở trang '+BIKE+'. Khi kết nối, tuner tự mở đúng xe'):'')+(EXC?'':(TLNAV.serial?row('usb','Kết nối bằng dây USB'):'')+row('btnDemo',demoEnabled?'Tắt số liệu giả lập':'Chạy thử số liệu giả lập'))}${G('btnInstall').hidden?'':row('btnInstall','Cài ra màn hình chính','Mở như một app, mất mạng vẫn mở được')}${row('desk','Dùng giao diện máy tính')}</div><p class="tech">ECU TL, bản PB29, trang ${BIKE}</p>`,
+ <h3>Khác</h3><div class="list">${on?(G('btnEngineStop').hidden?'':row('btnEngineStop','Dừng ngõ ra, tắt máy','Ngắt xăng, lửa, bơm. Muốn nổ lại phải tắt rồi mở khóa','stop'))+row(EXC?'btnBluetooth':'btnConnect','Ngắt kết nối'):(TLSHELL?row('bike','Đổi sang trang '+TLNAME[OTHER],'Đang ở trang '+BIKE+'. Khi kết nối, tuner tự mở đúng xe'):'')+(EXC?'':(TLNAV.serial?row('usb','Kết nối bằng dây USB'):'')+row('btnDemo',demoEnabled?'Tắt số liệu giả lập':'Chạy thử số liệu giả lập'))}${G('btnInstall').hidden?'':row('btnInstall','Cài ra màn hình chính','Mở như một app, mất mạng vẫn mở được')}${row('desk','Dùng giao diện máy tính')}</div><p class="tech">ECU TL, bản PB30, trang ${BIKE}</p>`,
  bindActs({[EXC?'btnBluetooth':'btnConnect']:()=>benchUSB.connected?leave():press(EXC?'btnBluetooth':'btnConnect'),save:()=>void saveShown(),bike:()=>TLSHELL.show(OTHER),link:connect,usb:usbSheet,adv:()=>window.ECUTLAdvanced(),desk:()=>pick(true)}));
 }
 function usbSheet(){openSheet('Kết nối bằng dây USB',`<div class="list">${row('btnConnect','Cắm vào cổng Type-C của STM32')}${row('btnUartBridge','Cắm qua ESP32')}</div>`,bindActs({}));}
@@ -10663,7 +10663,7 @@ function sync(){
  nav.querySelectorAll('button').forEach(b=>{const me=b.dataset.page===state.active||(!b.dataset.page&&!NAV.some(n=>n[0]===state.active));me?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current');});
  const tune=syncTune(),edit=!tune&&loaded&&gridShown(),ask=!tune&&!loaded;G('pEdit').hidden=!edit;G('pAsk').hidden=!ask;if(!tune)G('pTune').hidden=true;bar.hidden=!edit&&!ask&&tune!=='tune';
  if(ask){
-  G('pAsk').firstElementChild.textContent=on?'Trang này còn trống, số liệu vẫn nằm trong ECU.':'Nối với ECU để xem và sửa map. Bản PB29.';
+  G('pAsk').firstElementChild.textContent=on?'Trang này còn trống, số liệu vẫn nằm trong ECU.':'Nối với ECU để xem và sửa map. Bản PB30.';
   put('pAskMain',on?(state.active==='afr'?'Đọc AFR và map xăng':'Đọc trang này'):'Kết nối Bluetooth');G('pAskMain').disabled=busy;
   G('pAskAll').hidden=!on;G('pAskAll').disabled=busy;
  }
@@ -11471,6 +11471,12 @@ button.note-x{flex:none;display:flex;align-items:center;justify-content:center;w
 #mapTransferStrip>.note-x{position:absolute;top:8px;right:8px;pointer-events:auto}#mapTransferStrip:not([data-status=ok],[data-status=fail])>.note-x{display:none}#mapTransferStrip:is([data-status=ok],[data-status=fail]) .map-transfer-head{padding-right:46px}
 html.tlp #mapTransferStrip>.note-x{top:3px;right:6px}html.tlp #mapTransferStrip[data-status=fail]{min-height:50px}html.tlp #mapTransferStrip[data-status=fail] .map-transfer-status{padding-right:52px}
 </style>
+<style>
+.ae3-row{padding:10px 2px 6px;border-top:1px solid #ffffff14}.ae3-top{display:flex;align-items:center;justify-content:space-between;gap:10px}.ae3-top label{font-weight:700;font-size:15px}
+.ae3-row p{margin:2px 0 0;font-size:12.5px;line-height:1.4;color:#aeb8c8}.ae3-warn{margin:8px 0;padding:8px 10px;border-radius:8px;background:#ffb84d22;color:#ffd79a;font-size:13px;line-height:1.4}
+.ae3 input[type=range]{display:block;width:100%;height:40px;margin:0;background:transparent;accent-color:#3fb6ff;touch-action:pan-y;cursor:pointer}
+#ae3Curve{display:block;width:100%;max-width:420px;margin:10px auto 0}#ae3Curve .ax{fill:none;stroke:#68778c}#ae3Curve .fill{fill:#3fb6ff33}#ae3Curve .ln{fill:none;stroke:#3fb6ff;stroke-width:2.5}#ae3Curve text{fill:#c8d2e0;font-size:11px}
+</style>
 <style id="tl-phone-css">
 /* Phone layout. Everything here is scoped to html.tlp; the desktop page is untouched. */
 #pHead,#pBar,#pNav,#pSheet,#pKeys,#pSaving{display:none}
@@ -11781,7 +11787,7 @@ function TLASK(text){return new Promise(done=>{
     <header class="topbar">
       <div class="brand" aria-label="ECU TL">
         <div class="brand-icon"><svg viewBox="0 0 170 135"><use href="#logo-rabbit"/></svg></div>
-        <div class="brand-copy"><b>ECU <span>TL</span> <span id="tlAppPB" class="tl-app-pb" title="Phiên bản ứng dụng">PB29</span></b><small>TUNER STUDIO</small></div>
+        <div class="brand-copy"><b>ECU <span>TL</span> <span id="tlAppPB" class="tl-app-pb" title="Phiên bản ứng dụng">PB30</span></b><small>TUNER STUDIO</small></div>
         <span class="brand-separator"></span>
         <span class="build-tag">V365 · <b>TUNER CHUNG</b></span>
         <span class="build-tag" role="note" title="Ngõ ra được cấu hình như V365 gốc; chưa kiểm chứng trên phần cứng. Chỉ thử trên tải giả cách ly.">OUTPUT · CHƯA KIỂM CHỨNG PHẦN CỨNG</span>
@@ -14023,7 +14029,6 @@ function renderPreset(){
 const v059PageState=Object.create(null);
 const v059PagePlan={
  idle:{labels:['Kích hoạt & RPM','Bù góc & Theo dõi','Xăng khi van garanti mở','Backfire & Nổ garanti'],groups:[[0,1],[2,3,4],[5],[6,7,8,9]],intro:true},
- accel:{labels:['Độ nhạy & Giới hạn','Bảng TPSdot','Ma trận từ → đến','Theo dõi & Nguyên lý'],groups:[[0,1],[2],[3],[4,5]],intro:true},
  options:{labels:['Đề & TPS','AFR & Tùy chọn','Bù map','Bù MAP & IAT','Hiệu chỉnh TPS ngoài','Quạt'],groups:[[0,1],[2,3],[4],[5,6],[7],[8]]},
  sensors:{labels:['Điện áp thật & Học TPS','Hiệu chuẩn AFR & ECT','Hiệu chuẩn IAT & MAP'],groups:[[0,1],[2,3],[4,5,6]]},
  info:{labels:['Chu kỳ 720° / 360°','Giám sát TLE & an toàn','Giao diện & FRAM','Thông tin & Oxy'],groups:[[0],[1,6],[2,3],[4,5]]}
@@ -14031,7 +14036,7 @@ const v059PagePlan={
 function mountSettingsPager(content, tabId){
  const basePlan=v059PagePlan[tabId];if(!basePlan)return;
  const plan=innerHeight>=860&&tabId==='options'?{labels:['Hiệu chỉnh & Tùy chọn','Bù map / IAT / TPS','Quạt'],groups:[[0,1,2,3],[4,5,6,7],[8]]}:
-   innerHeight>=860&&tabId==='accel'?{labels:['Độ nhạy & Giới hạn','Bảng TPSdot & Ma trận','Theo dõi & Nguyên lý'],groups:[[0,1],[2,3],[4,5]],intro:true}:basePlan;
+   basePlan;
  const root=content.querySelector('.settings-container');const source=root?.querySelector('.settings-grid');
  if(!root||!source)return;
  const cards=Array.from(source.children);
@@ -14913,7 +14918,7 @@ function addFormHandlers(root){
            throw new Error('Idle: RPM nguội/nóng là số nguyên 900–3000; bước 0,1..2°; tốc độ 20..1000 ms');
        }
        if(model==='accel'){
-         const a=profile().accel;
+         const a=profile().accel;ae3Set(a,oldProfile.accel,key);
          if(!(a.minDeltaPct>=0.1&&a.minDeltaPct<=5&&a.minTPSdot>=0.1&&a.minTPSdot<=1000&&
               a.decayMs>=20&&a.decayMs<=1000&&a.maxExtraPct>=0&&a.maxExtraPct<=100&&Math.abs(a.maxExtraPct*10-Math.round(a.maxExtraPct*10))<1e-6 &&
               a.rates.length===5 && a.extraPct.length===5 &&
@@ -14924,7 +14929,7 @@ function addFormHandlers(root){
            throw new Error('TPS AE: bù là % của map xăng chính (bước 0,1%); mức bù phải không vượt giới hạn.');
        }
        ECUTLProto.flattenProfile(profile());
-     }catch(e){target[key]=previous;render();toast('Không lưu được: '+e.message);return;}
+     }catch(e){state.profiles[state.profile]=oldProfile;render();toast('Không lưu được: '+e.message);return;}
      persist();queueNvDelta(oldProfile,profile(),state.profile);
      if(key==='coloredMap'){render();return;}
      if(model==='idle'){
@@ -14993,31 +14998,45 @@ function aeFromToTable(){
  }
  return html+'</tbody></table></div></div>';
 }
+// PB30: acceleration fuel of the Vario, three sliders. The ECU keeps its old cells: every point of the
+// two former tables is written with the same meaning, which FIX41 reads as "full amount at once, straight line to 0".
+const AE3={minTPSdot:['Tốc độ mở ga','%/giây',20,500,5,'Vặn nhanh hơn số này thì bù. Kéo thấp xuống là nhạy hơn.'],
+ maxExtraPct:['Lượng xăng bù','%',0,100,1,'Cộng thêm so với map xăng, vặn mạnh hay vừa đều như nhau.'],
+ decayMs:['Thời gian bù','ms',20,1000,10,'Từ lúc ga ngừng mở, lượng bù giảm đều về 0 trong chừng này.']};
+const ae3Is=a=>a.extraPct.every(v=>v===a.maxExtraPct)&&a.fromToPct.every(v=>v===100);
+const ae3Clamp=(k,v)=>Math.min(AE3[k][3],Math.max(AE3[k][2],v));
+// what the sliders show: tables never used give sensible first numbers, tables in use give theirs
+function ae3View(a){
+ if(!ae3Is(a)&&!a.aeEnabled)return {minTPSdot:100,maxExtraPct:30,decayMs:200};
+ return Object.fromEntries(Object.keys(AE3).map(k=>[k,ae3Clamp(k,a[k])]));
+}
+function ae3Set(a,before,key){
+ if(AE3[key]&&!(a[key]>=AE3[key][2]&&a[key]<=AE3[key][3]))throw new Error(`${AE3[key][0]}: từ ${AE3[key][2]} đến ${AE3[key][3]} ${AE3[key][1]}.`);
+ const v=ae3View(before);for(const k in AE3)if(k!==key)a[k]=v[k];
+ a.decayMs=Math.round(a.decayMs);a.minDeltaPct=0.5;a.rates=[5,20,80,200,500];a.extraPct=Array(5).fill(a.maxExtraPct);a.fromToPct=Array(25).fill(100);
+}
+function ae3Draw(){
+ const g=$('ae3Curve');if(!g)return;
+ const q=k=>Number(document.querySelector(`input[type=range][data-ae3="${k}"]`).value),p=q('maxExtraPct'),t=q('decayMs'),x=36+264*t/1000,y=88-72*p/100;
+ g.innerHTML=`<path class="ax" d="M36 10V88H306"/><path class="fill" d="M36 88V${y}L${x} 88Z"/><path class="ln" d="M36 88V${y}L${x} 88"/><text x="31" y="${Math.max(18,y+4)}" text-anchor="end">${p}%</text><text x="${Math.min(290,Math.max(52,x))}" y="103" text-anchor="middle">${t} ms</text>`;
+}
 function renderAccel(el){
- const a=profile().accel;
- el.innerHTML=`<div class="settings-container idle-shell accel-shell">
- <div class="idle-intro"><span class="idle-accent"></span><div><strong>TPS ACCELERATION ENRICHMENT — BÙ XĂNG THEO CÚ NHẤP GA</strong>
- <p>Nhấp tay ga 2% → 5%, 0% → 10% hoặc 5% → 100%: nhận biết tốc độ mở TPS (%/giây), không chờ MAP/RPM thay đổi. <b>Thời gian phun nền vẫn theo bảng xăng TPS × RPM.</b> Bảng 03 chỉ định <b>+% so với xăng nền</b>, không phải +ms cố định.</p></div></div>
- <div class="settings-grid">
- ${createCard('01 · Bật/tắt và độ nhạy',checkRow('Cho phép bù xăng tăng tốc theo TPS','accel','aeEnabled')+
-   numberRow('Tăng TPS tối thiểu trong cửa sổ lấy mẫu','accel','minDeltaPct','%',0.1,0.1,5)+
-   numberRow('Tốc độ mở ga tối thiểu (TPSdot)','accel','minTPSdot','%/giây',1,0.1,1000)+
-   '<p class="micro-note">Dùng lịch sử TPS khoảng 20 ms, lấy mẫu ADC dự kiến 5 ms. Tăng ga rất chậm thường không vượt ngưỡng, nhấp ga nhanh được nhận từ lúc mới bắt đầu mở.</p>')}
- ${createCard('02 · Lượng bù và thời gian giảm',numberRow('Thời gian bù giảm về 0','accel','decayMs','ms',10,20,1000)+
-   numberRow('Giới hạn cộng xăng tối đa so với map xăng chính','accel','maxExtraPct','%',0.1,0,100)+
-   '<p class="micro-note">Một cú nhấp mới làm mới bù trong giới hạn; không cộng chồng vô hạn. Nhả ga đủ nhanh sẽ hủy bù. Chỉ tác động xăng, không sửa góc lửa.</p>')}
- <div class="span-two">${createCard('03 · Bảng tốc độ mở ga → % cộng xăng',vectorTable('5 điểm hiệu chỉnh TPSdot',[1,2,3,4,5],['rates','extraPct'],'accel',['rates','extraPct'],['Tốc độ TPS (%/giây)','Lượng xăng cộng thêm so với map chính (%)']))}</div>
- <div class="span-two">${createCard('04 · Bảng TPS bắt đầu × TPS kết thúc',aeFromToTable())}</div>
- <div class="span-two">${createCard('05 · Theo dõi TPS AE trực tiếp','<div class="idle-readouts">'+
-  '<div><span>TPS hiện tại</span><strong id="aeTpsLive">—</strong></div>'+
-  '<div><span>Tốc độ tăng TPS</span><strong id="aeRateLive">—</strong></div>'+ 
-  '<div><span>Cú nhấp TPS từ → đến</span><strong id="aeGestureLive">—</strong></div>'+
-  '<div><span>Xăng bù / lượng đã cộng</span><strong id="aeFuelLive">+0,0%</strong></div>'+
-  '<div><span>Trạng thái</span><strong id="aeStateLive">—</strong></div>'+
-  '</div><p class="micro-note" id="aeLiveNote">Chưa có dữ liệu TPS AE từ ECU.</p>')}</div>
- <div class="span-two"><div class="notice-box"><b>Công thức:</b> Xăng AE cộng thêm = xăng gốc từ map TPS × RPM × (% bù TPS AE) / 100; sau đó cộng vào xung phun đã tính. Bù lấy từ bảng TPSdot rồi nhân hệ số TPS xuất phát → TPS hiện tại (100% trung tính). Khi giữ ga: bù về 0. <b>Không dùng ECT, RPM hay MAP để tính bù tăng tốc.</b> Bật khóa, máy tắt vẫn thử được TPSdot và % bù trực tiếp từ ECU (FW AEKEY). Lúc thử, lượng phun cộng thêm luôn 0 ms. Chỉ cộng xăng thật khi CKP hợp lệ, RUNMAP đang chạy và không ghi đè PW thủ công. Các bảng bù <b>chưa hiệu chuẩn trên máy thật</b>; khi RUNMAP được bật, ECU có thể điều khiển kim phun thật. Chỉ thử trên tải giả trước khi đo kiểm hoàn chỉnh.</div></div>
+ const a=profile().accel,v=ae3View(a),old=a.aeEnabled&&!ae3Is(a);
+ const fw=benchUSB.connected&&/\bD7DYNO=1\b/.test(benchUSB.buildInfo||'')&&!/\bFIX41=1\b/.test(benchUSB.buildInfo||'');
+ const bar=k=>{const [n,u,lo,hi,st,note]=AE3[k];return `<div class="ae3-row"><div class="ae3-top"><label for="ae3_${k}">${n}</label><span class="input-pack"><input class="setting-input" type="number" data-model="accel" data-key="${k}" value="${safeText(v[k])}" min="${lo}" max="${hi}" step="${st}"><span class="unit">${u}</span></span></div><input type="range" id="ae3_${k}" data-ae3="${k}" min="${lo}" max="${hi}" step="${st}" value="${v[k]}"><p>${note}</p></div>`;};
+ el.innerHTML=`<div class="settings-container idle-shell accel-shell ae3"><div class="settings-grid">
+ ${createCard('Bù xăng khi vặn ga',checkRow('Bù xăng tăng tốc','accel','aeEnabled')+(old?'<p class="ae3-warn">ECU đang chạy theo hai bảng cũ. Sửa một số bất kỳ ở đây là chuyển sang cách mới.</p>':'')+(fw?'<p class="ae3-warn">ECU này chưa có bản 41: lượng bù giảm nhanh lúc đầu rồi chậm dần. Cập nhật firmware để giảm đều.</p>':'')+bar('minTPSdot')+bar('maxExtraPct')+bar('decayMs')+'<svg id="ae3Curve" viewBox="0 0 312 108" role="img" aria-label="Lượng bù giảm theo thời gian"></svg>')}
+ ${createCard('Theo dõi','<div class="idle-readouts"><div><span>Ga hiện tại</span><strong id="aeTpsLive">—</strong></div><div><span>Tốc độ mở ga</span><strong id="aeRateLive">—</strong></div><div><span>Ga từ → đến</span><strong id="aeGestureLive">—</strong></div><div><span>Xăng đang cộng</span><strong id="aeFuelLive">+0,0%</strong></div><div><span>Trạng thái</span><strong id="aeStateLive">—</strong></div></div><p class="micro-note" id="aeLiveNote"></p><p class="micro-note">Bật khóa, chưa nổ máy vẫn thử được: vặn ga rồi xem tốc độ ở đây để chọn số. Lúc đó ECU chỉ tính, không phun xăng. Trả ga là ngắt bù ngay.</p>')}
  </div></div>`;
- addFormHandlers(el);updateAccelMonitor();
+ const after=[];
+ for(const r of el.querySelectorAll('[data-ae3]')){
+  const n=el.querySelector(`input[data-key="${r.dataset.ae3}"]`);
+  r.addEventListener('input',()=>{n.value=r.value;ae3Draw();});
+  r.addEventListener('change',()=>{if(Number(r.value)!==ae3View(profile().accel)[r.dataset.ae3])n.dispatchEvent(new Event('change'));});
+  after.push(()=>n.addEventListener('change',()=>{const now=ae3View(profile().accel);if(document.contains(r)){r.value=now[r.dataset.ae3];n.value=now[r.dataset.ae3];ae3Draw();}}));
+ }
+ addFormHandlers(el);for(const f of after)f(); // ours runs after the number is taken
+ ae3Draw();updateAccelMonitor();
 }
 // AESTAT is an actual ECU calculation state, never inferred from a checkbox.
 const AE_POLL_MS=200,AE_FRESH_MS=1800;
@@ -15042,7 +15061,7 @@ function aeRecentPeak(d,now=Date.now()){
 }
 function aeAttemptText(d){
  if(!d?.attemptReason)return '';
- const why={1:'CHƯA ĐỦ ĐỘ MỞ',2:'CHƯA ĐỦ TỐC ĐỘ',3:'BẢNG BÙ = 0%',4:'VỪA BÙ +'+(d.attemptPct/10).toFixed(1)+'%'};
+ const why={1:'CHƯA ĐỦ ĐỘ MỞ',2:'CHƯA ĐỦ TỐC ĐỘ',3:'LƯỢNG BÙ = 0%',4:'VỪA BÙ +'+(d.attemptPct/10).toFixed(1)+'%'};
  return why[d.attemptReason]+' · '+(d.attemptFrom/10).toFixed(1)+' → '+(d.attemptTo/10).toFixed(1)+'% · '+(d.attemptRate/10).toFixed(1)+'%/s';
 }
 function aeQuickView(d,rawEnabled,pending,connected,lastSeen,now){
@@ -15064,7 +15083,7 @@ function aeQuickView(d,rawEnabled,pending,connected,lastSeen,now){
      activity=(d.mode===2?'VỪA THỬ +':'VỪA BÙ +')+(d.peakPct10/10).toFixed(1).replace('.',',')+'%';
      message=(d.mode===2?'Máy tắt · không phun · ':'Đỉnh vừa bù · ')+(d.peakRateD10S/10).toFixed(1)+'%/s';
    }else if(d.state===1&&d.attemptReason){
-     activity=d.attemptReason===4?(d.mode===2?'LẦN THỬ +':'LẦN BÙ +')+(d.attemptPct/10).toFixed(1)+'%':({1:'CHƯA ĐỦ ĐỘ MỞ',2:'CHƯA ĐỦ TỐC ĐỘ',3:'BẢNG BÙ = 0%'})[d.attemptReason];
+     activity=d.attemptReason===4?(d.mode===2?'LẦN THỬ +':'LẦN BÙ +')+(d.attemptPct/10).toFixed(1)+'%':({1:'CHƯA ĐỦ ĐỘ MỞ',2:'CHƯA ĐỦ TỐC ĐỘ',3:'LƯỢNG BÙ = 0%'})[d.attemptReason];
      message=(d.mode===2?'Máy tắt · không phun · ':'')+aeAttemptText(d);
    }else if(d.mode===undefined&&d.state===1&&lastSeen&&now-lastSeen.at<3000)message='Vừa bù +'+(lastSeen.pct10/10).toFixed(1).replace('.',',')+'%';
    if(d.mode===undefined&&d.state===3&&d.rpm===0)message='FW chưa báo AE thử khi RPM 0 · kiểm tra BIN AEKEY mới';
@@ -21403,7 +21422,7 @@ function menuSheet(){
  <h3>Map trong ECU</h3><div class="list">${r('btnReadCurrent','Đọc trang này')}${r('btnRead','Đọc cả 4 map')}${r('save','Lưu vào ECU',held().length?held().length+' ô chưa lưu':'Không còn ô nào chưa lưu')}</div>
  <h3>File</h3><div class="list">${row('btnImport','Mở file map')}${row('btnSave','Lưu map ra file')}${r('btnWrite','Ghi toàn bộ map vào ECU','Dùng sau khi mở file')}</div>
  <h3>Kiểm tra</h3><div class="list">${row('btnAiAllLog','Xuất log','Một file để gửi khi có lỗi','go')}${row('btnEcuLog','Nhật ký lỗi ECU')}${EXC?row('btnFirmware','Cập nhật firmware','Qua Bluetooth, không cần tháo ECU')+row('btnIoTest','Thử ngõ ra','Kim phun, lửa, bơm'):row('adv','Cài đặt nâng cao','Cập nhật firmware, thử kim, lửa, bơm, van')}${r('btnFramDiag','Kiểm tra bộ nhớ FRAM')}</div>
- <h3>Khác</h3><div class="list">${on?(G('btnEngineStop').hidden?'':row('btnEngineStop','Dừng ngõ ra, tắt máy','Ngắt xăng, lửa, bơm. Muốn nổ lại phải tắt rồi mở khóa','stop'))+row(EXC?'btnBluetooth':'btnConnect','Ngắt kết nối'):(TLSHELL?row('bike','Đổi sang trang '+TLNAME[OTHER],'Đang ở trang '+BIKE+'. Khi kết nối, tuner tự mở đúng xe'):'')+(EXC?'':(TLNAV.serial?row('usb','Kết nối bằng dây USB'):'')+row('btnDemo',demoEnabled?'Tắt số liệu giả lập':'Chạy thử số liệu giả lập'))}${G('btnInstall').hidden?'':row('btnInstall','Cài ra màn hình chính','Mở như một app, mất mạng vẫn mở được')}${row('desk','Dùng giao diện máy tính')}</div><p class="tech">ECU TL, bản PB29, trang ${BIKE}</p>`,
+ <h3>Khác</h3><div class="list">${on?(G('btnEngineStop').hidden?'':row('btnEngineStop','Dừng ngõ ra, tắt máy','Ngắt xăng, lửa, bơm. Muốn nổ lại phải tắt rồi mở khóa','stop'))+row(EXC?'btnBluetooth':'btnConnect','Ngắt kết nối'):(TLSHELL?row('bike','Đổi sang trang '+TLNAME[OTHER],'Đang ở trang '+BIKE+'. Khi kết nối, tuner tự mở đúng xe'):'')+(EXC?'':(TLNAV.serial?row('usb','Kết nối bằng dây USB'):'')+row('btnDemo',demoEnabled?'Tắt số liệu giả lập':'Chạy thử số liệu giả lập'))}${G('btnInstall').hidden?'':row('btnInstall','Cài ra màn hình chính','Mở như một app, mất mạng vẫn mở được')}${row('desk','Dùng giao diện máy tính')}</div><p class="tech">ECU TL, bản PB30, trang ${BIKE}</p>`,
  bindActs({[EXC?'btnBluetooth':'btnConnect']:()=>benchUSB.connected?leave():press(EXC?'btnBluetooth':'btnConnect'),save:()=>void saveShown(),bike:()=>TLSHELL.show(OTHER),link:connect,usb:usbSheet,adv:()=>window.ECUTLAdvanced(),desk:()=>pick(true)}));
 }
 function usbSheet(){openSheet('Kết nối bằng dây USB',`<div class="list">${row('btnConnect','Cắm vào cổng Type-C của STM32')}${row('btnUartBridge','Cắm qua ESP32')}</div>`,bindActs({}));}
@@ -21740,7 +21759,7 @@ function sync(){
  nav.querySelectorAll('button').forEach(b=>{const me=b.dataset.page===state.active||(!b.dataset.page&&!NAV.some(n=>n[0]===state.active));me?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current');});
  const tune=syncTune(),edit=!tune&&loaded&&gridShown(),ask=!tune&&!loaded;G('pEdit').hidden=!edit;G('pAsk').hidden=!ask;if(!tune)G('pTune').hidden=true;bar.hidden=!edit&&!ask&&tune!=='tune';
  if(ask){
-  G('pAsk').firstElementChild.textContent=on?'Trang này còn trống, số liệu vẫn nằm trong ECU.':'Nối với ECU để xem và sửa map. Bản PB29.';
+  G('pAsk').firstElementChild.textContent=on?'Trang này còn trống, số liệu vẫn nằm trong ECU.':'Nối với ECU để xem và sửa map. Bản PB30.';
   put('pAskMain',on?(state.active==='afr'?'Đọc AFR và map xăng':'Đọc trang này'):'Kết nối Bluetooth');G('pAskMain').disabled=busy;
   G('pAskAll').hidden=!on;G('pAskAll').disabled=busy;
  }
@@ -21806,7 +21825,7 @@ x.onclick=()=>{strip.hidden=true;};strip.append(x);
 </html>
 </script>
 <script>
-/* ECU TL, one tuner for both bikes, version PB29.
+/* ECU TL, one tuner for both bikes, version PB30.
  * The page that is open connects as always. If another ECU answers than the one it was made
  * for, it lets go and hands the Bluetooth device or USB port over; the right page takes it. */
 (()=>{
